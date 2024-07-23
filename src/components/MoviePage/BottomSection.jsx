@@ -65,6 +65,7 @@ async function BottomSection({ mediaId, mediaType }) {
                 className={styles["movie-image"]}
                 width={100}
                 height={100}
+                alt="moviestuff"
               />
             ))
         ) : (

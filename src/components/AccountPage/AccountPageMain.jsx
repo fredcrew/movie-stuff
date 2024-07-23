@@ -3,35 +3,29 @@
 import React, { useState, useEffect, useContext } from "react";
 import styles from "./AccounPageMain.module.css";
 import ProfilePicture from "../../Media/Oppenheimer.jpg";
-import Poster from '../../Media/Oppenheimer.jpg'
-import Banner from '../../Media/MovieStuffBanner.png'
+import Poster from "../../Media/Oppenheimer.jpg";
+import Banner from "../../Media/MovieStuffBanner.png";
 import ProfileSection from "./Sections/MyProfileSection";
 import MyAccountSection from "./Sections/MyAccountSection";
 import MyRatedSection from "./Sections/MyRatedSection";
 import SettingsSection from "./Sections/SettingsSection";
 import { checkLoginStatus } from "../../Fetches/MongoDBPosts";
-import { useApi } from '../../Functions/APIContext';
+import { useApi } from "../../Functions/APIContext";
 
 import Image from "next/image";
 
 function AccountPageMain() {
-
   const [activeSection, setActiveSection] = useState("LogOn");
   const [signUpSection, setSignUpSection] = useState("LogOn");
   const [bannerUrl, setBannerUrl] = useState(Banner);
   const [profilePicUrl, setProfilePicUrl] = useState(ProfilePicture);
   const [signUpMessage, setSignUpMessage] = useState("");
 
-  
-  const {user} = useApi();
-
-
-  
+  const { user } = useApi();
 
   useEffect(() => {
     const fetchLoginStatus = async () => {
       try {
-
         const status = await checkLoginStatus();
 
         setActiveSection(status === "My Profile" ? "My Profile" : "LogOn");
@@ -43,7 +37,6 @@ function AccountPageMain() {
 
     fetchLoginStatus();
   }, []);
-
 
   const handleLogInSubmit = async (event) => {
     event.preventDefault();
@@ -250,7 +243,7 @@ function AccountPageMain() {
             </form>
             <h3 className={styles["bottom-text"]}>{signUpMessage}</h3>
             <p className={styles["sign-in-prompt"]}>
-              Don't have an account?{" "}
+              Don&#39;t have an account?
               <span
                 className={styles["sign-in-link"]}
                 onClick={() => setSignUpSection("SignUp")}

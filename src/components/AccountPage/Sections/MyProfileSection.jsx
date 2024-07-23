@@ -8,6 +8,7 @@ const imageURL = "https://image.tmdb.org/t/p/w500";
 import Profile from "../../FriendsPage/Sections/Profile";
 const token = "hello";
 import Link from "next/link";
+import Image from "next/image";
 
 function ProfileSection() {
   const [watchLists, setWatchLists] = useState(null);
@@ -32,7 +33,7 @@ function ProfileSection() {
 
   useEffect(() => {
     getWatchLists();
-  }, [token]);
+  }, []);
 
   const fetchMediaDetails = async (media) => {
     const url = `https://api.themoviedb.org/3/${media.type}/${media.mediaID}?api_key=${apiKey}`;
@@ -69,7 +70,7 @@ function ProfileSection() {
 
   useEffect(() => {
     showCurrentWatchlist(0);
-  }, [watchLists]);
+  }, [watchLists, showCurrentWatchlist]);
 
   const creatWatchlistMenu = (member) => {
     setShowCreateWatchList(true);
@@ -210,7 +211,12 @@ function ProfileSection() {
             {Array.isArray(fetchedData) && fetchedData.length > 0 ? (
               fetchedData.map((film) => (
                 <Link className={styles.film} href="/MoviePage" key={film.id}>
-                  <img src={imageURL + film.poster_path} />
+                  <Image
+                    src={imageURL + film.poster_path}
+                    width={100}
+                    height={100}
+                    alt="moviestuff"
+                  />
                   <h1>{film.title ? film.title : film.name}</h1>
                   <div className={styles["scores"]}>
                     <p>{Math.round(film.vote_average * 10)}%</p>
@@ -234,7 +240,7 @@ function ProfileSection() {
         {showCreateWatchList && (
           <section className={styles["add-watchlist-section"]}>
             <div className={styles["add-watchlist-content"]}>
-              <h2>Let's Create your WatchList</h2>
+              <h2>Let&#39;s Create your WatchList</h2>
               <input
                 type="text"
                 placeholder="WatchList Name"

@@ -7,6 +7,7 @@ const imageURL = "https://image.tmdb.org/t/p/w500";
 import Messaging from "./Sections/Messaging";
 import Profile from "./Sections/Profile";
 import Reviews from "./Sections/Reviews";
+import Image from "next/image";
 
 function FriendsMain() {
   const sections = ["Profile", "Reviewed"];
@@ -128,7 +129,7 @@ function FriendsMain() {
     if (myFriends !== null) {
       getFriendReviews(activeFriend);
     }
-  }, [activeFriend]);
+  }, [activeFriend, getFriendReviews, myFriends]);
 
   const getFriendReviews = async (activeFriend) => {
     try {
@@ -179,7 +180,13 @@ function FriendsMain() {
   return (
     <>
       <header className="top-section">
-        <img src={Poster} className="your-profile-picture" />
+        <Image
+          src={Poster}
+          className="your-profile-picture"
+          height={100}
+          width={100}
+          alt="moviestuff"
+        />
         <div className="lhs-buttons">
           <button onClick={handleButtonClick}>
             Click here to change: {buttonText}

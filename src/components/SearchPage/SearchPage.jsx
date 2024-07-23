@@ -19,7 +19,7 @@ const SearchPageMain = () => {
     if (term) {
       setSearchTerm(term);
     }
-  });
+  }, [setSearchTerm]);
 
   useEffect(() => {
     async function getSearchResults() {
@@ -35,7 +35,7 @@ const SearchPageMain = () => {
       }
     }
     getSearchResults();
-  }, [searchTerm, mediaType]);
+  }, [searchTerm, mediaType, sortResults]);
 
   const sortResults = (results) => {
     const withProfilePath = results.filter((result) =>
@@ -125,6 +125,7 @@ const SearchPageMain = () => {
                   className={styles.poster}
                   width={100}
                   height={100}
+                  alt="moviestuff"
                 />
                 <div className={styles["movie-info"]}>
                   <h1 className={styles.title}>{search.name}</h1>
@@ -150,6 +151,7 @@ const SearchPageMain = () => {
                   className={styles.poster}
                   width={100}
                   height={100}
+                  alt="moviestuff"
                 />
                 <div className={styles["movie-info"]}>
                   <h1 className={styles.title}>{search.name}</h1>
@@ -164,9 +166,12 @@ const SearchPageMain = () => {
                     Array.isArray(search.known_for) &&
                     search.known_for.map((movie) => (
                       <div className={styles["person-movie"]} key={movie.id}>
-                        <img
+                        <Image
                           src={img_url + movie.poster_path}
                           className={styles["person-poster"]}
+                          alt="moviestuff"
+                          height={100}
+                          width={100}
                         />
                         <h2 className={styles["person-known-for-title"]}>
                           {movie.title}

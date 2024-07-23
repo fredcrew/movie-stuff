@@ -103,7 +103,7 @@ function MyAccountSection() {
             <h1 className={styles["title"]}>Friend Requests</h1>
             {Array.isArray(requestedList) && requestedList.length > 0 ? (
               requestedList.map((friend) => (
-                <div className={styles["friend-details"]}>
+                <div className={styles["friend-details"]} key={friend.userName}>
                   <h2>{friend.userName}</h2>
                   <div className={styles["button-group"]}>
                     <button onClick={() => acceptRequest(friend.userName)}>
@@ -121,7 +121,10 @@ function MyAccountSection() {
             <h1 className={styles["title"]}>My Friends</h1>
             {Array.isArray(myFriends) && myFriends.length > 0 ? (
               myFriends.map((friend) => (
-                <div className={styles["friend-details"]}>
+                <div
+                  className={styles["friend-details"]}
+                  key={friend.friendUserName}
+                >
                   <h2>{friend.friendUserName}</h2>
                   <h3>{friend.AcceptedRequest ? "" : "(Requested)"}</h3>
                   <div className={styles["button-group"]}>

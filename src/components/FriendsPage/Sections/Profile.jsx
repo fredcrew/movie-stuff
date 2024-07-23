@@ -64,7 +64,6 @@ function Profile({ currentFriend }) {
           })
         );
 
-
         setFiveStarFilms(FStarReviewsWithDetail);
       } else {
         setFiveStarFilms();
@@ -77,7 +76,7 @@ function Profile({ currentFriend }) {
     if (currentFriend !== null) {
       getFriendData(currentFriend);
     }
-  }, [currentFriend]);
+  }, [currentFriend, getFriendData]);
 
   async function fetchMovieData(movieId, type) {
     const url = `https://api.themoviedb.org/3/${type}/${movieId}?api_key=${APIKEY}`;
@@ -102,6 +101,7 @@ function Profile({ currentFriend }) {
               className={styles.banner}
               width={100}
               height={100}
+              alt="moviestuff"
             />
             <div className={styles["profile-picture-name"]}>
               <Image
@@ -109,6 +109,7 @@ function Profile({ currentFriend }) {
                 className={styles["profile-picture"]}
                 width={100}
                 height={200}
+                alt="moviestuff"
               />
               {friendData ? (
                 <h1

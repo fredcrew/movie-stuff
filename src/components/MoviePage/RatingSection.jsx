@@ -97,7 +97,7 @@ function RatingSection({ mediaType, mediaID }) {
     };
 
     getReview();
-  }, []);
+  }, [mediaID, mediaType]);
 
   useEffect(() => {
     if (rating !== null) {

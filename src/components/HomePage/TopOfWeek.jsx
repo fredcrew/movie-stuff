@@ -148,7 +148,7 @@ function TopOfWeek() {
       setHasDiscovered(true);
       personalTopFilmDiscover();
     }
-  }, [personalTopFilmData, hasDiscovered]);
+  }, [personalTopFilmData, hasDiscovered, personalTopFilmDiscover]);
 
   const genreNames = {
     28: "Action",
@@ -199,18 +199,13 @@ function TopOfWeek() {
 
   return (
     <section id="top-week-section">
-      <Link
-        className="ms-top-film-whole"
-        href="/MoviePage"
-        // onMouseEnter={() =>
-        //   HandleClick(topFilm.id, topFilm.posterPath, "movie")
-        // }
-      >
+      <Link className="ms-top-film-whole" href="/MoviePage">
         <Image
           src={topFilm.posterPath}
           className="ms-top-poster"
           width={200}
           height={50}
+          alt="moviestuff"
         />
         <div className="ms-top-film-details">
           <h1 id="ms-top-title">Movie Stuff Film Of the Week</h1>
@@ -221,9 +216,6 @@ function TopOfWeek() {
       <Link
         className="ms-top-film-whole"
         href="/MoviePage"
-        // onMouseEnter={() =>
-        //   HandleClick(personalFilm.id, personalFilm.poster_path, "movie")
-        // }
         style={{
           display: Object.keys(personalFilm).length !== 0 ? "flex" : "none",
         }}
@@ -234,6 +226,7 @@ function TopOfWeek() {
           className="ms-top-poster"
           width={100}
           height={200}
+          alt="moviestuff"
         />
         <div className="ms-top-film-details">
           <h1 id="ms-top-title">Your Personal film of the week</h1>

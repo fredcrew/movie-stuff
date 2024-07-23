@@ -1,6 +1,8 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import Stars from "../../../Functions/Stars";
+import Image from "next/image";
+import Link from "next/link";
 const APIKEY = "bacf2fc34ab8b71db7949942e4b1d87f";
 const imageURL = "https://image.tmdb.org/t/p/w500";
 
@@ -57,7 +59,7 @@ function Reviews({ currentFriend }) {
     if (myFriends !== null) {
       getFriendReviews(currentFriend);
     }
-  }, [currentFriend]);
+  }, [currentFriend, getFriendReviews, myFriends]);
 
   const getFriendReviews = async (activeFriend) => {
     try {
@@ -80,7 +82,6 @@ function Reviews({ currentFriend }) {
             };
           })
         );
-
 
         setFriendReviews(reviewsWithDetails);
       } else {
@@ -193,20 +194,23 @@ function Reviews({ currentFriend }) {
                   <span>/5</span>
                 </div>
               </div>
-              <a href="#" className="movie-main">
-                <img
+              <Link href="#" className="movie-main">
+                <Image
                   src={imageURL + review.movieData.poster_path}
                   className="movie-review-poster"
+                  alt="moviestuff"
+                  height={100}
+                  width={100}
                 />
                 <div className="movie-review-info">
                   <div className="movie-review-title">
                     {review.movieData.title}
                   </div>
                   <div className="movie-review-overview">
-                    "{review.review.Review}"
+                    &quot{review.review.Review}&quot
                   </div>
                 </div>
-              </a>
+              </Link>
               <section className="ratings">
                 <div>
                   <Stars score={review.review.Directing} size={"0.9"} />

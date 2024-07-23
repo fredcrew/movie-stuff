@@ -62,7 +62,7 @@ function SettingsSection() {
     if (valueToChange !== "") {
       changeUserDetails();
     }
-  }, [valueToChange]);
+  }, [valueToChange, changeUserDetails]);
 
   const changePassword = async () => {
     const body = {

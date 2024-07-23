@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import styles from "./FilmPicker.module.css";
+import Image from "next/image";
 const img_url = "https://image.tmdb.org/t/p/w500";
 
 const FilmPickerMain = () => {
@@ -229,7 +230,7 @@ const FilmPickerMain = () => {
       {filterPage === 1 && (
         <main>
           <h1 className={styles["header-title"]}>
-            Now for what you don't want...
+            Now for what you don&#39;t want...
           </h1>
           {renderButtons(genreIDs, "withoutGenres", true)}
           <div className={styles["bottom-buttons"]}>
@@ -289,7 +290,7 @@ const FilmPickerMain = () => {
       {filterPage === 4 && (
         <main>
           <h1 className={styles["header-title"]}>
-            Let's fill in the extras...
+            Let&#39;s fill in the extras...
           </h1>
           {renderButtons(extraOptions, "other", true)}
           <div className={styles["bottom-buttons"]}>
@@ -312,9 +313,11 @@ const FilmPickerMain = () => {
             Your Recommendations are...
           </h1>
           <section className={styles["recommendation"]}>
-            <img
+            <Image
               src={img_url + recommendations[currentRecommendation].poster_path}
-              alt=""
+              alt="moviestuff"
+              height={100}
+              width={100}
             />
             <div>
               <h2>{recommendations[currentRecommendation].title}</h2>

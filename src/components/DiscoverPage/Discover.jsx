@@ -3,8 +3,9 @@ import React, { useState, useEffect } from "react";
 import styles from "./Discover.module.css";
 const apikey = "bacf2fc34ab8b71db7949942e4b1d87f";
 import { FaArrowsUpDown } from "react-icons/fa6";
+import Image from "next/image";
+import Link from "next/link";
 const imageURL = "https://image.tmdb.org/t/p/w500";
-//import HandleClick from "../HomePage/handlClick";
 
 function useViewportWidth() {
   const [width, setWidth] = useState(
@@ -280,7 +281,7 @@ function Discover() {
   useEffect(() => {
     setCurrentPage(1);
     getFilms();
-  }, [discoverMovie]);
+  }, [discoverMovie, getFilms]);
 
   useEffect(() => {
     if (searchValue === "") {
@@ -393,7 +394,12 @@ function Discover() {
                     setSearchValue(person.name);
                   }}
                 >
-                  <img src={imageURL + person.profile_path} />
+                  <Image
+                    src={imageURL + person.profile_path}
+                    width={100}
+                    height={100}
+                    alt="moviestuff"
+                  />
                   <h1>{person.name}</h1>
                 </div>
               ))
@@ -408,14 +414,12 @@ function Discover() {
         <button
           onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
           disabled={currentPage === 1}
-        >
-          {"<"}
-        </button>
+        ></button>
 
         <div className={styles["results"]}>
           {Array.isArray(results) && results.length > 0 ? (
             results.slice(startIndex, endIndex).map((movie) => (
-              <a
+              <Link
                 className={styles["result"]}
                 onMouseEnter={() => {
                   HandleClick(movie.id, movie.poster_path, "movie");
@@ -423,13 +427,18 @@ function Discover() {
                 href="/MoviePage"
                 key={movie.id}
               >
-                <img src={imageURL + movie.poster_path} />
+                <Image
+                  src={imageURL + movie.poster_path}
+                  width={100}
+                  height={100}
+                  alt="moviestuff"
+                />
                 <h1>{movie.title}</h1>
                 <div className={styles["result-bottom-details"]}>
                   <p>{movie.release_date.substring(0, 4)}</p>
                   <p>{Math.round(movie.vote_average * 10)}%</p>
                 </div>
-              </a>
+              </Link>
             ))
           ) : (
             <div className={styles["no-results-message"]}>No results</div>

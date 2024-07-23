@@ -118,6 +118,7 @@ function CastCrewSection({ mediaId, mediaType }) {
                   className={styles["castCrew-photo"]}
                   width={100}
                   height={100}
+                  alt="moviestuff"
                 />
               )}
               <div className={styles["castCrew-details"]}>
@@ -130,7 +131,7 @@ function CastCrewSection({ mediaId, mediaType }) {
         <h1 className={styles["titles1"]}>The Crew</h1>
         <section className={styles["cast-section-main"]}>
           {crewList.map((member) => (
-            <a
+            <Link
               className={styles["castCrew-member"]}
               key={member.id}
               onClick={() => handlePersonClick(member)}
@@ -141,10 +142,11 @@ function CastCrewSection({ mediaId, mediaType }) {
                   className={styles["castCrew-photo"]}
                   width={100}
                   height={100}
+                  alt="moviestuff"
                 />
               )}
               <h1 className={styles["castCrew-details"]}>{member.name}</h1>
-            </a>
+            </Link>
           ))}
         </section>
       </section>
@@ -159,6 +161,7 @@ function CastCrewSection({ mediaId, mediaType }) {
               className={styles["person-photo"]}
               width={200}
               height={100}
+              alt="moviestuff"
             />
             <div className={styles["person-details"]}>
               <h1 className={styles["person-name"]}>{personDetails.name}</h1>
@@ -188,6 +191,7 @@ function CastCrewSection({ mediaId, mediaType }) {
                       className={styles["person-knownfor-poster"]}
                       width={200}
                       height={100}
+                      alt="moviestuff"
                     />
                     <h2 className={styles["person-known-for-title"]}>
                       {movie.title ? movie.title : movie.name}
