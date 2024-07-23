@@ -1,0 +1,222 @@
+"use client";
+import React, { useEffect, useState } from "react";
+import Poster2 from "../../../Media/MovieStuffBanner.png";
+import Poster from "../../../Media/Oppenheimer.jpg";
+import styles from "./Profile.module.css";
+const imageURL = "https://image.tmdb.org/t/p/w500";
+const APIKEY = "bacf2fc34ab8b71db7949942e4b1d87f";
+import Image from "next/image";
+
+function Profile({ currentFriend }) {
+  const [recentReviews, setRecentReviews] = useState([]);
+  const [fiveStarFilms, setFiveStarFilms] = useState([]);
+  const [friendData, setFriendData] = useState([]);
+
+  const getFriendData = async (person) => {
+    try {
+      const response = await fetch(`/api/getFriendData?friend=${person}`);
+
+      const data = await response.json();
+
+      if (data.data[1].recentReviews.length > 0) {
+        const recentReviews = data.data[1].recentReviews;
+
+        const reviewsWithMovieData = await Promise.all(
+          recentReviews.map(async (movie) => {
+            const movieData = await fetchMovieData(
+              movie.mediaID,
+              movie.mediaType
+            );
+            return {
+              MovieData: movieData,
+            };
+          })
+        );
+
+        setRecentReviews(reviewsWithMovieData.slice(0, 5));
+        let totalLength = 0;
+        let NoFilmsWatched = 0;
+
+        reviewsWithMovieData.forEach((runtime) => {
+          if (runtime.MovieData.runtime) {
+            totalLength += runtime.MovieData.runtime;
+            NoFilmsWatched += 1;
+          }
+        });
+
+        const friendStuff = { ...data.data[0], totalLength, NoFilmsWatched };
+
+        setFriendData(friendStuff);
+      } else {
+      }
+
+      if (data.data[2].FStarReviews.length > 0) {
+        const FStarReviews = data.data[2].FStarReviews;
+        const FStarReviewsWithDetail = await Promise.all(
+          FStarReviews.map(async (movie) => {
+            const FStarData = await fetchMovieData(
+              movie.mediaID,
+              movie.mediaType
+            );
+            return {
+              FStarData: FStarData,
+            };
+          })
+        );
+
+
+        setFiveStarFilms(FStarReviewsWithDetail);
+      } else {
+        setFiveStarFilms();
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+  useEffect(() => {
+    if (currentFriend !== null) {
+      getFriendData(currentFriend);
+    }
+  }, [currentFriend]);
+
+  async function fetchMovieData(movieId, type) {
+    const url = `https://api.themoviedb.org/3/${type}/${movieId}?api_key=${APIKEY}`;
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      console.error(`Failed to fetch movie data for ID ${movieId}`);
+      return null;
+    }
+
+    const data = await response.json();
+    return data;
+  }
+
+  return (
+    <>
+      <div className={styles["movie-profile-main"]}>
+        {
+          <section>
+            <Image
+              src={Poster2}
+              className={styles.banner}
+              width={100}
+              height={100}
+            />
+            <div className={styles["profile-picture-name"]}>
+              <Image
+                src={Poster}
+                className={styles["profile-picture"]}
+                width={100}
+                height={200}
+              />
+              {friendData ? (
+                <h1
+                  className={styles["friend-name"]}
+                >{`${friendData.friendFirstName} ${friendData.friendLastName}`}</h1>
+              ) : (
+                <div></div>
+              )}
+            </div>
+
+            <section className={styles["bottom-section"]}>
+              <section className={styles["overview-section"]}>
+                <h1>Overview</h1>
+                {friendData ? (
+                  <div className={styles["overview-details"]}>
+                    <h3>Name</h3>
+                    <ul>
+                      {`${friendData.friendFirstName} ${friendData.friendLastName}`}
+                    </ul>
+
+                    <h3>Number of Reviews</h3>
+                    <ul>{friendData.NoReviews}</ul>
+
+                    <h3>Number of 5 stars</h3>
+                    <ul>{friendData.NoFStars}</ul>
+
+                    <h3>Average Score</h3>
+                    <ul>{friendData.AverageRating}/5</ul>
+
+                    <h3>Total Movies Watched</h3>
+                    <ul>{(friendData.totalLength / 60).toFixed(1)} Hours</ul>
+
+                    <h3>Average Movie Length</h3>
+                    <ul>
+                      {(
+                        friendData.totalLength /
+                        friendData.NoFilmsWatched /
+                        60
+                      ).toFixed(1)}{" "}
+                      Hours
+                    </ul>
+                  </div>
+                ) : (
+                  <div></div>
+                )}
+              </section>
+              <section className={styles["profile-reviews"]}>
+                <div className={styles["review-section"]}>
+                  <h2 className={styles["profile-reviews-titles"]}>
+                    5 Star Films
+                  </h2>
+                  <div className={styles["profile-films"]}>
+                    {Array.isArray(fiveStarFilms) &&
+                    fiveStarFilms.length > 0 ? (
+                      fiveStarFilms.map((movie, index) => (
+                        <div className={styles["profile-film"]} key={index}>
+                          <Image
+                            src={imageURL + movie.FStarData.poster_path}
+                            width={100}
+                            height={200}
+                            alt={Poster}
+                          />
+                          <h2>
+                            {movie.FStarData.title
+                              ? movie.FStarData.title
+                              : movie.FStarData.name}
+                          </h2>
+                        </div>
+                      ))
+                    ) : (
+                      <div style={{ color: "white" }}>No Five Star Films</div>
+                    )}
+                  </div>
+                </div>
+                <div className={styles["review-section"]}>
+                  <h2 className={styles["profile-reviews-titles"]}>
+                    Recent Reviews
+                  </h2>
+                  <div className={styles["profile-films"]}>
+                    {Array.isArray(recentReviews) &&
+                    recentReviews.length > 0 ? (
+                      recentReviews.map((movie, index) => (
+                        <div className={styles["profile-film"]} key={index}>
+                          <Image
+                            src={imageURL + movie.MovieData.poster_path}
+                            width={100}
+                            height={100}
+                            alt={Poster}
+                          />
+                          <h2>
+                            {movie.MovieData.title
+                              ? movie.MovieData.title
+                              : movie.MovieData.name}
+                          </h2>
+                        </div>
+                      ))
+                    ) : (
+                      <div>No Recent Reviews</div>
+                    )}
+                  </div>
+                </div>
+              </section>
+            </section>
+          </section>
+        }
+      </div>
+    </>
+  );
+}
+
+export default Profile;

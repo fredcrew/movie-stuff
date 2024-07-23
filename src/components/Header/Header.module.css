@@ -1,0 +1,269 @@
+.header {
+  width: 85vw;
+  height: 50px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 100;
+  top: 10px;
+  padding: 5px 20px;
+  border-radius: 30px;
+  backdrop-filter: blur(100px);
+  box-shadow: 0 0 30px rgba(227, 228, 237, 0.37);
+  border: 2px solid rgba(255, 255, 255, 0.18);
+
+}
+
+.header-logo {
+  width: 50px;
+  z-index: 1002;
+  margin-right: 15vw;
+  height: auto;
+  position: relative;
+  top: 2px;
+}
+
+.header-links {
+  display: flex;
+  gap: 2.5vw;
+}
+
+.header-link {
+  text-decoration: none;
+  font-family: sans-serif;
+  color: white;
+  font-size: 18px;
+  transition: all 0.3s ease-in-out;
+}
+
+.header-link:hover {
+  scale: 0.9;
+}
+
+.search-bar {
+  width: 15vw;
+  border-radius: 10px;
+  border: none;
+  height: 25px;
+  padding: 2px 2px 2px 10px;
+  background-color: white;
+  position: relative;
+  color: black;
+  opacity: 0.8;
+  margin-bottom: 3px;
+}
+
+.search-icon {
+  display: none;
+}
+
+.sign-up-button {
+  background-color: transparent;
+  border: none;
+  scale: 2.5;
+  transition: all 0.3s ease-in-out;
+  color: white;
+}
+
+.sign-up-button:hover {
+  scale: 2.4;
+}
+
+.searchBarContainer {
+  position: relative;
+  right: 2vw;
+}
+
+  
+.searchDropdown {
+    position: absolute;
+    top: calc(100%); 
+    border-radius: 10px;
+    width: 100%; 
+    background-color: dimgray;
+    border-top: none;
+    z-index: 1000;
+    margin-top: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    border: 1px darkgrey solid;
+  }
+
+  
+  .dropdownItem {
+    padding: 4px 3px;
+    cursor: pointer;
+    margin-top: 5px;
+    display: flex;
+    width: 97.5%;
+    text-decoration: none;
+    align-self: flex-end;
+    border-radius: 2px 3px 3px 0;
+  }
+  
+  .dropdownItem:hover {
+    background-color: lightslategrey;
+  }
+
+  .resultPoster {
+    height: 60px;
+    border-radius: 5px;
+    width: auto;
+  }
+
+  .resultTitle {
+    font-size: 13px;
+    color: floralwhite;
+    margin: 5px;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    align-self: flex-end;
+  }
+
+  .resultRelease {
+    font-size: 13px;
+    margin-left: 5px;
+  }
+
+
+  .searchAllButton {
+    width: 100%;
+    margin-bottom: 0px;
+    background-color: dimgray;
+    font-size: 15px;
+    margin-top: 4px;
+  }
+
+  .searchAllButton:hover {
+    color: darkturquoise;
+    background-color: dimgray;
+  }
+
+  .profilePicture {
+    height: 50px;
+    width: auto;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+
+
+
+@media (max-width: 800px) {
+
+  .header {
+    height: 40px;
+    width: 85vw;
+  }
+
+  .header-logo {
+    width: 40px;
+    height: auto;
+  }
+
+  .header-links {
+    display: flex;
+    position: absolute;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.4s ease-in-out;
+    backdrop-filter: blur(100px);
+    box-shadow: 0 0 30px rgba(227, 228, 237, 0.37);
+    border: 2px solid rgba(255, 255, 255, 0.18);  
+    border-radius: 10px;
+    width: 85vw;
+    left: 50%;
+    transform: translate(-50%, -150px);
+    transition: all 0.5s ease-in-out;
+    z-index: 10000;
+  }
+
+  .mobile-link-active {
+    display: flex;
+    position: absolute;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.4s ease-in-out;
+    backdrop-filter: blur(100px);
+    box-shadow: 0 0 30px rgba(227, 228, 237, 0.37);
+    border: 2px solid rgba(255, 255, 255, 0.18);  
+    border-radius: 10px;
+    width: 90vw;
+    left: 50%;
+    transform: translate(-50%, 145px);
+    transition: all 0.5s ease-in-out;
+  }
+
+  .mobile-account-logo {
+    margin-left: 10px;
+    margin-top: 8px;
+  }
+
+  .header-link {
+    font-size: 23px;
+    padding: 7px;
+    width: 180px;
+    text-align: center;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+  }
+
+  .search-bar {
+    width: 30vw;
+    opacity: 0.9;
+    display: none;
+  }
+
+  .search-icon {
+    scale: 1.1;
+    display: block;
+    position: relative;
+    left: 90px;
+    transition: all 0.3s ease-in-out;
+    color: white;
+  }
+
+  .search-icon:hover {
+    scale: 1.0;
+  }
+
+  .hamburger {
+    width: 35px;
+    height: fit-content;
+    position: relative;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.5s ease;
+    z-index: 100000;
+  }
+
+  .sign-up-button {
+    display: none;
+  }
+
+  .hamburger div {
+    width: 25px;
+    height: 2px;
+    background-color: white;
+    margin: 3px 0;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.cross div:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 2px);  
+  width: 20px
+}
+
+.cross div:nth-child(2) {
+  opacity: 0;
+}
+
+.cross div:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -3px); 
+  width: 20px 
+}
+
+}

@@ -1,0 +1,147 @@
+.my-account-section {
+    height: fit-content;
+    background-color: var(--section-color);
+    border-radius: 10px;
+  }
+  
+  .manage-friends-section {
+      width: calc(100% - 40px);
+      display: grid;
+      row-gap: 20px;
+      padding: 20px;
+      color: whitesmoke;
+  }
+  
+  .manage-friends-title {
+    text-align: left;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 25px;
+    font-weight: 900;
+    margin: 0;
+  }
+  
+  .title {
+    text-align: left;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 22px;
+    font-weight: 100;
+    margin: 0;
+    margin-bottom: 15px;
+  }
+
+  .no-title {
+    font-size: 13px;
+    color: bisque;
+    margin-bottom: 30px;
+  }
+  
+  .friend-details {
+      display: flex;
+      align-items: center;  
+      justify-content: space-between; 
+      padding: 10px 15px;
+      background-color: #444;  
+      margin-bottom: 10px;  
+      border-radius: 8px; 
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+      color: white; 
+      width: calc(100% - 30px);
+      height: 30px;
+    }
+    
+    .friend-details h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: white; 
+      flex-grow: 1; 
+      font-weight: 500;
+    }
+    .friend-details h3 {
+      font-size: 15px;
+      font-weight: 100;
+      margin-right: 10px;
+    }
+    
+    .button-group {
+      display: flex;
+      gap: 10px; 
+    }
+    
+    .button-group button {
+      padding: 10px 20px;
+      font-size: 0.8rem;
+      background-color: #007bff;  
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: auto 0;
+      transition: all 0.3s ease; 
+    }
+    
+    .button-group button:hover {
+      background-color: #0056b3;  
+      transform: translateY(-2px);
+    }
+    
+    .button-group button:active {
+      background-color: #004080; 
+      transform: translateY(0); 
+    }
+
+    .my-details-title {
+      text-align: left;
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 25px;
+      font-weight: 900;
+      margin: 0;
+      margin-top: 30px;
+      margin-bottom: -10px;
+    }
+  
+    .my-details-section {
+      width: 35%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .my-details-section div {
+      display: flex;
+      border-radius: 20px;
+      width: fit-content;
+      flex-wrap: wrap;
+    }
+
+    .my-details-section p {
+      text-align: left;
+      font-size: 18px;
+      color: whitesmoke;
+      font-weight: 100;
+    }
+
+    .my-details-section h1 {
+      margin-bottom: 0px;
+      font-weight: 500;
+      margin-right: 10px;
+    }
+
+
+    @media (max-width: 900px) {
+      .friend-details {
+        height: 25px;
+      }
+
+      .friend-details h2 {
+        font-size: 15px;
+      }
+
+      .button-group button {
+        height: 30px;
+        line-height: 14px;
+        padding: 7px 15px;
+      }
+
+      .my-details-section p {
+        margin-top: 0px;
+      }
+    }

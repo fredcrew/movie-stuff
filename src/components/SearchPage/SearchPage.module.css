@@ -1,0 +1,111 @@
+.top-menu {
+    display: flex;
+    margin: 50px 0px 30px 30px;
+    align-items: center;
+    width: fit-content;
+}
+
+.results-name {
+    font-size: 25px;
+}
+
+.buttons-main {
+    margin-left: 30px;
+}
+
+.button {
+    margin-left: 25px;
+    margin-bottom: 5px;
+    background-color: cyan;
+    width: 100px;
+    color: darkblue;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.movie-list {
+    display: block;
+}
+
+.media {
+    display: flex;
+    margin-left: 50px;
+    align-items: center;
+    width: 75%;
+    margin-bottom: 50px;
+    text-decoration: none;
+    color: antiquewhite;
+}
+
+.poster {
+    height: 200px;
+    border-radius: 7px;
+    width: auto;
+}
+
+.title {
+    font-size: 25px;
+    text-align: left;
+    width: fit-content;
+}
+
+.movie-info {
+    margin-left: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    max-width: 40vw;
+    overflow-x: scroll;
+}
+
+.release {
+    color: aquamarine;
+    margin-top: 10px;
+    font-size: 21px;
+}
+
+.overview {
+    color: cyan;
+    margin-top: 7%;
+}
+
+.rating {
+    margin-left: 20%;
+    z-index: 1;
+}
+
+
+
+
+
+#person-results {
+    margin-bottom: 300px;
+}
+
+
+.known-for-section h1 {
+    font-size: 25px;
+    margin-bottom: 30px;
+}
+
+.person-known-for {
+    display: grid;
+    grid-template-columns: repeat(3, 3fr);
+    grid-gap: 50px;
+    position: relative;
+    text-align: center;
+    left: 15%;
+}
+
+.person-known-for-title {
+    color: white;
+    font-size: 20px;
+}
+
+.person-poster {
+    height: 130px;
+    border-radius: 5px;
+}
+
+

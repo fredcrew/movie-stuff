@@ -1,0 +1,79 @@
+.movie-display {
+    display: flex;    
+    padding: 100px;
+    width: fit-content;
+}
+
+.poster {
+    width: 140px;
+    border-radius: 10px;
+    height: auto;
+}
+
+.text-section {
+    color: white;
+    width: 140px;
+    text-align: center;
+    margin-top: 5px;
+    border-radius: 10px;
+    padding: 5px 0px;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    height: fit-content;
+}
+
+.text-section h1 {
+    font-size: 15px;
+    font-weight: 100;
+    color: beige;
+}
+
+.text-section h3 {
+    font-weight: 600;
+    font-size: 14px;
+    color: cyan;
+}
+
+.movie-display a {
+    text-decoration: none;
+}
+
+
+.trending-movies-section, .trending-shows-section, .upcoming-section  {
+    margin-left: 50px;
+    display: flex;
+    overflow-x: scroll;
+}
+
+.movie-display, .show-display, .upcoming-display {
+    margin-right: 20px;
+    padding: 10px;
+    margin-top: 5px;
+    transition: all 0.4s ease;
+}
+
+.movie-display:hover, .show-display:hover, .upcoming-display:hover {
+    transform: scale(1.07);
+}
+
+@media (max-width: 800px) {
+
+    .movie-display {
+        width: fit-content;
+        margin-right: 0px;
+    }
+    .poster {
+        width: 110px;
+    }
+
+    .text-section {
+        width: 110px;
+    }
+
+    .text-section h1 {
+        font-size: 13px;
+    }
+
+    .text-section h3 {
+        font-size: 12px;
+    }
+}

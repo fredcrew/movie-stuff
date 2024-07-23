@@ -1,0 +1,366 @@
+.whole {
+    background-color: var(--section-color);
+    flex: 1;
+    height: fit-content;
+    margin: 0 10px;
+    border-radius: 10px;
+    padding: 20px 30px;
+    max-height: 130vh;
+    overflow-y: scroll;
+  }
+  
+  .whole::-webkit-scrollbar {
+      display: none;
+  }
+  
+  .top-section {
+      display: flex;
+      justify-content: space-between;
+  
+  }
+  
+  .topright {
+      margin-top: 10px;
+  }
+  
+  .buttons {
+      margin-right: 10px;
+      width: 90px;
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      font-size: 16px;
+  }
+  
+  .headers {
+      position: relative;
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      font-size: 20px;
+  }
+  
+  .options {
+      margin: 0 10px;
+      width: 130px;
+  }
+  
+  .searchbar {
+      height: 5px;
+      width: 150px; 
+      padding: 10px 15px;  
+      border: 1px solid #ccc;  
+      border-radius: 10px;  
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);  
+      font-size: 12px; 
+      color: white;  
+      background-color: #2c3e50;
+  }
+  
+  .searchbar::placeholder {
+      padding-left: 5px;
+  }
+  
+  .media-main {
+      margin-top: 20px;
+  }
+
+  .buttons {
+      background-color: var(--button-color-two);
+      font-size: 12px;
+      width: fit-content;
+      height: 30px;
+      line-height: 13px;
+      border: none;
+      border-radius: 5px;
+      min-width: 20px;
+  }
+  
+  .buttons:hover {
+      background-color: lightslategray;
+  }
+  
+  .topright {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+  }
+  
+  .options {
+    background-color: darkslateblue;
+    color: #fff;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    height: 22px;
+  }
+  
+  .movie {
+      display: flex;
+      align-items: center;
+      margin-bottom: -5px;
+      text-decoration: none;
+      border-bottom: 2px solid black;
+      justify-content: space-between;
+  }
+
+  .movie-poster-details {
+    display: flex;
+    align-items: center;
+  }
+  
+  .movie-details {
+      max-height: 140px;
+      margin: 10px;
+      color: white;
+      text-align: left;
+      width: 18vw;
+      display: flex;
+      flex-direction: column;
+  }
+  
+  .movie-details h1 {
+      text-align: left;
+      font-size: 16px;
+      margin-bottom: 5px;
+  }
+
+  .movie-details p {
+    font-size: 13px;
+    margin-top: 0px;
+    font-weight: 200;
+    max-height: 100px;
+    overflow-y: scroll;
+  }
+
+  .movie-details p::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .score {
+      text-align: center;
+      line-height: 100px;
+      font-size: 35px;
+      color: cyan;
+      margin-left: 0px;
+      width: 80px;
+  }
+
+  .small-screen-descriptions {
+    display: none;
+  }
+
+  .large-screen-descriptions {
+    display: block;
+  }
+
+  .small-screen-score {
+    display: none;
+  }
+
+  .large-screen-score {
+    display: block;
+  }
+  
+  .score span {
+      font-size: 15px;
+  }
+  
+  .poster {
+      height: 120px;
+      border-radius: 5px;
+      object-fit: contain;
+      width: auto;
+  }
+  
+  .large-screen-ratings {
+      display: flex;
+      flex-direction: column;
+      color: cyan;
+      font-size: 13px;
+      width: max-content;
+      margin: 0px 0px 0px 0;
+      align-items: flex-start;
+  }
+
+  .small-screen-ratings {
+    display: none;
+  }
+
+  .ratings span {
+    font-weight: 200;
+    margin: 10px auto;
+    margin-left: 20px;
+
+  }
+
+  .ratings h3 {
+    margin: 10px auto;
+  }
+
+  .descriptions {
+    color: aquamarine;
+  }
+
+  .descriptions h3 {
+    text-align: left;
+    font-size: 15px;
+    color: aquamarine;
+    list-style: circle;
+  }
+
+  
+  .date {
+      font-size: 15px;
+      margin-left: 100px;
+      color: cyan;
+      font-family: sans-serif;
+  }
+
+
+  @media (max-width: 900px) {
+    .whole {
+        width: 90vw;
+        margin: auto;
+        padding: 10px;
+        height: 60vh;
+        overflow-x: hidden;
+    }
+
+    .top-section {
+        display: flex;
+        flex-direction: column;
+        width: 100%; 
+        background-color: var(--section-color);
+    }
+
+    .topright {
+        gap: 10px;
+        margin: 0 auto;
+        flex-direction: row;
+        margin-top: 20px;
+        justify-content: space-between;
+        width: 90vw;
+    }
+
+    .options {
+        width: 100px;
+        align-items: center;
+        margin: 0;
+    }
+
+    .buttons-main {
+        display: flex;
+        justify-content: space-evenly;
+    }
+
+    .buttons {
+        color: white;
+        min-width: 60px;
+      }
+
+    .searchbar {
+        width: 25vw;
+        font-size: 16px;
+        padding: 10px 7px;
+    }
+
+    .movie {
+        height: fit-content;
+        padding: 10px 0;
+    }
+
+    .small-screen-score {
+        display: block;
+    }
+
+    .large-screen-score {
+        display: none;
+    }
+
+    .movie-poster-details {
+        height: fit-content;
+    }
+
+    .movie-details {
+        width: 65vw;
+        max-height: none;
+        height: fit-content;
+    }
+
+    .movie-poster-details h1 {
+        font-size: 14px;
+        margin-top: 0px;
+    }
+
+    .movie-details p {
+        max-height: 100px;
+        font-size: 13px;
+        height: fit-content;
+        margin-bottom: 0px;
+        margin-top: 3px;
+    }
+
+    .all-scores {
+        display: flex;
+
+    }
+
+    .small-screen-score {
+        font-size: 20px;
+        text-align: left;
+        height: fit-content;
+        padding: 0;
+        margin: 0;
+        line-height: 15px;
+        display: flex;
+    }
+
+    .score span {
+        font-size: 12px;
+        height: fit-content;
+        position: relative;
+        top: 3px;
+    }
+
+    .large-screen-ratings {
+        display: none;
+    }
+
+    .small-screen-ratings {
+        display: flex;
+        font-size: 15px;
+        justify-content: space-around;
+        width: 50vw;
+        color: aquamarine;
+    }
+
+    .small-screen-ratings h3 {
+        padding: 0;
+        margin: 0;
+        font-size: 14px;
+    }
+
+    .small-screen-ratings span {
+        margin: 0;
+    }
+
+    .small-screen-descriptions {
+        display: block;
+        text-align: left;
+      }
+
+    .descriptions li {
+        font-size: 14px;
+    }
+    
+    .large-screen-descriptions {
+      display: none;
+    }
+
+    .date {
+        display: none;
+    }
+
+    .poster {
+        height: 130px;
+    }
+  }
+  

@@ -1,0 +1,180 @@
+.header-title {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: whitesmoke;
+  }
+  
+  .all-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  
+  .button {
+    padding: 10px 20px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 5px;
+    background-color: #007bff;
+    color: #fff;
+    cursor: pointer;
+  }
+  
+  .button:hover {
+    background-color: #0056b3;
+  }
+  
+  .bottom-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+  }
+  
+  .back-button,
+  .next-button {
+    padding: 10px 20px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 5px;
+    background-color: #6c757d;
+    color: #fff;
+    cursor: pointer;
+  }
+  
+  .back-button:hover,
+  .next-button:hover {
+    background-color: #5a6268;
+  }
+  
+  .recommendation {
+    text-align: center;
+    display: flex;
+  }
+
+  .recommendation img {
+    width: 20vw;
+    border-radius: 10px;
+  }
+
+  .recommendation div {
+    text-align: left;
+    font-family: sans-serif;
+    color: white;
+    margin-left: 10px;
+  }
+
+  .recommendation h2 {
+    margin-bottom: 20px;
+  }
+
+  .recommendation p {
+    font-size: 14px;
+  }
+
+  
+  .navigation-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+  }
+  
+  .nav-button {
+    padding: 10px 20px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 5px;
+    background-color: #28a745;
+    color: #fff;
+    cursor: pointer;
+  }
+  
+  .nav-button:hover {
+    background-color: #218838;
+  }
+
+  .container {
+    width: 50%;
+    margin: 0 auto;
+    padding: 20px;
+    text-align: center;
+  }
+  
+  .header-title {
+    font-size: 2rem;
+    margin-bottom: 20px;
+  }
+  
+  .all-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  
+  .button {
+    padding: 10px 20px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 5px;
+    background-color: #007bff;
+    color: #fff;
+    cursor: pointer;
+  }
+  
+  .button:hover {
+    background-color: #0056b3;
+  }
+  
+  .button-selected {
+    background-color: #28a745;
+  }
+  
+  .bottom-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+  }
+  
+  .back-button,
+  .next-button {
+    padding: 10px 20px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 5px;
+    background-color: #6c757d;
+    color: #fff;
+    cursor: pointer;
+  }
+  
+  .back-button:hover,
+  .next-button:hover {
+    background-color: #5a6268;
+  }
+  
+  .recommendation {
+    text-align: center;
+  }
+  
+  .navigation-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+  }
+  
+  .nav-button {
+    padding: 10px 20px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 5px;
+    background-color: #28a745;
+    color: #fff;
+    cursor: pointer;
+  }
+  
+  .nav-button:hover {
+    background-color: #218838;
+  }
+  
+  

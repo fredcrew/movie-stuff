@@ -1,0 +1,188 @@
+"use client";
+import React, { useEffect, useState } from "react";
+import { FaRegHeart, FaHeart } from "react-icons/fa";
+import styles from "./TopSection.module.css";
+
+function WatchListFunctions({ mediaID, mediaType }) {
+  const [liked, setLiked] = useState(false);
+  const [watchlists, setWatchlists] = useState([]);
+  const [watchlistCount, setWatchlistCount] = useState(null);
+  const [showWatchlistsPopUp, setShowWatchlistsPopUp] = useState(false);
+  const [currentPopUpWatchlist, setCurrentPopUpWatchlist] = useState("");
+
+  const isLoggedIn = true;
+
+  const checkWatchlist = async () => {
+    try {
+      const response = await fetch(`/api/checkWatchlist?mediaID=${mediaID}`);
+
+      const data = await response.json();
+
+      if (response.status === 201) {
+        setLiked(true);
+        setWatchlistCount(data.count);
+      } else if (response.status === 400) {
+        setLiked(false);
+        setWatchlistCount(data.count);
+      }
+    } catch (error) {
+      console.log(`errorBoy: ${error}`);
+    }
+  };
+
+  useEffect(() => {
+    checkWatchlist();
+  }, [mediaID]);
+
+  const addWatchListFilm = async () => {
+    try {
+      const response = await fetch(
+        `/api/addWatchListFilm?mediaID=${mediaID}&type=${mediaType}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      );
+
+      const data = await response.json();
+
+      if (response.status === 201) {
+        setLiked(true);
+      } else if (response.status === 400) {
+        setWatchlists(data.watchlists);
+        setShowWatchlistsPopUp(true);
+        disableScroll();
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const deletefromWatchList = async () => {
+    try {
+      const response = await fetch(
+        `/api/deletefromWatchList?mediaID=${mediaID}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      );
+
+      if (response.status === 200) {
+        checkWatchlist();
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const addWithMultipleWatchlist = async () => {
+    if (currentPopUpWatchlist === "") {
+      return;
+    }
+    try {
+      const response = await fetch(
+        `/api/addWithMultipleWatchlist?watchlist=${currentPopUpWatchlist}&type=${mediaType}&mediaID=${mediaID}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      );
+
+      if (response.status === 201) {
+        setShowWatchlistsPopUp(false);
+        enableScroll();
+        checkWatchlist();
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const heartToggle = () => {
+    if (!liked) {
+      addWatchListFilm();
+    } else {
+      deletefromWatchList();
+    }
+  };
+
+  const disableScroll = () => {
+    const scrollY = window.scrollY;
+    document.body.style.position = "fixed";
+    document.body.style.width = "100%";
+    document.body.style.top = `-${scrollY}px`;
+  };
+
+  const enableScroll = () => {
+    const scrollY = document.body.style.top;
+    document.body.style.position = "";
+    document.body.style.width = "";
+    document.body.style.top = "";
+    window.scrollTo(0, parseInt(scrollY || "0") * -1);
+  };
+
+  return (
+    <>
+      {isLoggedIn && watchlistCount && watchlistCount > 0 ? (
+        <div className={styles["heart-section"]}>
+          <div onClick={heartToggle}>
+            {liked ? (
+              <FaHeart className={styles.heart} />
+            ) : (
+              <FaRegHeart className={styles.heart} />
+            )}
+          </div>
+        </div>
+      ) : (
+        <div></div>
+      )}
+
+      {showWatchlistsPopUp && (
+        <section className={styles["pop-up-backdrop"]}>
+          <div className={styles["popup-container"]}>
+            <h2>Select a Watchlist</h2>
+            <div className={styles["watchlist-buttons"]}>
+              {watchlists.map((list) => (
+                <button
+                  key={list}
+                  onClick={() => setCurrentPopUpWatchlist(list)}
+                  style={{
+                    backgroundColor:
+                      currentPopUpWatchlist === list ? "navy" : "#3A3A42",
+                  }}
+                >
+                  {list}
+                </button>
+              ))}
+            </div>
+            <div className={styles["popup-buttons"]}>
+              <button
+                onClick={() => {
+                  setShowWatchlistsPopUp(false);
+                  enableScroll();
+                }}
+              >
+                Cancel
+              </button>
+              <button
+                className={styles.submit}
+                onClick={addWithMultipleWatchlist}
+              >
+                Submit
+              </button>
+            </div>
+          </div>
+        </section>
+      )}
+    </>
+  );
+}
+
+export default WatchListFunctions;

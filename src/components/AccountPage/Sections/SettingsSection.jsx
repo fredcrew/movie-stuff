@@ -1,0 +1,215 @@
+"use client";
+
+import React, { useState, useEffect } from "react";
+import styles from "./SettingsSection.module.css";
+const token = "ghyuik";
+import CryptoJS from "crypto-js";
+const key = "dfregfdrfa";
+
+function SettingsSection() {
+  const [newFirstName, setNewFirstName] = useState("");
+  const [newLastName, setNewLastName] = useState("");
+  const [newEmailName, setNewEmailName] = useState("");
+  const [valueToChange, setValueToChange] = useState("");
+  const [oldPassword, setOldPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+
+  const encryptData = (data) => {
+    return CryptoJS.AES.encrypt(data, key).toString();
+  };
+
+  const changeUserDetails = async () => {
+    let body = {};
+
+    console.log(valueToChange);
+
+    try {
+      if (valueToChange === "FirstName" && newFirstName !== "") {
+        body = {
+          valueToChange: "FirstName",
+          newValue: encryptData(newFirstName),
+        };
+      } else if (valueToChange === "LastName" && newLastName !== "") {
+        body = {
+          valueToChange: "LastName",
+          newValue: encryptData(newLastName),
+        };
+      } else if (valueToChange === "Email" && newEmailName !== "") {
+        body = { valueToChange: "Email", newValue: encryptData(newEmailName) };
+      } else {
+        throw new Error("No valid change detected");
+      }
+
+      const response = await fetch("/api/changeUserDetails", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(body),
+      });
+
+      if (response.status === 200) {
+        alert("Successfully Changed Details");
+      } else {
+        alert("Error Occurred");
+      }
+    } catch (error) {
+      console.log("Error:", error.message);
+    }
+  };
+
+  useEffect(() => {
+    if (valueToChange !== "") {
+      changeUserDetails();
+    }
+  }, [valueToChange]);
+
+  const changePassword = async () => {
+    const body = {
+      oldPassword,
+      newPassword,
+    };
+
+    try {
+      if (oldPassword !== "" && newPassword !== "") {
+        const response = await fetch("/api/changePassword", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(body),
+        });
+
+        if (response.status === 200) {
+          alert("Password Changed");
+        } else if (response.status === 401) {
+          alert("Wrong Password, please try again");
+        } else {
+          alert("Error Occured, please try again later");
+        }
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  return (
+    <>
+      <main className={styles["settings-section"]}>
+        <h1 className={styles["settings-title"]}>Settings</h1>
+        <form className={styles["settings-form"]}>
+          <div className={styles["form-group"]}>
+            <label htmlFor="first-name">Change First Name</label>
+            <input
+              type="text"
+              id="first-name"
+              name="first-name"
+              placeholder="Enter your new first name"
+              onChange={(e) => setNewFirstName(e.target.value)}
+            />
+            <button
+              type="button"
+              className={styles["change-button"]}
+              onClick={() => {
+                setValueToChange("FirstName");
+              }}
+            >
+              Change First Name
+            </button>
+          </div>
+          <div className={styles["form-group"]}>
+            <label htmlFor="last-name">Change Last Name</label>
+            <input
+              type="text"
+              id="last-name"
+              name="last-name"
+              placeholder="Enter your new last name"
+              onChange={(e) => setNewLastName(e.target.value)}
+            />
+            <button
+              type="button"
+              className={styles["change-button"]}
+              onClick={() => {
+                setValueToChange("LastName");
+              }}
+            >
+              Change Last Name
+            </button>
+          </div>
+          <div className={styles["form-group"]}>
+            <label htmlFor="email">Change Email</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Enter your new email"
+              onChange={(e) => setNewEmailName(e.target.value)}
+            />
+            <button
+              type="button"
+              className={styles["change-button"]}
+              onClick={() => {
+                setValueToChange("Email");
+              }}
+            >
+              Change Email
+            </button>
+          </div>
+
+          <div className={styles["form-group"]}>
+            <label htmlFor="email">Change Password</label>
+            <input
+              type="email"
+              id="email"
+              name="password"
+              placeholder="Enter your old Password"
+              onChange={(e) => setOldPassword(e.target.value)}
+            />
+            <input
+              type="email"
+              id="email"
+              name="Password"
+              placeholder="Enter New Password"
+              onChange={(e) => setNewPassword(e.target.value)}
+            />
+            <button
+              type="button"
+              className={styles["change-button"]}
+              onClick={changePassword}
+            >
+              Change Password
+            </button>
+          </div>
+
+          <div className={styles["form-group"]}>
+            <label htmlFor="profile-picture">Change Profile Picture</label>
+            <input
+              type="file"
+              id="profile-picture"
+              name="profile-picture"
+              accept="image/*"
+            />
+            <button type="button" className={styles["change-button"]}>
+              Change Profile Picture
+            </button>
+          </div>
+
+          <div className={styles["form-group"]}>
+            <label htmlFor="banner">Change Banner</label>
+            <input type="file" id="banner" name="banner" accept="image/*" />
+            <button type="button" className={styles["change-button"]}>
+              Change Banner
+            </button>
+          </div>
+          <div className={styles["bottom-buttons"]}>
+            <button type="button" className={styles["delete-button"]}>
+              Delete Account
+            </button>
+          </div>
+        </form>
+      </main>
+    </>
+  );
+}
+
+export default SettingsSection;

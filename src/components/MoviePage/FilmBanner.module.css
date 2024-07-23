@@ -1,0 +1,16 @@
+.backdrop-poster {
+    width: 100vw;
+    height: 6vw;
+    object-fit: contain;
+    object-position: top;
+    position: sticky;
+    margin-top: 20px;
+    top: 0px;
+    padding: 10px 0px;
+    z-index: 0;
+    min-height: 50px;
+  }
+  
+  .scroll-background {
+    background-color: black;
+  }

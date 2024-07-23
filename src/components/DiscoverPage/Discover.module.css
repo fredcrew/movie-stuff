@@ -1,0 +1,230 @@
+/* Top Section */
+.top-section {
+    width: 85%;
+    margin: 40px auto 0 auto;
+    display: flex;
+    margin-bottom: 50px;
+    align-items: center;
+    position: relative;
+    justify-content: space-around;
+    z-index: 100;
+    flex-wrap: wrap;
+}
+
+.top-section h1 {
+    text-align: left;
+    font-family: sans-serif;
+    font-weight: 400;
+    width: 200px;
+    color: white;
+}
+
+/* Dropdown Section */
+.dropdown-section {
+    position: relative;
+    bottom: 0px;
+    z-index: 20;
+    border: none;
+}
+
+.selectButton {
+    background-color: var(--button-color-two);
+    border-radius: 10px 10px 0 0;
+    width: 180px;
+    font-size: 15px;
+    color: darkslategrey;
+    font-weight: 400;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+}
+
+.selectButton span {
+    position: relative;
+    top: 2px;
+    left: 0px;
+}
+
+.dropdown {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--button-color-two);
+    width: 160px;
+    padding: 10px;
+    border-radius: 0 0 10px 10px;
+    border-bottom: 2px solid navy;
+    gap: 10px;
+    transition: all 0.5s ease-in-out;
+    position: absolute;
+    z-index: 30;
+}
+
+.dropdown span {
+    font-size: 17px;
+    margin-left: 10px;
+    font-family: sans-serif;
+    color: darkslategrey;
+    font-weight: 400;
+}
+
+/* Length Dropdown */
+.length-dropdown {
+    background-color: var(--button-color-two);
+    padding: 10px;
+    border-radius: 0 0 5px 5px;
+    height: 30px;
+    background-color: var(--button-color-two);
+    width: 200px;
+    font-size: 15px;
+    color: darkslategrey;
+    font-weight: 400;
+}
+
+
+
+/* Search Input */
+.search {
+    height: 5px;
+    width: 150px;
+    padding: 10px 15px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    font-size: 12px;
+    color: darkslategray;
+    background-color: #2c3e50;
+    background-color: rgb(103, 147, 195);
+    position: relative;
+    z-index: 20; 
+    font-weight: 500;
+}
+
+.search::placeholder {
+    color: darkslategray;
+}
+
+.search-dropdown {
+    width: 180px;
+    height: fit-content;
+    background-color: #2c3e50;
+    position: absolute;
+    border-radius: 0 0 10px 10px;
+    z-index: 30;
+}
+
+.person-result {
+    display: flex;
+    padding: 5px;
+    align-items: center;
+    justify-content: space-evenly;
+}
+
+.person-result:hover {
+    background-color: palevioletred;
+}
+
+.person-result img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.person-result h1 {
+    font-size: 15px;
+    width: 100px;
+}
+
+
+
+
+
+/* Results Section */
+.results-section {
+    width: 95vw;
+    height: 60vh;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: center;
+    justify-content: center;
+    z-index: 1; 
+}
+
+.results {
+    width: 90vw;
+    height: fit-content;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+}
+
+.result {
+    display: flex;
+    flex-direction: column;
+    font-family: sans-serif;
+    border-radius: 10px;
+    align-items: center;
+    z-index: 1;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.result h1 {
+    width: 200px;
+    text-align: center;
+    font-size: 20px;
+    color: cornsilk;
+}
+
+.result img {
+    width: 200px;
+    margin: 5px auto;
+    border-radius: 10px;
+    z-index: 1;
+}
+
+.result-bottom-details {
+    color: white;
+    display: flex;
+    width: 50%;
+    margin: -20px auto;
+    justify-content: space-around;
+}
+
+.results-section button {
+    font-size: 30px;
+    scale: 0.7;
+    border: none;
+    border-radius: 2px;
+
+}
+
+.no-results-message {
+    width: 90vw;
+    text-align: center;
+    font-size: 50px;
+    font-family: sans-serif;
+    color: white;
+}
+
+
+@media (max-width: 1150px) {
+
+    .results-section {
+        width: 85vw;
+        margin: 0 auto;
+    }
+    .results {
+        justify-content: center;
+        display: flex;
+    }
+
+    .results-section button:nth-child(1) {
+        border: none;
+        position: relative;
+        left: 20px;
+    }
+}

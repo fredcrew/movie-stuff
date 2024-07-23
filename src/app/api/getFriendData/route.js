@@ -1,0 +1,113 @@
+import connectDb from "../../../lib/dbConnect";
+import encryptDeterministic from "../../../Functions/EncryptDeterministic";
+import userModel from "../../../models/userModel";
+import UserRated from "../../../models/RatedFilmsModel";
+import { NextResponse } from "next/server";
+import cryptoJS from "crypto-js";
+const key = "dfregfdrfa";
+
+export async function GET(req) {
+  try {
+    await connectDb();
+    let data = [];
+
+    const url = new URL(req.url);
+    const friend = url.searchParams.get("friend");
+
+    const encryptedFriendUserName = encryptDeterministic(friend, key);
+
+    const friendUserModel = await userModel.findOne({
+      UserNameCheck: encryptedFriendUserName,
+    });
+
+    if (!friendUserModel) {
+      return NextResponse.json(
+        { message: "Friend not found" },
+        { status: 404 }
+      );
+    }
+
+    const friendFirstName = cryptoJS.AES.decrypt(
+      friendUserModel.FirstName,
+      key
+    ).toString(cryptoJS.enc.Utf8);
+
+    const friendLastName = cryptoJS.AES.decrypt(
+      friendUserModel.LastName,
+      key
+    ).toString(cryptoJS.enc.Utf8);
+
+    const friendID = friendUserModel._id.toString();
+
+    const friendRatedModel = await UserRated.findOne({ UserId: friendID });
+
+    if (!friendRatedModel) {
+      return NextResponse.json({ error: "nothing Rated" }, { status: 404 });
+    }
+
+    const NoFStars = friendRatedModel.Reviews.filter(
+      (review) => review.Rating === "5"
+    );
+
+    let totalRating = 0;
+
+    friendRatedModel.Reviews.forEach((review) => {
+      totalRating += Number(review.Rating);
+    });
+
+    const averageRating =
+      friendRatedModel.Reviews.length > 0
+        ? totalRating / friendRatedModel.Reviews.length
+        : 0;
+
+    const friendData = {
+      friendFirstName,
+      friendLastName,
+      NoReviews: friendRatedModel.Reviews.length,
+      NoFStars: NoFStars.length,
+      AverageRating: averageRating.toFixed(2),
+    };
+
+    data.push(friendData);
+
+    let recentReviews = [];
+
+    friendRatedModel.Reviews.forEach((review) => {
+      recentReviews.push({
+        mediaID: review.mediaID,
+        mediaType: review.MediaType,
+      });
+    });
+
+    const reversedArray = recentReviews.reverse();
+
+    const updatedRecentReviews = reversedArray.slice(0, 5);
+
+    data.push({ recentReviews: updatedRecentReviews });
+
+    let FStarReviews = [];
+
+    const stuff = friendRatedModel.Reviews.filter(
+      (FReview) => FReview.Rating === "5"
+    );
+
+    if (stuff.length > 0) {
+      stuff.forEach((FStarReview) => {
+        FStarReviews.push({
+          mediaID: FStarReview.mediaID,
+          mediaType: FStarReview.MediaType,
+        });
+      });
+      data.push({ FStarReviews: FStarReviews });
+    } else {
+      data.push({ FStarReviews: [] });
+    }
+
+    return NextResponse.json({ data }, { status: 200 });
+  } catch (error) {
+    return NextResponse.json(
+      { error: "Internal server error" },
+      { status: 500 }
+    );
+  }
+}

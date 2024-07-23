@@ -1,0 +1,202 @@
+.movie-profile-main {
+    height: fit-content;
+    border-radius: 10px;
+  }
+  
+  .banner {
+      width: 100%;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 10px 10px 0 0;
+      position: relative;
+    }
+    
+    .profile-picture-name {
+      width: 310px;
+      display: flex;
+      flex-direction: column;
+      height: fit-content;
+      align-items: center;
+      position: relative;
+      bottom: 50px;
+      color: azure;
+      width: fit-content;
+      left: 8vw;
+    }
+    
+    .profile-picture {
+      width: 95px;
+      height: 95px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    
+    .friend-name {
+      position: relative;
+      color: cyan;
+      margin: 10px;
+    }
+    
+    .bottom-section {
+      width: 97%;
+      position: relative;
+      bottom: 40px;
+      height: 60%;
+      display: flex;
+      column-gap: 80px;
+      bottom: 0;
+      margin: 10px;
+    }
+    
+    .overview-section {
+      height: fit-content;
+      width: 30vw;
+    }
+
+    .profile-reviews {
+      position: relative;
+      bottom: 80px;
+      height: fit-content;
+      width: 100%;
+      overflow-x: scroll;
+    }
+    
+    .overview-details {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      color: cyan;
+      width: 100%;
+      align-items: center;
+      row-gap: 30px;
+    }
+    
+    .bottom-section h1 {
+      text-align: left;
+      font-size: 18px;
+      margin-bottom: 20px;
+      color: beige;
+      font-family: Georgia, 'Times New Roman', Times, serif;
+    }
+    
+    .bottom-section ul {
+      text-align: left;
+      font-size: 16px;
+      color: #ECECEC;
+      margin: 0;
+    }
+
+    .overview-section h3 {
+      font-size: 17px;
+      margin: 0;
+      font-family: Georgia, 'Times New Roman', Times, serif;
+    }
+    
+    
+    
+
+  
+    .profile-reviews::-webkit-scrollbar {
+      display: none;
+    }
+    
+    
+    .review-section:nth-child(1) {
+      border-radius: 10px;
+      margin-bottom: 40px;
+    }
+    
+    .profile-reviews-titles {
+      color: beige;
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+    
+    
+    .profile-films {
+      display: flex;
+      gap: 30px;
+      overflow-x: scroll;
+    }
+    
+    .profile-film {
+      width: fit-content;
+      border-radius: 10px;
+      width: fit-content;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .profile-film img {
+      width: 80px;
+      border-radius: 5px;
+      height: auto;
+    }
+    
+    .profile-film h2 {
+      color: white;
+      font-size: 13px;
+      font-family: sans-serif;
+      width: 90px;
+      text-align: center;
+      font-weight: 400;
+    }
+    .profile-films::-webkit-scrollbar {
+      display: none;
+    }
+  
+  
+    @media (max-width: 900px)  {
+
+      .movie-profile-main {
+        width: 95vw;
+      }
+
+      .banner {
+        height: 55px;
+      }
+
+      .profile-picture-name {
+        bottom: 30px;
+      }
+
+      .profile-picture {
+        width: 60px;
+        height: 60px;
+      }
+
+      .friend-name {
+        font-size: 15px;
+        margin: 6px;
+      }
+
+      .bottom-section {
+        flex-wrap: wrap;
+        display: flex;
+        width: 95vw;
+      }
+  
+      .profile-reviews {
+        bottom: -70px;
+      }
+  
+      .overview-section {
+        width: 93%;
+        margin-top: -30px;
+      }
+      
+      .bottom-section ul {
+        text-align: right;
+      }
+
+      .profile-reviews {
+        width: 95%;
+        margin-top: 30px;
+        position: static;
+      }
+  
+    }
+    
+  
+  
+  

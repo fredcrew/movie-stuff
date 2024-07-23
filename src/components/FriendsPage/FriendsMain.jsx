@@ -1,0 +1,278 @@
+"use client";
+import React, { useState, useEffect } from "react";
+import "./FriendsMain.css";
+import Poster from "../../Media/Oppenheimer.jpg";
+const APIKEY = "bacf2fc34ab8b71db7949942e4b1d87f";
+const imageURL = "https://image.tmdb.org/t/p/w500";
+import Messaging from "./Sections/Messaging";
+import Profile from "./Sections/Profile";
+import Reviews from "./Sections/Reviews";
+
+function FriendsMain() {
+  const sections = ["Profile", "Reviewed"];
+  const [activeSectionIndex, setActiveSectionIndex] = useState(0);
+  const [showDropdown, setShowDropdown] = useState(false);
+  const [dropdownData, setDropdownData] = useState("");
+  const [myFriends, setMyFriends] = useState(null);
+  const [activeFriend, setActiveFriend] = useState(null);
+
+  const [friendReviews, setFriendReviews] = useState([]);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedGenre, setSelectedGenre] = useState("");
+  const [selectedRatingFilter, setSelectedRatingFilter] = useState("");
+  const [buttonText, setButtonText] = useState("Profile");
+  const [areMutualFriends, setAreMutualFriends] = useState(false);
+  const [isMessagingShowing, setIsMessagingShowing] = useState(false);
+
+  const handleButtonClick = () => {
+    setActiveSectionIndex((activeSectionIndex + 1) % sections.length);
+    setButtonText(activeSectionIndex === 0 ? "Review" : "Profile");
+  };
+
+  const handleClick = async () => {
+    try {
+      const response = await fetch(
+        `/api/addFriendName?friendName=${dropdownData}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      );
+
+      if (response.status === 201) {
+        setDropdownData("Added");
+      } else if (response.status === 402) {
+        setDropdownData("Already Friends");
+      }
+    } catch (error) {
+      console.error("Error stringifying dropdownData:", error);
+    }
+  };
+
+  const handleSubmit = (event) => {
+    if (event.keyCode === 13) {
+      setShowDropdown(true);
+      getFriendName(event.target.value);
+    }
+  };
+
+  const handleChange = (event) => {
+    if (event.target.value === "") {
+      setShowDropdown(false);
+    }
+  };
+
+  const getFriendName = async (searchValue) => {
+    const response = await fetch(
+      `/api/getFriendName?searchValue=${searchValue}`
+    );
+
+    if (response.status === 201) {
+      setDropdownData(searchValue);
+    } else {
+      setDropdownData("No user found");
+    }
+  };
+
+  useEffect(() => {
+    const getMyFriends = async () => {
+      try {
+        const response = await fetch("/api/getMyFriends", {
+          headers: {
+            "Content-Type": "application/json",
+          },
+        });
+
+        const data = await response.json();
+
+        if (response.status === 200) {
+          const acceptedFriends = data.MyFriends.filter(
+            (friend) => friend.AcceptedRequest
+          );
+          setMyFriends(acceptedFriends);
+
+          if (acceptedFriends.length > 0) {
+            setActiveFriend(acceptedFriends[0].friendUserName);
+          }
+        }
+      } catch (error) {
+        console.log(error);
+      }
+    };
+
+    getMyFriends();
+  }, []);
+
+  const handleFriendClick = (friend) => {
+    setActiveFriend(friend.friendUserName);
+    setIsMessagingShowing(false);
+  };
+
+  async function fetchMovieData(movieId, type) {
+    const mediatype = JSON.parse(type);
+    const url = `https://api.themoviedb.org/3/${mediatype}/${movieId}?api_key=${APIKEY}`;
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      console.error(`Failed to fetch movie data for ID ${movieId}`);
+      return null;
+    }
+
+    const data = await response.json();
+    return data;
+  }
+
+  useEffect(() => {
+    if (myFriends !== null) {
+      getFriendReviews(activeFriend);
+    }
+  }, [activeFriend]);
+
+  const getFriendReviews = async (activeFriend) => {
+    try {
+      const response = await fetch(
+        `/api/getFriendReviews?friend=${activeFriend}`
+      );
+      const data = await response.json();
+
+      if (data.friendReviews.length > 0) {
+        const friendReviews = data.friendReviews;
+        const reviewsWithDetails = await Promise.all(
+          friendReviews.map(async (review) => {
+            const movieData = await fetchMovieData(
+              review.mediaID,
+              review.MediaType
+            );
+            return {
+              movieData,
+              review,
+            };
+          })
+        );
+
+        setFriendReviews(reviewsWithDetails);
+      } else {
+        console.log("wrong");
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  useEffect(() => {
+    const checkIfMutualFriends = async () => {
+      const response = await fetch(
+        `/api/checkIfMutualFriends?activeFriend=${activeFriend}`
+      );
+
+      if (response.status === 201) {
+        setAreMutualFriends(true);
+      } else {
+        setAreMutualFriends(false);
+      }
+    };
+    checkIfMutualFriends();
+  }, [activeFriend]);
+
+  return (
+    <>
+      <header className="top-section">
+        <img src={Poster} className="your-profile-picture" />
+        <div className="lhs-buttons">
+          <button onClick={handleButtonClick}>
+            Click here to change: {buttonText}
+          </button>
+        </div>
+        <div className="friend-names">
+          {Array.isArray(myFriends) && myFriends.length > 0 ? (
+            myFriends.map((friend) => (
+              <button
+                className="friend-name"
+                key={friend.friendUserName}
+                onClick={() => handleFriendClick(friend)}
+                style={{
+                  backgroundColor:
+                    friend.friendUserName !== activeFriend
+                      ? "transparent"
+                      : "#5A9BD4",
+                  border:
+                    friend.friendUserName !== activeFriend
+                      ? "1px #5A9BD4 solid"
+                      : "",
+                }}
+              >
+                {friend.friendUserName}
+              </button>
+            ))
+          ) : (
+            <div>No Friends</div>
+          )}
+        </div>
+        <div className="add-friends-section">
+          <input
+            type="text"
+            placeholder="Add friends"
+            onKeyUp={handleSubmit}
+            onChange={handleChange}
+          />
+
+          {showDropdown && (
+            <div className="dropdown">
+              <div>
+                <h1>{dropdownData}</h1>
+                {dropdownData === "No user found" ? (
+                  <div></div>
+                ) : (
+                  <button onClick={handleClick}>Add</button>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
+        {areMutualFriends ? (
+          <aside
+            className="messaging-toggle"
+            onClick={() => setIsMessagingShowing(!isMessagingShowing)}
+          >
+            <div></div>
+            <div></div>
+            <div></div>
+          </aside>
+        ) : (
+          <div></div>
+        )}
+      </header>
+
+      <div className="bottom-sections">
+        <section
+          className="main-section"
+          style={{ width: isMessagingShowing ? "55%" : "100%" }}
+        >
+          {sections.map((section, index) => (
+            <div
+              key={index}
+              style={{
+                display: index === activeSectionIndex ? "block" : "none",
+              }}
+            >
+              {section === "Profile" && (
+                <Profile currentFriend={activeFriend} />
+              )}
+
+              {section === "Reviewed" && (
+                <>
+                  <Reviews currentFriend={activeFriend} />
+                </>
+              )}
+            </div>
+          ))}
+        </section>
+        {isMessagingShowing && <Messaging activeFriend={activeFriend} />}
+      </div>
+    </>
+  );
+}
+
+export default FriendsMain;

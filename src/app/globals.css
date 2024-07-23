@@ -1,0 +1,27 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    width: 100vw;
+    overflow-x: hidden;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+
+
+:root {
+    --section-color: #2f2f35;
+    --button-color-one: #007BFF;
+    --button-color-one-hover: #0056b3;
+    --button-color-two: #5A9BD4;
+    --button-color-hover: #417BB7;
+    --accent-color: #FF8C00;
+    --background-color: linear-gradient(135deg, #2D2D34 0%, #3B3B3F 100%);
+    --border-radius-one: 10px;
+    --border-radius-two: 5px;
+    --font-one: 'Montserrat', sans-serif;
+    --font-two: sans-serif;
+    --font-color-one: white;
+    --font-color-two: cornsilk;
+    --main-background: #1C1C1C;
+  }

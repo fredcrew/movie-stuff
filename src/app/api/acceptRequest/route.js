@@ -1,0 +1,56 @@
+import { NextResponse } from "next/server";
+import jwt from "jsonwebtoken";
+import encryptDeterministic from "../../../Functions/EncryptDeterministic";
+import userModel from "../../../models/userModel";
+import friendsModel from "../../../models/FriendsModel";
+import connectDb from "../../../lib/dbConnect";
+const secret = "jdfgJMNdfgFFG";
+const key = "dfregfdrfa";
+
+export async function POST(req) {
+  try {
+    await connectDb();
+    const body = await req.json();
+    const friendUserName = body.friendUserName;
+
+    const JWT = req.cookies.get("token").value;
+    const decodedToken = jwt.verify(JWT, secret);
+    const UserID = decodedToken.id;
+    let updated = false;
+
+    const encryptedFriendUserName = encryptDeterministic(friendUserName, key);
+    const user = await userModel.findOne({
+      UserNameCheck: encryptedFriendUserName,
+    });
+    const userID = user._id;
+    const friendModel = await friendsModel.findOne({ UserID: userID });
+
+    if (friendModel) {
+      friendModel.FriendsList.forEach((friend) => {
+        if (friend.FriendID === UserID) {
+          friend.AcceptedRequest = true;
+          updated = true;
+        }
+      });
+    }
+
+    if (updated) {
+      await friendModel.save();
+      return NextResponse.json(
+        { message: "Friend request accepted" },
+        { status: 200 }
+      );
+    } else {
+      return NextResponse.json(
+        { error: "Friend request not found" },
+        { status: 404 }
+      );
+    }
+  } catch (error) {
+    console.log(error);
+    return NextResponse.json(
+      { error: "Internal server error" },
+      { status: 500 }
+    );
+  }
+}

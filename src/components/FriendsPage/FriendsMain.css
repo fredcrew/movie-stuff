@@ -1,0 +1,325 @@
+.bottom-sections {
+    width: 85%;
+    height: 73vh;
+    margin: 0 auto;
+    border-radius: 10px;
+    display: flex;
+  }
+  
+  .main-section {
+    background-color: var(--section-color);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+    z-index: 2;
+    height: 100%;
+    transition: width 1s ease-in-out;
+    position: relative;
+    border-radius: 10px;
+    height:  fit-content;
+  }
+  
+  
+  /* Top Section */
+  
+  .top-section {
+    width: 85%;
+    height: 80px;
+    margin: 30px auto;
+    background-color: var(--section-color);
+    border-radius: 20px 0px 20px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+  }
+  
+  .your-profile-picture {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    position: relative;
+    left: 10px;
+  }
+  
+  .friend-names {
+    max-width: 350px;
+    display: flex;
+    overflow-x: scroll;
+  }
+  
+  .lhs-buttons button {
+    margin-right: 10px;
+    background-color: var(--button-color-two);
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+  }
+  
+  .friend-name {
+    margin-right: 10px;
+    height: 40px;
+    width: 150px;
+    font-size: 13px;
+    color: white;
+  }
+  
+  .friend-names::-webkit-scrollbar {
+    display: none; 
+  }
+  
+  .top-section input {
+    height: 8px;
+    right: 20px;
+    position: relative;
+    width: 70%; 
+    padding: 10px 15px;  
+    border: 1px solid #ccc;  
+    border-radius: 10px;  
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);  
+    font-size: 12px; 
+    color: white;  
+    background-color: #2c3e50; 
+  }
+  
+  .add-friends-section {
+    position: relative;
+  }
+  
+  .dropdown {
+    position: absolute;
+    z-index: 11;
+    background-color: darkslategrey;
+    width: 100%;
+    border-radius: 5px;
+    font-size: 15px;
+    display: grid;
+    row-gap: 10px;
+    grid-template-columns: repeat(1, 1fr);
+    justify-content: space-between;
+  }
+  
+  .dropdown div {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin: 5px 5px;
+  }
+  
+  .dropdown div h1 {
+    font-size: 15px;
+    font-weight: 400;
+  }
+  
+  
+  .dropdown button {
+    margin: 0 auto;
+    height: 15px;
+    line-height: 0px;
+  }
+  
+  .messaging-toggle {
+    width: 40px;
+    height: 40px;
+    background-color: var(--section-color);
+    position: absolute;
+    border-radius: 0 10px 10px 0;
+    display: flex;
+    right: -33px;
+    top: 0;
+    flex-direction: column;
+    justify-content: space-evenly;
+    z-index: 0;
+    align-items: center;
+  }
+  
+  .messaging-toggle div {
+    width: 25px;
+    height: 3px;
+    background-color: antiquewhite;
+    transition: transform 0.3s; 
+  }
+  
+  .messaging-toggle:hover div:nth-child(1) {
+    transform: rotate(45deg) translate(12px, -1px);
+    width: 12px;
+    border-radius: 10px;
+  }
+  
+  
+  .messaging-toggle:hover div:nth-child(3) {
+    transform: rotate(-45deg) translate(12px, 1px);
+    width: 12px;
+    border-radius: 10px;
+  }
+  
+  
+  
+  
+  
+  
+  /* Reviewed Section */
+  
+  
+  .reviewed-section-header {
+    display: flex;
+    width: 100%;
+    height: fit-content;
+    padding: 5px 0;
+    margin-bottom: 20px;
+    justify-content: end;
+    position: relative;
+    right: 10px;
+    top: 5px;
+  }
+  
+  .select-filter {
+    width: fit-content; 
+    padding: 5px 10px;
+    margin-right: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    color: #000;
+  }
+  
+  .search-bar {
+    padding: 8px;
+    border-radius: 4px;
+    border: 2px solid #007bff; 
+    background-color: #f8f8f8;
+    font-size: 14px; 
+    color: #333; 
+    width: 200px; 
+    margin-left: 10px;
+    height: 6px;
+    border-radius: 10px;
+  }
+  
+  .reviewed-movies {
+    overflow-y: scroll;
+    max-height: 90%;
+    margin-top: 20px;
+  }
+  
+  .friend-reviews {
+    overflow-y: scroll;
+    height: 65vh;
+  }
+  
+  .movie-review-main {
+    display: flex;
+    align-items: center;
+    border-bottom: 2px grey solid;
+    padding: 15px 0;
+  }
+  
+  .movie-main {
+    display: flex;
+    text-decoration: none;
+    align-items: center;
+    color: cyan;
+  }
+  
+  .reviewer-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100px;
+  }
+  
+  .reviewer-info div {
+    font-size: 30px;
+  }
+  
+  .reviewer-info span {
+    font-size: 16px;
+  }
+  
+  .reviewer-picture {
+    height: 45px;
+    width: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  
+  .reviewer-name {
+    font-size: 15px;
+    margin-bottom: 10px;
+    color: cyan;
+  }
+  
+  table {
+  text-align: center;
+  color: cyan;
+  }
+  
+  .movie-review-poster {
+    height: 130px;
+    width: 85px;
+    border-radius: 7px;
+  }
+  
+  .movie-review-title {
+    margin-left: 15px;
+    font-size: 18px;
+    font-family: 'Calibri';
+    color: cyan;
+    font-weight: 600;
+  }
+  
+  .movie-review-overview {
+    width: 300px;
+    max-height: 100px;
+    margin: 10px 15px;
+    font-family: 'Calibri';
+    font-weight: 100;
+  }
+  
+  .ratings {
+    display: flex;
+    flex-wrap: wrap;
+    width: 400px;
+    justify-content: center;
+    column-gap: 30px;
+  }
+  
+  .ratings h1 {
+    font-size: 15px;
+  }
+  
+  .review-date {
+    margin-left: 50px;
+    color: cyan;
+  }
+  
+  .search-section {
+    top: 2%;
+    right: 2%;
+    position: absolute;
+  }
+  
+  
+  
+  @media (max-width: 800px) {
+    .main-section {
+     box-shadow: none;
+    }
+    .bottom-sections {
+      height: 130vh;
+      background-color: var(--section-color);
+    }
+  
+    .your-profile-picture {
+      display: none;
+    }
+  
+    .friend-names {
+      width: 20%;
+      margin-left: -30px;
+    }
+  
+    .lhs-buttons {
+      margin-left: 20px;
+    }
+  }
+  
