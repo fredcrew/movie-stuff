@@ -5,15 +5,14 @@ import watchListModel from "../../../models/WatchListModel";
 const secret = "jdfgJMNdfgFFG";
 
 export async function GET(req) {
+  const url = new URL(req.url);
+  const mediaID = url.searchParams.get("mediaID");
+  const JWT = req.cookies.get("token").value;
+  const decodedToken = jwt.verify(JWT, secret);
+  const UserID = decodedToken.id;
   try {
     await connectDb();
 
-    const JWT = req.cookies.get("token").value;
-    const decodedToken = jwt.verify(JWT, secret);
-    const UserID = decodedToken.id;
-
-    const url = new URL(req.url);
-    const mediaID = url.searchParams.get("mediaID");
 
     const userWatchList = await watchListModel.findOne({ UserID });
     const watchlistCount = userWatchList.WatchLists.length;

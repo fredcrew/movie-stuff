@@ -3,16 +3,16 @@ import userModel from "../../../models/userModel";
 import connectDb from "../../../lib/dbConnect";
 import jwt from "jsonwebtoken";
 import { NextResponse } from "next/server";
+const key = "dfregfdrfa";
+
 
 export async function GET(req) {
+  const JWT = req.headers.authorization;
+  const decodedToken = jwt.verify(JWT, secret);
+  const UserID = decodedToken.id;
+  const searchValue = req.query.searchValue;
   try {
     await connectDb();
-    const JWT = req.headers.authorization;
-    const decodedToken = jwt.verify(JWT, secret);
-    const UserID = decodedToken.id;
-    const searchValue = req.query.searchValue;
-
-    const key = "dfregfdrfa";
 
     const encryptedFriendUserName = encryptDeterministic(searchValue, key);
     const existingFriend = await userModel.findOne({
@@ -33,6 +33,7 @@ export async function GET(req) {
         },
       });
       await newFriendList.save();
+      return NextResponse.json({ error: `no friend model found` }, { status: 402 });
     } else {
       const existingFriendIndex = existingFriendModel.FriendsList.findIndex(
         (friend) => friend.FriendID === searchValue
@@ -53,6 +54,9 @@ export async function GET(req) {
       }
     }
   } catch (error) {
-    console.log(`Errors: ${error}`);
+    return NextResponse.json(
+      { message: "Internal server error" },
+      { status: 500 }
+    );
   }
-}
+  }
