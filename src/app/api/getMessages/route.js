@@ -6,7 +6,6 @@ const secret = "jdfgJMNdfgFFG";
 import messagesModel from "../../../models/MessagesModel";
 
 export async function GET(req) {
-  console.log("helloooo");
   const JWT = req.cookies.get("token").value;
   const decodedToken = jwt.verify(JWT, secret);
   const UserID = decodedToken.id;

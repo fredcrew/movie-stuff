@@ -12,15 +12,15 @@ export async function GET(req) {
     );
   }
 
+  const JWT = req.cookies.get("token").value;
+  const decodedToken = jwt.verify(JWT, secret);
+  const UserID = decodedToken.id;
+
+  const url = new URL(req.url);
+  const mediaID = url.searchParams.get("mediaID");
+
   try {
     await connectDb();
-
-    const JWT = req.cookies.get("token").value;
-    const decodedToken = jwt.verify(JWT, secret);
-    const UserID = decodedToken.id;
-
-    const url = new URL(req.url);
-    const mediaID = url.searchParams.get("mediaID");
 
     let userReviewDocument = await userRated.findOne({ UserId: UserID });
 

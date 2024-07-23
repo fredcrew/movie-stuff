@@ -6,12 +6,12 @@ const secret = "jdfgJMNdfgFFG";
 const key = "dfregfdrfa";
 
 
-
 export async function GET(req) {
+  const JWT = req.cookies.get('token').value
+  const decodedToken = jwt.verify(JWT, secret);
+  const id = decodedToken.id;
   try {
-    const JWT = req.cookies.get('token').value
-    const decodedToken = jwt.verify(JWT, secret);
-    const id = decodedToken.id;
+
 
     if (!JWT) {
       return NextResponse.json({ error: "No token provided" }, { status: 401 });

@@ -10,10 +10,11 @@ export async function GET(req) {
     );
   }
 
+  const mediaID = req.headers.get("authorization");
+
+
   try {
     await connectDb();
-
-    const mediaID = req.headers.get("authorization");
 
     if (!mediaID) {
       return NextResponse.json(
@@ -58,7 +59,6 @@ export async function GET(req) {
       { status: 201 }
     );
   } catch (error) {
-    console.error(`Error fetching ratings: ${error}`);
     return NextResponse.json(
       { error: "Internal server error" },
       { status: 500 }

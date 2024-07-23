@@ -6,11 +6,13 @@ import userRated from "../../../models/RatedFilmsModel";
 const key = "dfregfdrfa";
 
 export async function GET(req) {
+
+  const url = new URL(req.url);
+  const friend = url.searchParams.get("friend");
+
   try {
     await connectDb();
-    const url = new URL(req.url);
-    const friend = url.searchParams.get("friend");
-
+  
     const encryptedFriendUserName = encryptDeterministic(friend, key);
 
     const friendUserModel = await userModel.findOne({

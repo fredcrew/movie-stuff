@@ -12,11 +12,12 @@ export async function GET(req) {
     );
   }
 
-  try {
-    await connectDb();
-    const JWT = req.cookies.get("token").value;
+  const JWT = req.cookies.get("token").value;
     const decodedToken = jwt.verify(JWT, secret);
     const UserID = decodedToken.id;
+
+  try {
+    await connectDb();
 
     let userReviewDocument = await userRated.findOne({ UserId: UserID });
 

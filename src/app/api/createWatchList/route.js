@@ -16,7 +16,6 @@ export async function POST(req) {
   try {
     await connectDb();
     const userWatchlist = await watchListModel.findOne({ UserID });
-    console.log(userWatchlist)
 
     if (userWatchlist) {
       userWatchlist.WatchLists.push({
@@ -32,7 +31,6 @@ export async function POST(req) {
       return NextResponse.json({ error: "User not found" }, { status: 404 });
     }
   } catch (error) {
-    console.log(error);
     return NextResponse.json(
       { error: "Internal server error" },
       { status: 500 }

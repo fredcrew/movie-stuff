@@ -8,11 +8,12 @@ import cryptoJS from "crypto-js";
 const key = "dfregfdrfa";
 
 export async function GET(req) {
+  const JWT = req.cookies.get("token").value;
+  const decodedToken = jwt.verify(JWT, secret);
+  const UserID = decodedToken.id;
   try {
     await connectDb();
-    const JWT = req.cookies.get("token").value;
-    const decodedToken = jwt.verify(JWT, secret);
-    const UserID = decodedToken.id;
+
 
     const myFriendsModel = await friendsModel.findOne({ UserID });
 
@@ -41,19 +42,17 @@ export async function GET(req) {
             AcceptedRequest: friend.AcceptedRequest,
           });
         } else {
-          console.log(`User not found for FriendID: ${friend.FriendID}`);
+          return NextResponse.json({ message: 'no user found'  }, { status: 404 });
+
         }
       } catch (error) {
-        console.error(
-          `Error fetching user for FriendID: ${friend.FriendID}`,
-          error
-        );
+        return NextResponse.json({ message: 'internal server error'  }, { status: 500 });
+
       }
     }
 
     return NextResponse.json({ MyFriends: friendUserNames }, { status: 200 });
   } catch (error) {
-    console.error("Error fetching friends list:", error);
     return NextResponse.json(
       { error: "Internal server error" },
       { status: 500 }
