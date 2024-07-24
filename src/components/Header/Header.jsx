@@ -7,9 +7,9 @@ import styles from "./Header.module.css";
 import logo from "../../Media/Logo.png";
 const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
 const img_url = "https://image.tmdb.org/t/p/w500";
-import HandleClick from "../../Functions/HandleClick";
 import { RiAccountCircleLine } from "react-icons/ri";
 import { IoSearch } from "react-icons/io5";
+import { HandlePosterClick } from "@/Functions/handlePosterClick";
 
 function Header() {
   const [searchTerm, setSearchTerm] = useState("");
@@ -17,14 +17,8 @@ function Header() {
   const [showDropdown, setShowDropdown] = useState(false);
   const dropdownRef = useRef(null);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [token, setToken] = useState(null);
   const [showSearchBar, setShowSearchBar] = useState(false);
   const [showMobileMenu, setShowMobileMenu] = useState(false);
-
-  useEffect(() => {
-    const token = sessionStorage.getItem("token");
-    setToken(token);
-  }, []);
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -60,7 +54,6 @@ function Header() {
         }
 
         const data = await response.json();
-        console.log(data.results);
         setSearchResults(filterPosters(data.results));
         setShowDropdown(true);
       } catch (error) {
@@ -92,10 +85,6 @@ function Header() {
     }
   };
 
-  const handleClick = () => {
-    handleSearch();
-  };
-
   useEffect(() => {
     const checkLoginStatus = async () => {
       try {
@@ -116,7 +105,7 @@ function Header() {
       }
     };
     checkLoginStatus();
-  }, [token]);
+  }, []);
 
   useEffect(() => {
     const handleResize = () => {

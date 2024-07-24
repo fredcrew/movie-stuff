@@ -21,6 +21,16 @@ const SearchPageMain = () => {
     }
   }, [setSearchTerm]);
 
+  const sortResults = (results) => {
+    const withProfilePath = results.filter((result) =>
+      mediaType === "person" ? result.profile_path : result.poster_path
+    );
+    const withoutProfilePath = results.filter((result) =>
+      mediaType === "person" ? !result.profile_path : !result.poster_path
+    );
+    return [...withProfilePath, ...withoutProfilePath];
+  };
+
   useEffect(() => {
     async function getSearchResults() {
       try {
@@ -36,16 +46,6 @@ const SearchPageMain = () => {
     }
     getSearchResults();
   }, [searchTerm, mediaType, sortResults]);
-
-  const sortResults = (results) => {
-    const withProfilePath = results.filter((result) =>
-      mediaType === "person" ? result.profile_path : result.poster_path
-    );
-    const withoutProfilePath = results.filter((result) =>
-      mediaType === "person" ? !result.profile_path : !result.poster_path
-    );
-    return [...withProfilePath, ...withoutProfilePath];
-  };
 
   return (
     <>

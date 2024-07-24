@@ -16,6 +16,7 @@ function TopOfWeek() {
   });
 
   const [personalFilm, setPersonalFilm] = useState({});
+  const [hasDiscovered, setHasDiscovered] = useState(false);
 
   useEffect(() => {
     const trendingMoviesAPILink =
@@ -121,6 +122,27 @@ function TopOfWeek() {
     });
   };
 
+  const personalTopFilmDiscover = async () => {
+    const { genres, maxReleaseDate, minReleaseDate, minRuntime, maxRuntime } =
+      personalTopFilmData;
+
+    const genreIdsArray = genres.map((genre) => genreIds[genre]).slice(0, 3);
+
+    try {
+      const response = await fetch(
+        `https://api.themoviedb.org/3/discover/movie?api_key=${apiKey}&with_genres=${genreIdsArray.join(
+          ","
+        )}&with_runtime.gte=${minRuntime}&with_runtime.lte=${maxRuntime}&release_date.gte=${minReleaseDate}&release_date.lte=${maxReleaseDate}`
+      );
+
+      const data = await response.json();
+
+      setPersonalFilm(data.results[0]);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
   const fetchFilmDetails = async (filmIds) => {
     const filmPromises = filmIds.map(async (id) => {
       try {
@@ -140,8 +162,6 @@ function TopOfWeek() {
     const filmsData = await Promise.all(filmPromises);
     return filmsData.filter((film) => film !== null);
   };
-
-  const [hasDiscovered, setHasDiscovered] = useState(false);
 
   useEffect(() => {
     if (personalTopFilmData.maxReleaseDate !== "" && !hasDiscovered) {
@@ -175,27 +195,6 @@ function TopOfWeek() {
   const genreIds = Object.fromEntries(
     Object.entries(genreNames).map(([id, name]) => [name, id])
   );
-
-  const personalTopFilmDiscover = async () => {
-    const { genres, maxReleaseDate, minReleaseDate, minRuntime, maxRuntime } =
-      personalTopFilmData;
-
-    const genreIdsArray = genres.map((genre) => genreIds[genre]).slice(0, 3);
-
-    try {
-      const response = await fetch(
-        `https://api.themoviedb.org/3/discover/movie?api_key=${apiKey}&with_genres=${genreIdsArray.join(
-          ","
-        )}&with_runtime.gte=${minRuntime}&with_runtime.lte=${maxRuntime}&release_date.gte=${minReleaseDate}&release_date.lte=${maxReleaseDate}`
-      );
-
-      const data = await response.json();
-
-      setPersonalFilm(data.results[0]);
-    } catch (error) {
-      console.log(error);
-    }
-  };
 
   return (
     <section id="top-week-section">
