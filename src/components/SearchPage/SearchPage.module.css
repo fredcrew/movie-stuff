@@ -7,6 +7,7 @@
 
 .results-name {
     font-size: 25px;
+    color: aquamarine;
 }
 
 .buttons-main {
@@ -106,6 +107,108 @@
 .person-poster {
     height: 130px;
     border-radius: 5px;
+}
+
+
+@media (max-width: 900px) {
+
+    .top-menu {
+        flex-direction: column;
+        width: 95vw;
+        margin: 30px auto 30px auto;
+    }
+    .results-name {
+        font-size: 16px;
+    }
+
+    .buttons-main {
+        display: flex;
+        margin: auto;
+        margin-left: 0px;
+        justify-content: space-around;
+        width: 100%;
+    }
+
+    .button {
+        width: fit-content;
+        border-radius: 3px;
+        margin-left: 0px;
+    }
+
+    .media {
+        margin: 40px 0;
+        width: 100%;
+    }
+
+    .movie-list {
+        width: 95vw;
+        margin: auto;
+        padding: 0;
+    }
+
+    .movie-info {
+        width: 50vw;
+        max-width: none;
+        margin-left: 10px;
+        max-height: 120px;
+        overflow: hidden;
+    }
+
+
+    .poster {
+        width: auto;
+        height: 120px;
+        margin-left: 0px;
+    }
+
+    .title {
+        font-size: 18px;
+        margin: 0;
+        margin-bottom: 3px;
+    }
+
+    .release {
+        margin: 0;
+        font-size: 13px;
+        color: aqua;
+    }
+
+    .rating {
+        margin-left: 30px;
+        font-size: 19px;
+        color: aqua;
+    }
+
+    .overview {
+        font-size: 10px;
+        margin-top: 10px;
+    }
+
+    .person-movie {
+    }
+
+    .person-known-for {
+        gap: 10px;
+        width: 120px;
+        overflow-x: scroll;
+        margin-left: -50px;
+    }
+
+
+    .person-poster {
+        width: 50px;
+        height: auto;
+    }
+
+    .person-info {
+        width: 33vw;
+        margin-right: 0px;
+        max-width: none;
+    }
+
+    .person-known-for-title {
+        font-size: 11px;
+    }
 }
 
 

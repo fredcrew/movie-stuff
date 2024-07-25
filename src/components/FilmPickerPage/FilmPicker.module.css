@@ -176,5 +176,64 @@
   .nav-button:hover {
     background-color: #218838;
   }
+
+
+
+  @media (max-width: 900px) {
+
+    .container {
+      width: 85vw;
+      margin: 20px auto;
+      display: flex;
+      justify-content: center;
+    }
+    .header-title {
+      font-size: 23px;
+    }
+
+    .button {
+      font-size: 15px;
+      padding: 7px 16px;
+    }
+
+
+    .recommendation {
+      width: 95vw;
+      margin: 0px auto;
+      height: fit-content;
+    }
+
+    .recommendation img {
+      width: auto;
+      height: 200px;
+      margin: auto 0;
+    }
+
+    .recommendation div {
+      width: 55vw;
+      width: 100%;
+    }
+
+    .recommendation h2 {
+      margin-top: 0;
+      color: antiquewhite;
+      margin-bottom: 5px;
+    }
+
+    .recommendation h3 {
+      margin: 0;
+      font-size: 15px;
+    }
+
+    .recommendation span {
+      font-size: 12px;
+    }
+
+    .recommendation p {
+      overflow-y: hidden;
+    }
+    
+
+  }
   
   

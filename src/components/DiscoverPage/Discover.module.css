@@ -184,6 +184,7 @@
     margin: 5px auto;
     border-radius: 10px;
     z-index: 1;
+    height: auto;
 }
 
 .result-bottom-details {
@@ -226,5 +227,40 @@
         border: none;
         position: relative;
         left: 20px;
+    }
+
+    .top-section {
+        width: 95vw;
+    }
+
+    .top-section h1 {
+        width: 95vw;
+        text-align: left;
+        margin-left: 5px;
+    }
+
+    .length-dropdown, .selectButton {
+        margin-bottom: 10px;
+        width: 45vw;        
+    }
+
+    .selectButton {
+        font-size: 16px;
+        text-align: left;
+        padding-left: 8px;
+    }
+
+    .search {
+        font-size: 16px;
+        width: 50vw;
+        margin-top: 10px;
+    }
+
+    .search::placeholder {
+        font-size: 16px;
+    }
+
+    .search-dropdown {
+        width: 58vw;
     }
 }

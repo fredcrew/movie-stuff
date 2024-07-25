@@ -1,0 +1,40 @@
+.nav {
+    width: 90vw;
+    margin: 100px auto;
+}
+
+.nav h1 {
+    color: cyan;
+}
+
+
+.results {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.result iframe {
+    width: 18vw;
+    border-radius: 10px;
+    height: 21vh;
+} 
+
+.results h2 {
+    width: 100%;
+    color: cyan;
+    font-weight: 400;
+    margin-bottom: 0px;
+    margin-top: 30px;
+}
+
+.results img {
+    width: 100px;
+    height: auto;
+    margin-top: 0px;
+    transition: all 0.3s ease-in-out;
+}
+
+.result img:hover {
+    scale: 0.9;
+}

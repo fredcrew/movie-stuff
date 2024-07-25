@@ -1,13 +1,13 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import "./FriendsMain.css";
 import Poster from "../../Media/Oppenheimer.jpg";
 const APIKEY = "bacf2fc34ab8b71db7949942e4b1d87f";
-const imageURL = "https://image.tmdb.org/t/p/w500";
 import Messaging from "./Sections/Messaging";
 import Profile from "./Sections/Profile";
 import Reviews from "./Sections/Reviews";
 import Image from "next/image";
+import MyRatedSection from "../AccountPage/Sections/MyRatedSection";
 
 function FriendsMain() {
   const sections = ["Profile", "Reviewed"];
@@ -125,42 +125,45 @@ function FriendsMain() {
     return data;
   }
 
+  const getFriendReviews = useCallback(
+    async (activeFriend) => {
+      try {
+        const response = await fetch(
+          `/api/getFriendReviews?friend=${activeFriend}`
+        );
+        const data = await response.json();
+
+        if (data.friendReviews.length > 0) {
+          const friendReviews = data.friendReviews;
+          const reviewsWithDetails = await Promise.all(
+            friendReviews.map(async (review) => {
+              const movieData = await fetchMovieData(
+                review.mediaID,
+                review.MediaType
+              );
+              return {
+                movieData,
+                review,
+              };
+            })
+          );
+
+          setFriendReviews(reviewsWithDetails);
+        } else {
+          console.log("wrong");
+        }
+      } catch (error) {
+        console.log(error);
+      }
+    },
+    [fetchMovieData]
+  );
+
   useEffect(() => {
     if (myFriends !== null) {
       getFriendReviews(activeFriend);
     }
   }, [activeFriend, getFriendReviews, myFriends]);
-
-  const getFriendReviews = async (activeFriend) => {
-    try {
-      const response = await fetch(
-        `/api/getFriendReviews?friend=${activeFriend}`
-      );
-      const data = await response.json();
-
-      if (data.friendReviews.length > 0) {
-        const friendReviews = data.friendReviews;
-        const reviewsWithDetails = await Promise.all(
-          friendReviews.map(async (review) => {
-            const movieData = await fetchMovieData(
-              review.mediaID,
-              review.MediaType
-            );
-            return {
-              movieData,
-              review,
-            };
-          })
-        );
-
-        setFriendReviews(reviewsWithDetails);
-      } else {
-        console.log("wrong");
-      }
-    } catch (error) {
-      console.log(error);
-    }
-  };
 
   useEffect(() => {
     const checkIfMutualFriends = async () => {
@@ -189,7 +192,9 @@ function FriendsMain() {
         />
         <div className="lhs-buttons">
           <button onClick={handleButtonClick}>
-            Click here to change: {buttonText}
+            {window.innerWidth > 900
+              ? `Click here to change: ${buttonText}`
+              : `${buttonText}`}
           </button>
         </div>
         <div className="friend-names">
@@ -255,7 +260,18 @@ function FriendsMain() {
       <div className="bottom-sections">
         <section
           className="main-section"
-          style={{ width: isMessagingShowing ? "55%" : "100%" }}
+          style={{
+            width: isMessagingShowing
+              ? window.innerWidth < 900
+                ? "0%"
+                : "65%"
+              : "100%",
+            opacity: isMessagingShowing
+              ? window.innerWidth < 900
+                ? "0"
+                : "1"
+              : "1",
+          }}
         >
           {sections.map((section, index) => (
             <div
@@ -270,7 +286,7 @@ function FriendsMain() {
 
               {section === "Reviewed" && (
                 <>
-                  <Reviews currentFriend={activeFriend} />
+                  <MyRatedSection user={activeFriend} />
                 </>
               )}
             </div>

@@ -4,11 +4,10 @@ import React, { useEffect, useState } from "react";
 import styles from "./MyRatedSection.module.css";
 const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
 const imageURL = "https://image.tmdb.org/t/p/w500";
-import Stars from "../../../Functions/Stars";
 import Link from "next/link";
 import Image from "next/image";
 
-function MyRatedSection() {
+function MyRatedSection({ user }) {
   const [reviewedFilms, setReviewedFilms] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [filterType, setFilterType] = useState("all");
@@ -36,7 +35,7 @@ function MyRatedSection() {
 
   const getRatedFilms = async () => {
     try {
-      const resp = await fetch("/api/getRatedFilms");
+      const resp = await fetch(`/api/getRatedFilms?user=${user}`);
 
       const datas = await resp.json();
 
@@ -76,12 +75,11 @@ function MyRatedSection() {
   };
 
   useEffect(() => {
-    getRatedFilms();
-  }, []);
-
-  const handleClick = (id) => {
-    sessionStorage.setItem("chosenFilm", JSON.stringify(id));
-  };
+    if (user) {
+      console.log(user);
+      getRatedFilms();
+    }
+  }, [user]);
 
   const handleSearchChange = (event) => {
     setSearchTerm(event.target.value);
@@ -202,12 +200,7 @@ function MyRatedSection() {
       <section className={styles["media-main"]}>
         {filteredFilms &&
           filteredFilms.reverse().map((review, index) => (
-            <Link
-              href="/MoviePage"
-              className={styles["movie"]}
-              onClick={() => handleClick(review.filmId)}
-              key={index}
-            >
+            <Link href="/MoviePage" className={styles["movie"]} a key={index}>
               <div className={styles["movie-poster-details"]}>
                 <Image
                   src={review.Poster}

@@ -9,8 +9,8 @@ function ShowMoreImages({ mediaId, mediaType }) {
     <Link
       className={styles["show-more-button"]}
       href={{
-        pathname: "/MoviePage/More",
-        query: { mediaId, mediaType, Type: "Images" },
+        pathname: "/MorePage",
+        query: { mediaId, mediaType, type: "Images" },
       }}
     >
       Show all
@@ -25,8 +25,8 @@ export function ShowMoreVideos({ mediaId, mediaType }) {
     <Link
       className={styles["show-more-button"]}
       href={{
-        pathname: "/MoviePage/More",
-        query: { mediaId, mediaType, Type: "videos" },
+        pathname: "/MorePage",
+        query: { mediaId, mediaType, type: "videos" },
       }}
     >
       Show all

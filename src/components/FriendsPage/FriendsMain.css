@@ -91,31 +91,42 @@
     z-index: 11;
     background-color: darkslategrey;
     width: 100%;
+    right: 20px;
     border-radius: 5px;
     font-size: 15px;
     display: grid;
-    row-gap: 10px;
     grid-template-columns: repeat(1, 1fr);
     justify-content: space-between;
+    height: fit-content;
+    height: 30px;
   }
   
   .dropdown div {
     display: flex;
     justify-content: space-around;
     align-items: center;
-    margin: 5px 5px;
+    height: fit-content;
+    margin: 0;
+    padding: 0;
   }
   
   .dropdown div h1 {
     font-size: 15px;
     font-weight: 400;
+    color: white;
+    margin: 5px 0 0 5px;
   }
   
   
   .dropdown button {
-    margin: 0 auto;
+    margin: 7px auto auto 5px;
     height: 15px;
     line-height: 0px;
+    background-color: lightblue;
+    color: blue;
+    border: none;
+    border-radius: 5px;
+    padding: 7px 10px;
   }
   
   .messaging-toggle {
@@ -300,13 +311,19 @@
   
   
   
-  @media (max-width: 800px) {
+  @media (max-width: 900px) {
     .main-section {
      box-shadow: none;
+     width: 95vw;
+    }
+
+    .top-section {
+      width: 95vw;
     }
     .bottom-sections {
       height: 130vh;
       background-color: var(--section-color);
+      width: 95vw;
     }
   
     .your-profile-picture {
@@ -318,8 +335,48 @@
       margin-left: -30px;
     }
   
-    .lhs-buttons {
+    .lhs-buttons button {
       margin-left: 20px;
+      padding: 7px 10px;
+      border-radius: 5px;
+    }
+
+    .friend-name {
+      height: fit-content;
+      padding: 7px 10px;
+      border: none;
+      border-radius: 5px;
+    }
+
+    .top-section input {
+      width: 20vw;
+      right: 40px;
+    }
+
+    .messaging-toggle {
+      right: 0px;
+    }
+
+    .messaging-toggle div {
+      height: 2px;
+      margin: -8px 0;
+    }
+
+    .messaging-toggle:hover div:nth-child(1) {
+      transform: rotate(45deg) translate(6px, 6px);
+      width: 15px;
+      border-radius: 10px;
+    }
+
+    .messaging-toggle:hover div:nth-child(2) {
+      display: none;
+    }
+    
+    
+    .messaging-toggle:hover div:nth-child(3) {
+      transform: rotate(-45deg) translate(0px, 0px);
+      width: 15px;
+      border-radius: 10px;
     }
   }
   

@@ -106,6 +106,7 @@
 .film img {
   width: 130px;
   border-radius: 5px;
+  height: auto;
 }
 
 .watchlist-films h1 {

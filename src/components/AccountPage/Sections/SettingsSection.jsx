@@ -21,8 +21,6 @@ function SettingsSection() {
   const changeUserDetails = async () => {
     let body = {};
 
-    console.log(valueToChange);
-
     try {
       if (valueToChange === "FirstName" && newFirstName !== "") {
         body = {

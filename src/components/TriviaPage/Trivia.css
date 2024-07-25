@@ -66,7 +66,7 @@
       }
       
       .options-container .option.selected {
-        background-color: white; 
+        background-color: bisque; 
       }
   
       .options-container {
@@ -126,15 +126,17 @@
   
     .answer-section-main {
       position: absolute;
-      top: 12%;
-      left: 25%;
+      top: -10%;
+      right: 50%;
+      transform: translate(50%, 50%);
       z-index: 10;
-      background-color: cyan;
-      width: 730px;
+      background-color: cadetblue;
+      width: 80vw;
       height: 400px;
       border-radius: 10px;
       box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
       margin-top: 50px;
+      max-width: 780px;
     } 
   
   
@@ -152,16 +154,47 @@
     .answer-score {
       text-align: center;
       margin-top: 30px;
+      color: darkmagenta;
+
     }
     
     .answer-heading {
       font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
       margin-top: 30px;
-      color: black;
+      color: darkmagenta;
     }
-  
   
     .complete-main {
       margin-top: 60px;
       color: cyan;
+    }
+
+
+    @media (max-width: 900px) {
+
+      .answer-section-main {
+        height: 40vh;
+      }
+      .answer-section-button {
+        margin-left: 25vw;
+      }
+
+      .answer-heading {
+        font-size: 24px;
+        width: 90%;
+        margin: 30px auto 0px auto;
+        font-weight: 800;
+        color: darkmagenta;
+      }
+
+      .answer-score {
+        font-size: 17px;
+        font-weight: 600;
+        color: darkmagenta;
+      }
+
+
+      .options-container .option {
+        width: 50vw;
+      }
     }

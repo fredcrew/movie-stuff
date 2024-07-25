@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useContext } from "react";
+import React, { useState, useEffect } from "react";
 import styles from "./AccounPageMain.module.css";
 import ProfilePicture from "../../Media/Oppenheimer.jpg";
 import Poster from "../../Media/Oppenheimer.jpg";
@@ -13,6 +13,7 @@ import { checkLoginStatus } from "../../Fetches/MongoDBPosts";
 import { useApi } from "../../Functions/APIContext";
 
 import Image from "next/image";
+import Link from "next/link";
 
 function AccountPageMain() {
   const [activeSection, setActiveSection] = useState("LogOn");
@@ -22,6 +23,8 @@ function AccountPageMain() {
   const [signUpMessage, setSignUpMessage] = useState("");
 
   const { user } = useApi();
+
+  console.log(user);
 
   useEffect(() => {
     const fetchLoginStatus = async () => {
@@ -132,7 +135,7 @@ function AccountPageMain() {
   const components = {
     "My Profile": <ProfileSection />,
     "My Account": <MyAccountSection />,
-    "My Rated": <MyRatedSection />,
+    "My Rated": <MyRatedSection user={user ? user.userName : user} />,
     Settings: <SettingsSection />,
   };
 
@@ -227,9 +230,12 @@ function AccountPageMain() {
                   onChange={handleLogInChange}
                   placeholder="Enter password"
                 />
-                <p className={styles["forgot-password-link"]}>
+                <Link
+                  className={styles["forgot-password-link"]}
+                  href="/AccountPage/ForgotPassword"
+                >
                   Forgot Password?
-                </p>
+                </Link>
               </div>
               <div className={styles["submit-container"]}>
                 <button

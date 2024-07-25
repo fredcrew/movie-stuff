@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import Poster2 from "../../../Media/MovieStuffBanner.png";
 import Poster from "../../../Media/Oppenheimer.jpg";
 import styles from "./Profile.module.css";
@@ -12,7 +12,7 @@ function Profile({ currentFriend }) {
   const [fiveStarFilms, setFiveStarFilms] = useState([]);
   const [friendData, setFriendData] = useState([]);
 
-  const getFriendData = async (person) => {
+  const getFriendData = useCallback(async (person) => {
     try {
       const response = await fetch(`/api/getFriendData?friend=${person}`);
 
@@ -71,7 +71,7 @@ function Profile({ currentFriend }) {
     } catch (error) {
       console.log(error);
     }
-  };
+  }, []);
   useEffect(() => {
     if (currentFriend !== null) {
       getFriendData(currentFriend);

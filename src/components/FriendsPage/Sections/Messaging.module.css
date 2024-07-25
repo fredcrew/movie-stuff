@@ -3,7 +3,7 @@
     background-color: var(--section-color);
     border-radius: 5px;
     z-index: 1;
-    transition: width 1s ease;
+    transition: width 0.3s ease;
     border: darkslategrey 1px solid;
     position: relative;
 }
@@ -23,6 +23,7 @@
     justify-content: center;
     align-items: center;
     margin-bottom: 10px;
+    background-color: var(--section-color);
 }
 
 .text-section input {
@@ -31,17 +32,20 @@
     border-radius: 10px;
     padding-left: 5px;
     border: 1px darkslategray solid;
-    font-size: 14px;
+    font-size: 16px;
     background-color: dimgrey;
     color: white;
 }
 
 .text-section button {
     position: relative;
-    bottom: 5px;
     padding: 7px 17px;
+    bottom: 2px;
     margin-left: 5px;
     border-radius: 7px;
+    border: none;
+    background-color: blue;
+    color: white;
 }
 
 .texts {
@@ -79,3 +83,33 @@
     margin-top: 10px;
     padding: 5px 10px;
 }
+
+
+@media (max-width: 900px) {
+    .aside {
+        width: 100vw;
+        z-index: 100;
+        max-width: none;
+        height: 60vh;
+    }
+
+    .message{
+        padding: 4px 7px;
+    }
+
+    .text-section input {
+        height: 19px;
+    }
+
+    .p {
+        padding: 0;
+        margin: 0;
+    }
+
+
+
+
+}
+
+
+

@@ -136,16 +136,10 @@ function Header() {
     handleResize();
 
     return () => window.removeEventListener("resize", handleResize);
-  });
-
-  const toggleSearchBar = () => {
-    if (typeof window !== "undefined" && window.innerWidth < 800) {
-      setShowSearchBar(!showSearchBar);
-    }
-  };
+  }, []);
 
   const toggleMenu = () => {
-    setShowMobileMenu(!showMobileMenu);
+    setShowMobileMenu((prev) => !prev);
   };
 
   return (
@@ -194,21 +188,20 @@ function Header() {
         <div className={styles.searchBarContainer}>
           <IoSearch
             className={styles["search-icon"]}
-            onClick={toggleSearchBar}
+            onClick={() => setShowSearchBar((prev) => !prev)}
             style={{
               display: showSearchBar || showMobileMenu ? "none" : "block",
             }}
           />
           <input
             type="text"
-            className={styles["search-bar"]}
+            className={`${styles["search-bar"]} ${
+              showSearchBar ? styles["search-bar-expanded"] : ""
+            }`}
             placeholder="Search..."
             value={searchTerm}
             onChange={(event) => setSearchTerm(event.target.value)}
             onKeyDown={handleSearchKeyPress}
-            style={{
-              display: showSearchBar || !showMobileMenu ? "block" : "none",
-            }}
           />
           {showDropdown && (
             <div className={styles.searchDropdown} ref={dropdownRef}>

@@ -1,8 +1,10 @@
 import userRated from "../../../models/RatedFilmsModel";
 import connectDb from "../../../lib/dbConnect";
+import userModel from "@/models/userModel";
 import { NextResponse } from "next/server";
-import jwt from "jsonwebtoken";
-const secret = "jdfgJMNdfgFFG";
+import encryptDeterministic from "@/Functions/EncryptDeterministic";
+const key = "dfregfdrfa";
+
 
 export async function GET(req) {
   if (req.method !== "GET") {
@@ -12,12 +14,22 @@ export async function GET(req) {
     );
   }
 
-  const JWT = req.cookies.get("token").value;
-    const decodedToken = jwt.verify(JWT, secret);
-    const UserID = decodedToken.id;
+  const url = new URL(req.url);
+  const user = url.searchParams.get("user");
 
   try {
     await connectDb();
+
+    const encryptedFriendUserName = encryptDeterministic(user, key);
+
+
+    const userIDDocument = await userModel.findOne({UserNameCheck: encryptedFriendUserName})
+
+    if (!userIDDocument) {
+      return NextResponse.json({message: 'no user found'}, {status: 404})
+    }
+
+    const UserID = userIDDocument.id
 
     let userReviewDocument = await userRated.findOne({ UserId: UserID });
 

@@ -321,6 +321,11 @@ const FilmPickerMain = () => {
             />
             <div>
               <h2>{recommendations[currentRecommendation].title}</h2>
+              <h3>
+                {recommendations[currentRecommendation].vote_average.toFixed(1)}
+                <span>/10</span>
+              </h3>
+
               <p>{recommendations[currentRecommendation].overview}</p>
             </div>
           </section>

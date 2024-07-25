@@ -266,8 +266,6 @@ function Discover() {
         throw new Error(data.status_message || "Failed to fetch data");
       }
 
-      console.log(data.results[1]);
-
       const totalPageNo = Math.ceil(data.results.length / 5);
 
       setTotalPages(totalPageNo);

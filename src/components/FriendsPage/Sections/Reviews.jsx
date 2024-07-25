@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import Stars from "../../../Functions/Stars";
 import Image from "next/image";
 import Link from "next/link";
@@ -55,13 +55,7 @@ function Reviews({ currentFriend }) {
     return data;
   }
 
-  useEffect(() => {
-    if (myFriends !== null) {
-      getFriendReviews(currentFriend);
-    }
-  }, [currentFriend, getFriendReviews, myFriends]);
-
-  const getFriendReviews = async (activeFriend) => {
+  const getFriendReviews = useCallback(async (activeFriend) => {
     try {
       const response = await fetch(
         `/api/getFriendReviews?friend=${activeFriend}`
@@ -90,7 +84,13 @@ function Reviews({ currentFriend }) {
     } catch (error) {
       console.log(error);
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    if (myFriends !== null) {
+      getFriendReviews(currentFriend);
+    }
+  }, [currentFriend, getFriendReviews, myFriends]);
 
   function formatDate(dateString) {
     const date = new Date(dateString);

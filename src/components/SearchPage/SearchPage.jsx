@@ -153,7 +153,9 @@ const SearchPageMain = () => {
                   height={100}
                   alt="moviestuff"
                 />
-                <div className={styles["movie-info"]}>
+                <div
+                  className={`${styles["movie-info"]} ${styles["person-info"]}`}
+                >
                   <h1 className={styles.title}>{search.name}</h1>
                   <h3 className={styles.release}>
                     {search.known_for_department}

@@ -131,7 +131,7 @@ function CastCrewSection({ mediaId, mediaType }) {
         <h1 className={styles["titles1"]}>The Crew</h1>
         <section className={styles["cast-section-main"]}>
           {crewList.map((member) => (
-            <button
+            <a
               className={styles["castCrew-member"]}
               key={member.id}
               onClick={() => handlePersonClick(member)}
@@ -146,7 +146,7 @@ function CastCrewSection({ mediaId, mediaType }) {
                 />
               )}
               <h1 className={styles["castCrew-details"]}>{member.name}</h1>
-            </button>
+            </a>
           ))}
         </section>
       </section>
