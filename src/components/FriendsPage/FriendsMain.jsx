@@ -25,6 +25,22 @@ function FriendsMain() {
   const [areMutualFriends, setAreMutualFriends] = useState(false);
   const [isMessagingShowing, setIsMessagingShowing] = useState(false);
 
+  const [windowWidth, setWindowWidth] = useState(0);
+
+  useEffect(() => {
+    setWindowWidth(window.innerWidth);
+
+    const handleResize = () => {
+      setWindowWidth(window.innerWidth);
+    };
+
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
+
   const handleButtonClick = () => {
     setActiveSectionIndex((activeSectionIndex + 1) % sections.length);
     setButtonText(activeSectionIndex === 0 ? "Review" : "Profile");
@@ -192,7 +208,7 @@ function FriendsMain() {
         />
         <div className="lhs-buttons">
           <button onClick={handleButtonClick}>
-            {window.innerWidth > 900
+            {windowWidth > 900
               ? `Click here to change: ${buttonText}`
               : `${buttonText}`}
           </button>
@@ -262,15 +278,11 @@ function FriendsMain() {
           className="main-section"
           style={{
             width: isMessagingShowing
-              ? window.innerWidth < 900
+              ? windowWidth < 900
                 ? "0%"
                 : "65%"
               : "100%",
-            opacity: isMessagingShowing
-              ? window.innerWidth < 900
-                ? "0"
-                : "1"
-              : "1",
+            opacity: isMessagingShowing ? (windowWidth < 900 ? "0" : "1") : "1",
           }}
         >
           {sections.map((section, index) => (

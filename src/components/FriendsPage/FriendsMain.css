@@ -178,7 +178,7 @@
     height: fit-content;
     padding: 5px 0;
     margin-bottom: 20px;
-    justify-content: end;
+    justify-content: flex-end;
     position: relative;
     right: 10px;
     top: 5px;
