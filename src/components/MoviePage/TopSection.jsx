@@ -1,16 +1,15 @@
 import React from "react";
 import { getVideoTrailer, getFilmData } from "../../Fetches/TMDBFetches";
-import { getFilmRatings } from "../../Fetches/MongoDBGets";
 import WatchListFunctions from "./WatchListFunctions";
-import PieChart, { preparePieChartData } from "../../Functions/PieChart";
+import PieChart from "../../Functions/PieChart";
 import styles from "./TopSection.module.css";
 import Image from "next/image";
+import MovieStuffRatings from "./MovieStuffRating";
 const YTLink = "https://www.youtube.com/embed/";
 
 async function TopSection({ mediaId, mediaType }) {
   const videoTrailer = await getVideoTrailer(mediaId, mediaType);
   const filmData = await getFilmData(mediaId, mediaType);
-  const filmRatings = await getFilmRatings(mediaId);
 
   const genreNames = {
     28: "Action",
@@ -81,14 +80,7 @@ async function TopSection({ mediaId, mediaType }) {
                 <h1>External Rating</h1>
                 <h2>{filmData.rating}%</h2>
               </div>
-              <div>
-                <h1>Movie Stuff Rating</h1>
-                {filmRatings.Rating ? (
-                  <h2>{filmRatings.Rating}%</h2>
-                ) : (
-                  <h2>N/A</h2>
-                )}
-              </div>
+              <MovieStuffRatings mediaId={mediaId} />
             </nav>
             <nav className={styles["rating-section-film-data"]}>
               <h1>{mediaType === "movie" ? "Runtime" : "Episode Length"}</h1>
