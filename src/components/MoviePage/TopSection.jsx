@@ -8,7 +8,6 @@ import Image from "next/image";
 const YTLink = "https://www.youtube.com/embed/";
 
 async function TopSection({ mediaId, mediaType }) {
-  const isLoggedIn = false;
   const videoTrailer = await getVideoTrailer(mediaId, mediaType);
   const filmData = await getFilmData(mediaId, mediaType);
   const filmRatings = await getFilmRatings(mediaId);
