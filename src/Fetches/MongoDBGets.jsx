@@ -1,6 +1,6 @@
 export async function getFilmRatings(mediaID) {
   try {
-    const response = await fetch("http://localhost:3000/api/getFilmRatings", {
+    const response = await fetch("/api/getFilmRatings", {
       method: "GET",
       headers: {
         authorization: `${mediaID}`,
@@ -8,8 +8,7 @@ export async function getFilmRatings(mediaID) {
     });
 
     if (!response.ok) {
-      console.log("errorsss");
-      // throw new Error(`Error: ${response.status}`);
+      throw new Error(`Error: ${response.status}`);
     }
 
     const data = await response.json();
