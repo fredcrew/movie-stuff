@@ -17,6 +17,7 @@ function SimilarFilms({ mediaId, mediaType }) {
         );
 
         const data = await response.json();
+        console.log(data.results);
         setSimilar(data.results);
       } catch (error) {
         console.log(error);
@@ -29,7 +30,7 @@ function SimilarFilms({ mediaId, mediaType }) {
       <h1 className={styles["titles"]}>Similar Films</h1>
       <div className={styles["similar-list"]}>
         {similar &&
-          similar.slice(0, 10).map((film) => (
+          similar.slice(0, 12).map((film) => (
             <Link
               href={{
                 pathname: "/MoviePage",
@@ -38,7 +39,6 @@ function SimilarFilms({ mediaId, mediaType }) {
                   mediaType: film.title ? "movie" : "tv",
                 },
               }}
-              //onClick={() => HandleClick(film.id, film.poster_path, "movie")}
               key={film.id}
               className={styles["similar-film"]}
             >
@@ -46,6 +46,7 @@ function SimilarFilms({ mediaId, mediaType }) {
                 src={img_url + film.poster_path}
                 className={styles["similar-film-poster"]}
                 width={100}
+                alt="Movie Stuff"
                 height={100}
               />
               <h3 className={styles["similar-film-title"]}>

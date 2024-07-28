@@ -96,7 +96,8 @@ function CastCrewSection({ mediaId, mediaType }) {
     disableScroll();
   };
 
-  const exitPerson = () => {
+  const exitPerson = (e) => {
+    e.preventDefault();
     setShowPersonDetails(false);
     enableScroll();
   };

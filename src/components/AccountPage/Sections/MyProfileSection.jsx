@@ -6,7 +6,6 @@ import { useApi } from "@/Functions/APIContext";
 const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
 const imageURL = "https://image.tmdb.org/t/p/w500";
 import Profile from "../../FriendsPage/Sections/Profile";
-const token = "hello";
 import Link from "next/link";
 import Image from "next/image";
 

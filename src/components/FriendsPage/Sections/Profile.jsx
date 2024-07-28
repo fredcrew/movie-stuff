@@ -1,12 +1,12 @@
 "use client";
 import React, { useEffect, useState, useCallback } from "react";
-import Poster2 from "../../../Media/MovieStuffBanner.png";
 import Poster from "../../../Media/Oppenheimer.jpg";
 import styles from "./Profile.module.css";
 const imageURL = "https://image.tmdb.org/t/p/w500";
 const APIKEY = "bacf2fc34ab8b71db7949942e4b1d87f";
+import Banner from "@/components/UserImages/Banner";
 import Image from "next/image";
-
+import ProfilePicture from "@/components/UserImages/ProfilePicture";
 function Profile({ currentFriend }) {
   const [recentReviews, setRecentReviews] = useState([]);
   const [fiveStarFilms, setFiveStarFilms] = useState([]);
@@ -96,25 +96,21 @@ function Profile({ currentFriend }) {
       <div className={styles["movie-profile-main"]}>
         {
           <section>
-            <Image
-              src={Poster2}
-              className={styles.banner}
-              width={100}
-              height={100}
-              alt="moviestuff"
-            />
+            <div className={styles.banner}>
+              {friendData ? <Banner source={friendData.Banner} /> : <div></div>}
+            </div>
             <div className={styles["profile-picture-name"]}>
-              <Image
-                src={Poster}
-                className={styles["profile-picture"]}
-                width={100}
-                height={200}
-                alt="moviestuff"
-              />
+              <div className={styles["profile-picture"]}>
+                {friendData ? (
+                  <ProfilePicture user={friendData} />
+                ) : (
+                  <div></div>
+                )}
+              </div>
               {friendData ? (
                 <h1
                   className={styles["friend-name"]}
-                >{`${friendData.friendFirstName} ${friendData.friendLastName}`}</h1>
+                >{`${friendData.firstName} ${friendData.lastName}`}</h1>
               ) : (
                 <div></div>
               )}

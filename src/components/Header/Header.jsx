@@ -7,9 +7,11 @@ import styles from "./Header.module.css";
 import logo from "../../Media/Logo.png";
 const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
 const img_url = "https://image.tmdb.org/t/p/w500";
+import { useApi } from "@/Functions/APIContext";
 import { RiAccountCircleLine } from "react-icons/ri";
 import { IoSearch } from "react-icons/io5";
 import { HandlePosterClick } from "@/Functions/handlePosterClick";
+import ProfilePicture from "../UserImages/ProfilePicture";
 
 function Header() {
   const [searchTerm, setSearchTerm] = useState("");
@@ -19,6 +21,8 @@ function Header() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [showSearchBar, setShowSearchBar] = useState(false);
   const [showMobileMenu, setShowMobileMenu] = useState(false);
+
+  const { user } = useApi();
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -255,13 +259,7 @@ function Header() {
         </div>
         <Link href="/AccountPage" className={styles.logOn}>
           {isLoggedIn ? (
-            <Image
-              src={logo}
-              className={styles.profilePicture}
-              alt="Hello"
-              width={60}
-              height={60}
-            />
+            <ProfilePicture user={user} fontSize={20} />
           ) : (
             <button className={styles["sign-up-button"]}>
               <RiAccountCircleLine />

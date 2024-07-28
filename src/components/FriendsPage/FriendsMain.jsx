@@ -5,7 +5,6 @@ import Poster from "../../Media/Oppenheimer.jpg";
 const APIKEY = "bacf2fc34ab8b71db7949942e4b1d87f";
 import Messaging from "./Sections/Messaging";
 import Profile from "./Sections/Profile";
-import Reviews from "./Sections/Reviews";
 import Image from "next/image";
 import MyRatedSection from "../AccountPage/Sections/MyRatedSection";
 
@@ -16,11 +15,7 @@ function FriendsMain() {
   const [dropdownData, setDropdownData] = useState("");
   const [myFriends, setMyFriends] = useState(null);
   const [activeFriend, setActiveFriend] = useState(null);
-
   const [friendReviews, setFriendReviews] = useState([]);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedGenre, setSelectedGenre] = useState("");
-  const [selectedRatingFilter, setSelectedRatingFilter] = useState("");
   const [buttonText, setButtonText] = useState("Profile");
   const [areMutualFriends, setAreMutualFriends] = useState(false);
   const [isMessagingShowing, setIsMessagingShowing] = useState(false);

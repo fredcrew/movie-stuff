@@ -4,20 +4,13 @@ import bcrypt from "bcrypt";
 import userModel from "../../../models/userModel";
 import cryptoJS from "crypto-js";
 import connectDb from "../../../lib/dbConnect";
+const key = process.env.ENCRYPTION_KEY;
 
 export async function POST(req) {
+  const { FirstName, LastName, Email, Password, UserName } = await req.json();
+
   try {
     await connectDb();
-
-    const {
-      FirstName,
-      LastName,
-      Email,
-      UserName,
-      Password,
-      Banner,
-      ProfilePicture,
-    } = req.body;
 
     const encryptedUserNameCheck = encryptDeterministic(UserName, key);
     const encryptedEmail = cryptoJS.AES.encrypt(Email, key).toString();
@@ -29,12 +22,18 @@ export async function POST(req) {
       UserNameCheck: encryptedUserNameCheck,
     });
     if (existingUser) {
-      return res.status(400).json({ error: "Username already exists" });
+      return NextResponse.json(
+        { message: "UserName already exists" },
+        { status: 400 }
+      );
     }
 
     const existingEmail = await userModel.findOne({ Email: encryptedEmail });
     if (existingEmail) {
-      return res.status(409).json({ error: "Email Already Exists" });
+      return NextResponse.json(
+        { message: "Email already exists" },
+        { status: 409 }
+      );
     }
 
     const hashedPassword = await bcrypt.hash(Password, 10);
@@ -46,8 +45,8 @@ export async function POST(req) {
       UserName: encryptedUserName,
       UserNameCheck: encryptedUserNameCheck,
       Password: hashedPassword,
-      Banner,
-      ProfilePicture,
+      Banner: "",
+      ProfilePicture: "",
     });
 
     await newUser.save();

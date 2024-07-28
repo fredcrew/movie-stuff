@@ -191,7 +191,6 @@ function TopOfWeek() {
     10752: "War",
     37: "Western",
   };
-
   const genreIds = Object.fromEntries(
     Object.entries(genreNames).map(([id, name]) => [name, id])
   );

@@ -55,22 +55,24 @@ async function BottomSection({ mediaId, mediaType }) {
           <h1 className={styles["titles"]}>Images</h1>
           <ShowMoreImages mediaId={mediaId} mediaType={mediaType} />
         </div>
-        {movieImages !== undefined ? (
-          movieImages.backdrops
-            .slice(0, 8)
-            .map((image) => (
-              <Image
-                key={image.file_path}
-                src={img_url + image.file_path}
-                className={styles["movie-image"]}
-                width={100}
-                height={100}
-                alt="moviestuff"
-              />
-            ))
-        ) : (
-          <div></div>
-        )}
+        <div className={styles["movie-images"]}>
+          {movieImages !== undefined ? (
+            movieImages.backdrops
+              .slice(0, 8)
+              .map((image) => (
+                <Image
+                  key={image.file_path}
+                  src={img_url + image.file_path}
+                  className={styles["movie-image"]}
+                  width={100}
+                  height={100}
+                  alt="moviestuff"
+                />
+              ))
+          ) : (
+            <div></div>
+          )}
+        </div>
       </section>
 
       <section className={styles["more-section"]}>

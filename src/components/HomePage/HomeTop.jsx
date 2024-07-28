@@ -1,6 +1,5 @@
 import React from "react";
 import MovieCard from "../MovieCard/MovieCard";
-//import HandleClick from "../../Functions/HandleClick";
 import {
   fetchBackgroundImage,
   getTrendingMovies,

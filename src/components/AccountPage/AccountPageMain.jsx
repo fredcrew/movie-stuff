@@ -2,16 +2,16 @@
 
 import React, { useState, useEffect } from "react";
 import styles from "./AccounPageMain.module.css";
-import ProfilePicture from "../../Media/Oppenheimer.jpg";
-import Poster from "../../Media/Oppenheimer.jpg";
+import ProfilePicture from "../UserImages/ProfilePicture";
 import Banner from "../../Media/MovieStuffBanner.png";
+import DefaultProfilePicture from "../../Media/Oppenheimer.jpg";
 import ProfileSection from "./Sections/MyProfileSection";
 import MyAccountSection from "./Sections/MyAccountSection";
 import MyRatedSection from "./Sections/MyRatedSection";
 import SettingsSection from "./Sections/SettingsSection";
 import { checkLoginStatus } from "../../Fetches/MongoDBPosts";
 import { useApi } from "../../Functions/APIContext";
-
+import { uploadFiles } from "@/Functions/UploadFile";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -19,12 +19,40 @@ function AccountPageMain() {
   const [activeSection, setActiveSection] = useState("LogOn");
   const [signUpSection, setSignUpSection] = useState("LogOn");
   const [bannerUrl, setBannerUrl] = useState(Banner);
-  const [profilePicUrl, setProfilePicUrl] = useState(ProfilePicture);
+  const [profilePicUrl, setProfilePicUrl] = useState(DefaultProfilePicture);
   const [signUpMessage, setSignUpMessage] = useState("");
+  const [showingCreateProfile, setShowingCreateProfile] = useState(false);
+
+  const [images, setImages] = useState({
+    ProfilePicture: null,
+    Banner: null,
+  });
+
+  const [signUpFormData, setSignUpFormData] = useState({
+    FirstName: "",
+    LastName: "",
+    Email: "",
+    UserName: "",
+    Password: "",
+    RepeatPassword: "",
+  });
+
+  const [logInFormData, setLogInFormData] = useState({
+    UserName: "",
+    Password: "",
+  });
 
   const { user } = useApi();
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const result = await uploadFiles(images, signUpFormData.UserName);
 
-  console.log(user);
+    if (result.Message === "worked") {
+      setSignUpMessage("Success, now please log on");
+    } else {
+      console.error("Failed to upload files");
+    }
+  };
 
   useEffect(() => {
     const fetchLoginStatus = async () => {
@@ -80,41 +108,76 @@ function AccountPageMain() {
     }, 5000);
   };
 
-  const [signUpFormData, setSignUpFormData] = useState({
-    FirstName: "",
-    LastName: "",
-    Email: "",
-    UserName: "",
-    Password: "",
-    RepeatPassword: "",
-    Banner: "",
-    ProfilePicture: "",
-  });
-
-  const [logInFormData, setLogInFormData] = useState({
-    UserName: "",
-    Password: "",
-  });
-
-  const handleBannerUpload = (event) => {
+  const handleImageUpload = (type, event) => {
     const file = event.target.files[0];
-    const url = URL.createObjectURL(file);
-    setBannerUrl(url);
-    setSignUpFormData((prevState) => ({
+    setImages((prevState) => ({
       ...prevState,
-      Banner: url,
+      [type]: file,
     }));
+
+    if (type === "Banner") {
+      setBannerUrl(file.name);
+    } else {
+      setProfilePicUrl(file.name);
+    }
   };
 
-  const handleProfilePicUpload = (event) => {
-    const file = event.target.files[0];
-    const url = URL.createObjectURL(file);
-    setProfilePicUrl(url);
-    setSignUpFormData((prevState) => ({
-      ...prevState,
-      ProfilePicture: url,
-    }));
-  };
+  async function handleSignUpSubmit(event) {
+    event.preventDefault();
+    if (signUpFormData.Password !== signUpFormData.RepeatPassword) {
+      setSignUpMessage("Passwords Need to Match");
+
+      setTimeout(() => {
+        setSignUpMessage("");
+      }, 5000);
+
+      return;
+    }
+
+    if (
+      !signUpFormData.Password ||
+      !signUpFormData.RepeatPassword ||
+      !signUpFormData.UserName ||
+      !signUpFormData.FirstName ||
+      !signUpFormData.LastName ||
+      !signUpFormData.Email
+    ) {
+      setSignUpMessage("Passwords Fill Out All forms");
+
+      setTimeout(() => {
+        setSignUpMessage("");
+      }, 5000);
+
+      return;
+    }
+
+    try {
+      const response = await fetch("/api/register", {
+        method: "POST",
+        body: JSON.stringify(signUpFormData),
+      });
+
+      if (response.status === 201) {
+        setShowingCreateProfile(true);
+        return;
+      } else if (response.status === 400) {
+        setSignUpMessage("UserName already exists");
+        return;
+      } else if (response.status === 409) {
+        setSignUpMessage("Email already exists");
+        return;
+      } else {
+        console.log("Failed:", response.status);
+        return;
+      }
+    } catch (error) {
+      console.log("Error:", error);
+    }
+
+    setTimeout(() => {
+      return setSignUpMessage("");
+    }, 5000);
+  }
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -145,13 +208,9 @@ function AccountPageMain() {
         <main className={styles["main-section"]}>
           <aside className={styles["side-menu"]}>
             <div className={styles["account-name-picture"]}>
-              <Image
-                src={ProfilePicture}
-                alt="Profile Picture"
-                className={styles["profile-picture"]}
-                width={100}
-                height={100}
-              />
+              <div className={styles["profile-picture"]}>
+                {user ? <ProfilePicture user={user} /> : <div></div>}
+              </div>
               <h1 className={styles["account-name"]}>
                 {user ? user.userName : "Welcome Back"}
               </h1>
@@ -249,7 +308,7 @@ function AccountPageMain() {
             </form>
             <h3 className={styles["bottom-text"]}>{signUpMessage}</h3>
             <p className={styles["sign-in-prompt"]}>
-              Don&#39;t have an account?
+              Don&#39;t have an account?{" "}
               <span
                 className={styles["sign-in-link"]}
                 onClick={() => setSignUpSection("SignUp")}
@@ -263,9 +322,15 @@ function AccountPageMain() {
 
       {activeSection === "LogOn" && signUpSection === "SignUp" && (
         <div className={styles["sign-up-main"]}>
-          <nav className={styles["sign-up-window"]}>
+          <nav
+            className={styles["sign-up-window"]}
+            style={{ display: showingCreateProfile ? "none" : "grid" }}
+          >
             <h1 className={styles["window-header"]}>Welcome to Movie Stuff</h1>
-            <form className={styles["sign-up-form"]}>
+            <form
+              className={styles["sign-up-form"]}
+              onSubmit={handleSignUpSubmit}
+            >
               <div className={styles["input-group"]}>
                 <label htmlFor="first-name" className={styles["input-label"]}>
                   First Name
@@ -347,7 +412,9 @@ function AccountPageMain() {
                   placeholder="Repeat your password"
                 />
               </div>
-              <div className={styles["submit-container"]}></div>
+              <button type="submit" className={styles["submit-button"]}>
+                Create Account
+              </button>{" "}
             </form>
             <h3 className={styles["bottom-text"]}>{signUpMessage}</h3>
             <p className={styles["sign-in-prompt"]}>
@@ -361,7 +428,11 @@ function AccountPageMain() {
             </p>
           </nav>
 
-          <div className={styles["profile-section"]}>
+          <form
+            className={styles["profile-section"]}
+            style={{ display: showingCreateProfile ? "grid" : "none" }}
+            onSubmit={(e) => handleSubmit(e)}
+          >
             <h2 className={styles["section-header"]}>Create Your Profile</h2>
 
             <div className={styles["banner-upload"]}>
@@ -369,28 +440,18 @@ function AccountPageMain() {
                 Upload Banner
               </label>
               <div className={styles["banner-placeholder"]}>
-                {bannerUrl ? (
-                  <Image
-                    src={bannerUrl}
-                    alt="Banner"
-                    className={styles["banner-image"]}
-                    width={100}
-                    height={100}
-                  />
-                ) : (
-                  <Image
-                    src={Poster}
-                    alt="Banner"
-                    className={styles["banner-image"]}
-                    width={100}
-                    height={100}
-                  />
-                )}
+                <Image
+                  src={bannerUrl}
+                  alt="Banner"
+                  className={styles["banner-image"]}
+                  width={100}
+                  height={100}
+                />
               </div>
               <input
                 type="file"
                 className={styles["upload-input"]}
-                onChange={handleBannerUpload}
+                onChange={(e) => handleImageUpload("Banner", e)}
               />
             </div>
 
@@ -402,39 +463,27 @@ function AccountPageMain() {
                 Upload Profile Picture
               </label>
               <div className={styles["profile-pic-placeholder"]}>
-                {profilePicUrl ? (
-                  <Image
-                    src={profilePicUrl}
-                    alt="Banner"
-                    className={styles["profile-pic-image"]}
-                    width={100}
-                    height={100}
-                  />
-                ) : (
-                  <Image
-                    src={Poster}
-                    alt="Banner"
-                    className={styles["profile-pic-image"]}
-                    width={100}
-                    height={100}
-                  />
-                )}
+                <Image
+                  src={profilePicUrl}
+                  alt="Banner"
+                  className={styles["profile-pic-image"]}
+                  width={100}
+                  height={100}
+                />
               </div>
               <input
                 type="file"
                 id="profile-pic-upload"
                 className={styles["upload-input"]}
-                onChange={handleProfilePicUpload}
+                onChange={(e) => handleImageUpload("ProfilePicture", e)}
               />
             </div>
-            <button
-              type="submit"
-              className={styles["submit-button"]}
-              onClick={() => handleSignUpSubmit(signUpFormData)}
-            >
-              Create Account
+            <h3 className={styles["bottom-text"]}>{signUpMessage}</h3>
+
+            <button type="submit" className={styles["submit-button"]}>
+              Create Profile
             </button>
-          </div>
+          </form>
         </div>
       )}
     </>

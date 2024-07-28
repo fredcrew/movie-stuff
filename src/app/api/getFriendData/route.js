@@ -7,12 +7,11 @@ import cryptoJS from "crypto-js";
 const key = "dfregfdrfa";
 
 export async function GET(req) {
+  const url = new URL(req.url);
+  const friend = url.searchParams.get("friend");
   try {
     await connectDb();
     let data = [];
-
-    const url = new URL(req.url);
-    const friend = url.searchParams.get("friend");
 
     const encryptedFriendUserName = encryptDeterministic(friend, key);
 
@@ -61,8 +60,10 @@ export async function GET(req) {
         : 0;
 
     const friendData = {
-      friendFirstName,
-      friendLastName,
+      firstName: friendFirstName,
+      lastName: friendLastName,
+      Banner: friendUserModel.Banner,
+      ProfilePicture: friendUserModel.ProfilePicture,
       NoReviews: friendRatedModel.Reviews.length,
       NoFStars: NoFStars.length,
       AverageRating: averageRating.toFixed(2),
