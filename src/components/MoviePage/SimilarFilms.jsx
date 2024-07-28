@@ -17,7 +17,6 @@ function SimilarFilms({ mediaId, mediaType }) {
         );
 
         const data = await response.json();
-        console.log(data.results);
         setSimilar(data.results);
       } catch (error) {
         console.log(error);

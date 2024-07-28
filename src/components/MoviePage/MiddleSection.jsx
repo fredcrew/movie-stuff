@@ -1,12 +1,13 @@
 import React from "react";
 import styles from "./MiddleSection.module.css";
 import { getCreditsData } from "../../Fetches/TMDBFetches";
-// import { getFilmRatings } from "../../Fetches/MongoDBGets";
 import RatingSection from "./RatingSection";
+import NoReviewsFilmRatings from "./NoReviewsFilmRatings";
+import { getFilmData } from "../../Fetches/TMDBFetches";
 
 async function MiddleSection({ mediaId, mediaType }) {
   const { crewList, castList } = await getCreditsData(mediaId, mediaType);
-  // const filmRatings = await getFilmRatings(mediaId);
+  const filmData = await getFilmData(mediaId, mediaType);
 
   return (
     <>
@@ -38,14 +39,12 @@ async function MiddleSection({ mediaId, mediaType }) {
 
             <div className={styles.detail}>
               <h3>Release Date</h3>
-              <p>24/06/2024</p>
+              <p>{filmData.releaseDate}</p>
             </div>
 
             <div className={styles.detail}>
               <h3>Number of reviews</h3>
-              <p>
-                {/* {filmRatings.NumberReviews ? filmRatings.NumberReviews : "0"} */}
-              </p>
+              <NoReviewsFilmRatings mediaId={mediaId} />
             </div>
           </section>
         </section>
