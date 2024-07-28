@@ -16,7 +16,7 @@ function ProfilePicture({ user, fontSize = 40 }) {
             height={100}
             width={100}
             alt="Movie Stuff"
-            style={{ objectFit: "cover", borderRadius: "50%" }}
+            className="prof-pic"
           />
         ) : (
           <span className="initials" style={{ fontSize: `${fontSize}px` }}>

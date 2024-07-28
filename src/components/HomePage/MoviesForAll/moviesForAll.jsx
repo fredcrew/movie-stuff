@@ -3,7 +3,6 @@
 import React, { useEffect, useState } from "react";
 import MoviesForAll from "./moviesForAllList";
 import Link from "next/link";
-//import HandleClick from "../handlClick";
 import "./moviesForAll.css";
 
 const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
@@ -59,9 +58,6 @@ function MoviesForAllMain() {
             style={{
               backgroundImage: `url(https://image.tmdb.org/t/p/original/${movieData.poster_path})`,
             }}
-            // onClick={() =>
-            //   HandleClick(movieData.id, movieData.poster_path, "movie")
-            // }
           >
             <h1 id="movie-title">{movieData.title}</h1>
             <h2 id="movie-score">{getRating(movieData)}</h2>

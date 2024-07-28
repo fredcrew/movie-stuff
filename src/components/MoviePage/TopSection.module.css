@@ -8,11 +8,11 @@
 }
 
 .movie-poster {
-    height: 265px;
     border-radius: 10px;
     display: block;
     z-index: 4;
     width: auto;
+    height: 100%;
 }
 
 .middle-section {
@@ -112,7 +112,7 @@
 .rating-section h3 {
     font-size: 20px;
     font-family: 'Merriweather', 'Georgia', 'PT Serif';
-    margin-top: -20px;
+    margin-top: -30px;
 }
 
 .rating-section-film-data {
@@ -276,7 +276,6 @@
     opacity: 0;
   }
 
-/* YourStyles.module.css */
 
 .pop-up-backdrop {
     position: absolute;
@@ -349,7 +348,7 @@
 
 
 
-@media (max-width: 1150px) {
+@media (max-width: 900px) {
 
     .top-section {
         flex-wrap: wrap;
@@ -370,14 +369,24 @@
         text-align: center;
     }
 
+    .movie-poster {
+        height: 265px;
+    }
+
     .rating-section {
         width: 90vw;
         margin: auto;
     }
 
+    .ratings {
+        margin-bottom: 30px;
+        margin-top: 80px;
+    }
+
+
     .video-container {
         position: relative;
-        width: 85vw; 
+        width: 95vw; 
         padding-bottom: 56.25%; 
         overflow: hidden;
         margin: 40px auto; 
@@ -403,6 +412,24 @@
     .genre {
         font-size: 16px;
         font-weight: 400;
+    }
+
+    .ratings-display {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .all-categories {
+        justify-items: center;
+    }
+
+    .pie-chart-section {
+        width: 70vw;
+        height: 70vw;
+    }
+
+    .category-rating {
+        margin-top: 33px;
     }
 
 

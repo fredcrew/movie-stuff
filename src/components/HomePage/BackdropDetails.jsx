@@ -1,8 +1,6 @@
 "use client";
 import React from "react";
 import Link from "next/link";
-const img_url = "https://image.tmdb.org/t/p/w500";
-const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
 import { FaChevronCircleDown } from "react-icons/fa";
 
 function BackdropDetails({ details }) {
@@ -20,11 +18,7 @@ function BackdropDetails({ details }) {
         <FaChevronCircleDown className="arrow" onClick={handleScroll} />
       </div>
 
-      <Link
-        className="image-details-whole"
-        // onMouseEnter={() => HandleClick(movieImageID, BackgroundPath, "movie")}
-        href="/MoviePage"
-      >
+      <Link className="image-details-whole" href="/MoviePage">
         <h1 id="trending-image-header">Trending:</h1>
         <h2 id="image-title">
           {details.data ? details.data.title : "Loading..."}

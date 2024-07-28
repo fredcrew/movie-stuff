@@ -75,8 +75,9 @@
 
   .bottom-buttons {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     width: 20%;
+    gap: 20px;
   }
 
   .delete-button {
@@ -85,7 +86,9 @@
     border-radius: 5px;
     border: none;
     height: 30px;
+    padding: 7px 30px;
     color: white;
+    width: fit-content;
   }
 
   .delete-button:hover {
@@ -94,6 +97,7 @@
 
 
   @media (max-width: 900px) {
+
     .form-group input[type="text"],
     .form-group input[type="email"],
     .form-group input[type='file'] {
@@ -107,8 +111,13 @@
       min-width: 35vw;
     }
 
+    .bottom-buttons {
+      width: fit-content;
+    }
+
     .delete-button {
       width: 40vw;
     }
+
   }
   

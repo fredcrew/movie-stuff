@@ -7,6 +7,7 @@ const APIKEY = "bacf2fc34ab8b71db7949942e4b1d87f";
 import Banner from "@/components/UserImages/Banner";
 import Image from "next/image";
 import ProfilePicture from "@/components/UserImages/ProfilePicture";
+
 function Profile({ currentFriend }) {
   const [recentReviews, setRecentReviews] = useState([]);
   const [fiveStarFilms, setFiveStarFilms] = useState([]);
@@ -102,15 +103,15 @@ function Profile({ currentFriend }) {
             <div className={styles["profile-picture-name"]}>
               <div className={styles["profile-picture"]}>
                 {friendData ? (
-                  <ProfilePicture user={friendData} />
+                  <ProfilePicture user={friendData} fontSize={50} />
                 ) : (
                   <div></div>
                 )}
               </div>
               {friendData ? (
-                <h1
-                  className={styles["friend-name"]}
-                >{`${friendData.firstName} ${friendData.lastName}`}</h1>
+                <h1 className={styles["friend-name"]}>
+                  {`${friendData.firstName} ${friendData.lastName}`}
+                </h1>
               ) : (
                 <div></div>
               )}
@@ -122,9 +123,7 @@ function Profile({ currentFriend }) {
                 {friendData ? (
                   <div className={styles["overview-details"]}>
                     <h3>Name</h3>
-                    <ul>
-                      {`${friendData.friendFirstName} ${friendData.friendLastName}`}
-                    </ul>
+                    <ul>{`${friendData.firstName} ${friendData.lastName}`}</ul>
 
                     <h3>Number of Reviews</h3>
                     <ul>{friendData.NoReviews}</ul>

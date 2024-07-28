@@ -44,13 +44,14 @@
   margin-right: 10px;
   font-family: var(--font-two);
   font-weight: 600;
+  margin-bottom: 0;
 }
 
 #image-title {
   color: cornsilk;
   font-size: 25px;
   font-weight: 100;
-  margin-top: 2px;
+  margin-top: 0;
 }
 
 #image-button {
@@ -96,6 +97,7 @@
   display: flex;
   justify-content: left;
   align-items: center;
+  padding: 5px;
 }
 
 .ms-top-film-whole:hover {
@@ -105,25 +107,9 @@
 .ms-top-film-details {
   margin-left: 15px;
   height: 80%;
-}
-
-.trending-movies-section, .trending-shows-section {
-  height: fit-content;
-  overflow-y: hidden;
-}
-
-.trending-movies-section::-webkit-scrollbar, .trending-shows-section::-webkit-scrollbar {
-  display: none;
-}
-
-#ms-top-title {
-  font-size: 23px;
-  margin-right: 11px;
-  font-family: var(--font-two);
-  font-weight: 400;
-  text-align: left;
-  color: white;
-  margin-top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
 }
 
 .ms-top-poster {
@@ -132,13 +118,45 @@
   width: auto;
 }
 
+#ms-top-title {
+  font-size: 23px;
+  font-family: var(--font-two);
+  font-weight: 400;
+  text-align: left;
+  color: white;
+  margin: 0;
+}
+
 .ms-top-film-title {
   color: cornsilk;
   font-size: 22px;
   font-weight: 100;
   text-align: left;
   font-family: var(--font-two);
+  margin: 0;
 }
+
+.trending-movies-section, .trending-shows-section {
+  height: fit-content;
+  overflow-y: hidden;
+}
+
+.trending-movies-section::-webkit-scrollbar,
+.trending-shows-section::-webkit-scrollbar {
+  width: 6px;
+}
+
+.trending-movies-section::-webkit-scrollbar-thumb,
+.trending-shows-section::-webkit-scrollbar-thumb {
+  background-color: darkgrey;
+  border-radius: 10px;
+}
+
+.trending-movies-section::-webkit-scrollbar-track,
+.trending-shows-section::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
 
 .movie-stuff-intro-main {
   text-align: center;
@@ -150,6 +168,11 @@
   font-size: 150%;
   color: aliceblue;
   opacity: 0.9;
+}
+
+.movie-stuff-intro-main h1 {
+  margin-bottom: 0px;
+  line-height: 1.1;
 }
 
 .movie-stuff-intro-main h3 {
@@ -225,7 +248,12 @@ margin-bottom: 0;
 }
 
 
-@media (max-width: 800px) {
+@media (max-width: 900px) {
+
+  .movie-stuff-intro-main h3 {
+    width: 75vw;
+    margin-top: 10px;
+  }
   
   .news-item {
     width: 45vw;

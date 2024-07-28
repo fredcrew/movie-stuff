@@ -1,6 +1,4 @@
 export async function getFilmRatings(mediaID) {
-  // const localURL = "http://localhost:3000";
-  // const productionURL = "https://movie-stuff.vercel.app";
   try {
     const response = await fetch(`/api/getFilmRatings`, {
       method: "GET",

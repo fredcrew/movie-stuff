@@ -164,6 +164,15 @@ function Header() {
               ? `${styles["mobile-link-active"]}`
               : `${styles["header-links"]}`
           }
+          style={{
+            transform: showMobileMenu
+              ? isLoggedIn
+                ? "translate(-50%, 150px)"
+                : "translate(-50%, 127px)"
+              : showSearchBar
+              ? ""
+              : "translate(-50%, -150px)",
+          }}
         >
           {isLoggedIn && (
             <Link href="/FriendsPage" className={styles["header-link"]}>
@@ -259,7 +268,9 @@ function Header() {
         </div>
         <Link href="/AccountPage" className={styles.logOn}>
           {isLoggedIn ? (
-            <ProfilePicture user={user} fontSize={20} />
+            <div className={styles["profile-picture"]}>
+              <ProfilePicture user={user} fontSize={20} />
+            </div>
           ) : (
             <button className={styles["sign-up-button"]}>
               <RiAccountCircleLine />

@@ -384,10 +384,19 @@
     }
 
 
-    .similar-film {
-        width: fit-content;
+    .similar-film, .castCrew-member {
         flex: none;
         width: calc(90vw/3 - 10px);
+    }
+
+    .castCrew-member {
+        position: relative;
+    }
+
+    .castCrew-details {
+        width: calc(90vw/3 - 10px);
+        bottom: -10px;
+
     }
 
     .more-section {
@@ -453,13 +462,22 @@
     }
 
 
-    .movie-image {
+    .movie-images {
+        flex-wrap: wrap;
+        width: 90vw;
+    }
+
+
+    .movie-image{
         width: calc(90vw/2 - 10px);
         min-width: none;
     }
 
-
     .more-section {
         width: 90vw;
+        height: fit-content;
+        grid-template-columns: repeat(2, 1fr);
+        left: -10px;
+        margin: 40px auto 0 auto;
     }
 }

@@ -12,6 +12,7 @@ import SettingsSection from "./Sections/SettingsSection";
 import { checkLoginStatus } from "../../Fetches/MongoDBPosts";
 import { useApi } from "../../Functions/APIContext";
 import { uploadFiles } from "@/Functions/UploadFile";
+import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -43,6 +44,9 @@ function AccountPageMain() {
   });
 
   const { user } = useApi();
+
+  const router = useRouter();
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     const result = await uploadFiles(images, signUpFormData.UserName);
@@ -91,11 +95,11 @@ function AccountPageMain() {
 
       if (response.status === 200) {
         setSignUpMessage("Success");
-        setActiveSection("My Profile");
         const responseData = await response.json();
         document.cookie = `token=${responseData.token}; Path=/; Max-Age=${
           60 * 60 * 24 * 7
         }; SameSite=Strict; Secure`;
+        window.location.href = "/AccountPage";
       } else if (response.status === 401) {
         setSignUpMessage("Incorrect Details");
       }

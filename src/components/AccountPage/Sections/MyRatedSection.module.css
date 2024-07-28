@@ -5,8 +5,8 @@
     margin: 0 10px;
     border-radius: 10px;
     padding: 20px 30px;
-    max-height: 130vh;
     overflow-y: scroll;
+    max-height: 130vh;
   }
   
   .whole::-webkit-scrollbar {
@@ -217,11 +217,14 @@
 
   @media (max-width: 900px) {
     .whole {
-        width: 90vw;
+        width: calc(95vw - 0px);
         margin: auto;
-        padding: 10px;
-        height: 60vh;
+        padding: 15px 5px;
+        height: 80vh;
         overflow-x: hidden;
+        position: relative;
+        right: 1.5%;
+
     }
 
     .top-section {
@@ -277,10 +280,11 @@
 
     .movie-poster-details {
         height: fit-content;
+        width: 100%;
     }
 
     .movie-details {
-        width: 65vw;
+        width: 73vw;
         max-height: none;
         height: fit-content;
     }

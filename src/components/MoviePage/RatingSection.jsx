@@ -179,10 +179,6 @@ function RatingSection({ mediaType, mediaID }) {
     });
   };
 
-  const heartToggle = () => {
-    setLiked(!liked);
-  };
-
   return (
     <section
       className={`${styles["rhs-block"]} ${styles["user-rating-section"]}`}

@@ -1,6 +1,7 @@
 .movie-profile-main {
     height: fit-content;
     border-radius: 10px;
+    height: 620px;
   }
   
   .banner {
@@ -9,6 +10,7 @@
       object-fit: cover;
       border-radius: 10px 10px 0 0;
       position: relative;
+
     }
     
     .profile-picture-name {
@@ -40,12 +42,13 @@
     .bottom-section {
       width: 97%;
       position: relative;
-      bottom: 40px;
+      bottom: 90px;
       height: 60%;
       display: flex;
       column-gap: 80px;
-      bottom: 0;
       margin: 10px;
+      align-items: flex-end;
+      height: fit-content;
     }
     
     .overview-section {
@@ -55,10 +58,10 @@
 
     .profile-reviews {
       position: relative;
-      bottom: 80px;
       height: fit-content;
       width: 100%;
       overflow-x: scroll;
+      bottom: -10px;
     }
     
     .overview-details {
@@ -150,10 +153,11 @@
 
       .movie-profile-main {
         width: 95vw;
+        height: fit-content;
       }
 
       .banner {
-        height: 55px;
+        height: 50px;
       }
 
       .profile-picture-name {
@@ -174,6 +178,9 @@
         flex-wrap: wrap;
         display: flex;
         width: 95vw;
+        align-items: center;
+        bottom: 0;
+
       }
   
       .profile-reviews {

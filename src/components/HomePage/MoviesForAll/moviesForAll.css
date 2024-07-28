@@ -1,11 +1,13 @@
 #movie-main {
-    display: grid;
-    grid-template-columns: repeat(3, 0.4fr); 
+    display: flex;
+    flex-wrap: wrap;
     grid-gap: 10px; 
     place-items: center;
-    width: 99vw;
+    width: 95vw;
     margin: 0 auto;
     margin-bottom: 70px;
+    gap: 40px;
+    margin-top: 30px;
 }
   
 
@@ -18,10 +20,8 @@
 .singular-movie-main {
     position: relative;
     height: 70px;
-    width: calc(100vw/4);
     background-color: darkgray;
     border-radius: 5px;
-    margin: 40px 0px 0px 0px;
     display: flex;
     justify-content: space-around;
     align-items: center;
@@ -29,6 +29,8 @@
     background-repeat: no-repeat;
     background-position: center;
     text-decoration: none;
+    flex: 1 1 calc(90vw/3 - 40px);
+    max-width: 420px;
 }
   
 .singular-movie-main:hover {
@@ -48,29 +50,21 @@
 
   .movies-all-title {
     font-family: geneva;
-    margin: 40px 0px -20px 60px;
+    margin: 40px 0px -20px 2.5vw;
     font-size: 18px;
     color: #E0E0E0;
     font-weight: 500;
   }
 
   @media (max-width: 900px) {
-    .movies-all-title {
-      position: relative;
-      right: 40px;
-    }
 
     .singular-movie-main {
-      width: 43vw;
-      min-width: none;
+      flex: 1 1 calc(90vw/2 - 40px);
       height: 50px;
     }
 
     #movie-main {
-    grid-template-columns: repeat(2, 0.3fr);
-    justify-content: center;
-    width: 90vw;
-    margin: 0 auto;
+      gap: 20px;
     }
 
     #movie-title, #movie-score {

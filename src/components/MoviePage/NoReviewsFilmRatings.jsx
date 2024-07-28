@@ -19,6 +19,6 @@ function NoReviewsFilmRatings({ mediaId }) {
     fetchData();
   }, [mediaId]);
 
-  return <p>{filmRatings ? filmRatings.NumberReviews : "0"}</p>;
+  return <p>{filmRatings ? filmRatings.NumberReviews : ""}</p>;
 }
 export default NoReviewsFilmRatings;
