@@ -7,16 +7,18 @@ import Messaging from "./Sections/Messaging";
 import Profile from "./Sections/Profile";
 import Image from "next/image";
 import MyRatedSection from "../AccountPage/Sections/MyRatedSection";
+import AllReviews from "./Sections/AllReviews";
+import ProfilePicture from "../UserImages/ProfilePicture";
 
 function FriendsMain() {
-  const sections = ["Profile", "Reviewed"];
+  const sections = ["AllReviews", "Profile", "Reviewed"];
   const [activeSectionIndex, setActiveSectionIndex] = useState(0);
   const [showDropdown, setShowDropdown] = useState(false);
   const [dropdownData, setDropdownData] = useState("");
   const [myFriends, setMyFriends] = useState(null);
   const [activeFriend, setActiveFriend] = useState(null);
   const [friendReviews, setFriendReviews] = useState([]);
-  const [buttonText, setButtonText] = useState("Profile");
+  const [buttonText, setButtonText] = useState("All Reviews");
   const [areMutualFriends, setAreMutualFriends] = useState(false);
   const [isMessagingShowing, setIsMessagingShowing] = useState(false);
 
@@ -103,6 +105,7 @@ function FriendsMain() {
           const acceptedFriends = data.MyFriends.filter(
             (friend) => friend.AcceptedRequest
           );
+
           setMyFriends(acceptedFriends);
 
           if (acceptedFriends.length > 0) {
@@ -191,16 +194,32 @@ function FriendsMain() {
     checkIfMutualFriends();
   }, [activeFriend]);
 
+  const [userData, setUserData] = useState();
+
+  useEffect(() => {
+    const getUserData = async () => {
+      try {
+        const response = await fetch("/api/getUserData");
+        const data = await response.json();
+        setUserData(data);
+      } catch (error) {
+        console.log(error);
+      }
+    };
+    getUserData();
+  }, []);
+
   return (
     <>
       <header className="top-section">
-        <Image
-          src={Poster}
-          className="your-profile-picture"
-          height={100}
-          width={100}
-          alt="moviestuff"
-        />
+        {userData ? (
+          <div className="your-profile-picture">
+            <ProfilePicture user={userData} fontSize={22} />
+          </div>
+        ) : (
+          <div></div>
+        )}
+
         <div className="lhs-buttons">
           <button onClick={handleButtonClick}>
             {windowWidth > 900
@@ -208,31 +227,37 @@ function FriendsMain() {
               : `${buttonText}`}
           </button>
         </div>
-        <div className="friend-names">
-          {Array.isArray(myFriends) && myFriends.length > 0 ? (
-            myFriends.map((friend) => (
-              <button
-                className="friend-name"
-                key={friend.friendUserName}
-                onClick={() => handleFriendClick(friend)}
-                style={{
-                  backgroundColor:
-                    friend.friendUserName !== activeFriend
-                      ? "transparent"
-                      : "#5A9BD4",
-                  border:
-                    friend.friendUserName !== activeFriend
-                      ? "1px #5A9BD4 solid"
-                      : "",
-                }}
-              >
-                {friend.friendUserName}
-              </button>
-            ))
-          ) : (
-            <div>No Friends</div>
-          )}
-        </div>
+        {activeSectionIndex !== 0 ? (
+          <div className="friend-names">
+            {Array.isArray(myFriends) && myFriends.length > 0 ? (
+              myFriends.map((friend) => (
+                <button
+                  className="friend-name"
+                  key={friend.friendUserName}
+                  onClick={() => handleFriendClick(friend)}
+                  style={{
+                    backgroundColor:
+                      friend.friendUserName !== activeFriend
+                        ? "transparent"
+                        : "#5A9BD4",
+                    border:
+                      friend.friendUserName !== activeFriend
+                        ? "1px #5A9BD4 solid"
+                        : "",
+                  }}
+                >
+                  {friend.friendUserName}
+                </button>
+              ))
+            ) : (
+              <div>No Friends</div>
+            )}
+          </div>
+        ) : (
+          <h1 style={{ color: "cyan", fontSize: "20px" }}>
+            Recent Friend Reviews
+          </h1>
+        )}
         <div className="add-friends-section">
           <input
             type="text"
@@ -278,6 +303,8 @@ function FriendsMain() {
                 : "65%"
               : "100%",
             opacity: isMessagingShowing ? (windowWidth < 900 ? "0" : "1") : "1",
+            backgroundColor:
+              activeSectionIndex === 0 ? "transparent" : "var(--section-color)",
           }}
         >
           {sections.map((section, index) => (
@@ -287,6 +314,7 @@ function FriendsMain() {
                 display: index === activeSectionIndex ? "block" : "none",
               }}
             >
+              {section === "AllReviews" && <AllReviews friends={myFriends} />}
               {section === "Profile" && (
                 <Profile currentFriend={activeFriend} />
               )}

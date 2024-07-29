@@ -3,21 +3,31 @@ import connectDb from "../../../lib/dbConnect";
 import encryptDeterministic from "../../../Functions/EncryptDeterministic";
 import userModel from "../../../models/userModel";
 import userRated from "../../../models/RatedFilmsModel";
+import CryptoJS from "crypto-js";
 const key = "dfregfdrfa";
 
 export async function GET(req) {
-
   const url = new URL(req.url);
   const friend = url.searchParams.get("friend");
 
   try {
     await connectDb();
-  
+
     const encryptedFriendUserName = encryptDeterministic(friend, key);
 
     const friendUserModel = await userModel.findOne({
       UserNameCheck: encryptedFriendUserName,
     });
+
+    const decryptedLastName = CryptoJS.AES.decrypt(
+      friendUserModel.Email,
+      key
+    ).toString(CryptoJS.enc.Utf8);
+
+    const decryptedFirstName = CryptoJS.AES.decrypt(
+      friendUserModel.FirstName,
+      key
+    ).toString(CryptoJS.enc.Utf8);
 
     if (!friendUserModel) {
       return NextResponse.json(
@@ -40,7 +50,12 @@ export async function GET(req) {
 
     if (friendReviews) {
       return NextResponse.json(
-        { friendReviews: friendReviews },
+        {
+          friendReviews: friendReviews,
+          firstName: decryptedFirstName,
+          lastName: decryptedLastName,
+          ProfilePic: friendUserModel.ProfilePicture,
+        },
         { status: 200 }
       );
     }

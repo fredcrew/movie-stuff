@@ -12,7 +12,6 @@ function Reviews({ currentFriend }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedGenre, setSelectedGenre] = useState("");
   const [selectedRatingFilter, setSelectedRatingFilter] = useState("");
-  const [activeFriend, setActiveFriend] = useState(null);
 
   useEffect(() => {
     const getMyFriends = async () => {
@@ -30,10 +29,6 @@ function Reviews({ currentFriend }) {
             (friend) => friend.AcceptedRequest
           );
           setMyFriends(acceptedFriends);
-
-          if (acceptedFriends.length > 0) {
-            setActiveFriend(acceptedFriends[0].friendUserName);
-          }
         }
       } catch (error) {
         console.log(error);

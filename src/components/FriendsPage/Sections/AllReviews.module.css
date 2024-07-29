@@ -1,0 +1,80 @@
+.parent {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.film-parent {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.movie-poster {
+    width: 15vw;
+    border-radius: 10px;
+    height: auto;
+}
+
+.details-section {
+    color: cyan;
+    width: calc(50%);
+    display: flex;
+    flex-direction: column;
+    margin-top: auto;
+    margin: auto 5vw 10px 10px;
+}
+
+.film-title-score {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    color: aquamarine;
+}
+
+.prof-title {
+    display: flex;
+    gap: 10px;
+}
+
+.profile-picture {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.friend-review p {
+    max-width: 30vw;
+    font-weight: 200;
+}
+
+.friend-review h3 {
+    margin: 0 auto;
+    font-weight: 300;
+    font-size: 17px;
+}
+
+.forward-arrow, .back-arrow {
+    font-size: 40px;
+    background-color: grey;
+    border-radius: 50%;
+    width: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 50px;
+    transition: all 0.3s ease-in-out;
+}
+
+.forward-arrow:hover, .back-arrow:hover {
+    scale: 0.9;
+}
+
+.back-arrow {
+    transform: rotate(90deg);
+}
+
+.forward-arrow {
+    transform: rotate(270deg);
+
+}

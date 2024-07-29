@@ -10,9 +10,9 @@ function ProfilePicture({ user, fontSize = 40 }) {
   return (
     <>
       <div className="background-div">
-        {user !== "" ? (
+        {user === "" ? (
           <Image
-            src={user.Banner}
+            src={user.ProfilePicture}
             height={100}
             width={100}
             alt="Movie Stuff"
