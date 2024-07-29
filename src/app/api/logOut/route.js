@@ -1,14 +1,19 @@
 import { NextResponse } from "next/server";
 
 export async function GET(req) {
-  const token = req.cookies.get("token");
+  console.log("gyjnbghyj");
+  try {
+    const response = NextResponse.json(
+      { message: "Logged out successfully" },
+      { status: 201 }
+    );
+    response.cookies.set("token", "", { expires: new Date(0), path: "/" });
 
-  if (token) {
-    console.log(token.value);
-    const JWT = token.value;
-
-    return NextResponse.json({ JWT }, { status: 201 });
-  } else {
-    return NextResponse.json({ message: "No token found" }, { status: 404 });
+    return response;
+  } catch (error) {
+    return NextResponse.json(
+      { message: "Internal server error" },
+      { status: 500 }
+    );
   }
 }

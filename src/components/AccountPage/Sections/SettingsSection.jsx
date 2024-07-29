@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import styles from "./SettingsSection.module.css";
 const token = "ghyuik";
 import CryptoJS from "crypto-js";
+import Error from "next/error";
 const key = "dfregfdrfa";
 
 function SettingsSection() {
@@ -13,6 +14,8 @@ function SettingsSection() {
   const [valueToChange, setValueToChange] = useState("");
   const [oldPassword, setOldPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState(false);
+  const [password, setPassword] = useState("");
 
   const encryptData = (data) => {
     return CryptoJS.AES.encrypt(data, key).toString();
@@ -91,23 +94,31 @@ function SettingsSection() {
     }
   };
 
-  const handleLogOut = () => {
-    console.log("iuyhgvbhjjuh");
-    // try {
-    //   const response = await fetch("/api/logOut");
+  const handleLogOut = async (e) => {
+    e.preventDefault();
+    try {
+      const response = await fetch("/api/logOut");
 
-    //   const responseData = await response.json();
+      window.location.href = "/AccountPage";
+    } catch (error) {
+      console.log("dff", error);
+    }
+  };
 
-    //   if (response.status === 201) {
-    //     console.log(responseData);
-    //     // document.cookie = `token=${responseData.JWT}; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
-    //     // window.location.href = "/AccountPage";
-    //   } else {
-    //     console.log("hj");
-    //   }
-    // } catch (error) {
-    //   console.log(error);
-    // }
+  const deleteAccount = async (e) => {
+    e.preventDefault();
+
+    try {
+      const response = await fetch("/api/deleteAccount", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ password }),
+      });
+    } catch (error) {
+      console.log(Error);
+    }
   };
 
   return (
@@ -219,15 +230,49 @@ function SettingsSection() {
             </button>
           </div>
           <div className={styles["bottom-buttons"]}>
-            <button className={styles["delete-button"]} onClick={handleLogOut}>
+            <button
+              className={styles["delete-button"]}
+              onClick={(e) => handleLogOut(e)}
+            >
               Log Out
             </button>
-            <button type="button" className={styles["delete-button"]}>
+            <button
+              type="button"
+              className={styles["delete-button"]}
+              onClick={() => setConfirmPassword(true)}
+            >
               Delete Account
             </button>
           </div>
         </form>
       </main>
+
+      {confirmPassword && (
+        <form className={styles["add-watchlist-section"]}>
+          <div className={styles["add-watchlist-content"]}>
+            <h2>Please Confirm Password</h2>
+            <input
+              type="text"
+              placeholder="Confirm Password"
+              onChange={(e) => setPassword(e.target.value)}
+            />
+            <p>
+              In doing this you acknowledge that this will delete all my data,
+              and it cannot be recovered.
+            </p>
+            <div className={styles["button-group"]}>
+              <button onClick={() => setConfirmPassword(false)}>Cancel</button>
+              <button
+                className={styles["create-button"]}
+                onClick={deleteAccount}
+                type="submit"
+              >
+                Delete Account
+              </button>
+            </div>
+          </div>
+        </form>
+      )}
     </>
   );
 }
