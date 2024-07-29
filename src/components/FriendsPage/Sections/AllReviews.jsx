@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useState, useCallback } from "react";
-import Poster from "../../../Media/Oppenheimer.jpg";
 import styles from "./AllReviews.module.css";
 import { IoIosArrowDropdownCircle } from "react-icons/io";
 const APIKEY = "bacf2fc34ab8b71db7949942e4b1d87f";
@@ -116,15 +115,27 @@ function AllReviews({ friends }) {
 
         {friendReviews && friendReviews.length > 0 ? (
           <section className={styles["film-parent"]}>
-            <Image
-              src={imageURL + currentReview.movieData.poster_path}
-              width={100}
-              height={200}
-              alt="Movie Stuff"
-              className={styles["movie-poster"]}
-            />
+            <div className={styles["poster-details-small-screen"]}>
+              <Image
+                src={imageURL + currentReview.movieData.poster_path}
+                width={100}
+                height={200}
+                alt="Movie Stuff"
+                className={styles["movie-poster"]}
+              />
+              <div className={styles["film-title-score-small-screen"]}>
+                <h1>
+                  {currentReview.movieData.title
+                    ? currentReview.movieData.title
+                    : currentReview.movieData.name}
+                </h1>
+                <span>
+                  {Math.round(currentReview.movieData.vote_average * 10)}%
+                </span>
+              </div>
+            </div>
             <div className={styles["details-section"]}>
-              <div className={styles["film-title-score"]}>
+              <div className={styles["film-title-score-large-screen"]}>
                 <h1>
                   {currentReview.movieData.title
                     ? currentReview.movieData.title
@@ -137,9 +148,9 @@ function AllReviews({ friends }) {
 
               <div className={styles["prof-title"]}>
                 <div className={styles["profile-picture"]}>
-                  <ProfilePicture user={currentReview} fontSize={25} />
+                  <ProfilePicture user={currentReview} fontSize={23} />
                 </div>
-                <h3>{currentReview.friendUserName} Said this:</h3>
+                <h3>{currentReview.friendUserName} said:</h3>
               </div>
               <div className={styles["friend-review"]}>
                 <p>{currentReview.review.Review}</p>

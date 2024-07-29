@@ -220,7 +220,8 @@
         width: calc(95vw - 0px);
         margin: auto;
         padding: 15px 5px;
-        height: 80vh;
+        height: fit-content;
+        max-height: 80vh;
         overflow-x: hidden;
         position: relative;
         right: 1.5%;

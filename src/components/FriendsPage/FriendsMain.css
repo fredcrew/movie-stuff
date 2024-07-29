@@ -309,6 +309,13 @@
     right: 2%;
     position: absolute;
   }
+
+
+
+  .recent-friend-reviews {
+    color: cyan;
+    font-size: 20px;
+  }
   
   
   
@@ -318,11 +325,17 @@
      width: 95vw;
     }
 
+    .recent-friend-reviews {
+      font-size: 15px;
+      text-align: left;
+      width: fit-content;
+    }
+
     .top-section {
       width: 95vw;
     }
     .bottom-sections {
-      height: 130vh;
+      height: fit-content;
       background-color: var(--section-color);
       width: 95vw;
     }
@@ -332,8 +345,8 @@
     }
   
     .friend-names {
-      width: 20%;
-      margin-left: -30px;
+      width: 30%;
+      margin-left: -40px;
     }
   
     .lhs-buttons button {

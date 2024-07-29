@@ -254,9 +254,7 @@ function FriendsMain() {
             )}
           </div>
         ) : (
-          <h1 style={{ color: "cyan", fontSize: "20px" }}>
-            Recent Friend Reviews
-          </h1>
+          <h1 className="recent-friend-reviews">Recent Friend Reviews</h1>
         )}
         <div className="add-friends-section">
           <input
