@@ -115,10 +115,12 @@
     border-radius: 5px;
     color: white;
     margin-top: 5px;
+    transition: all 0.2s ease-in-out;
   }
 
   .rating-section button:hover {
     width: fit-content;
+    scale: 0.95;
   }
 
   .textarea {

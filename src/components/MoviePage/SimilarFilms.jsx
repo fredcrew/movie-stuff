@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
 import styles from "./BottomSection.module.css";
+import HandleClick from "@/Functions/HandleClick";
 const img_url = "https://image.tmdb.org/t/p/w500";
 
 function SimilarFilms({ mediaId, mediaType }) {
@@ -38,6 +39,7 @@ function SimilarFilms({ mediaId, mediaType }) {
                   mediaType: film.title ? "movie" : "tv",
                 },
               }}
+              onClick={() => HandleClick(film.poster_path)}
               key={film.id}
               className={styles["similar-film"]}
             >

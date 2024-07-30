@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import styles from "./SearchPage.module.css";
 const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
 const img_url = "https://image.tmdb.org/t/p/w500";
-import { HandlePosterClick } from "../../Functions/handlePosterClick";
+import HandleClick from "@/Functions/HandleClick";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -85,7 +85,7 @@ const SearchPageMain = () => {
                   query: { mediaId: search.id, mediaType: "movie" },
                 }}
                 className={styles.media}
-                onMouseEnter={() => HandlePosterClick(search.poster_path)}
+                onClick={() => HandleClick(search.poster_path)}
               >
                 <Image
                   src={`${img_url}${search.poster_path}`}
@@ -118,7 +118,7 @@ const SearchPageMain = () => {
                   query: { mediaId: search.id, mediaType: "tv" },
                 }}
                 className={styles.media}
-                onMouseEnter={() => HandlePosterClick(search.poster_path)}
+                onClick={() => HandleClick(search.poster_path)}
               >
                 <Image
                   src={img_url + search.poster_path}

@@ -3,7 +3,9 @@
 import React, { useState, useEffect } from "react";
 import styles from "./FilmPicker.module.css";
 import Image from "next/image";
+import HandleClick from "@/Functions/HandleClick";
 const img_url = "https://image.tmdb.org/t/p/w500";
+import Link from "next/link";
 
 const FilmPickerMain = () => {
   const [filterPage, setFilterPage] = useState(0);
@@ -312,7 +314,19 @@ const FilmPickerMain = () => {
           <h1 className={styles["header-title"]}>
             Your Recommendations are...
           </h1>
-          <section className={styles["recommendation"]}>
+          <Link
+            className={styles.recommendation}
+            href={{
+              pathname: "/MoviePage",
+              query: {
+                mediaId: recommendations[currentRecommendation].id,
+                mediaType: "movie",
+              },
+            }}
+            onClick={() =>
+              HandleClick(recommendations[currentRecommendation].poster_path)
+            }
+          >
             <Image
               src={img_url + recommendations[currentRecommendation].poster_path}
               alt="moviestuff"
@@ -328,7 +342,7 @@ const FilmPickerMain = () => {
 
               <p>{recommendations[currentRecommendation].overview}</p>
             </div>
-          </section>
+          </Link>
           <div className={styles["navigation-buttons"]}>
             <button
               className={styles["nav-button"]}

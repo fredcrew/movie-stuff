@@ -28,15 +28,15 @@ function RatingSection({ mediaType, mediaID }) {
   const sendReview = async () => {
     try {
       if (
-        review.Rating === null ||
-        review.Acting === null ||
-        review.Story === null ||
-        review.Directing === null ||
-        (review.Descriptions &&
-          Array.isArray(review.Descriptions) &&
-          review.Descriptions.every((desc) => desc === ""))
+        review.Rating === null &&
+        review.Acting === null &&
+        review.Story === null &&
+        review.Directing === null &&
+        review.Descriptions &&
+        Array.isArray(review.Descriptions) &&
+        review.Descriptions.every((desc) => desc === "")
       ) {
-        setSubmitted("Please fill all areas");
+        setSubmitted("Send Review");
         return;
       }
 

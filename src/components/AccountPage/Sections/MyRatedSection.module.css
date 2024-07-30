@@ -214,6 +214,28 @@
       font-family: sans-serif;
   }
 
+  .pagination button {
+    background-color: var(--button-color-one);
+    padding: 5px 30px;
+    border: none;
+    border-radius: 5px;
+    margin-top: 8px;
+    color: white;
+    font-size: 17px;
+  }
+
+  .back {
+    position: relative;
+    right: 7px;
+    top: 3px;
+  }
+
+  .forward {
+    position: relative;
+    left: 7px;
+    top: 2px;
+  }
+
 
   @media (max-width: 900px) {
     .whole {

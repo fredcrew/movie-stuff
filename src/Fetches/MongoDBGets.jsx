@@ -8,7 +8,6 @@ export async function getFilmRatings(mediaID) {
     });
 
     if (!response.ok) {
-      console.log("errorsss");
       throw new Error(`Error: ${response.status}`);
     }
 

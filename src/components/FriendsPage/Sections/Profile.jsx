@@ -7,6 +7,8 @@ const APIKEY = "bacf2fc34ab8b71db7949942e4b1d87f";
 import Banner from "@/components/UserImages/Banner";
 import Image from "next/image";
 import ProfilePicture from "@/components/UserImages/ProfilePicture";
+import HandleClick from "@/Functions/HandleClick";
+import Link from "next/link";
 
 function Profile({ currentFriend }) {
   const [recentReviews, setRecentReviews] = useState([]);
@@ -160,7 +162,20 @@ function Profile({ currentFriend }) {
                     {Array.isArray(fiveStarFilms) &&
                     fiveStarFilms.length > 0 ? (
                       fiveStarFilms.map((movie, index) => (
-                        <div className={styles["profile-film"]} key={index}>
+                        <Link
+                          className={styles["profile-film"]}
+                          key={index}
+                          href={{
+                            pathname: "/MoviePage",
+                            query: {
+                              mediaId: movie.FStarData.id,
+                              mediaType: movie.FStarData.title ? "movie" : "tv",
+                            },
+                          }}
+                          onClick={() =>
+                            HandleClick(movie.FStarData.poster_path)
+                          }
+                        >
                           <Image
                             src={imageURL + movie.FStarData.poster_path}
                             width={100}
@@ -172,7 +187,7 @@ function Profile({ currentFriend }) {
                               ? movie.FStarData.title
                               : movie.FStarData.name}
                           </h2>
-                        </div>
+                        </Link>
                       ))
                     ) : (
                       <div style={{ color: "white" }}>No Five Star Films</div>
@@ -187,7 +202,20 @@ function Profile({ currentFriend }) {
                     {Array.isArray(recentReviews) &&
                     recentReviews.length > 0 ? (
                       recentReviews.map((movie, index) => (
-                        <div className={styles["profile-film"]} key={index}>
+                        <Link
+                          className={styles["profile-film"]}
+                          key={index}
+                          href={{
+                            pathname: "/MoviePage",
+                            query: {
+                              mediaId: movie.MovieData.id,
+                              mediaType: movie.MovieData.title ? "movie" : "tv",
+                            },
+                          }}
+                          onClick={() =>
+                            HandleClick(movie.MovieData.poster_path)
+                          }
+                        >
                           <Image
                             src={imageURL + movie.MovieData.poster_path}
                             width={100}
@@ -199,7 +227,7 @@ function Profile({ currentFriend }) {
                               ? movie.MovieData.title
                               : movie.MovieData.name}
                           </h2>
-                        </div>
+                        </Link>
                       ))
                     ) : (
                       <div>No Recent Reviews</div>

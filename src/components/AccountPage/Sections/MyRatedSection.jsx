@@ -6,6 +6,8 @@ const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
 const imageURL = "https://image.tmdb.org/t/p/w500";
 import Link from "next/link";
 import Image from "next/image";
+import { FaArrowCircleRight } from "react-icons/fa";
+import { FaArrowCircleLeft } from "react-icons/fa";
 
 function MyRatedSection({ user }) {
   const [reviewedFilms, setReviewedFilms] = useState([]);
@@ -13,6 +15,9 @@ function MyRatedSection({ user }) {
   const [filterType, setFilterType] = useState("all");
   const [selectedGenre, setSelectedGenre] = useState("");
   const [sortBy, setSortBy] = useState("default");
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const [loading, setLoading] = useState(false);
 
   const formatDate = (dateString) => {
     const date = new Date(dateString);
@@ -33,53 +38,28 @@ function MyRatedSection({ user }) {
     return formattedDate;
   };
 
-  const getRatedFilms = async () => {
+  const fetchFilms = async (page = 1) => {
+    setLoading(true);
     try {
-      const resp = await fetch(`/api/getRatedFilms?user=${user}`);
-
-      const datas = await resp.json();
-
-      const data = datas.response;
-
-      const filmsWithDetails = await Promise.all(
-        data.map(async (film) => {
-          try {
-            const mediaType = film.MediaType;
-            const response = await fetch(
-              `https://api.themoviedb.org/3/${mediaType}/${film.mediaID}?api_key=${apiKey}`
-            );
-            const filmDetails = await response.json();
-
-            const titleKey = mediaType === "movie" ? "Title" : "Name";
-
-            return {
-              ...film,
-              [titleKey]: filmDetails.title || filmDetails.name || "Untitled",
-              Poster: filmDetails.poster_path
-                ? imageURL + filmDetails.poster_path
-                : null,
-              MediaType: mediaType,
-              Genres: filmDetails.genres || [],
-            };
-          } catch (error) {
-            console.error("Error fetching film details:", error);
-            return { ...film, Title: "Film Title Unavailable" };
-          }
-        })
+      const response = await fetch(
+        `/api/getRatedFilms?user=${user}&page=${page}&limit=10&filterType=${filterType}&selectedGenre=${selectedGenre}&sortBy=${sortBy}&search=${searchTerm}`
       );
-
-      setReviewedFilms(filmsWithDetails);
+      const data = await response.json();
+      setReviewedFilms(data.response);
+      setTotalPages(data.totalPages);
+      setCurrentPage(page);
     } catch (error) {
-      console.log(error);
+      console.error("Error fetching films:", error);
+    } finally {
+      setLoading(false);
     }
   };
 
   useEffect(() => {
     if (user) {
-      console.log(user);
-      getRatedFilms();
+      fetchFilms();
     }
-  }, [user]);
+  }, [user, filterType, selectedGenre, sortBy, searchTerm]);
 
   const handleSearchChange = (event) => {
     setSearchTerm(event.target.value);
@@ -87,47 +67,22 @@ function MyRatedSection({ user }) {
 
   const handleFilterChange = (filter) => {
     setFilterType(filter);
+    fetchFilms(1);
   };
 
   const handleGenreChange = (event) => {
     setSelectedGenre(event.target.value);
+    fetchFilms(1);
   };
 
   const handleSortChange = (event) => {
     setSortBy(event.target.value);
+    fetchFilms(1);
   };
 
-  const filterFilms = (films, searchTerm) => {
-    const compareByRating = (a, b) => a.Rating - b.Rating;
-    const compareByRatingReverse = (a, b) => b.Rating - a.Rating;
-
-    let filteredFilms = films.filter((film) => {
-      const title = film.Title || film.Name;
-
-      let matchesSearch = title
-        .toLowerCase()
-        .includes(searchTerm.toLowerCase());
-      let matchesMediaType =
-        filterType === "all" || film.MediaType === filterType;
-      let matchesGenre =
-        selectedGenre === "" ||
-        film.Genres.map((genre) => genre.name.toLowerCase()).includes(
-          selectedGenre.toLowerCase()
-        );
-
-      return matchesSearch && matchesMediaType && matchesGenre;
-    });
-
-    if (sortBy === "highest") {
-      filteredFilms.sort(compareByRating);
-    } else if (sortBy === "lowest") {
-      filteredFilms.sort(compareByRatingReverse);
-    }
-
-    return filteredFilms;
+  const handlePageChange = (page) => {
+    fetchFilms(page);
   };
-
-  const filteredFilms = filterFilms(reviewedFilms, searchTerm);
 
   return (
     <section className={styles.whole}>
@@ -172,7 +127,6 @@ function MyRatedSection({ user }) {
             <option value="sci-fi">Sci-Fi</option>
             <option value="drama">Drama</option>
             <option value="horror">Horror</option>
-            <option value="other">Other</option>
           </select>
 
           <select
@@ -182,8 +136,8 @@ function MyRatedSection({ user }) {
             onChange={handleSortChange}
           >
             <option value="default">Sort By</option>
-            <option value="highest">Highest Rated First</option>
-            <option value="lowest">Lowest Rated First</option>
+            <option value="highest">Lowest Rated First</option>
+            <option value="lowest">Highest Rated First</option>
           </select>
 
           <input
@@ -198,19 +152,32 @@ function MyRatedSection({ user }) {
       </section>
 
       <section className={styles["media-main"]}>
-        {filteredFilms &&
-          filteredFilms.reverse().map((review, index) => (
-            <Link href="/MoviePage" className={styles["movie"]} a key={index}>
+        {loading ? (
+          <p style={{ color: "white" }}>Loading...</p>
+        ) : (
+          reviewedFilms.map((review, index) => (
+            <Link
+              href={{
+                pathname: "/MoviePage",
+                query: {
+                  mediaId: review.mediaID,
+                  mediaType: review.Title !== null ? "movie" : "tv",
+                },
+              }}
+              onClick={() => HandleClick(review.poster)}
+              className={styles["movie"]}
+              key={index}
+            >
               <div className={styles["movie-poster-details"]}>
                 <Image
-                  src={review.Poster}
+                  src={imageURL + review.poster}
                   className={styles.poster}
                   alt="Movie Poster"
                   width={100}
                   height={100}
                 />
                 <div className={styles["movie-details"]}>
-                  <h1>{review.Title ? review.Title : review.Name}</h1>
+                  <h1>{review.title}</h1>
                   <div className={styles["all-scores"]}>
                     <h2
                       className={`${styles.score} ${styles["small-screen-score"]}`}
@@ -250,7 +217,6 @@ function MyRatedSection({ user }) {
                   </ul>
                 </div>
               </div>
-
               <div>
                 <h2
                   className={`${styles.score} ${styles["large-screen-score"]}`}
@@ -280,17 +246,35 @@ function MyRatedSection({ user }) {
                   Directing: <span>{review.Directing}</span>
                 </h3>
               </div>
-
               <ul
                 className={`${styles.descriptions} ${styles["large-screen-descriptions"]}`}
               >
                 <li>{review.Descriptions[0]}</li>
                 <li>{review.Descriptions[1]}</li>
               </ul>
-
-              <div className={styles.date}>{formatDate(review.updatedAt)}</div>
+              <div className={styles.date}>{formatDate(review.UpdatedAt)}</div>
             </Link>
-          ))}
+          ))
+        )}
+      </section>
+
+      <section className={styles.pagination}>
+        {currentPage > 1 && (
+          <button onClick={() => handlePageChange(currentPage - 1)}>
+            <span className={styles.back}>
+              <FaArrowCircleLeft />
+            </span>
+            Previous
+          </button>
+        )}
+        {currentPage < totalPages && (
+          <button onClick={() => handlePageChange(currentPage + 1)}>
+            Next
+            <span className={styles.forward}>
+              <FaArrowCircleRight />
+            </span>
+          </button>
+        )}
       </section>
     </section>
   );

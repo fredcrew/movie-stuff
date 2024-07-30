@@ -3,8 +3,10 @@ import connectDb from "../../../lib/dbConnect";
 import userModel from "@/models/userModel";
 import { NextResponse } from "next/server";
 import encryptDeterministic from "@/Functions/EncryptDeterministic";
-const key = "dfregfdrfa";
 
+const key = "dfregfdrfa";
+const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
+const imageURL = "https://image.tmdb.org/t/p/w500";
 
 export async function GET(req) {
   if (req.method !== "GET") {
@@ -16,32 +18,123 @@ export async function GET(req) {
 
   const url = new URL(req.url);
   const user = url.searchParams.get("user");
+  const page = parseInt(url.searchParams.get("page")) || 1;
+  const limit = parseInt(url.searchParams.get("limit")) || 10;
+  const filterType = url.searchParams.get("filterType") || "all";
+  const selectedGenre = url.searchParams.get("selectedGenre") || "";
+  const sortBy = url.searchParams.get("sortBy") || "default";
+  const searchQuery = url.searchParams.get("search") || "";
 
   try {
     await connectDb();
 
     const encryptedFriendUserName = encryptDeterministic(user, key);
-
-
-    const userIDDocument = await userModel.findOne({UserNameCheck: encryptedFriendUserName})
+    const userIDDocument = await userModel.findOne({
+      UserNameCheck: encryptedFriendUserName,
+    });
 
     if (!userIDDocument) {
-      return NextResponse.json({message: 'no user found'}, {status: 404})
+      return NextResponse.json({ message: "No user found" }, { status: 404 });
     }
 
-    const UserID = userIDDocument.id
-
-    let userReviewDocument = await userRated.findOne({ UserId: UserID });
+    const UserID = userIDDocument.id;
+    const userReviewDocument = await userRated.findOne({ UserId: UserID });
 
     if (!userReviewDocument) {
-      return NextResponse.json({ response: `No Reviews Yet` }, { status: 201 });
+      return NextResponse.json({ response: "No Reviews Yet" }, { status: 201 });
+    }
+    var userFilms = userReviewDocument.Reviews;
+
+    if (filterType !== "all") {
+      userFilms = userFilms.filter((film) => film.MediaType === filterType);
     }
 
+    const addTmdbToFilms = async (film) => {
+      try {
+        const response = await fetch(
+          `https://api.themoviedb.org/3/${film.MediaType}/${film.mediaID}?api_key=${apiKey}`
+        );
+        const data = await response.json();
+
+        return {
+          Rating: film.Rating,
+          Directing: film.Directing || "N/A",
+          Story: film.Story || "N/A",
+          Acting: film.Acting || "N/A",
+          Descriptions: film.Descriptions,
+          Review: film.Review,
+          UpdatedAt: film.updatedAt,
+          mediaID: film.mediaID,
+          name: data.name ? data.name : null,
+          Title: data.title ? data.title : null,
+          title: data.title ? data.title : data.name,
+          poster: data.poster_path,
+          vote_average: Math.round(data.vote_average * 10),
+          genres: data.genres.map((genre) => genre.name),
+        };
+      } catch (error) {
+        console.error("Error fetching film details:", error);
+        return {
+          ...film,
+          title: "Film Title Unavailable",
+          poster: null,
+          vote_average: 0,
+          genres: [],
+        };
+      }
+    };
+
+    userFilms = await Promise.all(userFilms.map(addTmdbToFilms));
+
+    if (searchQuery) {
+      userFilms = userFilms.filter((film) =>
+        film.title.toLowerCase().includes(searchQuery.toLowerCase())
+      );
+    }
+
+    if (selectedGenre) {
+      userFilms = userFilms.filter((film) =>
+        film.genres
+          .map((genre) => genre.toLowerCase())
+          .includes(selectedGenre.toLowerCase())
+      );
+    }
+
+    if (sortBy === "lowest") {
+      userFilms.sort((a, b) => Number(b.Rating) - Number(a.Rating));
+    } else if (sortBy === "highest") {
+      userFilms.sort((a, b) => Number(a.Rating) - Number(b.Rating));
+    }
+
+    if (sortBy === "highest") {
+      userFilms.sort((a, b) => {
+        const ratingA = Number(a.Rating) || 0;
+        const ratingB = Number(b.Rating) || 0;
+        return ratingB - ratingA;
+      });
+    } else if (sortBy === "lowest") {
+      userFilms.sort((a, b) => {
+        const ratingA = Number(a.Rating) || 0;
+        const ratingB = Number(b.Rating) || 0;
+        return ratingA - ratingB;
+      });
+    }
+
+    const totalReviews = userFilms.length;
+    const paginatedReviews = userFilms
+      .reverse()
+      .slice((page - 1) * limit, page * limit);
+
     return NextResponse.json(
-      { response: userReviewDocument.Reviews },
+      {
+        response: paginatedReviews,
+        totalReviews,
+        totalPages: Math.ceil(totalReviews / limit),
+      },
       { status: 200 }
     );
   } catch (error) {
     console.log(error);
+    return NextResponse.json({ message: "Server Error" }, { status: 500 });
   }
 }

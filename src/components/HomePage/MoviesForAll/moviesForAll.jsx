@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import MoviesForAll from "./moviesForAllList";
 import Link from "next/link";
 import "./moviesForAll.css";
+import HandleClick from "@/Functions/HandleClick";
 
 const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
 
@@ -42,18 +43,18 @@ function MoviesForAllMain() {
     }
   }
 
-  const handleClick = (id) => {
-    sessionStorage.setItem("chosenFilm", JSON.parse(id));
-  };
-
   return (
     <section className="page1">
       <header className="movies-all-title">Movies For All</header>
       <section id="movie-main">
-        {moviesData.map((movieData, index) => (
+        {moviesData.map((movieData) => (
           <Link
             className="singular-movie-main"
-            href="/MoviePage"
+            href={{
+              pathname: "/MoviePage",
+              query: { mediaId: movieData.id, mediaType: "movie" },
+            }}
+            onMouseEnter={() => HandleClick(movieData.poster_path)}
             key={movieData.id}
             style={{
               backgroundImage: `url(https://image.tmdb.org/t/p/original/${movieData.poster_path})`,

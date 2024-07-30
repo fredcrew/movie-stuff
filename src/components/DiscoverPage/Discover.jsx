@@ -5,6 +5,7 @@ const apikey = "bacf2fc34ab8b71db7949942e4b1d87f";
 import { FaArrowsUpDown } from "react-icons/fa6";
 import Image from "next/image";
 import Link from "next/link";
+import HandleClick from "@/Functions/HandleClick";
 const imageURL = "https://image.tmdb.org/t/p/w500";
 
 function useViewportWidth() {
@@ -419,11 +420,15 @@ function Discover() {
             results.slice(startIndex, endIndex).map((movie) => (
               <Link
                 className={styles["result"]}
-                onMouseEnter={() => {
-                  HandleClick(movie.id, movie.poster_path, "movie");
-                }}
-                href="/MoviePage"
                 key={movie.id}
+                href={{
+                  pathname: "/MoviePage",
+                  query: {
+                    mediaId: movie.id,
+                    mediaType: movie.title ? "movie" : "tv",
+                  },
+                }}
+                onClick={() => HandleClick(movie.poster_path)}
               >
                 <Image
                   src={imageURL + movie.poster_path}

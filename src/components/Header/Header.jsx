@@ -10,7 +10,7 @@ const img_url = "https://image.tmdb.org/t/p/w500";
 import { useApi } from "@/Functions/APIContext";
 import { RiAccountCircleLine } from "react-icons/ri";
 import { IoSearch } from "react-icons/io5";
-import { HandlePosterClick } from "@/Functions/handlePosterClick";
+import HandleClick from "@/Functions/HandleClick";
 import ProfilePicture from "../UserImages/ProfilePicture";
 
 function Header() {
@@ -222,10 +222,13 @@ function Header() {
                 <Link
                   key={result.id}
                   className={styles.dropdownItem}
-                  onMouseEnter={() => HandlePosterClick(result.poster_path)}
+                  onClick={() => HandleClick(result.poster_path)}
                   href={{
                     pathname: "/MoviePage",
-                    query: { mediaId: result.id, mediaType: result.filmOrShow },
+                    query: {
+                      mediaId: result.id,
+                      mediaType: result.title ? "movie" : "tv",
+                    },
                   }}
                 >
                   <Image

@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
 import Link from "next/link";
 import Image from "next/image";
+import HandleClick from "@/Functions/HandleClick";
 const img_url = "https://image.tmdb.org/t/p/w500";
 
 function TopOfWeek() {
@@ -197,7 +198,14 @@ function TopOfWeek() {
 
   return (
     <section id="top-week-section">
-      <Link className="ms-top-film-whole" href="/MoviePage">
+      <Link
+        className="ms-top-film-whole"
+        href={{
+          pathname: "/MoviePage",
+          query: { mediaId: topFilm.id, mediaType: "movie" },
+        }}
+        onMouseEnter={() => HandleClick(topFilm.posterPath)}
+      >
         <Image
           src={topFilm.posterPath}
           className="ms-top-poster"
@@ -213,11 +221,14 @@ function TopOfWeek() {
 
       <Link
         className="ms-top-film-whole"
-        href="/MoviePage"
+        href={{
+          pathname: "/MoviePage",
+          query: { mediaId: personalFilm.id, mediaType: "movie" },
+        }}
+        onMouseEnter={() => HandleClick(personalFilm.poster_path)}
         style={{
           display: Object.keys(personalFilm).length !== 0 ? "flex" : "none",
         }}
-        onMouseOver={() => console.log(Object.keys(personalFilm).length)}
       >
         <Image
           src={img_url + personalFilm.poster_path}

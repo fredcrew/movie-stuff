@@ -116,6 +116,14 @@ function SettingsSection() {
         },
         body: JSON.stringify({ password }),
       });
+
+      if (response.status === 200) {
+        window.location.href = "/";
+      } else if (response.status === 400) {
+        alert("Wrong Password");
+      } else {
+        alert("Error Occured, please try later");
+      }
     } catch (error) {
       console.log(Error);
     }

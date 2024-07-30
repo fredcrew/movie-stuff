@@ -119,7 +119,9 @@ async function TopSection({ mediaId, mediaType }) {
 
       <nav className={styles["bottom-section"]}>
         <section className={styles.block}>
-          <h1 className={styles.tagline}>`{filmData.tagLine}`</h1>
+          <h1 className={styles.tagline}>
+            {filmData.tagLine ? `'${filmData.tagLine}'` : null}
+          </h1>
           <p className={styles["film-overview"]}>{filmData.overview}</p>
           <div className={styles.genres}>
             {filmData.genres &&
