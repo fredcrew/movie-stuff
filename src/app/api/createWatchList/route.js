@@ -9,7 +9,6 @@ export async function POST(req) {
   const decodedToken = jwt.verify(JWT, secret);
   const UserID = decodedToken.id;
 
-
   const url = new URL(req.url);
   const watchlistName = url.searchParams.get("watchlistName");
 
@@ -28,7 +27,15 @@ export async function POST(req) {
         { status: 201 }
       );
     } else {
-      return NextResponse.json({ error: "User not found" }, { status: 404 });
+      const newWatchList = new watchListModel({
+        UserID,
+        WatchLists: [{ WatchListName: watchlistName, media: [] }],
+      });
+      await newWatchList.save();
+      return NextResponse.json(
+        { message: "Created Watchlist" },
+        { status: 201 }
+      );
     }
   } catch (error) {
     return NextResponse.json(

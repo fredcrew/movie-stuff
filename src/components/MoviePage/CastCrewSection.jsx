@@ -6,6 +6,7 @@ const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
 const img_url = "https://image.tmdb.org/t/p/w500";
 import Image from "next/image";
 import Link from "next/link";
+import HandleClick from "@/Functions/HandleClick";
 
 function CastCrewSection({ mediaId, mediaType }) {
   const [crewList, setCrewList] = useState([]);
@@ -185,7 +186,7 @@ function CastCrewSection({ mediaId, mediaType }) {
                         mediaType: movie.title ? "movie" : "tv",
                       },
                     }}
-                    onClick={() => handleClick(movie.id)}
+                    onClick={() => HandleClick(movie.id)}
                   >
                     <Image
                       src={img_url + movie.poster_path}

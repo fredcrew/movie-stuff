@@ -24,7 +24,8 @@
 .top-bar {
     display: flex;
     max-width: 600px;
-    justify-content: space-between;
+    height: fit-content;
+    gap: 1.5vw;
 }
 
 .movie-name {
@@ -36,7 +37,7 @@
     font-size: 33px;
     text-align: left;
     font-weight: 400;
-    max-width: 35vw;
+    max-width: 20vw;
     overflow: hidden;
     z-index: 20;
     display: flex;
@@ -44,20 +45,29 @@
 
 .heart-section {
     position: relative;
+    width: fit-content;
+    display: flex;
+    gap: 2vw;
+    align-items: center;
+    top: 7px;
+
 }
 
 .heart {
     position: relative;
-    top: 10px;
     width: fit-content;
-    scale: 2.1;
+    scale: 1.9;
     color: white;
-    right: 20px;
     transition: all 0.3s ease-in-out;
 }
 
 .heart:hover {
-    scale: 1.9;
+    scale: 1.8;
+}
+
+.share {
+    color: white;
+    scale: 2;
 }
 
 .heart-dropdown {

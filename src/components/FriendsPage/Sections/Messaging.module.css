@@ -70,7 +70,7 @@
     background-color: darkorchid;
     border-radius: 10px;
     margin-top: 10px;
-    padding: 5px 10px;
+    padding: 0px 5px;
   }
   
 .message-left {
@@ -81,7 +81,22 @@
     background-color: darksalmon;
     border-radius: 10px;
     margin-top: 10px;
-    padding: 5px 10px;
+    padding: 0px 5px;
+}
+
+.filmDetails img {
+    width: 100px;
+    height: auto;
+    margin: auto;
+    border-radius: 5px;
+    margin-top: 0;
+}
+
+
+.filmDetails h3 {
+    color: white;
+    font-size: 14px;
+    margin: 0;
 }
 
 

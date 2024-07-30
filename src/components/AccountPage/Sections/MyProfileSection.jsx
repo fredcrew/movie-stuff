@@ -68,8 +68,10 @@ function ProfileSection() {
   };
 
   useEffect(() => {
-    showCurrentWatchlist(0);
-  }, [watchLists, showCurrentWatchlist]);
+    if (watchLists) {
+      showCurrentWatchlist(0);
+    }
+  }, [watchLists]);
 
   const creatWatchlistMenu = (member) => {
     setShowCreateWatchList(true);

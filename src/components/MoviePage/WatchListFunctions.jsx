@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { FaRegHeart, FaHeart } from "react-icons/fa";
 import styles from "./TopSection.module.css";
+import { PiShareFatFill } from "react-icons/pi";
 
 function WatchListFunctions({ mediaID, mediaType }) {
   const [liked, setLiked] = useState(false);
@@ -139,6 +140,7 @@ function WatchListFunctions({ mediaID, mediaType }) {
               <FaRegHeart className={styles.heart} />
             )}
           </div>
+          <PiShareFatFill className={styles.share} />
         </div>
       ) : (
         <div></div>
