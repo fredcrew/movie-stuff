@@ -14,6 +14,7 @@ function Profile({ currentFriend }) {
   const [recentReviews, setRecentReviews] = useState([]);
   const [fiveStarFilms, setFiveStarFilms] = useState([]);
   const [friendData, setFriendData] = useState([]);
+  const [fontSize, setFontSize] = useState(50); // Default fontSize
 
   const getFriendData = useCallback(async (person) => {
     try {
@@ -94,6 +95,25 @@ function Profile({ currentFriend }) {
     return data;
   }
 
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth > 800) {
+        setShowMobileMenu(false);
+      }
+      if (window.innerWidth >= 800) {
+        setShowSearchBar(true);
+      } else {
+        setShowSearchBar(false);
+      }
+      setFontSize(window.innerWidth < 900 ? 35 : 50);
+    };
+
+    handleResize();
+    window.addEventListener("resize", handleResize);
+
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
   return (
     <>
       <div className={styles["movie-profile-main"]}>
@@ -105,10 +125,7 @@ function Profile({ currentFriend }) {
             <div className={styles["profile-picture-name"]}>
               <div className={styles["profile-picture"]}>
                 {friendData ? (
-                  <ProfilePicture
-                    user={friendData}
-                    fontSize={window.innerWidth < 900 ? 35 : 50}
-                  />
+                  <ProfilePicture user={friendData} fontSize={fontSize} />
                 ) : (
                   <div></div>
                 )}
