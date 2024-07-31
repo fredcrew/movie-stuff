@@ -3,12 +3,18 @@ import React, { useEffect, useState } from "react";
 import { FaRegHeart, FaHeart } from "react-icons/fa";
 import styles from "./TopSection.module.css";
 import { PiShareFatFill } from "react-icons/pi";
+import CryptoJS from "crypto-js";
+const key = "dfregfdrfa";
 
 function WatchListFunctions({ mediaID, mediaType }) {
   const [liked, setLiked] = useState(false);
   const [watchlists, setWatchlists] = useState([]);
   const [watchlistCount, setWatchlistCount] = useState(null);
   const [showWatchlistsPopUp, setShowWatchlistsPopUp] = useState(false);
+  const [showFriendsPopUp, setShowFriendsPopUp] = useState(false);
+  const [myFriends, setMyFriends] = useState([]);
+  const [chosenFriend, setChosenFriend] = useState("");
+
   const [currentPopUpWatchlist, setCurrentPopUpWatchlist] = useState("");
 
   const isLoggedIn = true;
@@ -129,6 +135,58 @@ function WatchListFunctions({ mediaID, mediaType }) {
     window.scrollTo(0, parseInt(scrollY || "0") * -1);
   };
 
+  const getMyFriends = async () => {
+    try {
+      const response = await fetch("/api/getMyFriends", {
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+
+      const data = await response.json();
+
+      if (response.status === 200) {
+        const acceptedFriends = data.MyFriends.filter(
+          (friend) => friend.AcceptedRequest
+        );
+
+        setMyFriends(acceptedFriends);
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const submit = () => {
+    const messageToSend = `[${mediaID}, "${mediaType}"]`;
+
+    const encryptedValue = CryptoJS.AES.encrypt(messageToSend, key).toString();
+    sendMessage(encryptedValue);
+  };
+
+  const sendMessage = async (encryptedValue) => {
+    try {
+      const response = await fetch("/api/sendMessage", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          message: encryptedValue,
+          activeFriend: chosenFriend,
+        }),
+      });
+
+      if (response.status === 200) {
+        setShowFriendsPopUp(false);
+      } else {
+        console.log("Failed to send message");
+      }
+    } catch (error) {
+      console.error("Error sending message:", error);
+    }
+  };
+
   return (
     <>
       {isLoggedIn && watchlistCount && watchlistCount > 0 ? (
@@ -140,7 +198,13 @@ function WatchListFunctions({ mediaID, mediaType }) {
               <FaRegHeart className={styles.heart} />
             )}
           </div>
-          <PiShareFatFill className={styles.share} />
+          <PiShareFatFill
+            className={styles.share}
+            onClick={() => {
+              setShowFriendsPopUp(true);
+              getMyFriends();
+            }}
+          />
         </div>
       ) : (
         <div></div>
@@ -167,7 +231,7 @@ function WatchListFunctions({ mediaID, mediaType }) {
             <div className={styles["popup-buttons"]}>
               <button
                 onClick={() => {
-                  setShowWatchlistsPopUp(false);
+                  setShowFriendsPopUp(false);
                   enableScroll();
                 }}
               >
@@ -177,6 +241,45 @@ function WatchListFunctions({ mediaID, mediaType }) {
                 className={styles.submit}
                 onClick={addWithMultipleWatchlist}
               >
+                Submit
+              </button>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {showFriendsPopUp && (
+        <section className={styles["pop-up-backdrop"]}>
+          <div className={styles["popup-container"]}>
+            <h2>Select a Friend</h2>
+            <div className={styles["watchlist-buttons"]}>
+              {Array.isArray(myFriends) && myFriends.length > 0 ? (
+                myFriends.map((friend) => (
+                  <button
+                    key={friend}
+                    onClick={() => setChosenFriend(friend.friendUserName)}
+                    style={{
+                      backgroundColor:
+                        chosenFriend === friend ? "navy" : "#3A3A42",
+                    }}
+                  >
+                    {friend.friendUserName}
+                  </button>
+                ))
+              ) : (
+                <div></div>
+              )}
+            </div>
+            <div className={styles["popup-buttons"]}>
+              <button
+                onClick={() => {
+                  setShowWatchlistsPopUp(false);
+                  enableScroll();
+                }}
+              >
+                Cancel
+              </button>
+              <button className={styles.submit} onClick={submit}>
                 Submit
               </button>
             </div>

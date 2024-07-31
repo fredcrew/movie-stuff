@@ -7,8 +7,6 @@ function ProfilePicture({ user, fontSize = 40 }) {
     return <div></div>;
   }
 
-  console.log(user);
-
   return (
     <>
       <div className="background-div">
