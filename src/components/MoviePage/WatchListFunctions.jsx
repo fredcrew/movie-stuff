@@ -203,6 +203,7 @@ function WatchListFunctions({ mediaID, mediaType }) {
             onClick={() => {
               setShowFriendsPopUp(true);
               getMyFriends();
+              disableScroll();
             }}
           />
         </div>
@@ -273,7 +274,7 @@ function WatchListFunctions({ mediaID, mediaType }) {
             <div className={styles["popup-buttons"]}>
               <button
                 onClick={() => {
-                  setShowWatchlistsPopUp(false);
+                  setShowFriendsPopUp(false);
                   enableScroll();
                 }}
               >

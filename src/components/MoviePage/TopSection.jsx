@@ -36,11 +36,7 @@ async function TopSection({ mediaId, mediaType }) {
   return (
     <>
       <iframe
-        src={
-          // playVideo === true
-          `${YTLink}${videoTrailer}?autoplay=1&mute=1&start=10&controls=0`
-          // : ""
-        }
+        src={`${YTLink}${videoTrailer}?autoplay=1&mute=1&start=10&controls=0`}
         frameBorder="0"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         allowFullScreen
@@ -57,6 +53,7 @@ async function TopSection({ mediaId, mediaType }) {
           opacity: 0.05,
         }}
       ></iframe>
+
       <section className={styles["top-section"]}>
         <Image
           src={filmData.poster}
@@ -104,17 +101,14 @@ async function TopSection({ mediaId, mediaType }) {
             </nav>
           </section>
         </section>
-
-        <div className={styles["video-container"]}>
-          <iframe
-            src={YTLink + videoTrailer + "?autoplay=1&mute=1&controls=1"}
-            frameBorder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowFullScreen
-            referrerPolicy="no-referrer"
-            className={styles["movie-video"]}
-          ></iframe>
-        </div>
+        <iframe
+          src={YTLink + videoTrailer + "?autoplay=1&mute=1&controls=1"}
+          frameBorder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowFullScreen
+          referrerPolicy="no-referrer"
+          className={styles["movie-video"]}
+        ></iframe>
       </section>
 
       <nav className={styles["bottom-section"]}>

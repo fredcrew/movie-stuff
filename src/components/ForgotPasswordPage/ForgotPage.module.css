@@ -77,3 +77,19 @@
     font-weight: 500;
     margin-left: 18%;
 }
+
+
+@media (max-width: 900px) {
+    .section {
+        width: 90vw;
+    }
+
+    .otpInput {
+        width: 35px;
+        height: 35px;
+    }
+
+    .section button {
+        padding: 6px 15px;
+    }
+}

@@ -169,8 +169,6 @@ function Header() {
               ? isLoggedIn
                 ? "translate(-50%, 150px)"
                 : "translate(-50%, 127px)"
-              : showSearchBar
-              ? ""
               : "translate(-50%, -150px)",
           }}
         >

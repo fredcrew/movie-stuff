@@ -105,7 +105,10 @@ function Profile({ currentFriend }) {
             <div className={styles["profile-picture-name"]}>
               <div className={styles["profile-picture"]}>
                 {friendData ? (
-                  <ProfilePicture user={friendData} fontSize={50} />
+                  <ProfilePicture
+                    user={friendData}
+                    fontSize={window.innerWidth < 900 ? 35 : 50}
+                  />
                 ) : (
                   <div></div>
                 )}

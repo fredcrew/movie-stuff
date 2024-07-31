@@ -5,6 +5,7 @@ import { FaStar } from "react-icons/fa";
 import StarRating from "./StarRating";
 import { FaRegStarHalfStroke, FaRegStar } from "react-icons/fa6";
 import styles from "./RatingSection.module.css";
+import { useApi } from "@/Functions/APIContext";
 
 function RatingSection({ mediaType, mediaID }) {
   const [rating, setRating] = useState(null);
@@ -12,7 +13,7 @@ function RatingSection({ mediaType, mediaID }) {
   const [ratingMeaning, setRatingMeaning] = useState("");
   const [submitted, setSubmitted] = useState("Submit Rating");
 
-  const isLoggedIn = true;
+  const { user } = useApi();
 
   const [review, setReview] = useState({
     mediaID: mediaID,
@@ -183,7 +184,7 @@ function RatingSection({ mediaType, mediaID }) {
     <section
       className={`${styles["rhs-block"]} ${styles["user-rating-section"]}`}
     >
-      {isLoggedIn === true && submitted !== "Submitted Review" ? (
+      {user && submitted !== "Submitted Review" ? (
         <section className={styles["rating-section"]}>
           <div className={styles["main-rating"]}>
             {[...Array(5)].map((star, i) => {
@@ -331,7 +332,7 @@ function RatingSection({ mediaType, mediaID }) {
           ></textarea>
           <button onClick={sendReview}>{submitted}</button>
         </section>
-      ) : isLoggedIn === true && submitted === "Submitted Review" ? (
+      ) : user && submitted === "Submitted Review" ? (
         <div className={styles["rated-sign"]}>
           Your Review has been submitted
         </div>
