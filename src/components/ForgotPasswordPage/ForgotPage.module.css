@@ -50,6 +50,7 @@
 .error {
     margin: auto;
     color: white;
+    margin-top: 5px;
 }
 
 .otpContainer {

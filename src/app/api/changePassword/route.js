@@ -3,14 +3,16 @@ import jwt from "jsonwebtoken";
 import userModel from "../../../models/userModel";
 import connectDb from "../../../lib/dbConnect";
 const secret = "jdfgJMNdfgFFG";
+import bcrypt from "bcrypt";
 
 export async function POST(req) {
   const JWT = req.cookies.get("token").value;
   const decodedToken = jwt.verify(JWT, secret);
   const UserID = decodedToken.id;
 
-  const newPassword = req.body.get("newPassword");
-  const oldPassword = req.body.get("oldPassword");
+  const { newPassword, oldPassword } = await req.json();
+
+  console.log(oldPassword, newPassword);
 
   try {
     await connectDb();

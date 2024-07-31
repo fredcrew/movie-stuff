@@ -5,9 +5,10 @@ import styles from "./SettingsSection.module.css";
 const token = "ghyuik";
 import CryptoJS from "crypto-js";
 import Error from "next/error";
+import { uploadFiles } from "@/Functions/UploadFile";
 const key = "dfregfdrfa";
 
-function SettingsSection() {
+function SettingsSection({ user }) {
   const [newFirstName, setNewFirstName] = useState("");
   const [newLastName, setNewLastName] = useState("");
   const [newEmailName, setNewEmailName] = useState("");
@@ -16,6 +17,52 @@ function SettingsSection() {
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState(false);
   const [password, setPassword] = useState("");
+  const [images, setImages] = useState({
+    ProfilePicture: null,
+    Banner: null,
+  });
+
+  const handleImageUpload = (type, event) => {
+    const file = event.target.files[0];
+    console.log(file);
+
+    setImages((prevState) => ({
+      ...prevState,
+      [type]: file,
+    }));
+  };
+
+  const handleUpdateImages = async () => {
+    if (images.Banner === null && images.ProfilePicture === null) {
+      return;
+    }
+    const result = await uploadFiles(images, user);
+    if (result.Message === "worked") {
+      alert("Success, please reload to view");
+    } else {
+      alert("Error Occured");
+    }
+  };
+
+  const handleDefaultUpload = async (type, e) => {
+    e.preventDefault();
+    let fields = {
+      ProfilePicture: null,
+      Banner: null,
+    };
+
+    if (type in fields) {
+      fields[type] = "";
+    }
+
+    const result = await uploadFiles(fields, user);
+
+    if (result.Message === "worked") {
+      alert("Success, please reload to view");
+    } else {
+      alert("Error Occured");
+    }
+  };
 
   const encryptData = (data) => {
     return CryptoJS.AES.encrypt(data, key).toString();
@@ -224,17 +271,44 @@ function SettingsSection() {
               id="profile-picture"
               name="profile-picture"
               accept="image/*"
+              onChange={(e) => handleImageUpload("ProfilePicture", e)}
             />
-            <button type="button" className={styles["change-button"]}>
+            <button
+              type="button"
+              className={styles["change-button"]}
+              onClick={handleUpdateImages}
+            >
               Change Profile Picture
+            </button>
+            <button
+              className={styles["change-button-default"]}
+              onClick={(e) => handleDefaultUpload("ProfilePicture", e)}
+            >
+              Set to default
             </button>
           </div>
 
           <div className={styles["form-group"]}>
             <label htmlFor="banner">Change Banner</label>
-            <input type="file" id="banner" name="banner" accept="image/*" />
-            <button type="button" className={styles["change-button"]}>
+            <input
+              type="file"
+              id="banner"
+              name="banner"
+              accept="image/*"
+              onChange={(e) => handleImageUpload("Banner", e)}
+            />
+            <button
+              type="button"
+              className={styles["change-button"]}
+              onClick={handleUpdateImages}
+            >
               Change Banner
+            </button>
+            <button
+              className={styles["change-button-default"]}
+              onClick={(e) => handleDefaultUpload("Banner", e)}
+            >
+              Set to default
             </button>
           </div>
           <div className={styles["bottom-buttons"]}>
@@ -265,8 +339,8 @@ function SettingsSection() {
               onChange={(e) => setPassword(e.target.value)}
             />
             <p>
-              In doing this you acknowledge that this will delete all my data,
-              and it cannot be recovered.
+              In doing this you acknowledge that this will delete all data, and
+              it cannot be recovered.
             </p>
             <div className={styles["button-group"]}>
               <button onClick={() => setConfirmPassword(false)}>Cancel</button>

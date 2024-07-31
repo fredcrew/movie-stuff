@@ -10,11 +10,15 @@ const uploadFiles = async (images, UserName) => {
     if (images && images.ProfilePicture !== null) {
       try {
         const file = images.ProfilePicture;
-        const storageRefPP = ref(storage, `${file.name}`);
-        const snapshotPP = await uploadBytes(storageRefPP, file);
-        const downloadURLPP = await getDownloadURL(snapshotPP.ref);
+        if (file !== "" && file.name) {
+          const storageRefPP = ref(storage, `${file.name}`);
+          const snapshotPP = await uploadBytes(storageRefPP, file);
+          const downloadURLPP = await getDownloadURL(snapshotPP.ref);
 
-        updateFields.ProfilePicture = downloadURLPP;
+          updateFields.ProfilePicture = downloadURLPP;
+        } else {
+          updateFields.ProfilePicture = "";
+        }
       } catch (error) {
         console.log(error);
       }
@@ -23,11 +27,14 @@ const uploadFiles = async (images, UserName) => {
     if (images && images.Banner !== null) {
       try {
         const file = images.Banner;
-        const storageRefB = ref(storage, `${file.name}`);
-        const snapshotB = await uploadBytes(storageRefB, file);
-        const downloadURLB = await getDownloadURL(snapshotB.ref);
-
-        updateFields.Banner = downloadURLB;
+        if (file !== "" && file.name) {
+          const storageRefB = ref(storage, `${file.name}`);
+          const snapshotB = await uploadBytes(storageRefB, file);
+          const downloadURLB = await getDownloadURL(snapshotB.ref);
+          updateFields.Banner = downloadURLB;
+        } else {
+          updateFields.Banner = "";
+        }
       } catch (error) {
         console.log(error);
       }

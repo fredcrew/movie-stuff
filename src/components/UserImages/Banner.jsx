@@ -8,7 +8,7 @@ function Banner({ source }) {
       <Image
         src={source !== "" ? source : DefaultBanner}
         alt="Movie Stuff"
-        width={100}
+        width={900}
         height={90}
         style={{
           width: "100%",

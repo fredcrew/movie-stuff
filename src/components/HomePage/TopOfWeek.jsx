@@ -209,7 +209,7 @@ function TopOfWeek() {
         <Image
           src={topFilm.posterPath}
           className="ms-top-poster"
-          width={200}
+          width={100}
           height={50}
           alt="moviestuff"
         />

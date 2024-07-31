@@ -29,10 +29,10 @@ async function HomeTop() {
       <div className="image-container">
         <Image
           src={imageBaseUrl + movieImagePath}
-          alt=""
+          alt="Movie Stuff Film of the week"
           id="background-image"
-          width={600}
-          height={600}
+          width={1100}
+          height={1000}
         />
       </div>
 

@@ -4,13 +4,15 @@ import "./ProfilePicture.css";
 
 function ProfilePicture({ user, fontSize = 40 }) {
   if (!user) {
-    return <div>Loading...</div>;
+    return <div></div>;
   }
+
+  console.log(user);
 
   return (
     <>
       <div className="background-div">
-        {user === "" ? (
+        {user.ProfilePicture !== "" ? (
           <Image
             src={user.ProfilePicture}
             height={100}

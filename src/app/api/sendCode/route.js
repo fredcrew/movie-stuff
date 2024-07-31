@@ -8,12 +8,11 @@ export async function POST(req) {
   const msEmail = process.env.EMAIL;
   const password = process.env.EMAIL_PASSWORD;
   const encryptionKey = process.env.ENCRYPTION_KEY;
+
   const { email, OTP, userName } = await req.json();
 
   try {
     const encryptedUserName = encryptDeterministic(userName, encryptionKey);
-
-    console.log(encryptedUserName);
 
     const checkUser = await userModel.findOne({
       UserNameCheck: encryptedUserName,
@@ -28,7 +27,7 @@ export async function POST(req) {
     const decryptedEmail = cryptoJS.AES.decrypt(
       encrpytedEmail,
       encryptionKey
-    ).toString();
+    ).toString(cryptoJS.enc.Utf8);
 
     if (decryptedEmail !== email) {
       return NextResponse.json(
@@ -58,11 +57,9 @@ export async function POST(req) {
         Please enter this code on the verification page to complete your process.
         
         **Important:** This OTP is valid for a limited time only. If you did not request this, please ignore this email.
-        
-        If you have any questions or need further assistance, feel free to contact us at support@example.com.
-        
+                
         Best regards,
-        Your Company Name
+        Movie Stuff
         
         ---
         

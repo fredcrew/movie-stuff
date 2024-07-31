@@ -9,8 +9,7 @@ export async function POST(req) {
   const decodedToken = jwt.verify(JWT, secret);
   const UserID = decodedToken.id;
 
-  const valueToChange = req.body.get("valueToChange");
-  const newValue = req.body.get("newValue");
+  const { valueToChange, newValue } = await req.json();
 
   try {
     await connectDb();

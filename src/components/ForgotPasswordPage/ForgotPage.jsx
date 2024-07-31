@@ -9,12 +9,16 @@ function ForgotPage() {
   const [email, setEmail] = useState("");
   const [OTP, setOTP] = useState("");
   const [userName, setUserName] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [otpExpirationTime, setOtpExpirationTime] = useState(null);
 
   const inputs = useRef([]);
 
   const generateOTP = () => {
     const otPassword = Math.floor(10000 + Math.random() * 90000);
     setOTP(otPassword);
+    const expirationTime = new Date().getTime() + 15 * 60 * 1000; // 15 minutes in milliseconds
+    setOtpExpirationTime(expirationTime);
 
     return otPassword;
   };
@@ -50,12 +54,45 @@ function ForgotPage() {
   };
 
   const handleOtpChange = (e, index) => {
-    const newOtp = [...OTP];
+    const newOtp = [...enteredOTP];
     newOtp[index] = e.target.value;
-    setOTP(newOtp);
+    setEnteredOTP(newOtp);
 
     if (e.target.value && index < 4) {
       inputs.current[index + 1].focus();
+    }
+  };
+
+  const checkCode = () => {
+    const entered = JSON.parse(enteredOTP.join(""));
+
+    if (new Date().getTime() > otpExpirationTime) {
+      setError("OTP has expired");
+      setOTP("");
+      setEnteredOTP(["", "", "", "", ""]);
+      return;
+    }
+
+    if (entered === OTP) {
+      setSection("resetPassword");
+    } else {
+      setError("Wrong Code");
+    }
+  };
+
+  const changePassword = async () => {
+    const response = await fetch("/api/changePasswordTwo", {
+      method: "POST",
+      headers: {
+        "Content-Type": "Application/json",
+      },
+      body: JSON.stringify({ userName, newPassword }),
+    });
+
+    if (response.status === 200) {
+      window.location.href = "/AccountPage";
+    } else {
+      setError("An Error Occured");
     }
   };
 
@@ -65,7 +102,7 @@ function ForgotPage() {
         <section className={styles["section"]}>
           <h1>Enter details...</h1>
 
-          <h2>Enter userName...</h2>
+          <h2>Enter Username...</h2>
           <input
             type="text"
             className={styles["emailInput"]}
@@ -98,14 +135,7 @@ function ForgotPage() {
               />
             ))}
           </div>
-          <button
-            onClick={() => {
-              setSection("resetPassword");
-              setError("");
-            }}
-          >
-            Verify OTP
-          </button>
+          <button onClick={checkCode}>Verify OTP</button>
           {error && <p className={styles["error"]}>{error}</p>}
         </section>
       )}
@@ -114,13 +144,13 @@ function ForgotPage() {
         <section className={styles["section"]}>
           <h1>Enter Your New Password</h1>
 
-          <h2>Type Email</h2>
-          <input type="text" className={styles["emailInput"]} />
-
-          <h2>Verify Email</h2>
-          <input type="text" className={styles["emailInput"]} />
-
-          <button>Change Password</button>
+          <h2>Enter new Password...</h2>
+          <input
+            type="password"
+            className={styles["emailInput"]}
+            onChange={(e) => setNewPassword(e.target.value)}
+          />
+          <button onClick={changePassword}>Change Password</button>
           {error && <p className={styles["error"]}>{error}</p>}
         </section>
       )}

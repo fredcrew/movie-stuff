@@ -12,7 +12,6 @@ import SettingsSection from "./Sections/SettingsSection";
 import { checkLoginStatus } from "../../Fetches/MongoDBPosts";
 import { useApi } from "../../Functions/APIContext";
 import { uploadFiles } from "@/Functions/UploadFile";
-import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -23,7 +22,6 @@ function AccountPageMain() {
   const [profilePicUrl, setProfilePicUrl] = useState(DefaultProfilePicture);
   const [signUpMessage, setSignUpMessage] = useState("");
   const [showingCreateProfile, setShowingCreateProfile] = useState(false);
-
   const [images, setImages] = useState({
     ProfilePicture: null,
     Banner: null,
@@ -44,8 +42,6 @@ function AccountPageMain() {
   });
 
   const { user } = useApi();
-
-  const router = useRouter();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -203,7 +199,7 @@ function AccountPageMain() {
     "My Profile": <ProfileSection />,
     "My Account": <MyAccountSection />,
     "My Rated": <MyRatedSection user={user ? user.userName : user} />,
-    Settings: <SettingsSection />,
+    Settings: <SettingsSection user={user ? user.userName : user} />,
   };
 
   return (
