@@ -1,7 +1,6 @@
 "use client";
 import React, { useState, useEffect, useCallback } from "react";
 import "./FriendsMain.css";
-import Poster from "../../Media/Oppenheimer.jpg";
 const APIKEY = "bacf2fc34ab8b71db7949942e4b1d87f";
 import Messaging from "./Sections/Messaging";
 import Profile from "./Sections/Profile";
@@ -120,12 +119,12 @@ function FriendsMain() {
     getMyFriends();
   }, []);
 
-  const handleFriendClick = (friend) => {
+  const handleFriendClick = useCallback((friend) => {
     setActiveFriend(friend.friendUserName);
     setIsMessagingShowing(false);
-  };
+  }, []);
 
-  async function fetchMovieData(movieId, type) {
+  const fetchMovieData = useCallback(async (movieId, type) => {
     const mediatype = JSON.parse(type);
     const url = `https://api.themoviedb.org/3/${mediatype}/${movieId}?api_key=${APIKEY}`;
     const response = await fetch(url);
@@ -137,7 +136,7 @@ function FriendsMain() {
 
     const data = await response.json();
     return data;
-  }
+  }, []);
 
   const getFriendReviews = useCallback(
     async (activeFriend) => {

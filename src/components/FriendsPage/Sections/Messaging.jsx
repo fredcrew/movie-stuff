@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState, useRef, useCallback } from "react";
 import styles from "./Messaging.module.css";
 import CryptoJS from "crypto-js";
 import Image from "next/image";
@@ -71,7 +71,7 @@ function Messaging({ activeFriend }) {
     }
   };
 
-  const getMessages = async () => {
+  const getMessages = useCallback(async () => {
     try {
       const response = await fetch(
         `/api/getMessages?activeFriend=${activeFriend}`
@@ -113,13 +113,13 @@ function Messaging({ activeFriend }) {
     } catch (error) {
       console.error("Error fetching messages:", error);
     }
-  };
+  }, [activeFriend]);
 
   useEffect(() => {
     if (activeFriend) {
       getMessages();
     }
-  }, [activeFriend]);
+  }, [activeFriend, getMessages]);
 
   const handleEnter = (e) => {
     if (e.key === "Enter") {

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import styles from "./SettingsSection.module.css";
 const token = "ghyuik";
 import CryptoJS from "crypto-js";
@@ -68,7 +68,7 @@ function SettingsSection({ user }) {
     return CryptoJS.AES.encrypt(data, key).toString();
   };
 
-  const changeUserDetails = async () => {
+  const changeUserDetails = useCallback(async () => {
     let body = {};
 
     try {
@@ -104,7 +104,7 @@ function SettingsSection({ user }) {
     } catch (error) {
       console.log("Error:", error.message);
     }
-  };
+  }, [valueToChange, newFirstName, newLastName, newEmailName]);
 
   useEffect(() => {
     if (valueToChange !== "") {

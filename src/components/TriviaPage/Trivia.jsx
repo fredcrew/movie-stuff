@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import React from "react";
 import "./Trivia.css";
 
@@ -17,11 +17,7 @@ function TriviaMain() {
   const [questionDifficultyIndex, setQuestionDifficultyIndex] = useState(1);
   const [questionDifficulty, setQuestionDifficulty] = useState("medium");
 
-  useEffect(() => {
-    fetchQuestions();
-  }, [questionLength, questionDifficulty]);
-
-  const fetchQuestions = async () => {
+  const fetchQuestions = useCallback(async () => {
     setQuestions([]);
     try {
       const response = await fetch(
@@ -37,7 +33,11 @@ function TriviaMain() {
     } catch (error) {
       console.error("Error fetching questions:", error);
     }
-  };
+  }, [questionDifficulty, questionLength]);
+
+  useEffect(() => {
+    fetchQuestions();
+  }, [questionLength, questionDifficulty, fetchQuestions]);
 
   const handleOptionSelect = (option) => {
     setSelectedOption(option);

@@ -24,7 +24,7 @@ function SimilarFilms({ mediaId, mediaType }) {
       }
     };
     getSimilar();
-  }, []);
+  }, [mediaId, mediaType]);
   return (
     <section className={styles["section"]}>
       <h1 className={styles["titles"]}>Similar Films</h1>

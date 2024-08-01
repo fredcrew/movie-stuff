@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import styles from "./SearchPage.module.css";
 const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
 const img_url = "https://image.tmdb.org/t/p/w500";
@@ -21,15 +21,18 @@ const SearchPageMain = () => {
     }
   }, [setSearchTerm]);
 
-  const sortResults = (results) => {
-    const withProfilePath = results.filter((result) =>
-      mediaType === "person" ? result.profile_path : result.poster_path
-    );
-    const withoutProfilePath = results.filter((result) =>
-      mediaType === "person" ? !result.profile_path : !result.poster_path
-    );
-    return [...withProfilePath, ...withoutProfilePath];
-  };
+  const sortResults = useCallback(
+    (results) => {
+      const withProfilePath = results.filter((result) =>
+        mediaType === "person" ? result.profile_path : result.poster_path
+      );
+      const withoutProfilePath = results.filter((result) =>
+        mediaType === "person" ? !result.profile_path : !result.poster_path
+      );
+      return [...withProfilePath, ...withoutProfilePath];
+    },
+    [mediaType]
+  );
 
   useEffect(() => {
     async function getSearchResults() {

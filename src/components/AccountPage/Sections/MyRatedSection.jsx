@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import styles from "./MyRatedSection.module.css";
 const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
 const imageURL = "https://image.tmdb.org/t/p/w500";
@@ -38,28 +38,31 @@ function MyRatedSection({ user }) {
     return formattedDate;
   };
 
-  const fetchFilms = async (page = 1) => {
-    setLoading(true);
-    try {
-      const response = await fetch(
-        `/api/getRatedFilms?user=${user}&page=${page}&limit=10&filterType=${filterType}&selectedGenre=${selectedGenre}&sortBy=${sortBy}&search=${searchTerm}`
-      );
-      const data = await response.json();
-      setReviewedFilms(data.response);
-      setTotalPages(data.totalPages);
-      setCurrentPage(page);
-    } catch (error) {
-      console.error("Error fetching films:", error);
-    } finally {
-      setLoading(false);
-    }
-  };
+  const fetchFilms = useCallback(
+    async (page = 1) => {
+      setLoading(true);
+      try {
+        const response = await fetch(
+          `/api/getRatedFilms?user=${user}&page=${page}&limit=10&filterType=${filterType}&selectedGenre=${selectedGenre}&sortBy=${sortBy}&search=${searchTerm}`
+        );
+        const data = await response.json();
+        setReviewedFilms(data.response);
+        setTotalPages(data.totalPages);
+        setCurrentPage(page);
+      } catch (error) {
+        console.error("Error fetching films:", error);
+      } finally {
+        setLoading(false);
+      }
+    },
+    [user, filterType, selectedGenre, sortBy, searchTerm]
+  );
 
   useEffect(() => {
     if (user) {
       fetchFilms();
     }
-  }, [user, filterType, selectedGenre, sortBy, searchTerm]);
+  }, [user, filterType, selectedGenre, sortBy, searchTerm, fetchFilms]);
 
   const handleSearchChange = (event) => {
     setSearchTerm(event.target.value);

@@ -19,7 +19,7 @@ function WatchListFunctions({ mediaID, mediaType }) {
 
   const isLoggedIn = true;
 
-  const checkWatchlist = async () => {
+  const checkWatchlist = useCallback(async () => {
     try {
       const response = await fetch(`/api/checkWatchlist?mediaID=${mediaID}`);
 
@@ -35,11 +35,11 @@ function WatchListFunctions({ mediaID, mediaType }) {
     } catch (error) {
       console.log(`errorBoy: ${error}`);
     }
-  };
+  }, [mediaID]);
 
   useEffect(() => {
     checkWatchlist();
-  }, [mediaID]);
+  }, [mediaID, checkWatchlist]);
 
   const addWatchListFilm = async () => {
     try {

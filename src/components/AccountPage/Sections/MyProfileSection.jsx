@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import styles from "./MyProfileSection.module.css";
 import { FaPlus } from "react-icons/fa6";
 import { useApi } from "@/Functions/APIContext";
@@ -34,7 +34,7 @@ function ProfileSection() {
     getWatchLists();
   }, []);
 
-  const fetchMediaDetails = async (media) => {
+  const fetchMediaDetails = useCallback(async (media) => {
     const url = `https://api.themoviedb.org/3/${media.type}/${media.mediaID}?api_key=${apiKey}`;
 
     try {
@@ -48,30 +48,35 @@ function ProfileSection() {
       console.error("Error fetching media details:", error);
       return null;
     }
-  };
+  }, []);
 
-  const showCurrentWatchlist = async (index) => {
-    setCurrentWatchlist(index);
-    if (Array.isArray(watchLists) && watchLists.length > 0) {
-      const current = watchLists[index].media;
+  const showCurrentWatchlist = useCallback(
+    async (index) => {
+      setCurrentWatchlist(index);
+      if (Array.isArray(watchLists) && watchLists.length > 0) {
+        const current = watchLists[index].media;
 
-      try {
-        const fetchedDetails = await Promise.all(
-          current.map((media) => fetchMediaDetails(media))
-        );
-        const validDetails = fetchedDetails.filter((detail) => detail !== null);
-        setFetchedData(validDetails);
-      } catch (error) {
-        console.error("Error fetching media details:", error);
+        try {
+          const fetchedDetails = await Promise.all(
+            current.map((media) => fetchMediaDetails(media))
+          );
+          const validDetails = fetchedDetails.filter(
+            (detail) => detail !== null
+          );
+          setFetchedData(validDetails);
+        } catch (error) {
+          console.error("Error fetching media details:", error);
+        }
       }
-    }
-  };
+    },
+    [watchLists, fetchMediaDetails, setCurrentWatchlist, setFetchedData]
+  );
 
   useEffect(() => {
     if (watchLists) {
       showCurrentWatchlist(0);
     }
-  }, [watchLists]);
+  }, [watchLists, showCurrentWatchlist]);
 
   const creatWatchlistMenu = (member) => {
     setShowCreateWatchList(true);

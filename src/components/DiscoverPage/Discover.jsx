@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import styles from "./Discover.module.css";
 const apikey = "bacf2fc34ab8b71db7949942e4b1d87f";
 import { FaArrowsUpDown } from "react-icons/fa6";
@@ -208,7 +208,7 @@ function Discover() {
     }));
   };
 
-  const getFilms = async () => {
+  const getFilms = useCallback(async () => {
     const {
       personID,
       selectedGenres,
@@ -275,7 +275,7 @@ function Discover() {
     } catch (error) {
       console.log(error);
     }
-  };
+  }, [discoverMovie]);
 
   useEffect(() => {
     setCurrentPage(1);

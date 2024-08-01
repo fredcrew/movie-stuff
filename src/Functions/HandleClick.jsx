@@ -1,4 +1,3 @@
-"use client";
 import ColorThief from "colorthief";
 
 async function HandleClick(poster_path) {

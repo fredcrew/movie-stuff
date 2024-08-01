@@ -1,10 +1,35 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
 import Link from "next/link";
 import Image from "next/image";
 import HandleClick from "@/Functions/HandleClick";
 const img_url = "https://image.tmdb.org/t/p/w500";
+
+const genreNames = {
+  28: "Action",
+  12: "Adventure",
+  16: "Animation",
+  35: "Comedy",
+  80: "Crime",
+  99: "Documentary",
+  18: "Drama",
+  10751: "Family",
+  14: "Fantasy",
+  36: "History",
+  27: "Horror",
+  10402: "Music",
+  9648: "Mystery",
+  10749: "Romance",
+  878: "Science Fiction",
+  10770: "TV Movie",
+  53: "Thriller",
+  10752: "War",
+  37: "Western",
+};
+const genreIds = Object.fromEntries(
+  Object.entries(genreNames).map(([id, name]) => [name, id])
+);
 
 function TopOfWeek() {
   const [topFilm, setTopFilm] = useState([]);
@@ -18,6 +43,26 @@ function TopOfWeek() {
 
   const [personalFilm, setPersonalFilm] = useState({});
   const [hasDiscovered, setHasDiscovered] = useState(false);
+
+  const fetchFilmDetails = async (filmIds) => {
+    const filmPromises = filmIds.map(async (id) => {
+      try {
+        const response = await fetch(
+          `https://api.themoviedb.org/3/movie/${id}?api_key=${apiKey}`
+        );
+        if (!response.ok) {
+          throw new Error(`Failed to fetch data for film ID ${id}`);
+        }
+        return await response.json();
+      } catch (error) {
+        console.error(`Error fetching data for film ID ${id}:`, error);
+        return null;
+      }
+    });
+
+    const filmsData = await Promise.all(filmPromises);
+    return filmsData.filter((film) => film !== null);
+  };
 
   useEffect(() => {
     const trendingMoviesAPILink =
@@ -51,26 +96,6 @@ function TopOfWeek() {
     }
 
     getMovies();
-  }, []);
-
-  useEffect(() => {
-    const getPersonalWeeklyFilm = async () => {
-      try {
-        const response = await fetch("/api/getPersonalWeeklyFilm");
-
-        const data = await response.json();
-
-        if (response.status === 200) {
-          const filmIds = data.latestFilmIds;
-          const filmData = await fetchFilmDetails(filmIds);
-
-          personalFilmData(filmData);
-        }
-      } catch (error) {
-        console.log(error);
-      }
-    };
-    getPersonalWeeklyFilm();
   }, []);
 
   const personalFilmData = (filmData) => {
@@ -123,7 +148,7 @@ function TopOfWeek() {
     });
   };
 
-  const personalTopFilmDiscover = async () => {
+  const personalTopFilmDiscover = useCallback(async () => {
     const { genres, maxReleaseDate, minReleaseDate, minRuntime, maxRuntime } =
       personalTopFilmData;
 
@@ -142,27 +167,27 @@ function TopOfWeek() {
     } catch (error) {
       console.log(error);
     }
-  };
+  }, [personalTopFilmData]);
 
-  const fetchFilmDetails = async (filmIds) => {
-    const filmPromises = filmIds.map(async (id) => {
+  useEffect(() => {
+    const getPersonalWeeklyFilm = async () => {
       try {
-        const response = await fetch(
-          `https://api.themoviedb.org/3/movie/${id}?api_key=${apiKey}`
-        );
-        if (!response.ok) {
-          throw new Error(`Failed to fetch data for film ID ${id}`);
-        }
-        return await response.json();
-      } catch (error) {
-        console.error(`Error fetching data for film ID ${id}:`, error);
-        return null;
-      }
-    });
+        const response = await fetch("/api/getPersonalWeeklyFilm");
 
-    const filmsData = await Promise.all(filmPromises);
-    return filmsData.filter((film) => film !== null);
-  };
+        const data = await response.json();
+
+        if (response.status === 200) {
+          const filmIds = data.latestFilmIds;
+          const filmData = await fetchFilmDetails(filmIds);
+
+          personalFilmData(filmData);
+        }
+      } catch (error) {
+        console.log(error);
+      }
+    };
+    getPersonalWeeklyFilm();
+  }, []);
 
   useEffect(() => {
     if (personalTopFilmData.maxReleaseDate !== "" && !hasDiscovered) {
@@ -170,31 +195,6 @@ function TopOfWeek() {
       personalTopFilmDiscover();
     }
   }, [personalTopFilmData, hasDiscovered, personalTopFilmDiscover]);
-
-  const genreNames = {
-    28: "Action",
-    12: "Adventure",
-    16: "Animation",
-    35: "Comedy",
-    80: "Crime",
-    99: "Documentary",
-    18: "Drama",
-    10751: "Family",
-    14: "Fantasy",
-    36: "History",
-    27: "Horror",
-    10402: "Music",
-    9648: "Mystery",
-    10749: "Romance",
-    878: "Science Fiction",
-    10770: "TV Movie",
-    53: "Thriller",
-    10752: "War",
-    37: "Western",
-  };
-  const genreIds = Object.fromEntries(
-    Object.entries(genreNames).map(([id, name]) => [name, id])
-  );
 
   return (
     <section id="top-week-section">
