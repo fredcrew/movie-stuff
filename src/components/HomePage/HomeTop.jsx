@@ -28,10 +28,10 @@ async function HomeTop() {
       <div className="image-container">
         <Image
           // src={movieImagePath}
-          src="https://image.tmdb.org/t/p/w500/p6AbOJvMQhBmffd0PIv0u8ghWeY.jpg?api_key=bacf2fc34ab8b71db7949942e4b1d87f"
+          src="https://image.tmdb.org/t/p/w500/p6AbOJvMQhBmffd0PIv0u8ghWeY.jpg"
           alt="Movie Stuff Film of the week"
           id="background-image"
-          width={200}
+          width={400}
           height={100}
         />
       </div>
