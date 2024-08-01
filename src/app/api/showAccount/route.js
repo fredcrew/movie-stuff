@@ -4,7 +4,6 @@ import userModel from "../../../models/userModel";
 import connectDb from "../../../lib/dbConnect";
 
 export async function POST(req) {
-  console.log("jhgjnjkjn");
   try {
     let token = req.cookies.get("token");
 

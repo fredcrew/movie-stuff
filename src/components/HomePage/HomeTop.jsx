@@ -26,12 +26,12 @@ async function HomeTop() {
   return (
     <>
       <div className="image-container">
-        <Image
+        <img
           src={movieImagePath}
           alt="Movie Stuff Film of the week"
           id="background-image"
-          width={functionData.data.width}
-          height={functionData.data.height}
+          // width={functionData.data.width}
+          // height={functionData.data.height}
         />
       </div>
 
