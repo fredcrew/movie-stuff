@@ -1,5 +1,5 @@
 const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
-const img_url = "https://image.tmdb.org/t/p/original";
+const img_url = "https://image.tmdb.org/t/p/w300";
 const trendingMoviesLink = `https://api.themoviedb.org/3/trending/movie/week?api_key=${apiKey}`;
 
 export async function fetchBackgroundImage() {
