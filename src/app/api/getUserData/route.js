@@ -14,9 +14,10 @@ export async function GET(req) {
 
   const JWT = tokenCookie.value;
 
-  const id = decodedToken.id;
   try {
     const decodedToken = jwt.verify(JWT, secret);
+    const id = decodedToken.id;
+
     const user = await userModel.findOne({ _id: id });
 
     if (!user) {
