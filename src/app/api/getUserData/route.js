@@ -2,8 +2,8 @@ import jwt from "jsonwebtoken";
 import userModel from "../../../models/userModel";
 import { NextResponse } from "next/server";
 import cryptoJS from "crypto-js";
-const secret = "jdfgJMNdfgFFG";
-const key = "dfregfdrfa";
+const secret = process.env.JWT_SECRET;
+const key = process.env.ENCRYPTION_KEY;
 
 export async function GET(req) {
   const tokenCookie = req.cookies.get("token");
@@ -14,13 +14,9 @@ export async function GET(req) {
 
   const JWT = tokenCookie.value;
 
-  const decodedToken = jwt.verify(JWT, secret);
   const id = decodedToken.id;
   try {
-    if (!JWT) {
-      return NextResponse.json({ error: "No token provided" }, { status: 401 });
-    }
-
+    const decodedToken = jwt.verify(JWT, secret);
     const user = await userModel.findOne({ _id: id });
 
     if (!user) {
