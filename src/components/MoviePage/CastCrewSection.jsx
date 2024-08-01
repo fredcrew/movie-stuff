@@ -154,11 +154,9 @@ function CastCrewSection({ mediaId, mediaType }) {
             <button className={styles["exit-button"]} onClick={exitPerson}>
               X
             </button>
-            <Image
+            <img
               src={personDetails.profilePath}
               className={styles["person-photo"]}
-              width={200}
-              height={100}
               alt="moviestuff"
             />
             <div className={styles["person-details"]}>
@@ -184,11 +182,9 @@ function CastCrewSection({ mediaId, mediaType }) {
                     }}
                     onClick={() => HandleClick(movie.id)}
                   >
-                    <Image
+                    <img
                       src={img_url + movie.poster_path}
                       className={styles["person-knownfor-poster"]}
-                      width={200}
-                      height={100}
                       alt="moviestuff"
                     />
                     <h2 className={styles["person-known-for-title"]}>

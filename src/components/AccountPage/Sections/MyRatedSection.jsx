@@ -174,12 +174,10 @@ function MyRatedSection({ user }) {
               key={index}
             >
               <div className={styles["movie-poster-details"]}>
-                <Image
+                <img
                   src={imageURL + review.poster}
                   className={styles.poster}
                   alt="Movie Poster"
-                  width={100}
-                  height={100}
                 />
                 <div className={styles["movie-details"]}>
                   <h1>{review.title}</h1>

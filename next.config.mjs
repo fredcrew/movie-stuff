@@ -65,6 +65,10 @@ const nextConfig = {
         protocol: "https",
         hostname: "movie-stuff.vercel.app",
       },
+      {
+        protocol: "https",
+        hostname: "media.wired.com",
+      },
     ],
   },
 };
