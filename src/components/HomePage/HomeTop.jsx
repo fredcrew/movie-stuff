@@ -11,7 +11,6 @@ import { fetchMovieNews } from "../../Fetches/NewsFetch";
 import Image from "next/image";
 import BackdropDetails from "./BackdropDetails";
 import TopOfWeek from "./TopOfWeek";
-const imageBaseUrl = "https://image.tmdb.org/t/p/original/";
 import "./Home.css";
 import MoviesForAllMain from "./MoviesForAll/moviesForAll";
 
@@ -28,11 +27,11 @@ async function HomeTop() {
     <>
       <div className="image-container">
         <Image
-          src={imageBaseUrl + movieImagePath}
+          src={movieImagePath}
           alt="Movie Stuff Film of the week"
           id="background-image"
-          width={1000}
-          height={700}
+          width={functionData.data.width}
+          height={functionData.data.height}
         />
       </div>
 

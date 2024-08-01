@@ -1,5 +1,5 @@
 const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
-const img_url = "https://image.tmdb.org/t/p/w500";
+const img_url = "https://image.tmdb.org/t/p/original";
 const trendingMoviesLink = `https://api.themoviedb.org/3/trending/movie/week?api_key=${apiKey}`;
 
 export async function fetchBackgroundImage() {
@@ -15,12 +15,15 @@ export async function fetchBackgroundImage() {
     const filteredImages = imagesResponse.backdrops.filter(
       (movie) => movie.width > 2000
     );
+
     const randomNumberImages = Math.floor(
       Math.random() * filteredImages.length
     );
     const movieImagePath = `${img_url}${
       filteredImages[randomNumberImages].file_path
     }?${Math.random()}`;
+
+    console.log(filteredImages[randomNumberImages]);
 
     const apiLink = `https://api.themoviedb.org/3/movie/${movieId}?api_key=${apiKey}`;
     const response2 = await fetch(apiLink);
@@ -31,6 +34,7 @@ export async function fetchBackgroundImage() {
     }
 
     const posterPath = `${img_url}${movieData.poster_path}`;
+    console.log(posterPath);
     const rating = Math.round(movieData.vote_average * 10);
 
     const data = {
@@ -39,6 +43,8 @@ export async function fetchBackgroundImage() {
       rating: rating,
       posterPath: posterPath,
       id: movieData.id,
+      width: filteredImages[randomNumberImages].width,
+      height: filteredImages[randomNumberImages].height,
     };
 
     return { movieId, movieImagePath, data };
