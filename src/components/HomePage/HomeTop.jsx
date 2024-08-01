@@ -51,7 +51,7 @@ async function HomeTop() {
             overview={movie.overview}
             voteAverage={movie.vote_average}
             voteCount={movie.vote_count}
-            imgURL={"https://image.tmdb.org/t/p/w300"}
+            imgURL={"https://image.tmdb.org/t/p/w500"}
             mediaType="movie"
           />
         ))}

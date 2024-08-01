@@ -84,7 +84,7 @@ function MovieCard({
           src={`${imgURL}${posterPath}`}
           alt={title}
           className="poster"
-          width={200}
+          width={400}
           height={500}
         />
         <div className="text-section">
