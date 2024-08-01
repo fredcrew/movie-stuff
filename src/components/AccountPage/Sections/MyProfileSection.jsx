@@ -217,12 +217,7 @@ function ProfileSection() {
             {Array.isArray(fetchedData) && fetchedData.length > 0 ? (
               fetchedData.map((film) => (
                 <Link className={styles.film} href="/MoviePage" key={film.id}>
-                  <Image
-                    src={imageURL + film.poster_path}
-                    width={100}
-                    height={100}
-                    alt="moviestuff"
-                  />
+                  <img src={imageURL + film.poster_path} alt="moviestuff" />
                   <h1>{film.title ? film.title : film.name}</h1>
                   <div className={styles["scores"]}>
                     <p>{Math.round(film.vote_average * 10)}%</p>

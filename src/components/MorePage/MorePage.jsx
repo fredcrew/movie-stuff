@@ -185,10 +185,8 @@ function MorePageMain({ mediaId, mediaType, type }) {
                     key={poster.file_path}
                     onClick={() => openImage(posters, index)}
                   >
-                    <Image
+                    <img
                       src={img_url + poster.file_path}
-                      width={100}
-                      height={100}
                       alt="Movie Image, poster"
                     />
                   </div>
@@ -205,10 +203,8 @@ function MorePageMain({ mediaId, mediaType, type }) {
                     key={backdrop.file_path}
                     onClick={() => openImage(backdrops, index)}
                   >
-                    <Image
+                    <img
                       src={img_url + backdrop.file_path}
-                      width={100}
-                      height={100}
                       alt="Movie Image, backdrop"
                     />
                   </div>
@@ -225,10 +221,8 @@ function MorePageMain({ mediaId, mediaType, type }) {
                     key={logo.file_path}
                     onClick={() => openImage(logos, index)}
                   >
-                    <Image
+                    <img
                       src={img_url + logo.file_path}
-                      width={100}
-                      height={100}
                       alt="movie image for Logo"
                     />
                   </div>

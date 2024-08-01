@@ -98,6 +98,12 @@
         gap: 20px;
     }
 
+    .result iframe {
+        width: 90vw;
+        border-radius: 10px;
+        height: 28vh;
+    } 
+
 
 
     .back-arrow, .forward-arrow {

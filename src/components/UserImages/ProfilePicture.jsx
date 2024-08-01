@@ -11,10 +11,8 @@ function ProfilePicture({ user, fontSize = 40 }) {
     <>
       <div className="background-div">
         {user.ProfilePicture !== "" ? (
-          <Image
+          <img
             src={user.ProfilePicture}
-            height={100}
-            width={100}
             alt="Movie Stuff"
             className="prof-pic"
           />

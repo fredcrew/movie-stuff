@@ -14,7 +14,7 @@ function Profile({ currentFriend }) {
   const [recentReviews, setRecentReviews] = useState([]);
   const [fiveStarFilms, setFiveStarFilms] = useState([]);
   const [friendData, setFriendData] = useState([]);
-  const [fontSize, setFontSize] = useState(50); // Default fontSize
+  const [fontSize, setFontSize] = useState(50);
 
   const getFriendData = useCallback(async (person) => {
     try {
@@ -192,10 +192,8 @@ function Profile({ currentFriend }) {
                             HandleClick(movie.FStarData.poster_path)
                           }
                         >
-                          <Image
+                          <img
                             src={imageURL + movie.FStarData.poster_path}
-                            width={100}
-                            height={200}
                             alt={Poster}
                           />
                           <h2>
@@ -232,10 +230,8 @@ function Profile({ currentFriend }) {
                             HandleClick(movie.MovieData.poster_path)
                           }
                         >
-                          <Image
+                          <img
                             src={imageURL + movie.MovieData.poster_path}
-                            width={100}
-                            height={100}
                             alt={Poster}
                           />
                           <h2>
