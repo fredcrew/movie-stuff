@@ -113,7 +113,7 @@ function Profile({ currentFriend }) {
   return (
     <>
       <div className={styles["movie-profile-main"]}>
-        {
+        {recentReviews && recentReviews.length > 0 ? (
           <section>
             <div className={styles.banner}>
               {friendData ? <Banner source={friendData.Banner} /> : <div></div>}
@@ -249,7 +249,18 @@ function Profile({ currentFriend }) {
               </section>
             </section>
           </section>
-        }
+        ) : (
+          <h1
+            style={{
+              color: "white",
+              width: "100%",
+              textAlign: "center",
+              height: "fit-content",
+            }}
+          >
+            Profile will appear when a first review has been completed
+          </h1>
+        )}
       </div>
     </>
   );

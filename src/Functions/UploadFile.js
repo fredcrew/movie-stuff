@@ -50,6 +50,10 @@ const uploadFiles = async (images, UserName) => {
 
     if (response.status === 200) {
       return { Message: "worked" };
+    } else if (response.status === 400) {
+      return { Message: "worked" };
+    } else {
+      return { Message: "failed" };
     }
   } catch (error) {
     return { Message: "error" };

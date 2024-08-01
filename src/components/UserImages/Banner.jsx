@@ -1,12 +1,16 @@
 import React from "react";
 import DefaultBanner from "../../Media/MovieStuffBanner.png";
+import Image from "next/image";
 
 function Banner({ source }) {
+  console.log(DefaultBanner);
   return (
     <>
-      <img
-        src={source !== "" ? source : DefaultBanner}
+      <Image
+        src={source !== "" || source === undefined ? source : DefaultBanner}
         alt="Movie Stuff"
+        height={100}
+        width={1000}
         style={{
           width: "100%",
           objectFit: "cover",

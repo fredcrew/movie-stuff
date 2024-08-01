@@ -157,7 +157,9 @@ function MyRatedSection({ user }) {
       <section className={styles["media-main"]}>
         {loading ? (
           <p style={{ color: "white" }}>Loading...</p>
-        ) : (
+        ) : reviewedFilms &&
+          Array.isArray(reviewedFilms) &&
+          reviewedFilms.length > 0 ? (
           reviewedFilms.map((review, index) => (
             <Link
               href={{
@@ -258,6 +260,8 @@ function MyRatedSection({ user }) {
               <div className={styles.date}>{formatDate(review.UpdatedAt)}</div>
             </Link>
           ))
+        ) : (
+          <p style={{ color: "white" }}>No films to display.</p>
         )}
       </section>
 
