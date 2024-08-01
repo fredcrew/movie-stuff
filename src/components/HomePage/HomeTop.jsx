@@ -30,8 +30,6 @@ async function HomeTop() {
           src={movieImagePath}
           alt="Movie Stuff Film of the week"
           id="background-image"
-          // width={functionData.data.width}
-          // height={functionData.data.height}
         />
       </div>
 
@@ -86,7 +84,7 @@ async function HomeTop() {
             overview={nowPlaying.overview}
             voteAverage={nowPlaying.vote_average}
             voteCount={nowPlaying.vote_count}
-            imgURL={"https://image.tmdb.org/t/p/w300"}
+            imgURL={"https://image.tmdb.org/t/p/w500"}
             mediaType="movie"
           />
         ))}
@@ -105,7 +103,7 @@ async function HomeTop() {
             overview={upcoming.overview}
             voteAverage={upcoming.vote_average}
             voteCount={upcoming.vote_count}
-            imgURL={"https://image.tmdb.org/t/p/w300"}
+            imgURL={"https://image.tmdb.org/t/p/w500"}
             mediaType="movie"
           />
         ))}

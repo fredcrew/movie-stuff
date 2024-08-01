@@ -206,12 +206,10 @@ function TopOfWeek() {
         }}
         onMouseEnter={() => HandleClick(topFilm.posterPath)}
       >
-        <Image
+        <img
           src={topFilm.posterPath}
           className="ms-top-poster"
-          width={100}
-          height={50}
-          alt="moviestuff"
+          alt="moviestuff film of the week"
         />
         <div className="ms-top-film-details">
           <h1 id="ms-top-title">Movie Stuff Film Of the Week</h1>
@@ -230,12 +228,10 @@ function TopOfWeek() {
           display: Object.keys(personalFilm).length !== 0 ? "flex" : "none",
         }}
       >
-        <Image
+        <img
           src={img_url + personalFilm.poster_path}
           className="ms-top-poster"
-          width={100}
-          height={200}
-          alt="moviestuff"
+          alt="moviestuff personal film of the week"
         />
         <div className="ms-top-film-details">
           <h1 id="ms-top-title">Your Personal film of the week</h1>

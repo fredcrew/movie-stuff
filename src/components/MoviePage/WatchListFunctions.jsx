@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import { FaRegHeart, FaHeart } from "react-icons/fa";
 import styles from "./TopSection.module.css";
 import { PiShareFatFill } from "react-icons/pi";
