@@ -23,11 +23,14 @@ async function HomeTop() {
   const upcoming = await getUpcoming();
   const news = await fetchMovieNews();
 
+  console.log(movieImagePath);
+
   return (
     <>
       <div className="image-container">
         <Image
-          src={movieImagePath}
+          // src={movieImagePath}
+          src="https://image.tmdb.org/t/p/original/p6AbOJvMQhBmffd0PIv0u8ghWeY.jpg"
           alt="Movie Stuff Film of the week"
           id="background-image"
           width={functionData.data.width}

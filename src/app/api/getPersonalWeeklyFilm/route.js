@@ -5,7 +5,13 @@ import userRated from "../../../models/RatedFilmsModel";
 const secret = "jdfgJMNdfgFFG";
 
 export async function GET(req) {
-  const JWT = req.cookies.get("token").value;
+  let JWT = req.cookies.get("token");
+
+  if (!JWT) {
+    return NextResponse.json({ error: "Invalid Token" }, { status: 401 });
+  }
+
+  JWT = JWT.value;
 
   try {
     await connectDb();

@@ -23,8 +23,6 @@ export async function fetchBackgroundImage() {
       filteredImages[randomNumberImages].file_path
     }?${Math.random()}`;
 
-    console.log(filteredImages[randomNumberImages]);
-
     const apiLink = `https://api.themoviedb.org/3/movie/${movieId}?api_key=${apiKey}`;
     const response2 = await fetch(apiLink);
     const movieData = await response2.json();
