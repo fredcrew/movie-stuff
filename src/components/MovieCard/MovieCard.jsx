@@ -84,7 +84,7 @@ function MovieCard({
           src={`${imgURL}${posterPath}`}
           alt={title}
           className="poster"
-          width={400}
+          width={200}
           height={500}
         />
         <div className="text-section">
@@ -92,6 +92,17 @@ function MovieCard({
           <h3>{getRating()}</h3>
         </div>
       </Link>
+
+      <div className="image-container">
+        <Image
+          // src={movieImagePath}
+          src="https://image.tmdb.org/t/p/original/p6AbOJvMQhBmffd0PIv0u8ghWeY.jpg?api_key=bacf2fc34ab8b71db7949942e4b1d87f"
+          alt="Movie Stuff Film of the week"
+          id="background-image"
+          width={200}
+          height={100}
+        />
+      </div>
     </div>
   );
 }

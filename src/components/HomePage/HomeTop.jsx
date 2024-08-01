@@ -31,8 +31,8 @@ async function HomeTop() {
           src="https://image.tmdb.org/t/p/original/p6AbOJvMQhBmffd0PIv0u8ghWeY.jpg?api_key=bacf2fc34ab8b71db7949942e4b1d87f"
           alt="Movie Stuff Film of the week"
           id="background-image"
-          width={functionData.data.width}
-          height={functionData.data.height}
+          width={200}
+          height={100}
         />
       </div>
 
@@ -51,7 +51,7 @@ async function HomeTop() {
             overview={movie.overview}
             voteAverage={movie.vote_average}
             voteCount={movie.vote_count}
-            imgURL={"https://image.tmdb.org/t/p/w500"}
+            imgURL={"https://image.tmdb.org/t/p/w300"}
             mediaType="movie"
           />
         ))}
@@ -69,7 +69,7 @@ async function HomeTop() {
             overview={show.overview}
             voteAverage={show.vote_average}
             voteCount={show.vote_count}
-            imgURL={"https://image.tmdb.org/t/p/w500"}
+            imgURL={"https://image.tmdb.org/t/p/w300"}
             mediaType="tv"
           />
         ))}
@@ -87,7 +87,7 @@ async function HomeTop() {
             overview={nowPlaying.overview}
             voteAverage={nowPlaying.vote_average}
             voteCount={nowPlaying.vote_count}
-            imgURL={"https://image.tmdb.org/t/p/w500"}
+            imgURL={"https://image.tmdb.org/t/p/w300"}
             mediaType="movie"
           />
         ))}
@@ -106,7 +106,7 @@ async function HomeTop() {
             overview={upcoming.overview}
             voteAverage={upcoming.vote_average}
             voteCount={upcoming.vote_count}
-            imgURL={"https://image.tmdb.org/t/p/w500"}
+            imgURL={"https://image.tmdb.org/t/p/w300"}
             mediaType="movie"
           />
         ))}
