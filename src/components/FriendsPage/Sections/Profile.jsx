@@ -98,14 +98,10 @@ function Profile({ currentFriend }) {
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth > 800) {
-        setShowMobileMenu(false);
-      }
-      if (window.innerWidth >= 800) {
-        setShowSearchBar(true);
+        setFontSize(50);
       } else {
-        setShowSearchBar(false);
+        setFontSize(35);
       }
-      setFontSize(window.innerWidth < 900 ? 35 : 50);
     };
 
     handleResize();

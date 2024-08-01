@@ -92,8 +92,6 @@ function MyAccountSection() {
     }
   };
 
-  //
-
   return (
     <>
       <main className={styles["my-account-section"]}>

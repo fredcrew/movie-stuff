@@ -14,8 +14,10 @@ export async function checkLoginStatus() {
 
     if (response.status === 201) {
       return "My Profile";
+    } else {
+      return "Not Logged In";
     }
   } catch (error) {
-    console.error("Error:", error);
+    return "Not Logged In";
   }
 }

@@ -86,65 +86,81 @@ export async function POST(req) {
 
     let film = await filmModel.findOne({ mediaID: mediaID }).session(session);
 
-    const newFilmData = {
-      mediaID: mediaID,
-      rating: {
-        score: parseFloat(Rating.score) || 0,
-        amount: parseInt(Rating.amount, 10) || 0,
-      },
-      story: {
-        score: parseFloat(Story.score) || 0,
-        amount: parseInt(Story.amount, 10) || 0,
-      },
-      directing: {
-        score: parseFloat(Directing.score) || 0,
-        amount: parseInt(Directing.amount, 10) || 0,
-      },
-      acting: {
-        score: parseFloat(Acting.score) || 0,
-        amount: parseInt(Acting.amount, 10) || 0,
-      },
-      filmOrShow: MediaType,
-    };
-
-    if (Descriptions && Array.isArray(Descriptions)) {
-      Descriptions.forEach((description) => {
-        if (filmAttributes[description] !== undefined) {
-          newFilmData[description] = 1;
-        }
-      });
-    }
-
     if (!film) {
+      console.log(Directing);
+      console.log(Descriptions);
+
+      const newFilmData = {
+        mediaID: mediaID,
+        rating: {
+          score: parseFloat(Rating),
+          amount: Rating !== 0 ? 1 : 0,
+        },
+        story: {
+          score: parseFloat(Story),
+          amount: Story !== 0 ? 1 : 0,
+        },
+        directing: {
+          score: parseFloat(Directing),
+          amount: Directing !== 0 ? 1 : 0,
+        },
+        acting: {
+          score: parseFloat(Acting),
+          amount: Acting !== 0 ? 1 : 0,
+        },
+        filmOrShow: MediaType,
+      };
+
+      if (Descriptions && Array.isArray(Descriptions)) {
+        Descriptions.forEach((description) => {
+          if (filmAttributes[description]) {
+            newFilmData[description] = 1;
+          }
+        });
+      }
       const newFilm = new filmModel(newFilmData);
       await newFilm.save({ session });
     } else {
       film.rating.score =
-        (film.rating.score * film.rating.amount + newFilmData.rating.score) /
-        (film.rating.amount + 1);
-      film.rating.amount = (film.rating.amount || 0) + 1;
+        Rating !== 0
+          ? (film.rating.score * film.rating.amount + Rating) /
+            (film.rating.amount + 1)
+          : film.rating.score;
+
+      film.rating.amount =
+        Rating !== 0 ? film.rating.amount + 1 : film.rating.amount;
 
       film.story.score =
-        (film.story.score * film.story.amount + newFilmData.story.score) /
-        (film.story.amount + 1);
-      film.story.amount = (film.story.amount || 0) + 1;
+        Story !== 0
+          ? (film.story.score * film.story.amount + Story) /
+            (film.story.amount + 1)
+          : film.story.score;
+
+      film.story.amount =
+        Story !== 0 ? film.story.amount + 1 : film.story.amount;
 
       film.directing.score =
-        (film.directing.score * film.directing.amount +
-          newFilmData.directing.score) /
-        (film.directing.amount + 1);
-      film.directing.amount = (film.directing.amount || 0) + 1;
+        Directing !== 0
+          ? (film.directing.score * film.directing.amount + Directing) /
+            (film.directing.amount + 1)
+          : film.directing.score;
+
+      film.directing.amount =
+        Directing !== 0 ? film.directing.amount + 1 : film.directing.amount;
 
       film.acting.score =
-        (film.acting.score * film.acting.amount + newFilmData.acting.score) /
-        (film.acting.amount + 1);
-      film.acting.amount = (film.acting.amount || 0) + 1;
+        Acting !== 0
+          ? (film.acting.score * film.acting.amount + Acting) /
+            (film.acting.amount + 1)
+          : film.acting.score;
 
-      // Update other attributes
+      film.acting.amount =
+        Acting !== 0 ? film.acting.amount + 1 : film.acting.amount;
+
       if (Descriptions && Array.isArray(Descriptions)) {
         Descriptions.forEach((description) => {
-          if (filmAttributes[description] !== undefined) {
-            film[description] = (film[description] || 0) + 1;
+          if (filmAttributes[description]) {
+            film[description] = film[description] + 1;
           }
         });
       }

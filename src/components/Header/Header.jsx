@@ -21,6 +21,7 @@ function Header() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [showSearchBar, setShowSearchBar] = useState(false);
   const [showMobileMenu, setShowMobileMenu] = useState(false);
+  const [isScreenSmall, setIsScreenSmall] = useState(false);
 
   const { user } = useApi();
 
@@ -114,7 +115,13 @@ function Header() {
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth > 800) {
+        setIsScreenSmall(false);
         setShowMobileMenu(false);
+        setShowSearchBar(true);
+      } else {
+        setShowSearchBar(false);
+        setShowMobileMenu(false);
+        setIsScreenSmall(true);
       }
     };
 
@@ -125,21 +132,6 @@ function Header() {
     return () => {
       window.removeEventListener("resize", handleResize);
     };
-  }, []);
-
-  useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth >= 800) {
-        setShowSearchBar(true);
-      } else {
-        setShowSearchBar(false);
-      }
-    };
-
-    window.addEventListener("resize", handleResize);
-    handleResize();
-
-    return () => window.removeEventListener("resize", handleResize);
   }, []);
 
   const toggleMenu = () => {
@@ -169,7 +161,9 @@ function Header() {
               ? isLoggedIn
                 ? "translate(-50%, 150px)"
                 : "translate(-50%, 127px)"
-              : "translate(-50%, -150px)",
+              : isScreenSmall
+              ? "translate(-50%, -160px)"
+              : "",
           }}
         >
           {isLoggedIn && (

@@ -16,7 +16,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 function AccountPageMain() {
-  const [activeSection, setActiveSection] = useState("LogOn");
+  const [activeSection, setActiveSection] = useState("");
   const [signUpSection, setSignUpSection] = useState("LogOn");
   const [bannerUrl, setBannerUrl] = useState(Banner);
   const [profilePicUrl, setProfilePicUrl] = useState(DefaultProfilePicture);
@@ -202,9 +202,18 @@ function AccountPageMain() {
     Settings: <SettingsSection user={user ? user.userName : user} />,
   };
 
+  const validSections = new Set([
+    "My Rated",
+    "My Profile",
+    "Settings",
+    "My Account",
+  ]);
+
+  const isValidSection = validSections.has(activeSection);
+
   return (
     <>
-      {activeSection !== "LogOn" && (
+      {isValidSection && (
         <main className={styles["main-section"]}>
           <aside className={styles["side-menu"]}>
             <div className={styles["account-name-picture"]}>

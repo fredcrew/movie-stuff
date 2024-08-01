@@ -4,8 +4,9 @@ import userModel from "../../../models/userModel";
 import connectDb from "../../../lib/dbConnect";
 
 export async function POST(req) {
+  console.log("jhgjnjkjn");
   try {
-    const token = req.cookies.get("token").value;
+    let token = req.cookies.get("token");
 
     if (!token) {
       return NextResponse.json(
@@ -13,6 +14,8 @@ export async function POST(req) {
         { status: 401 }
       );
     }
+
+    token = token.value;
 
     const secret = "jdfgJMNdfgFFG";
 

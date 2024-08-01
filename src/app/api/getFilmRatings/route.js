@@ -12,7 +12,6 @@ export async function GET(req) {
 
   const mediaID = req.headers.get("authorization");
 
-
   try {
     await connectDb();
 
@@ -30,11 +29,11 @@ export async function GET(req) {
     }
 
     const filmData = {
-      Acting: filmRatings.Acting,
-      Story: filmRatings.Story,
-      Rating: filmRatings.Rating,
-      Directing: filmRatings.Directing,
-      NumberReviews: filmRatings.NumberReviews,
+      Acting: filmRatings.acting.score,
+      Story: filmRatings.story.score,
+      Rating: filmRatings.rating.score,
+      Directing: filmRatings.directing.score,
+      NumberReviews: filmRatings.rating.amount,
     };
 
     const descriptions = {
