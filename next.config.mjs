@@ -27,6 +27,18 @@ const nextConfig = {
       },
       {
         protocol: "https",
+        hostname: "api.themoviedb.org",
+      },
+      {
+        protocol: "https",
+        hostname: "themoviedb.org",
+      },
+      {
+        protocol: "https",
+        hostname: "tmdb.org",
+      },
+      {
+        protocol: "https",
         hostname: "newsapi.org",
       },
       {
