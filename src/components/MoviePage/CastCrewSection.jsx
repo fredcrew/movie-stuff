@@ -115,11 +115,9 @@ function CastCrewSection({ mediaId, mediaType }) {
               onClick={() => handlePersonClick(member)}
             >
               {member.profilePath && (
-                <Image
+                <img
                   src={member.profilePath}
                   className={styles["castCrew-photo"]}
-                  width={100}
-                  height={100}
                   alt="moviestuff"
                 />
               )}
@@ -139,11 +137,9 @@ function CastCrewSection({ mediaId, mediaType }) {
               onClick={() => handlePersonClick(member)}
             >
               {member.profilePath && (
-                <Image
+                <img
                   src={member.profilePath}
                   className={styles["castCrew-photo"]}
-                  width={100}
-                  height={100}
                   alt="moviestuff"
                 />
               )}

@@ -1,7 +1,6 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import Image from "next/image";
 const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
 import styles from "./BottomSection.module.css";
 import HandleClick from "@/Functions/HandleClick";
@@ -25,6 +24,7 @@ function SimilarFilms({ mediaId, mediaType }) {
     };
     getSimilar();
   }, [mediaId, mediaType]);
+
   return (
     <section className={styles["section"]}>
       <h1 className={styles["titles"]}>Similar Films</h1>
@@ -43,12 +43,10 @@ function SimilarFilms({ mediaId, mediaType }) {
               key={film.id}
               className={styles["similar-film"]}
             >
-              <Image
+              <img
                 src={img_url + film.poster_path}
                 className={styles["similar-film-poster"]}
-                width={100}
                 alt="Movie Stuff"
-                height={100}
               />
               <h3 className={styles["similar-film-title"]}>
                 {film.title

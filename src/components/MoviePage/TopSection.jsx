@@ -55,12 +55,10 @@ async function TopSection({ mediaId, mediaType }) {
       ></iframe>
 
       <section className={styles["top-section"]}>
-        <Image
+        <img
           src={filmData.poster}
           alt="Poster"
           className={styles["movie-poster"]}
-          width={200}
-          height={200}
         />
 
         <section className={styles["middle-section"]}>
