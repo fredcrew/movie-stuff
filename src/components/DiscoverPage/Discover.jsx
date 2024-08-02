@@ -393,12 +393,7 @@ function Discover() {
                     setSearchValue(person.name);
                   }}
                 >
-                  <Image
-                    src={imageURL + person.profile_path}
-                    width={100}
-                    height={100}
-                    alt="moviestuff"
-                  />
+                  <img src={imageURL + person.profile_path} alt="moviestuff" />
                   <h1>{person.name}</h1>
                 </div>
               ))
@@ -430,12 +425,7 @@ function Discover() {
                 }}
                 onClick={() => HandleClick(movie.poster_path)}
               >
-                <Image
-                  src={imageURL + movie.poster_path}
-                  width={100}
-                  height={100}
-                  alt="moviestuff"
-                />
+                <img src={imageURL + movie.poster_path} alt="moviestuff" />
                 <h1>{movie.title}</h1>
                 <div className={styles["result-bottom-details"]}>
                   <p>{movie.release_date.substring(0, 4)}</p>

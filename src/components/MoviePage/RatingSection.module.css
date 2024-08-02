@@ -8,6 +8,10 @@
   height: fit-content;
 }
 
+.stars-all {
+  display: flex;
+}
+
 
 .rating-section {
     width: 36vw;
