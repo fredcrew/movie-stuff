@@ -219,7 +219,9 @@ function CastCrew({ mediaId, mediaType }) {
                 {filmData.productionCompanies &&
                 filmData.productionCompanies.length > 0 ? (
                   filmData.productionCompanies.map((company) => (
-                    <p className={styles["detail-content"]}>{company.name}</p>
+                    <p className={styles["detail-content"]} key={company.name}>
+                      {company.name}
+                    </p>
                   ))
                 ) : (
                   <div>No Results</div>
