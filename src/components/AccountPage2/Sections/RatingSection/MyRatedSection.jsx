@@ -283,8 +283,10 @@ function MyRatedSection({ user }) {
                   <div className={styles["comments-section"]}>
                     <h1>Comments</h1>
                     <ul>
-                      {review.Comments.map((comment) => (
-                        <li>{iconMap[comment.content] || comment.content}</li>
+                      {review.Comments.map((comment, index) => (
+                        <li key={index}>
+                          {iconMap[comment.content] || comment.content}
+                        </li>
                       ))}
                     </ul>
                   </div>
