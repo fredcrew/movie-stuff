@@ -3,10 +3,11 @@ import connectDb from "../../../lib/dbConnect";
 import userModel from "@/models/userModel";
 import { NextResponse } from "next/server";
 import encryptDeterministic from "@/Functions/EncryptDeterministic";
+import jwt from "jsonwebtoken";
 
-const key = "dfregfdrfa";
+const key = process.env.ENCRYPTION_KEY;
+const secret = process.env.JWT_SECRET;
 const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
-const imageURL = "https://image.tmdb.org/t/p/w500";
 
 export async function GET(req) {
   if (req.method !== "GET") {
@@ -25,6 +26,12 @@ export async function GET(req) {
   const sortBy = url.searchParams.get("sortBy") || "default";
   const searchQuery = url.searchParams.get("search") || "";
 
+  let JWT = req.cookies.get("token").value;
+  const decodedToken = jwt.verify(JWT, secret);
+  const UserId = decodedToken.id;
+
+  let isCurrentUser;
+
   try {
     await connectDb();
 
@@ -38,6 +45,13 @@ export async function GET(req) {
     }
 
     const UserID = userIDDocument.id;
+
+    if (UserId === UserID) {
+      isCurrentUser = true;
+    } else {
+      isCurrentUser = false;
+    }
+
     const userReviewDocument = await userRated.findOne({ UserId: UserID });
 
     if (!userReviewDocument) {
@@ -52,19 +66,21 @@ export async function GET(req) {
     const addTmdbToFilms = async (film) => {
       try {
         const response = await fetch(
-          `https://api.themoviedb.org/3/${film.MediaType}/${film.mediaID}?api_key=${apiKey}`
+          `https://api.themoviedb.org/3/${film.MediaType}/${film.mediaId}?api_key=${apiKey}`
         );
         const data = await response.json();
 
         return {
           Rating: film.Rating,
-          Directing: film.Directing || "N/A",
+          Comments: film.Comments,
+          FriendsShare: film.FriendsShare,
+          PublicShare: film.PublicShare,
           Story: film.Story || "N/A",
           Acting: film.Acting || "N/A",
           Descriptions: film.Descriptions,
           Review: film.Review,
           UpdatedAt: film.updatedAt,
-          mediaID: film.mediaID,
+          mediaId: film.mediaId,
           name: data.name ? data.name : null,
           Title: data.title ? data.title : null,
           title: data.title ? data.title : data.name,
@@ -130,6 +146,7 @@ export async function GET(req) {
         response: paginatedReviews,
         totalReviews,
         totalPages: Math.ceil(totalReviews / limit),
+        isCurrentUser,
       },
       { status: 200 }
     );

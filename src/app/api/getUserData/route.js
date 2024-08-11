@@ -28,7 +28,6 @@ export async function GET(req) {
     const lastName = user.LastName;
     const email = user.Email;
     const userName = user.UserName;
-    const Banner = user.Banner;
     const ProfilePicture = user.ProfilePicture;
 
     const decryptedFirstName = cryptoJS.AES.decrypt(firstName, key).toString(
@@ -54,7 +53,6 @@ export async function GET(req) {
         userName: decryptedUserName,
         firstName: decryptedFirstName,
         lastName: decryptedLastName,
-        Banner: Banner,
         ProfilePicture: ProfilePicture,
       },
       { status: 201 }

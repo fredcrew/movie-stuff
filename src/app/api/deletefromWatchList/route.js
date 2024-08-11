@@ -10,7 +10,7 @@ export async function POST(req) {
   const UserID = decodedToken.id;
 
   const url = new URL(req.url);
-  const mediaID = url.searchParams.get("mediaID");
+  const mediaId = Number(url.searchParams.get("mediaId"));
 
   try {
     await connectDb();
@@ -26,7 +26,7 @@ export async function POST(req) {
     const selectedWatchlistIndex = userWatchlist.WatchLists.findIndex(
       (list) => {
         const selectedMediaIndex = list.media.findIndex(
-          (media) => media.mediaID === mediaID
+          (media) => media.mediaId === mediaId
         );
         if (selectedMediaIndex !== -1) {
           list.media.splice(selectedMediaIndex, 1);
@@ -39,7 +39,7 @@ export async function POST(req) {
     if (selectedWatchlistIndex === -1) {
       return res
         .status(404)
-        .json({ error: "MediaID not found in user's watchlist" });
+        .json({ error: "MediaId not found in user's watchlist" });
     }
 
     await userWatchlist.save();

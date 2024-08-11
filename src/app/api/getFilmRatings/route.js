@@ -10,19 +10,19 @@ export async function GET(req) {
     );
   }
 
-  const mediaID = req.headers.get("authorization");
+  const mediaId = req.headers.get("authorization");
 
   try {
     await connectDb();
 
-    if (!mediaID) {
+    if (!mediaId) {
       return NextResponse.json(
         { error: `Authorization header missing` },
         { status: 400 }
       );
     }
 
-    const filmRatings = await Film.findOne({ mediaID });
+    const filmRatings = await Film.findOne({ mediaId });
 
     if (!filmRatings) {
       return NextResponse.json({ error: "Film not found" }, { status: 404 });
@@ -32,7 +32,6 @@ export async function GET(req) {
       Acting: filmRatings.acting.score,
       Story: filmRatings.story.score,
       Rating: filmRatings.rating.score,
-      Directing: filmRatings.directing.score,
       NumberReviews: filmRatings.rating.amount,
     };
 

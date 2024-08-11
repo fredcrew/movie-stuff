@@ -12,7 +12,7 @@ export async function POST(req) {
   const url = new URL(req.url);
   const watchlist = url.searchParams.get("watchlist");
   const type = url.searchParams.get("type");
-  const mediaID = url.searchParams.get("mediaID");
+  const mediaId = Number(url.searchParams.get("mediaId"));
 
   try {
     await connectDb();
@@ -23,11 +23,9 @@ export async function POST(req) {
         return list.WatchListName === watchlist;
       });
 
-      console.log(selectedWatchlist, watchlist);
-
       if (selectedWatchlist > -1) {
         userWatchlist.WatchLists[selectedWatchlist].media.push({
-          mediaID,
+          mediaId,
           type,
         });
         await userWatchlist.save();

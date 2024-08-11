@@ -1,13 +1,13 @@
 "use client";
+
 import React, { useEffect, useState, useCallback } from "react";
-import styles from "./MyProfileSection.module.css";
+import Profile from "./Profile";
+import styles from "./ProfileSection.module.css";
 import { FaPlus } from "react-icons/fa6";
-import { useApi } from "@/Functions/APIContext";
 const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
 const imageURL = "https://image.tmdb.org/t/p/w500";
-import Profile from "../../FriendsPage/Sections/Profile";
+import { useApi } from "@/Functions/APIContext";
 import Link from "next/link";
-import Image from "next/image";
 
 function ProfileSection() {
   const [watchLists, setWatchLists] = useState(null);
@@ -35,7 +35,7 @@ function ProfileSection() {
   }, []);
 
   const fetchMediaDetails = useCallback(async (media) => {
-    const url = `https://api.themoviedb.org/3/${media.type}/${media.mediaID}?api_key=${apiKey}`;
+    const url = `https://api.themoviedb.org/3/${media.type}/${media.mediaId}?api_key=${apiKey}`;
 
     try {
       const response = await fetch(url);
@@ -165,101 +165,95 @@ function ProfileSection() {
 
   return (
     <>
-      <main className={styles["my-profile-section"]}>
-        {user ? (
-          <div className={styles["my-profile"]}>
-            <Profile currentFriend={user.userName} />
-          </div>
-        ) : (
-          <></>
-        )}
+      {user ? <Profile currentFriend={user.userName} /> : <></>}
 
-        <section className={styles.watchlist}>
-          <nav className={styles.nav}>
-            {Array.isArray(watchLists) && watchLists.length > 0 ? (
-              watchLists.map((watchlist, index) => (
-                <button
-                  key={index}
-                  className={styles.button}
-                  onClick={() => showCurrentWatchlist(index)}
-                  style={{
-                    backgroundColor:
-                      currentWatchlist === index ? "#5A9BD4" : "transparent",
-                  }}
-                >
-                  {watchlist.WatchListName}
-                </button>
-              ))
-            ) : (
-              <h1
+      <h1 className={styles["watchlist-title"]}>WatchLists</h1>
+      <section className={styles.watchlist}>
+        <nav className={styles.nav}>
+          {Array.isArray(watchLists) && watchLists.length > 0 ? (
+            watchLists.map((watchlist, index) => (
+              <button
+                key={index}
+                className={styles.button}
+                onClick={() => showCurrentWatchlist(index)}
                 style={{
-                  position: "relative",
-                  padding: "20px",
-                  color: "white",
+                  backgroundColor:
+                    currentWatchlist === index ? "#5A9BD4" : "transparent",
                 }}
               >
-                No WatchLists Found
-              </h1>
-            )}
-
-            <button
-              className={`${styles.buttonMain} ${styles["add-watchlist"]}`}
-              onClick={creatWatchlistMenu}
+                {watchlist.WatchListName}
+              </button>
+            ))
+          ) : (
+            <h1
+              style={{
+                position: "relative",
+                padding: "20px",
+                color: "white",
+                bottom: "13px",
+              }}
             >
-              Add Watchlist{" "}
-              <span>
-                <FaPlus className={styles["add-sign"]} />
-              </span>
-            </button>
-          </nav>
+              No WatchLists Found
+            </h1>
+          )}
 
-          <div className={styles["watchlist-films"]}>
-            {Array.isArray(fetchedData) && fetchedData.length > 0 ? (
-              fetchedData.map((film) => (
-                <Link className={styles.film} href="/MoviePage" key={film.id}>
-                  <img src={imageURL + film.poster_path} alt="moviestuff" />
-                  <h1>{film.title ? film.title : film.name}</h1>
-                  <div className={styles["scores"]}>
-                    <p>{Math.round(film.vote_average * 10)}%</p>
-                  </div>
-                </Link>
-              ))
-            ) : (
-              <div></div>
-            )}
-          </div>
+          <button
+            className={`${styles.buttonMain} ${styles["add-watchlist"]}`}
+            onClick={creatWatchlistMenu}
+          >
+            Add Watchlist{" "}
+            <span>
+              <FaPlus className={styles["add-sign"]} />
+            </span>
+          </button>
+        </nav>
 
-          {Array.isArray(watchLists) && watchLists.length > 0 ? (
-            <button className={styles["delete-button"]} onClick={handleClick}>
-              {deletePrompt}
-            </button>
+        <div className={styles["watchlist-films"]}>
+          {Array.isArray(fetchedData) && fetchedData.length > 0 ? (
+            fetchedData.map((film) => (
+              <Link className={styles.film} href="/MoviePage" key={film.id}>
+                <img src={imageURL + film.poster_path} alt="moviestuff" />
+                <h1>{film.title ? film.title : film.name}</h1>
+                <div className={styles["scores"]}>
+                  <p>{Math.round(film.vote_average * 10)}%</p>
+                </div>
+              </Link>
+            ))
           ) : (
             <div></div>
           )}
-        </section>
+        </div>
 
-        {showCreateWatchList && (
-          <section className={styles["add-watchlist-section"]}>
-            <div className={styles["add-watchlist-content"]}>
-              <h2>Let&#39;s Create your WatchList</h2>
-              <input
-                type="text"
-                placeholder="WatchList Name"
-                onChange={(e) => setWatchListName(e.target.value)}
-              />
-              <div className={styles["button-group"]}>
-                <button onClick={exitWatchListMenu}>Cancel</button>
-                <button
-                  className={styles["create-button"]}
-                  onClick={() => createWatchList()}
-                >
-                  Create
-                </button>
-              </div>
-            </div>
-          </section>
+        {Array.isArray(watchLists) && watchLists.length > 0 ? (
+          <button className={styles["delete-button"]} onClick={handleClick}>
+            {deletePrompt}
+          </button>
+        ) : (
+          <div></div>
         )}
-      </main>
+      </section>
+
+      {showCreateWatchList && (
+        <section className={styles["add-watchlist-section"]}>
+          <div className={styles["add-watchlist-content"]}>
+            <h2>Let&#39;s Create your WatchList</h2>
+            <input
+              type="text"
+              placeholder="WatchList Name"
+              onChange={(e) => setWatchListName(e.target.value)}
+            />
+            <div className={styles["button-group"]}>
+              <button onClick={exitWatchListMenu}>Cancel</button>
+              <button
+                className={styles["create-button"]}
+                onClick={() => createWatchList()}
+              >
+                Create
+              </button>
+            </div>
+          </div>
+        </section>
+      )}
     </>
   );
 }

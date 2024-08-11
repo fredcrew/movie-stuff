@@ -1,0 +1,282 @@
+.nav-bar {
+    width: var(--content-width);
+    max-width: var(--desktop-width);
+    margin: auto;
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.prof-name {
+    display: flex;
+}
+
+.profile-picture {
+    width: 65px;
+    height: 65px;
+}
+
+.prof-name h1 {
+    font-family: var(--font-two);
+    color: white;
+    margin-left: 10px;
+}
+
+.nav-bar-stats {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+.nav-bar-stat {
+    color: white;
+}
+
+.nav-bar-stat h1 {
+    text-align: center;
+    font-size: 23px;
+    margin-bottom: 5px;
+    margin-top: 5px;
+}
+
+.nav-bar-stat div {
+    font-size: 17px;
+    font-family: var(--font-one);
+    color: darkgrey;
+    text-align: center;
+}
+
+.sections-nav {
+  width: var(--content-width);
+  max-width: var(--desktop-width);
+  margin: auto;
+  border-top: 1px solid darkslategray;
+  border-bottom: 1px solid darkslategray;
+  display: flex;
+  justify-content: space-evenly;
+  width: 30%;
+  margin-top: 5px;
+}
+
+.sections-nav button {
+  background-color: transparent;
+  font-family: var(--font-one);
+  border: none;
+  font-size: 16px;
+  padding: 4px 14px;
+  border-radius: 7px;
+  margin: 4px 0;
+  transition: all 0.3s ease-in-out;
+} 
+
+
+
+@media (max-width: 900px) {
+
+  .sections-nav {
+    width: fit-content;
+  }
+
+
+  .nav-bar {
+    margin-bottom: 20px;
+  }
+
+  .prof-name img {
+    width: 70px;
+    height: 70px;
+  }
+
+ .nav-bar-stats {
+  width: 100px;
+  overflow-x: auto; 
+  scroll-snap-type: x mandatory;
+ }
+
+ .nav-bar-stat {
+  scroll-snap-align: center;
+ }
+
+ .nav-bar-stat:nth-child(1) {
+  margin-left: 40px;
+ }
+}
+
+
+
+
+
+
+
+
+
+
+.log-in-main {
+    width: 80vw;
+    height: 50vw;
+    margin-bottom: 400px;
+  }
+  
+  .sign-up-main {
+    width: 40vw;
+    margin: auto;
+    grid-template-columns: repeat(2, 0fr);
+    display: grid;
+    gap: 50px;
+    align-content: center;
+    margin-top: 4%;
+  }
+  
+  
+  
+  .sign-up-window, .log-in-window {
+    color: #fff; 
+    padding: 20px;
+    border-radius: 8px;
+    width: 360px;
+    height: fit-content;
+    background-color: darkslategray; 
+    box-shadow: 3px 4px 5px 6px rgba(20, 30, 30, 1);
+    min-height: 330px;
+  
+  }
+  
+  .profile-section {
+    color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    background-color: darkslategray;
+    display: grid;
+    box-shadow: 3px 4px 5px 6px rgba(20, 30, 30, 1);
+    height: calc(100% -20px);
+    width: 340px;
+  }
+  
+  .submit-container {
+    margin-top: 0px;
+    display: flex;
+  }
+  
+  .submit-button {
+    background-color: #21d4fd;
+    color: #fff;
+    padding: 11px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+    height: fit-content;
+    margin-top: 15px;
+  }
+  
+  
+  .bottom-text {
+    text-align: center;
+  }
+  
+  .submit-button:hover {
+    background-color: #19b5fe;
+  }
+  
+  .sign-in-prompt {
+    margin-top: 15px;
+    text-align: center;
+  }
+  
+  .sign-in-link {
+    color: #21d4fd;
+    cursor: pointer;
+  }
+  
+  
+  .log-in-window {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+  
+  .window-header {
+    color: #21d4fd;
+    margin-bottom: 20px;
+    text-align: center;
+    margin-top: 0px;
+  }
+  
+  .sign-up-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; 
+  }
+  
+  .input-group {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .input-label {
+    margin-bottom: 2px;
+  }
+  
+  .input-field {
+    padding: 12px;
+    border: 1px solid #333; 
+    border-radius: 4px;
+    background-color: #222; 
+    color: #fff;
+  }
+  
+  .forgot-password-link {
+    color: #21d4fd;
+    cursor: pointer;
+    text-align: right; 
+    margin-top: 5px; 
+    text-decoration: underline;
+    font-size: 15px;
+  }
+  
+  .forgot-password-link:hover {
+    color: lightblue;
+  }
+  
+  .section-header {
+    color: #21d4fd;
+    margin-bottom: 20px;
+    text-align: center;
+    margin-top: 0px;
+    width: 100%;
+  }
+  
+  .upload-label {
+    margin-bottom: 2px;
+  }
+  
+  .upload-input {
+    padding: 12px;
+    border: 1px solid #333;
+    border-radius: 4px;
+    background-color: #222;
+    color: #fff;
+    margin-bottom: 20px;
+    width: calc(100% - 20px);
+  }
+  
+  .banner-placeholder, .profile-pic-placeholder {
+    border: 1px dashed #555; 
+    border-radius: 4px;
+    text-align: center; 
+    padding: 20px; 
+  }
+  
+  .banner-image {
+    height: 50px;
+    object-fit: cover;
+    width: 100%;
+  }
+  
+  .profile-pic-image {
+    width: 120px; 
+    height: 120px;
+    border-radius: 50%; 
+    object-fit: cover;
+  }

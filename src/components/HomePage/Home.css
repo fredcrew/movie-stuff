@@ -2,13 +2,15 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap');
 
 
-.image-container {
-  width: 100%;
-  height: 600px;
+.home-page {
+  max-width: var(--desktop-width);
+  margin: auto;
 }
 
+
 #background-image {
-  width: 100%;
+  width: 120%;
+  max-width: calc(var(--desktop-width) + 200px);
   height: 600px;
   opacity: 1;
   z-index: 0;
@@ -16,16 +18,21 @@
   background-repeat: no-repeat;
   object-fit: cover;
   position: relative;
+  right: 10%;
   bottom: 65px;
-  mask-image: linear-gradient(to top, rgba(20, 30, 30, 0) 0%, rgba(20, 30, 30, .3) 20%, rgba(20, 30, 30, .7) 40%, rgba(20, 30, 30, 1) 50%, rgba(20, 30, 30, 1) 90% );
+  margin: auto;
+  mask-image: 
+    linear-gradient(to right, rgba(20, 30, 30, 0) 0%, rgba(20, 30, 30, 1) 20%, rgba(20, 30, 30, 1) 85%, rgba(20, 30, 30, 0) 100%),
+    linear-gradient(to top, rgba(20, 30, 30, 0) 0%, rgba(20, 30, 30, .3) 20%, rgba(20, 30, 30, .7) 40%, rgba(20, 30, 30, 1) 50%, rgba(20, 30, 30, 1) 90% );  
+    mask-composite: intersect; 
 }
 
 
 
 .image-details-whole {
   position: absolute;
-  top: 350px;
-  left: 4%;
+  top: 300px;
+  margin-left: -40px;
   text-align: left;
   align-items: center;
   text-decoration: none;
@@ -38,7 +45,7 @@
 }
 
 #trending-image-header {
-  font-size: 1.9vw;
+  font-size: 1.6vw;
   color: antiquewhite;
   text-align: left;
   margin-right: 10px;
@@ -85,12 +92,13 @@
 }
 
 .ms-top-film-whole {
-  width: 500px;
+  width: 400px;
   margin: auto;
-  height: 100px;
+  height: 75px;
   border-radius: 10px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-  margin-bottom: 50px;
+  margin-bottom: 40px;
+  margin-top: -150px;
   background-color: rgba(71, 61, 64, 0.6);
   text-decoration: none;
   transition: all 0.2s ease-in-out;
@@ -98,6 +106,7 @@
   justify-content: left;
   align-items: center;
   padding: 5px;
+  min-width: fit-content;
 }
 
 .ms-top-film-whole:hover {
@@ -116,6 +125,7 @@
   height: 100%;
   border-radius: 5px;
   width: auto;
+  max-width: 60px;
 }
 
 #ms-top-title {
@@ -136,14 +146,24 @@
   margin: 0;
 }
 
+#trending-header {
+  position: relative;
+  right: 55px;
+}
+
 .trending-movies-section, .trending-shows-section {
   height: fit-content;
   overflow-y: hidden;
+  position: relative;
+  right: 48px;
+  width: 100%;
+  display: flex;
+  gap: 10px;
 }
 
 .trending-movies-section::-webkit-scrollbar,
 .trending-shows-section::-webkit-scrollbar {
-  width: 6px;
+  height: 8px;
 }
 
 .trending-movies-section::-webkit-scrollbar-thumb,
@@ -200,23 +220,24 @@
 }
 
 .news-list {
-width: 93vw;
-position: relative;
-display: grid;
-margin: 0 auto;
-grid-template-columns: repeat(3, 1fr);
-gap: 20px; 
-place-items: center;
-margin-top: 20px;
-}
+  width: 100%;
+  max-width: var(--desktop-width);
+  position: relative;
+  display: grid;
+  margin: 0 auto;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px; 
+  place-items: center;
+  margin-top: 20px;
+} 
 
 .news-item {
-background-color: #fff;
-border-radius: 10px;
-box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-position: relative; 
-width: calc(97vw/3.5);
-height: 300px;
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  position: relative; 
+  height: 300px;
+  width: 100%;
 }
 
 .news-item img {
@@ -277,12 +298,14 @@ margin-bottom: 0;
 
 
   .movie-stuff-intro-main {
-    bottom: 150px;
+    bottom: 250px;
+    width: 100vw;
   }
 
   .ms-top-film-whole {
     width: 80vw;
     height: 70px;
+    margin-top: -180px;
   }
 
   #ms-top-title {
@@ -293,7 +316,6 @@ margin-bottom: 0;
   .ms-top-film-title {
     font-size: 20px;
   }
-  
 
   .news-list {
     width: 95%;
@@ -304,15 +326,5 @@ margin-bottom: 0;
     gap: 20px; 
     place-items: center;
     margin-top: 20px;
-    }
-
-    .trending-movies-section, .trending-shows-section, #trending-header {
-      position: relative;
-      right: 40px;
-      width: 100vw;
-    }
-
-    .movie-stuff-intro-main {
-      width: 100vw;
     }
 }

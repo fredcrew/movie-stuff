@@ -1,37 +1,40 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import styles from "./AccounPageMain.module.css";
-import ProfilePicture from "../UserImages/ProfilePicture";
-import Banner from "../../Media/MovieStuffBanner.png";
-import DefaultProfilePicture from "../../Media/Oppenheimer.jpg";
-import ProfileSection from "./Sections/MyProfileSection";
-import MyAccountSection from "./Sections/MyAccountSection";
-import MyRatedSection from "./Sections/MyRatedSection";
-import SettingsSection from "./Sections/SettingsSection";
-import { checkLoginStatus } from "../../Fetches/MongoDBPosts";
-import { useApi } from "../../Functions/APIContext";
-import { uploadFiles } from "@/Functions/UploadFile";
 import Image from "next/image";
+import ProfileSection from "./Sections/Profile/ProfileSection";
+import MyRatedSection from "./Sections/RatingSection/MyRatedSection";
+import MyAccountSection from "./Sections/AccountSection/AccountSection";
+import SettingsSection from "./Sections/SettingsSection/SettingsSection";
+import styles from "./AccountPageMain.module.css";
+import { useApi } from "@/Functions/APIContext";
+import { uploadFiles } from "@/Functions/UploadFile";
+import { checkLoginStatus } from "@/Fetches/MongoDBPosts";
+import DefaultProfilePicture from "../../Media/Oppenheimer.jpg";
 import Link from "next/link";
+import TopBar from "./TopBar";
+import useGetFriendData from "@/Fetches/getFriendData";
+import { getFilmData } from "@/Fetches/TMDBFetches";
 
 function AccountPageMain() {
   const [activeSection, setActiveSection] = useState("");
   const [signUpSection, setSignUpSection] = useState("LogOn");
-  const [bannerUrl, setBannerUrl] = useState(Banner);
   const [profilePicUrl, setProfilePicUrl] = useState(DefaultProfilePicture);
   const [signUpMessage, setSignUpMessage] = useState("");
   const [showingCreateProfile, setShowingCreateProfile] = useState(false);
+
   const [images, setImages] = useState({
     ProfilePicture: null,
-    Banner: null,
   });
+
+  const { user } = useApi();
 
   const [signUpFormData, setSignUpFormData] = useState({
     FirstName: "",
     LastName: "",
     Email: "",
     UserName: "",
+    Age: 0,
     Password: "",
     RepeatPassword: "",
   });
@@ -41,7 +44,29 @@ function AccountPageMain() {
     Password: "",
   });
 
-  const { user } = useApi();
+  const [friendData, setFriendData] = useState(null);
+  const [recentReviews, setRecentReviews] = useState([]);
+  const [fiveStarFilms, setFiveStarFilms] = useState([]);
+
+  const getFriendData = useGetFriendData(
+    user?.userName,
+    setFriendData,
+    setRecentReviews,
+    setFiveStarFilms
+  );
+
+  useEffect(() => {
+    if (user?.userName) {
+      getFriendData(user.userName);
+    }
+  }, [user, getFriendData]);
+
+  const components = {
+    profile: <ProfileSection />,
+    ratings: <MyRatedSection user={user ? user.userName : user} />,
+    settings: <SettingsSection user={user ? user.userName : user} />,
+    account: <MyAccountSection />,
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -59,7 +84,7 @@ function AccountPageMain() {
       try {
         const status = await checkLoginStatus();
 
-        setActiveSection(status === "My Profile" ? "My Profile" : "LogOn");
+        setActiveSection(status === "My Profile" ? "profile" : "LogOn");
       } catch (error) {
         console.error("Error fetching login status:", error);
         setActiveSection("LogOn");
@@ -140,7 +165,8 @@ function AccountPageMain() {
       !signUpFormData.UserName ||
       !signUpFormData.FirstName ||
       !signUpFormData.LastName ||
-      !signUpFormData.Email
+      !signUpFormData.Email ||
+      !signUpFormData.Age
     ) {
       setSignUpMessage("Passwords Fill Out All forms");
 
@@ -195,75 +221,59 @@ function AccountPageMain() {
     }));
   };
 
-  const components = {
-    "My Profile": <ProfileSection />,
-    "My Account": <MyAccountSection />,
-    "My Rated": <MyRatedSection user={user ? user.userName : user} />,
-    Settings: <SettingsSection user={user ? user.userName : user} />,
-  };
-
-  const validSections = new Set([
-    "My Rated",
-    "My Profile",
-    "Settings",
-    "My Account",
-  ]);
+  const validSections = new Set(["ratings", "profile", "settings", "account"]);
 
   const isValidSection = validSections.has(activeSection);
 
   return (
     <>
       {isValidSection && (
-        <main className={styles["main-section"]}>
-          <aside className={styles["side-menu"]}>
-            <div className={styles["account-name-picture"]}>
-              <div className={styles["profile-picture"]}>
-                {user ? <ProfilePicture user={user} /> : <div></div>}
-              </div>
-              <h1 className={styles["account-name"]}>
-                {user ? user.userName : "Welcome Back"}
-              </h1>
-            </div>
-            <div className={styles["ul"]}>
-              <button
-                className={`${styles.li} ${
-                  activeSection === "My Profile" ? styles.liActive : ""
-                } ${styles.liHover}`}
-                onClick={() => setActiveSection("My Profile")}
-              >
-                Profile
-              </button>
-              <button
-                onClick={() => setActiveSection("My Account")}
-                className={`${styles.li} ${
-                  activeSection === "My Account" ? styles.liActive : ""
-                } ${styles.liHover}`}
-              >
-                Account
-              </button>
-              <button
-                onClick={() => setActiveSection("My Rated")}
-                className={`${styles.li} ${
-                  activeSection === "My Rated" ? styles.liActive : ""
-                } ${styles.liHover}`}
-              >
-                Rated
-              </button>
-              <button
-                className={`${styles.li} ${
-                  activeSection === "Settings" ? styles.liActive : ""
-                } ${styles.liHover}`}
-                onClick={() => setActiveSection("Settings")}
-              >
-                Settings
-              </button>
-            </div>
-          </aside>
-
-          <nav className={styles["rhs-section"]}>
-            {components[activeSection]}
+        <>
+          <TopBar personData={fiveStarFilms || {}} />
+          <nav className={styles["sections-nav"]}>
+            <button
+              onClick={() => setActiveSection("profile")}
+              style={{
+                backgroundColor:
+                  activeSection === "profile" ? "grey" : "transparent",
+                color: activeSection === "profile" ? "white" : "darkgrey",
+              }}
+            >
+              Profile
+            </button>
+            <button
+              onClick={() => setActiveSection("ratings")}
+              style={{
+                backgroundColor:
+                  activeSection === "ratings" ? "grey" : "transparent",
+                color: activeSection === "ratings" ? "white" : "darkgrey",
+              }}
+            >
+              Ratings
+            </button>
+            <button
+              onClick={() => setActiveSection("account")}
+              style={{
+                backgroundColor:
+                  activeSection === "account" ? "grey" : "transparent",
+                color: activeSection === "account" ? "white" : "darkgrey",
+              }}
+            >
+              Account
+            </button>
+            <button
+              onClick={() => setActiveSection("settings")}
+              style={{
+                backgroundColor:
+                  activeSection === "settings" ? "grey" : "transparent",
+                color: activeSection === "settings" ? "white" : "darkgrey",
+              }}
+            >
+              Settings
+            </button>
           </nav>
-        </main>
+          {components[activeSection]}
+        </>
       )}
 
       {activeSection === "LogOn" && signUpSection === "LogOn" && (
@@ -328,7 +338,6 @@ function AccountPageMain() {
           </nav>
         </section>
       )}
-
       {activeSection === "LogOn" && signUpSection === "SignUp" && (
         <div className={styles["sign-up-main"]}>
           <nav
@@ -393,6 +402,21 @@ function AccountPageMain() {
                 />
               </div>
               <div className={styles["input-group"]}>
+                <label htmlFor="username" className={styles["input-label"]}>
+                  Age
+                </label>
+                <input
+                  type="number"
+                  min={0}
+                  max={100}
+                  id="age"
+                  name="Age"
+                  onChange={handleChange}
+                  className={styles["input-field"]}
+                  placeholder="Choose a username"
+                />
+              </div>
+              <div className={styles["input-group"]}>
                 <label htmlFor="password" className={styles["input-label"]}>
                   Password
                 </label>
@@ -443,26 +467,6 @@ function AccountPageMain() {
             onSubmit={(e) => handleSubmit(e)}
           >
             <h2 className={styles["section-header"]}>Create Your Profile</h2>
-
-            <div className={styles["banner-upload"]}>
-              <label htmlFor="banner-upload" className={styles["upload-label"]}>
-                Upload Banner
-              </label>
-              <div className={styles["banner-placeholder"]}>
-                <Image
-                  src={bannerUrl}
-                  alt="Banner"
-                  className={styles["banner-image"]}
-                  width={100}
-                  height={100}
-                />
-              </div>
-              <input
-                type="file"
-                className={styles["upload-input"]}
-                onChange={(e) => handleImageUpload("Banner", e)}
-              />
-            </div>
 
             <div className={styles["profile-pic-upload"]}>
               <label

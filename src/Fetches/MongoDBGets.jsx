@@ -12,14 +12,13 @@ export async function getFilmRatings(mediaID) {
     }
 
     const data = await response.json();
-    const rating = Math.round(parseFloat(data.Rating) * 20);
+    const rating = Math.round(data.Rating * 20);
 
     const ratings = {
       Rating: rating,
       NumberReviews: data.NumberReviews,
       Acting: data.Acting,
       Story: data.Story,
-      Directing: data.Directing,
       SortedDescriptions: data.sortedDescriptions,
     };
 

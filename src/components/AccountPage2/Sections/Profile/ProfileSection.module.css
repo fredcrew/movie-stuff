@@ -1,21 +1,22 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@100&display=swap');
-
-.my-profile-section {
-  height: fit-content;
-}
-
-.my-profile {
-  background-color: var(--section-color);
-  border-radius: 10px;
-  height: fit-content;
+.watchlist-title {
+    width: var(--content-width);
+    max-width: var(--desktop-width);
+    margin: auto;
+    text-align: left;
+    margin-top: 30px;
+    font-size: 20px;
+    font-family: var(--font-one);
+    color: darkgray;
+    margin-bottom: 10px;
 }
 
 .watchlist {
-    width: 100%;
+    width: var(--content-width);
+    max-width: var(--desktop-width);
+    margin: auto;
     height: fit-content;
     padding-bottom: 20px;       
-    margin-top: 10px;
-    border-radius: 10px;
+    border-radius: 5px;
     background-color: var(--section-color);
   }
 
@@ -106,7 +107,8 @@
 
 .film img {
   width: 130px;
-  border-radius: 5px;
+  border-radius: 2px;
+  border: 1px solid teal;
   height: auto;
 }
 
@@ -205,24 +207,4 @@
 
 .cancel-button:hover, .create-button:hover {
   opacity: 0.8;
-}
-
-@media (max-width: 900px) {
-  .nav {
-    overflow-x: scroll;
-    height: 70px;
-    overflow-y: hidden;
-  }
-
-  .button {
-    width: 130px;
-    max-width: none;
-    line-height: 90%;
-    width: max-content;
-  }
-
-  .add-watchlist {
-    width: fit-content;
-    max-width: none;
-  }
 }

@@ -37,7 +37,7 @@ function AllReviews({ friends }) {
         const reviewsWithDetails = await Promise.all(
           friendReviews.map(async (review) => {
             const movieData = await fetchMovieData(
-              review.mediaID,
+              review.mediaId,
               review.MediaType
             );
             return {
@@ -85,7 +85,6 @@ function AllReviews({ friends }) {
 
           return dateB - dateA;
         });
-        console.log(sortedReviews);
         setFriendReviews(sortedReviews);
       };
 

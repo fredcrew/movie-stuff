@@ -88,6 +88,9 @@
   
     #question {
       color: white;
+      width: var(--content-width);
+      max-width: var(--desktop-width);
+      margin: auto;
     }
     
     

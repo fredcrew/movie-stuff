@@ -1,0 +1,30 @@
+.toggle-button {
+    width: 54px;
+    height: 27px;
+    padding: 3px;
+    background-color: #b7b9ba;
+    border-radius: 20px;
+    transition: all 0.1s ease-in-out;
+    position: relative;
+    top: 6px;
+}
+
+.toggle-button .thumb {
+    height: 21px;
+    border-radius: 50%;
+    width: 21px;
+    background-color: white;
+    position: absolute;
+    transition: left 0.3s ease-in-out;
+    top: 2px;
+    left: 3px;
+}
+
+.toggled {
+    background-color: lightgreen;
+}
+
+.toggled .thumb {
+    position: absolute;
+    left: 27px;
+}

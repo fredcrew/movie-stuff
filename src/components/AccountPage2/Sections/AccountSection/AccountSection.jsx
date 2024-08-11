@@ -1,6 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import styles from "./MyAccountSection.module.css";
+import styles from "./AccountSection.module.css";
 import { useApi } from "@/Functions/APIContext";
 
 function MyAccountSection() {

@@ -291,7 +291,7 @@ function Discover() {
     }
   }, [searchValue]);
 
-  const number = isSmallScreen ? 1 : 5;
+  const number = isSmallScreen ? 1 : 3;
 
   const startIndex = (currentPage - 1) * number;
   const endIndex = startIndex + number;

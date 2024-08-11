@@ -1,42 +1,53 @@
 .movie-display {
-    display: flex;    
-    padding: 100px;
-    width: fit-content;
+    text-decoration: none;
+    width: 128px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 0;
 }
 
 .poster {
     width: 140px;
-    border-radius: 10px;
+    border-radius: 5px;
+    border: 1px solid teal;
     height: auto;
+    padding: 0;
+    margin: 0;
+    z-index: 0;
 }
 
-.text-section {
-    color: white;
-    width: 140px;
-    text-align: center;
-    margin-top: -12px;
-    border-radius: 10px;
-    padding: 5px 0px;
-    font-family: Verdana, Geneva, Tahoma, sans-serif;
-    height: fit-content;
-}
-
-.text-section h1 {
-    font-size: 15px;
+.movie-display h2 {
+    font-size: 14px;
     font-weight: 100;
     color: beige;
-    margin-bottom: 5px;
+    margin: 0;
+    margin-top: 8px;
+    font-family: var(--font-two);
+    text-align: center;
+    width: 140px;
+    margin-top: -32px;
 }
 
-.text-section h3 {
-    font-weight: 600;
-    font-size: 14px;
+.movie-score {
+    position: relative;
+    bottom: 37px;
+    left: calc(50% - 12px);
+    border: 1px solid teal;
+    background-color: rgba(100, 100, 100, 0.8);
+    width: 35px;
+    height: 35px;
+    border-radius: 50% 0 5px 0;
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
     color: cyan;
-    margin-top: 0;
-}
-
-.movie-display a {
-    text-decoration: none;
+    font-family: var(--font-one);
+    font-weight: 400;
+    font-size: 16px;
+    z-index: 100;
+    margin: 0;
 }
 
 
@@ -47,35 +58,42 @@
 }
 
 .movie-display, .show-display, .upcoming-display {
-    margin-right: 20px;
     padding: 10px;
     margin-top: 5px;
     transition: all 0.4s ease;
 }
 
 .movie-display:hover, .show-display:hover, .upcoming-display:hover {
-    transform: scale(1.07);
+    transform: scale(1.05);
 }
 
-@media (max-width: 800px) {
+@media (max-width: 900px) {
 
     .movie-display {
-        width: fit-content;
         margin-right: 0px;
+        border-radius: 20px;
+        width: 100px;
     }
+
+    .trending-movies-section, .trending-shows-section {
+        gap: 15px;
+    }
+
     .poster {
-        width: 110px;
+        width: 115px;
     }
 
-    .text-section {
-        width: 110px;
+    .movie-score {
+        bottom: 29px;
+        left: calc(50% - 5px);
+        font-size: 11px;
+        height: 26px;
+        width: 26px;
     }
 
-    .text-section h1 {
-        font-size: 13px;
-    }
+   .movie-display h2 {
+    font-size: 12px;
+    margin-top: -25px;
 
-    .text-section h3 {
-        font-size: 12px;
-    }
+   }
 }

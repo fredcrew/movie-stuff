@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import styles from "./SettingsSection.module.css";
-const token = "ghyuik";
 import CryptoJS from "crypto-js";
 import Error from "next/error";
 import { uploadFiles } from "@/Functions/UploadFile";
@@ -19,7 +18,6 @@ function SettingsSection({ user }) {
   const [password, setPassword] = useState("");
   const [images, setImages] = useState({
     ProfilePicture: null,
-    Banner: null,
   });
 
   const handleImageUpload = (type, event) => {
@@ -33,7 +31,7 @@ function SettingsSection({ user }) {
   };
 
   const handleUpdateImages = async () => {
-    if (images.Banner === null && images.ProfilePicture === null) {
+    if (images.ProfilePicture === null) {
       return;
     }
     const result = await uploadFiles(images, user);
@@ -48,7 +46,6 @@ function SettingsSection({ user }) {
     e.preventDefault();
     let fields = {
       ProfilePicture: null,
-      Banner: null,
     };
 
     if (type in fields) {
@@ -287,30 +284,6 @@ function SettingsSection({ user }) {
               Set to default
             </button>
           </div>
-
-          <div className={styles["form-group"]}>
-            <label htmlFor="banner">Change Banner</label>
-            <input
-              type="file"
-              id="banner"
-              name="banner"
-              accept="image/*"
-              onChange={(e) => handleImageUpload("Banner", e)}
-            />
-            <button
-              type="button"
-              className={styles["change-button"]}
-              onClick={handleUpdateImages}
-            >
-              Change Banner
-            </button>
-            <button
-              className={styles["change-button-default"]}
-              onClick={(e) => handleDefaultUpload("Banner", e)}
-            >
-              Set to default
-            </button>
-          </div>
           <div className={styles["bottom-buttons"]}>
             <button
               className={styles["delete-button"]}
@@ -339,8 +312,8 @@ function SettingsSection({ user }) {
               onChange={(e) => setPassword(e.target.value)}
             />
             <p>
-              In doing this you acknowledge that this will delete all data, and
-              it cannot be recovered.
+              In doing this all your data will be deleted, and it cannot be
+              recovered.
             </p>
             <div className={styles["button-group"]}>
               <button onClick={() => setConfirmPassword(false)}>Cancel</button>

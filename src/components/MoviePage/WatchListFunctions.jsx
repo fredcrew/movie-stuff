@@ -1,12 +1,12 @@
 "use client";
 import React, { useEffect, useState, useCallback } from "react";
 import { FaRegHeart, FaHeart } from "react-icons/fa";
-import styles from "./TopSection.module.css";
+import styles from "./WatchListFunction.module.css";
 import { PiShareFatFill } from "react-icons/pi";
 import CryptoJS from "crypto-js";
 const key = "dfregfdrfa";
 
-function WatchListFunctions({ mediaID, mediaType }) {
+function WatchListFunctions({ mediaId, mediaType }) {
   const [liked, setLiked] = useState(false);
   const [watchlists, setWatchlists] = useState([]);
   const [watchlistCount, setWatchlistCount] = useState(null);
@@ -21,7 +21,7 @@ function WatchListFunctions({ mediaID, mediaType }) {
 
   const checkWatchlist = useCallback(async () => {
     try {
-      const response = await fetch(`/api/checkWatchlist?mediaID=${mediaID}`);
+      const response = await fetch(`/api/checkWatchlist?mediaId=${mediaId}`);
 
       const data = await response.json();
 
@@ -35,16 +35,16 @@ function WatchListFunctions({ mediaID, mediaType }) {
     } catch (error) {
       console.log(`errorBoy: ${error}`);
     }
-  }, [mediaID]);
+  }, [mediaId]);
 
   useEffect(() => {
     checkWatchlist();
-  }, [mediaID, checkWatchlist]);
+  }, [mediaId, checkWatchlist]);
 
   const addWatchListFilm = async () => {
     try {
       const response = await fetch(
-        `/api/addWatchListFilm?mediaID=${mediaID}&type=${mediaType}`,
+        `/api/addWatchListFilm?mediaId=${mediaId}&type=${mediaType}`,
         {
           method: "POST",
           headers: {
@@ -70,7 +70,7 @@ function WatchListFunctions({ mediaID, mediaType }) {
   const deletefromWatchList = async () => {
     try {
       const response = await fetch(
-        `/api/deletefromWatchList?mediaID=${mediaID}`,
+        `/api/deletefromWatchList?mediaId=${mediaId}`,
         {
           method: "POST",
           headers: {
@@ -93,7 +93,7 @@ function WatchListFunctions({ mediaID, mediaType }) {
     }
     try {
       const response = await fetch(
-        `/api/addWithMultipleWatchlist?watchlist=${currentPopUpWatchlist}&type=${mediaType}&mediaID=${mediaID}`,
+        `/api/addWithMultipleWatchlist?watchlist=${currentPopUpWatchlist}&type=${mediaType}&mediaId=${mediaId}`,
         {
           method: "POST",
           headers: {
@@ -158,7 +158,7 @@ function WatchListFunctions({ mediaID, mediaType }) {
   };
 
   const submit = () => {
-    const messageToSend = `[${mediaID}, "${mediaType}"]`;
+    const messageToSend = `[${mediaId}, "${mediaType}"]`;
 
     const encryptedValue = CryptoJS.AES.encrypt(messageToSend, key).toString();
     sendMessage(encryptedValue);

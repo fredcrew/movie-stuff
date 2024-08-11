@@ -159,10 +159,10 @@ function Header() {
           style={{
             transform: showMobileMenu
               ? isLoggedIn
-                ? "translate(-50%, 150px)"
-                : "translate(-50%, 127px)"
+                ? "translate(-50%, 123px)"
+                : "translate(-50%, 103px)"
               : isScreenSmall
-              ? "translate(-50%, -160px)"
+              ? "translate(-50%, -150px)"
               : "",
           }}
         >

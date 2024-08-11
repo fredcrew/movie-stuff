@@ -24,15 +24,20 @@ const UserSchema = new mongoose.Schema(
       required: true,
       unique: true,
     },
+    Age: {
+      type: Number,
+      required: true,
+    },
     Password: {
       type: String,
       required: true,
     },
-    Banner: {
-      type: String,
-    },
     ProfilePicture: {
       type: String,
+    },
+    Comments: {
+      type: Number,
+      default: 0,
     },
   },
   { timestamps: true }

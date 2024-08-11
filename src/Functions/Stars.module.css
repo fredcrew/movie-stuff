@@ -1,0 +1,8 @@
+.stars-all {
+    display: flex;
+    width: 140px;
+  }
+
+  .categories-rating {
+    opacity: 0;
+  }

@@ -6,8 +6,11 @@
     justify-content: space-around;
     flex-wrap: wrap;
     text-align: center; 
+    margin: auto;
     margin-top: 100px;
     z-index: 0;
+    max-width: var(--desktop-width);
+    border-radius: 5px 5px 0 0;
   }
   
   .footer-section {

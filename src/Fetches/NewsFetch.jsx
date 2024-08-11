@@ -1,6 +1,6 @@
-export async function fetchMovieNews() {
+export async function fetchMovieNews(query) {
   const url = new URL("https://newsapi.org/v2/everything");
-  url.searchParams.append("q", "films");
+  url.searchParams.append("q", query);
   url.searchParams.append("language", "en");
   url.searchParams.append("apiKey", "da69f5c7a372465195f0242004a870a4");
   url.searchParams.append("pageSize", 6);

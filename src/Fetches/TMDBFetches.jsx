@@ -144,7 +144,7 @@ export async function getFilmData(mediaId, mediaType) {
       : "N/A";
 
     const data = {
-      title: filmAPI.title,
+      title: filmAPI.title ? filmAPI.title : filmAPI.name,
       overview: filmAPI.overview,
       tagLine: filmAPI.tagline,
       rating: rating,
@@ -153,7 +153,6 @@ export async function getFilmData(mediaId, mediaType) {
       releaseDate: filmAPI.release_date,
       runtime: runtime,
       genres: filmAPI.genres,
-      name: filmAPI.name,
       budget: filmAPI.budget,
       revenue: filmAPI.revenue,
       orginalLanguage: filmAPI.original_language,

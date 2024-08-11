@@ -3,8 +3,7 @@ import userModel from "../../../models/userModel";
 import connectDb from "../../../lib/dbConnect";
 import jwt from "jsonwebtoken";
 import { NextResponse } from "next/server";
-const key = "dfregfdrfa";
-
+const key = process.env.ENCRYPTION_KEY;
 
 export async function GET(req) {
   const JWT = req.headers.authorization;
@@ -33,7 +32,10 @@ export async function GET(req) {
         },
       });
       await newFriendList.save();
-      return NextResponse.json({ error: `no friend model found` }, { status: 402 });
+      return NextResponse.json(
+        { error: `no friend model found` },
+        { status: 402 }
+      );
     } else {
       const existingFriendIndex = existingFriendModel.FriendsList.findIndex(
         (friend) => friend.FriendID === searchValue
@@ -59,4 +61,4 @@ export async function GET(req) {
       { status: 500 }
     );
   }
-  }
+}

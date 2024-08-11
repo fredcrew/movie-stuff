@@ -36,7 +36,13 @@ export async function GET(req) {
       key
     ).toString(cryptoJS.enc.Utf8);
 
+    const friendUserName = cryptoJS.AES.decrypt(
+      friendUserModel.UserName,
+      key
+    ).toString(cryptoJS.enc.Utf8);
+
     const friendID = friendUserModel._id.toString();
+    const joined = friendUserModel.createdAt;
 
     const friendRatedModel = await UserRated.findOne({ UserId: friendID });
 
@@ -67,6 +73,9 @@ export async function GET(req) {
       NoReviews: friendRatedModel.Reviews.length,
       NoFStars: NoFStars.length,
       AverageRating: averageRating.toFixed(2),
+      Comments: friendUserModel.Comments,
+      joined,
+      friendUserName,
     };
 
     data.push(friendData);
@@ -75,7 +84,7 @@ export async function GET(req) {
 
     friendRatedModel.Reviews.forEach((review) => {
       recentReviews.push({
-        mediaID: review.mediaID,
+        mediaId: review.mediaId,
         mediaType: review.MediaType,
       });
     });
@@ -95,7 +104,7 @@ export async function GET(req) {
     if (stuff.length > 0) {
       stuff.forEach((FStarReview) => {
         FStarReviews.push({
-          mediaID: FStarReview.mediaID,
+          mediaId: FStarReview.mediaId,
           mediaType: FStarReview.MediaType,
         });
       });

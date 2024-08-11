@@ -1,0 +1,249 @@
+.cast-crew-section{
+    width: var(--content-width);
+    max-width: var(--desktop-width);
+    margin: auto;
+    margin-top: 30px;
+  }
+
+.cast-crew-nav {
+    width: 100%;
+    height: 40px;
+    background-color: rgba(50, 50, 50, 0.8);
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 10px;
+  }
+
+  .cast-crew-nav button {
+    width: 28%;
+    height: 27px;
+    border-radius: 5px;
+    font-size: 13px;
+    border: none;
+    color: whitesmoke;
+    border: 2px solid var(--button-color-one);
+  }
+
+  .result {
+    border-top: 1px solid darkslategrey;
+    border-bottom: 1px solid darkslategrey;
+    padding: 4px 0;
+    display: flex;
+    height: 45px;
+    align-items: center;
+  }
+
+  .result img {
+    height: 48px;
+    width: 34px;
+    object-fit: cover;
+    border-radius: 5px;
+  }
+
+  .result div {
+    display: flex;
+    flex-direction: column;
+    margin-left: 10px;
+  }
+
+  .result h1 {
+    color: darkgrey;
+    margin: 0;
+    font-size: 18px;
+    font-family: var(--font-two);
+  }
+
+  .result h2 {
+    margin: 0;
+    color: darkslategray;
+    font-size: 13px;
+    font-family: var(--font-two);
+  }
+
+
+  .detail-title {
+    font-size: 13px;
+    color: darkgrey;
+    font-family: var(--font-two);
+    font-weight: 200;
+    margin-bottom: 5px;
+  }
+      
+  .detail-content {
+    font-size: 17px;
+    color: darkgrey;
+    font-family: var(--font-two);
+    font-weight: 200;
+    width: 100%;
+    border-top: 1px solid darkslategrey;
+    border-bottom: 1px solid darkslategrey;
+    padding: 4px 0;
+    margin-top: 0;
+    display: flex;
+    gap: 20px;
+    overflow-x: scroll;
+    margin: 0;
+  }
+
+  .detail-content p {
+    font-family: 'Nunito', sans-serif;
+    margin: 0;
+  }
+
+  .person-backdrop {
+      position: fixed; 
+      top: 0; 
+      left: 0; 
+      width: 100vw; 
+      height: 100vh; 
+      backdrop-filter: blur(15px);     
+      z-index: 1000; 
+      padding: 20px;
+  }
+
+  .person {
+    overflow-y: scroll;
+    height: calc(100dvh - 40px);
+  }
+
+  .person-top {
+    display: flex;
+  }
+
+  .person-top img {
+    object-fit: cover;
+    border-radius: 5px;
+  }
+
+  .person-info {
+    width: calc(100% - 100px);
+  }
+
+  .person-top h1 {
+    color: aqua;
+    font-family: var(--font-two);
+    font-size: 25px;
+    margin: 6px;
+    font-weight: 600;
+  }
+
+  .person-top h2 {
+    color: darkgrey;
+    font-family: var(--font-two);
+    font-size: 17px;
+    margin: 4px;
+    font-weight: 400;
+  }
+
+  .person-overview h1, .person-films-section h1 {
+    font-size: 19px;
+    color: darkgrey;
+    font-family: var(--font-one);
+    font-weight: 600;
+    margin-top: 8px;
+    margin-bottom: 8px;
+  }
+
+  .biography-main {
+    position: relative;
+  }
+  
+  .biography-main p {
+    color: darkgrey;
+    font-size: 14px;
+    font-family: var(--font-two);
+    margin-top: 5px;
+    width: calc(100% - 40px);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+    transition: max-height 0.3s ease, opacity 0.3s ease;
+    display: block;
+    max-height: calc(3 * 1.3em); 
+    line-height: 1.2em;
+    position: relative;
+  }
+  
+  .expanded p {
+    max-height: none; 
+    opacity: 1;
+  }
+  
+  .fade-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 50px; 
+    backdrop-filter: blur(5px);     
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  
+
+  .person-films-section {
+    margin-top: 20px;
+  }
+
+  .person-films {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .person-films img {
+    border: solid 1px teal;
+    border-radius: 3px;
+  }
+
+
+
+  @media (min-width: 900px) {
+
+    .cast-crew-nav {
+      height: 50px;
+    }
+
+    .cast-crew-nav button {
+      height: 35px;
+      width: 25%;
+      font-size: 14px;
+    }
+
+
+    .result {
+      height: 85px;
+    }
+
+    .result img {
+      height: 80px;
+      width: auto;
+    }
+
+    .result h1 {
+      font-size: 22px;
+    }
+
+    .result h2 {
+      font-size: 17px;
+    }
+
+    .detail-title {
+      font-size: 15px;
+    }
+
+    .detail-content {
+      font-size: 19px;
+    }
+
+    .person {
+      margin: auto;
+      width: var(--desktop-width);
+    }
+  }
+  

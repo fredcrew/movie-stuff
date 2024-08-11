@@ -69,30 +69,21 @@ function MovieCard({
   }
 
   return (
-    <div className="movie-display">
-      <Link
-        id={id}
-        onClick={handleClick}
-        href={{
-          pathname: "/MoviePage",
-          query: { mediaId: id, mediaType },
-        }}
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-      >
-        <Image
-          src={`${imgURL}${posterPath}`}
-          alt={title}
-          className="poster"
-          width={400}
-          height={500}
-        />
-        <div className="text-section">
-          <h1>{title}</h1>
-          <h3>{getRating()}</h3>
-        </div>
-      </Link>
-    </div>
+    <Link
+      id={id}
+      onClick={handleClick}
+      href={{
+        pathname: "/MoviePage",
+        query: { mediaId: id, mediaType },
+      }}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      className="movie-display"
+    >
+      <img src={`${imgURL}${posterPath}`} alt={title} className="poster" />
+      <h3 className="movie-score">{getRating()}</h3>
+      <h2>{title.length > 18 ? `${title.slice(0, 18)}...` : title}</h2>
+    </Link>
   );
 }
 

@@ -17,7 +17,7 @@ export async function GET(req) {
   const UserID = decodedToken.id;
 
   const url = new URL(req.url);
-  const mediaID = url.searchParams.get("mediaID");
+  const mediaId = url.searchParams.get("mediaId");
 
   try {
     await connectDb();
@@ -25,8 +25,8 @@ export async function GET(req) {
     let userReviewDocument = await userRated.findOne({ UserId: UserID });
 
     if (userReviewDocument && userReviewDocument.Reviews) {
-      const data = userReviewDocument.Reviews.find(
-        (item) => item.mediaID === mediaID
+      let data = userReviewDocument.Reviews.find(
+        (item) => item.mediaId === Number(mediaId)
       );
 
       if (data) {

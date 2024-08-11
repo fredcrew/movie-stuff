@@ -8,16 +8,18 @@ const UserRatedSchema = new mongoose.Schema(
     },
     Reviews: [
       {
-        mediaID: {
-          type: String,
+        mediaId: {
+          type: Number,
           required: true,
         },
-        Rating: String,
-        Acting: String,
-        Story: String,
-        Directing: String,
+        Rating: Number,
+        Acting: Number,
+        Story: Number,
         Review: String,
+        FriendsShare: Boolean,
+        PublicShare: Boolean,
         Descriptions: Array,
+        Comments: { type: Array, default: [] },
         MediaType: String,
         updatedAt: {
           type: Date,

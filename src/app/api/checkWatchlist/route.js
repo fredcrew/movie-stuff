@@ -6,13 +6,12 @@ const secret = "jdfgJMNdfgFFG";
 
 export async function GET(req) {
   const url = new URL(req.url);
-  const mediaID = url.searchParams.get("mediaID");
+  const mediaId = Number(url.searchParams.get("mediaId"));
   const JWT = req.cookies.get("token").value;
   const decodedToken = jwt.verify(JWT, secret);
   const UserID = decodedToken.id;
   try {
     await connectDb();
-
 
     const userWatchList = await watchListModel.findOne({ UserID });
     const watchlistCount = userWatchList.WatchLists.length;
@@ -22,7 +21,7 @@ export async function GET(req) {
 
       userWatchList.WatchLists.forEach((film) => {
         film.media.forEach((media) => {
-          if (media.mediaID === mediaID) {
+          if (media.mediaId === mediaId) {
             alreadyListed = true;
           }
         });

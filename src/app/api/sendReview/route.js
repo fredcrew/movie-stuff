@@ -25,14 +25,15 @@ export async function POST(req) {
     await connectDb();
 
     const {
-      mediaID,
+      mediaId,
       Acting,
       Story,
-      Directing,
       Rating,
       Review,
       Descriptions,
       MediaType,
+      PublicShare,
+      FriendsShare,
     } = await req.json();
 
     const JWT = req.cookies.get("token").value;
@@ -48,31 +49,33 @@ export async function POST(req) {
         UserId: UserID,
         Reviews: [
           {
-            mediaID,
-            Rating: Rating !== 0 ? Rating : "",
-            Acting: Acting !== 0 ? Acting : "",
-            Story: Story !== 0 ? Story : "",
-            Directing: Directing !== 0 ? Directing : "",
+            mediaId,
+            Rating: Rating !== 0 ? Rating : null,
+            Acting: Acting !== 0 ? Acting : null,
+            Story: Story !== 0 ? Story : null,
             Review,
             Descriptions,
             MediaType,
+            PublicShare,
+            FriendsShare,
           },
         ],
       });
     } else {
       const existingReviewIndex = userReviewDocument.Reviews.findIndex(
-        (review) => review.mediaID === mediaID
+        (review) => review.mediaId === Number(mediaId)
       );
 
       const newReview = {
-        mediaID,
+        mediaId,
         Rating: Rating !== 0 ? Rating : "",
         Acting: Acting !== 0 ? Acting : "",
         Story: Story !== 0 ? Story : "",
-        Directing: Directing !== 0 ? Directing : "",
         Review,
         Descriptions,
         MediaType,
+        PublicShare,
+        FriendsShare,
       };
 
       if (existingReviewIndex > -1) {
@@ -84,14 +87,11 @@ export async function POST(req) {
 
     await userReviewDocument.save({ session });
 
-    let film = await filmModel.findOne({ mediaID: mediaID }).session(session);
+    let film = await filmModel.findOne({ mediaId: mediaId }).session(session);
 
     if (!film) {
-      console.log(Directing);
-      console.log(Descriptions);
-
       const newFilmData = {
-        mediaID: mediaID,
+        mediaId: Number(mediaId),
         rating: {
           score: parseFloat(Rating),
           amount: Rating !== 0 ? 1 : 0,
@@ -99,10 +99,6 @@ export async function POST(req) {
         story: {
           score: parseFloat(Story),
           amount: Story !== 0 ? 1 : 0,
-        },
-        directing: {
-          score: parseFloat(Directing),
-          amount: Directing !== 0 ? 1 : 0,
         },
         acting: {
           score: parseFloat(Acting),
@@ -139,15 +135,6 @@ export async function POST(req) {
       film.story.amount =
         Story !== 0 ? film.story.amount + 1 : film.story.amount;
 
-      film.directing.score =
-        Directing !== 0
-          ? (film.directing.score * film.directing.amount + Directing) /
-            (film.directing.amount + 1)
-          : film.directing.score;
-
-      film.directing.amount =
-        Directing !== 0 ? film.directing.amount + 1 : film.directing.amount;
-
       film.acting.score =
         Acting !== 0
           ? (film.acting.score * film.acting.amount + Acting) /
@@ -178,7 +165,7 @@ export async function POST(req) {
   } catch (error) {
     await session.abortTransaction();
     session.endSession();
-    console.error("Error:", error); // Debugging
+    console.error("Error:", error);
     return NextResponse.json(
       { error: "Internal server error" },
       { status: 500 }

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { getFilmRatings } from "@/Fetches/MongoDBGets";
+import styles from "./TopSection.module.css";
 
 function MovieStuffRatings({ mediaId }) {
   const [filmRatings, setFilmRatings] = useState(null);
@@ -20,10 +21,9 @@ function MovieStuffRatings({ mediaId }) {
   }, [mediaId]);
 
   return (
-    <div>
-      <h1>Movie Stuff Rating</h1>
-      {filmRatings ? <h2>{filmRatings.Rating}%</h2> : <h2>N/A</h2>}
-    </div>
+    <p className={styles["score-value"]}>
+      {filmRatings ? `${filmRatings.Rating}%` : `N/A`}
+    </p>
   );
 }
 export default MovieStuffRatings;

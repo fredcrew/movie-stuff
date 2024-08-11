@@ -21,18 +21,15 @@ async function HomeTop() {
   const trendingShows = await getTrendingShows();
   const nowPlaying = await getNowPlaying();
   const upcoming = await getUpcoming();
-  const news = await fetchMovieNews();
+  const news = await fetchMovieNews("films");
 
   return (
-    <>
-      <div className="image-container">
-        <img
-          src={movieImagePath}
-          alt="Movie Stuff Film of the week"
-          id="background-image"
-        />
-      </div>
-
+    <div className="home-page">
+      <img
+        src={movieImagePath}
+        alt="Movie Stuff Film of the week"
+        id="background-image"
+      />
       <BackdropDetails details={functionData} />
 
       <TopOfWeek />
@@ -126,7 +123,7 @@ async function HomeTop() {
           </div>
         ))}
       </div>
-    </>
+    </div>
   );
 }
 

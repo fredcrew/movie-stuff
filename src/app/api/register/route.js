@@ -7,7 +7,8 @@ import connectDb from "../../../lib/dbConnect";
 const key = process.env.ENCRYPTION_KEY;
 
 export async function POST(req) {
-  const { FirstName, LastName, Email, Password, UserName } = await req.json();
+  const { FirstName, LastName, Email, Password, UserName, Age } =
+    await req.json();
 
   try {
     await connectDb();
@@ -45,6 +46,7 @@ export async function POST(req) {
       UserName: encryptedUserName,
       UserNameCheck: encryptedUserNameCheck,
       Password: hashedPassword,
+      Age,
       Banner: "",
       ProfilePicture: "",
     });

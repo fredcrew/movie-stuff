@@ -1,15 +1,20 @@
 import React from "react";
-import { getVideoTrailer, getFilmData } from "../../Fetches/TMDBFetches";
-import WatchListFunctions from "./WatchListFunctions";
-import PieChart from "../../Functions/PieChart";
+import { getFilmBackdrop } from "./Fetches";
+import { getFilmData, getVideoTrailer } from "@/Fetches/TMDBFetches";
+import MovieStuffRatings from "./MovieStuffRating";
 import styles from "./TopSection.module.css";
 import Image from "next/image";
-import MovieStuffRatings from "./MovieStuffRating";
+import bucket from "../../Media/popcornBucket.png";
+import Overview from "./Overview";
+import RatingSection from "./RatingSection";
+import FilmRatings from "./FilmRatings";
+import WatchListFunctions from "./WatchListFunctions";
 const YTLink = "https://www.youtube.com/embed/";
 
 async function TopSection({ mediaId, mediaType }) {
-  const videoTrailer = await getVideoTrailer(mediaId, mediaType);
+  const filmBanner = await getFilmBackdrop(mediaId, mediaType);
   const filmData = await getFilmData(mediaId, mediaType);
+  const videoTrailer = await getVideoTrailer(mediaId, mediaType);
 
   const genreNames = {
     28: "Action",
@@ -34,71 +39,110 @@ async function TopSection({ mediaId, mediaType }) {
   };
 
   return (
-    <>
-      <iframe
-        src={`${YTLink}${videoTrailer}?autoplay=1&mute=1&start=10&controls=0`}
-        frameBorder="0"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowFullScreen
-        referrerPolicy="no-referrer"
-        className={styles["movie-video"]}
-        style={{
-          position: "fixed",
-          top: "-123px",
-          left: "-200px",
-          width: "150%",
-          scale: "1.2",
-          height: "140%",
-          zIndex: 0,
-          opacity: 0.05,
-        }}
-      ></iframe>
-
-      <section className={styles["top-section"]}>
-        <img
+    <div className={styles["movie-page"]}>
+      <Image
+        src={filmBanner}
+        width={780}
+        height={70}
+        alt="film Banner"
+        className={styles.banner}
+      />
+      <section className={styles["poster-section"]}>
+        <Image
           src={filmData.poster}
-          alt="Poster"
-          className={styles["movie-poster"]}
+          width={120}
+          height={140}
+          className={styles.poster}
+          alt="movie poster"
         />
 
-        <section className={styles["middle-section"]}>
-          <div className={styles["top-bar"]}>
-            <h1 className={styles["movie-name"]}>
-              {filmData.title ? filmData.title : filmData.name}
-            </h1>
-            <WatchListFunctions mediaID={mediaId} mediaType={mediaType} />
+        <div className={styles["top-details"]}>
+          <div>
+            <h1>{filmData.title}</h1>
+            <p className={styles["year-director"]}>
+              <span>
+                {filmData.releaseDate
+                  ? filmData.releaseDate.slice(0, 4)
+                  : filmData.firstAirDate.slice(0, 4)}
+              </span>{" "}
+              <span>•</span> <span>Ryan Coogler</span>
+            </p>
           </div>
 
-          <section className={styles["rating-section"]}>
-            <nav className={styles["ratings"]}>
+          <div className={styles["details-grid"]}>
+            <div className={styles["score-item"]}>
+              <h2 className={styles["score-title"]}>External</h2>
               <div>
-                <h1>External Rating</h1>
-                <h2>{filmData.rating}%</h2>
+                <Image
+                  src={bucket}
+                  width={50}
+                  height={35}
+                  alt="Popcorn Bucket"
+                />
+                <p className={styles["score-value"]}>{filmData.rating}%</p>
+              </div>{" "}
+            </div>
+            <div className={styles["score-item"]}>
+              <h2 className={styles["score-title"]}>Movie Stuff</h2>
+              <div>
+                <Image src={bucket} width={50} height={35} alt="Bucket" />
+                <MovieStuffRatings mediaId={mediaId} />{" "}
               </div>
-              <MovieStuffRatings mediaId={mediaId} />
-            </nav>
-            <nav className={styles["rating-section-film-data"]}>
-              <h1>{mediaType === "movie" ? "Runtime" : "Episode Length"}</h1>
-              <h1>
-                {filmData.releaseDate ? "Release Date" : "First Air Date"}
-              </h1>
-              <h3>
-                {filmData.runtime
-                  ? filmData.runtime
-                  : filmData.episode_run_time
-                  ? `${filmData.episode_run_time}mins`
-                  : "N/A"}
-              </h3>
-              <h3>
-                {filmData.releaseDate
-                  ? filmData.releaseDate.substring(0, 4)
-                  : filmData.firstAirDate
-                  ? filmData.firstAirDate.substring(0, 4)
-                  : "N/A"}
-              </h3>
-            </nav>
-          </section>
+            </div>
+          </div>
+          <div className={styles["large-screen-overview"]}>
+            <Overview overview={filmData.overview} tagLine={filmData.tagLine} />
+          </div>
+          <WatchListFunctions mediaId={mediaId} mediaType={mediaType} />
+        </div>
+      </section>
+
+      <div className={styles["small-screen-overview"]}>
+        <Overview overview={filmData.overview} tagLine={filmData.tagLine} />
+      </div>
+
+      <div className={styles["large-screen-yt-video-section"]}>
+        <section className={styles["details-section"]}>
+          <h1>Details</h1>
+
+          <div className={styles["detail-bit"]}>
+            <p className={styles["detail-title"]}>DIRECTOR</p>
+            <p className={styles["detail-content"]}>Christopher Nolan</p>
+          </div>
+
+          <div className={styles["detail-bit"]}>
+            <p className={styles["detail-title"]}>RUNTIME</p>
+            <p className={styles["detail-content"]}>{filmData.runtime}</p>
+          </div>
+
+          <div className={styles["detail-bit"]}>
+            <p className={styles["detail-title"]}>GENRES</p>
+            <div className={styles["detail-content"]}>
+              {filmData.genres.map((genre, index) => (
+                <p key={index}>{genreNames[genre.id]}</p>
+              ))}
+            </div>
+          </div>
+
+          <div className={styles["detail-bit"]}>
+            <p className={styles["detail-title"]}>RELEASE DATE</p>
+            <p className={styles["detail-content"]}>
+              {filmData.releaseDate
+                ? filmData.releaseDate
+                : filmData.firstAirDate}
+            </p>
+          </div>
+
+          {mediaType === "movie" && (
+            <div className={styles["detail-bit"]}>
+              <p className={styles["detail-title"]}>BOX OFFICE</p>
+              <p className={styles["detail-content"]}>
+                ${filmData.revenue.toLocaleString()}
+              </p>
+            </div>
+          )}
         </section>
+
         <iframe
           src={YTLink + videoTrailer + "?autoplay=1&mute=1&controls=1"}
           frameBorder="0"
@@ -107,27 +151,12 @@ async function TopSection({ mediaId, mediaType }) {
           referrerPolicy="no-referrer"
           className={styles["movie-video"]}
         ></iframe>
-      </section>
+      </div>
 
-      <nav className={styles["bottom-section"]}>
-        <section className={styles.block}>
-          <h1 className={styles.tagline}>
-            {filmData.tagLine ? `'${filmData.tagLine}'` : null}
-          </h1>
-          <p className={styles["film-overview"]}>{filmData.overview}</p>
-          <div className={styles.genres}>
-            {filmData.genres &&
-              filmData.genres.map((genre) => (
-                <div key={genre.id} className={styles.genre}>
-                  {genreNames[genre.id]}
-                </div>
-              ))}
-          </div>
-        </section>
+      <FilmRatings mediaId={mediaId} mediaType={mediaType} />
 
-        <PieChart mediaId={mediaId} />
-      </nav>
-    </>
+      <RatingSection mediaId={mediaId} mediaType={mediaType} />
+    </div>
   );
 }
 

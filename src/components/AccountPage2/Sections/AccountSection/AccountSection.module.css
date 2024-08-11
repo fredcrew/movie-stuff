@@ -1,7 +1,10 @@
 .my-account-section {
     height: fit-content;
-    background-color: var(--section-color);
     border-radius: 10px;
+    width: var(--content-width);
+    max-width: var(--desktop-width);
+    margin: auto;
+    margin-top: 15px;
   }
   
   .manage-friends-section {

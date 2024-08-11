@@ -1,6 +1,7 @@
 /* Top Section */
 .top-section {
-    width: 85%;
+    width: var(--content-width);
+    max-width: var(--desktop-width);
     margin: 40px auto 0 auto;
     display: flex;
     margin-bottom: 50px;
@@ -143,22 +144,24 @@
 
 /* Results Section */
 .results-section {
-    width: 95vw;
+    width: var(--content-width);
+    max-width: var(--desktop-width);
     height: 60vh;
     margin: auto;
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     align-items: center;
     justify-content: center;
     z-index: 1; 
 }
 
 .results {
-    width: 90vw;
+    width: var(--content-width);
+    max-width: var(--desktop-width);
     height: fit-content;
     margin: auto;
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(3, 1fr);
 }
 
 .result {

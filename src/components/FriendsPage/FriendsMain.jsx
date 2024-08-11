@@ -3,11 +3,12 @@ import React, { useState, useEffect, useCallback } from "react";
 import "./FriendsMain.css";
 const APIKEY = "bacf2fc34ab8b71db7949942e4b1d87f";
 import Messaging from "./Sections/Messaging";
-import Profile from "./Sections/Profile";
-import Image from "next/image";
-import MyRatedSection from "../AccountPage/Sections/MyRatedSection";
+import Profile from "../AccountPage2/Sections/Profile/Profile";
+import MyRatedSection from "../AccountPage2/Sections/RatingSection/MyRatedSection";
 import AllReviews from "./Sections/AllReviews";
 import ProfilePicture from "../UserImages/ProfilePicture";
+import TopBar from "../AccountPage2/TopBar";
+import useGetFriendData from "@/Fetches/getFriendData";
 
 function FriendsMain() {
   const sections = ["AllReviews", "Profile", "Reviewed"];
@@ -16,11 +17,10 @@ function FriendsMain() {
   const [dropdownData, setDropdownData] = useState("");
   const [myFriends, setMyFriends] = useState(null);
   const [activeFriend, setActiveFriend] = useState(null);
-  const [friendReviews, setFriendReviews] = useState([]);
   const [buttonText, setButtonText] = useState("All Reviews");
   const [areMutualFriends, setAreMutualFriends] = useState(false);
   const [isMessagingShowing, setIsMessagingShowing] = useState(false);
-
+  const [userData, setUserData] = useState();
   const [windowWidth, setWindowWidth] = useState(0);
 
   useEffect(() => {
@@ -138,46 +138,6 @@ function FriendsMain() {
     return data;
   }, []);
 
-  const getFriendReviews = useCallback(
-    async (activeFriend) => {
-      try {
-        const response = await fetch(
-          `/api/getFriendReviews?friend=${activeFriend}`
-        );
-        const data = await response.json();
-
-        if (data.friendReviews.length > 0) {
-          const friendReviews = data.friendReviews;
-          const reviewsWithDetails = await Promise.all(
-            friendReviews.map(async (review) => {
-              const movieData = await fetchMovieData(
-                review.mediaID,
-                review.MediaType
-              );
-              return {
-                movieData,
-                review,
-              };
-            })
-          );
-
-          setFriendReviews(reviewsWithDetails);
-        } else {
-          console.log("wrong");
-        }
-      } catch (error) {
-        console.log(error);
-      }
-    },
-    [fetchMovieData]
-  );
-
-  useEffect(() => {
-    if (myFriends !== null) {
-      getFriendReviews(activeFriend);
-    }
-  }, [activeFriend, getFriendReviews, myFriends]);
-
   useEffect(() => {
     const checkIfMutualFriends = async () => {
       const response = await fetch(
@@ -193,8 +153,6 @@ function FriendsMain() {
     checkIfMutualFriends();
   }, [activeFriend]);
 
-  const [userData, setUserData] = useState();
-
   useEffect(() => {
     const getUserData = async () => {
       try {
@@ -208,6 +166,25 @@ function FriendsMain() {
     getUserData();
   }, []);
 
+  const [friendData, setFriendData] = useState(null);
+  const [recentReviews, setRecentReviews] = useState([]);
+  const [fiveStarFilms, setFiveStarFilms] = useState([]);
+
+  const getFriendData = useGetFriendData(
+    activeFriend,
+    setFriendData,
+    setRecentReviews,
+    setFiveStarFilms
+  );
+
+  console.log(friendData);
+
+  useEffect(() => {
+    if (activeFriend) {
+      getFriendData(activeFriend);
+    }
+  }, [activeFriend, getFriendData]);
+
   return (
     <>
       <header className="top-section">
@@ -220,11 +197,7 @@ function FriendsMain() {
         )}
 
         <div className="lhs-buttons">
-          <button onClick={handleButtonClick}>
-            {windowWidth > 900
-              ? `Click here to change: ${buttonText}`
-              : `${buttonText}`}
-          </button>
+          <button onClick={handleButtonClick}>{buttonText}</button>
         </div>
         {activeSectionIndex !== 0 ? (
           <div className="friend-names">
@@ -281,9 +254,7 @@ function FriendsMain() {
             className="messaging-toggle"
             onClick={() => setIsMessagingShowing(!isMessagingShowing)}
           >
-            <div></div>
-            <div></div>
-            <div></div>
+            Message
           </aside>
         ) : (
           <div></div>
@@ -301,7 +272,7 @@ function FriendsMain() {
               : "100%",
             opacity: isMessagingShowing ? (windowWidth < 900 ? "0" : "1") : "1",
             backgroundColor:
-              activeSectionIndex === 0 ? "transparent" : "var(--section-color)",
+              activeSectionIndex === 0 ? "transparent" : "transparent",
           }}
         >
           {sections.map((section, index) => (
@@ -313,7 +284,10 @@ function FriendsMain() {
             >
               {section === "AllReviews" && <AllReviews friends={myFriends} />}
               {section === "Profile" && (
-                <Profile currentFriend={activeFriend} />
+                <>
+                  <TopBar personData={fiveStarFilms} />
+                  <Profile currentFriend={activeFriend} />
+                </>
               )}
 
               {section === "Reviewed" && (

@@ -3,13 +3,29 @@
 import React, { useState, useEffect } from "react";
 import { FaStar, FaRegStar } from "react-icons/fa";
 import { FaRegStarHalfStroke } from "react-icons/fa6";
-import styles from "../components/MoviePage/TopSection.module.css";
+import styles from "./Stars.module.css";
 
-function Stars({ score, size, marginright }) {
+function Stars({ score, size }) {
   const [rating, setRating] = useState(score !== null ? score : null);
+  const [isWideScreen, setIsWideScreen] = useState(window.innerWidth >= 900);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsWideScreen(window.innerWidth >= 900);
+    };
+
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
 
   return (
-    <div className={styles["stars-all"]}>
+    <div
+      className={styles["stars-all"]}
+      style={{ gap: isWideScreen ? "7px" : "0px" }}
+    >
       {[...Array(5)].map((_, i) => {
         const ratingValue = i + 1;
         return (
@@ -23,7 +39,7 @@ function Stars({ score, size, marginright }) {
 
             {ratingValue - 0.5 === rating ? (
               <FaRegStarHalfStroke
-                size={30}
+                size={isWideScreen ? 35 : 25}
                 style={{
                   color: "green",
                   scale: size ? size : "1",
@@ -31,7 +47,7 @@ function Stars({ score, size, marginright }) {
               />
             ) : ratingValue <= rating ? (
               <FaStar
-                size={30}
+                size={isWideScreen ? 35 : 25}
                 style={{
                   color: "green",
                   scale: size ? size : "1",
@@ -39,7 +55,7 @@ function Stars({ score, size, marginright }) {
               />
             ) : (
               <FaRegStar
-                size={30}
+                size={isWideScreen ? 35 : 25}
                 style={{
                   color: "green",
                   scale: size ? size : "1",

@@ -1,0 +1,339 @@
+"use client";
+
+import React, { useEffect, useState, useCallback } from "react";
+import styles from "./MyRatedSection.module.css";
+const imageURL = "https://image.tmdb.org/t/p/w500";
+import Link from "next/link";
+import Image from "next/image";
+import { BiSolidLike, BiSolidDislike } from "react-icons/bi";
+import { FcLike } from "react-icons/fc";
+import { MdQuestionMark } from "react-icons/md";
+import { FaArrowCircleRight } from "react-icons/fa";
+import { FaArrowCircleLeft } from "react-icons/fa";
+import { IoIosArrowForward } from "react-icons/io";
+import ToggleSwitch from "@/components/MoviePage/ToggleSwitch";
+
+function MyRatedSection({ user }) {
+  const [reviewedFilms, setReviewedFilms] = useState([]);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedGenre, setSelectedGenre] = useState("");
+  const [sortBy, setSortBy] = useState("default");
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const [loading, setLoading] = useState(false);
+  const [showingAdvanced, setShowingAdvanced] = useState(false);
+  const [isCurrentUsers, setIsCurrentUsers] = useState(Boolean);
+
+  const filters = ["all", "tv", "movie"];
+  const [filterType, setFilterType] = useState(filters[0]);
+
+  const changeFilter = () => {
+    setFilterType((prevFilter) => {
+      const currentIndex = filters.indexOf(prevFilter);
+      const nextIndex = (currentIndex + 1) % filters.length;
+      return filters[nextIndex];
+    });
+  };
+
+  const formatDate = (dateString) => {
+    const date = new Date(dateString);
+
+    const day = date.getDate();
+    const month = date.toLocaleString("default", { month: "long" });
+    const year = date.getFullYear();
+    const daySuffix =
+      day % 10 === 1 && day !== 11
+        ? "st"
+        : day % 10 === 2 && day !== 12
+        ? "nd"
+        : day % 10 === 3 && day !== 13
+        ? "rd"
+        : "th";
+    const formattedDate = `${day}${daySuffix} ${month} ${year}`;
+
+    return formattedDate;
+  };
+
+  const fetchFilms = useCallback(
+    async (page = 1) => {
+      setLoading(true);
+      try {
+        const response = await fetch(
+          `/api/getRatedFilms?user=${user}&page=${page}&limit=10&filterType=${filterType}&selectedGenre=${selectedGenre}&sortBy=${sortBy}&search=${searchTerm}`
+        );
+        const data = await response.json();
+        setReviewedFilms(data.response);
+        setTotalPages(data.totalPages);
+        setCurrentPage(page);
+        setIsCurrentUsers(data.isCurrentUser);
+      } catch (error) {
+        console.error("Error fetching films:", error);
+      } finally {
+        setLoading(false);
+      }
+    },
+    [user, filterType, selectedGenre, sortBy, searchTerm]
+  );
+
+  useEffect(() => {
+    if (user) {
+      fetchFilms();
+    }
+  }, [user, filterType, selectedGenre, sortBy, searchTerm, fetchFilms]);
+
+  const handleSearchChange = (event) => {
+    setSearchTerm(event.target.value);
+  };
+
+  const handleGenreChange = (event) => {
+    setSelectedGenre(event.target.value);
+    fetchFilms(1);
+  };
+
+  const handleSortChange = (event) => {
+    setSortBy(event.target.value);
+    fetchFilms(1);
+  };
+
+  const handlePageChange = (page) => {
+    fetchFilms(page);
+  };
+
+  const iconMap = {
+    BiSolidLike: <BiSolidLike style={{ color: "yellow" }} />,
+    BiSolidDislike: <BiSolidDislike style={{ color: "red" }} />,
+    FcLike: <FcLike style={{ color: "green" }} />,
+    MdQuestionMark: <MdQuestionMark style={{ color: "lightblue" }} />,
+  };
+
+  return (
+    <section className={styles.whole}>
+      <section className={styles["top-section"]}>
+        <div className={styles["buttons-main"]}>
+          <button className={styles["filter-button"]} onClick={changeFilter}>
+            {filterType === "all"
+              ? "All"
+              : filterType === "tv"
+              ? "TV"
+              : "Movies"}
+          </button>
+        </div>
+
+        <div className={styles.topright}>
+          <select
+            className={styles.options}
+            value={selectedGenre}
+            onChange={handleGenreChange}
+          >
+            <option value="">Filter By genre</option>
+            <option value="romance">Romance</option>
+            <option value="action">Action</option>
+            <option value="comedy">Comedy</option>
+            <option value="sci-fi">Sci-Fi</option>
+            <option value="drama">Drama</option>
+            <option value="horror">Horror</option>
+          </select>
+
+          <select
+            name=""
+            className={styles.options}
+            value={sortBy}
+            onChange={handleSortChange}
+          >
+            <option value="default">Sort By</option>
+            <option value="highest">Lowest Rated First</option>
+            <option value="lowest">Highest Rated First</option>
+          </select>
+
+          <input
+            type="text"
+            name=""
+            className={styles.searchbar}
+            placeholder="Search..."
+            value={searchTerm}
+            onChange={handleSearchChange}
+          />
+        </div>
+      </section>
+
+      <section className={styles["media-main"]}>
+        {loading ? (
+          <p style={{ color: "white" }}>Loading...</p>
+        ) : reviewedFilms &&
+          Array.isArray(reviewedFilms) &&
+          reviewedFilms.length > 0 ? (
+          reviewedFilms.map((review, index) => (
+            <>
+              <Link
+                href={{
+                  pathname: "/MoviePage",
+                  query: {
+                    mediaId: review.mediaId,
+                    mediaType: review.Title !== null ? "movie" : "tv",
+                  },
+                }}
+                onClick={() => HandleClick(review.poster)}
+                className={styles["movie"]}
+                key={index}
+              >
+                {isCurrentUsers && (
+                  <button
+                    className={styles["advanced-title"]}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      e.preventDefault();
+                      setShowingAdvanced(!showingAdvanced);
+                    }}
+                  >
+                    Advanced
+                    <span>
+                      <IoIosArrowForward
+                        style={{
+                          transform: showingAdvanced ? "rotate(90deg)" : "",
+                          transition: "all 0.3s ease",
+                        }}
+                      />
+                    </span>
+                  </button>
+                )}
+
+                <div className={styles["movie-poster-details"]}>
+                  <img
+                    src={imageURL + review.poster}
+                    className={styles.poster}
+                    alt="Movie Poster"
+                  />
+                  <div className={styles["movie-details"]}>
+                    <h1>{review.title}</h1>
+                    <div className={styles["all-scores"]}>
+                      <h2
+                        className={`${styles.score} ${styles["small-screen-score"]}`}
+                        style={{
+                          color:
+                            review.Rating <= 2
+                              ? "red"
+                              : review.Rating >= 4
+                              ? "green"
+                              : "yellow",
+                        }}
+                      >
+                        {review.Rating}
+                        <span>/5</span>
+                      </h2>
+
+                      <div
+                        className={`${styles.ratings} ${styles["small-screen-ratings"]}`}
+                      >
+                        <h3>
+                          A: <span>{review.Acting}</span>
+                        </h3>
+                        <h3>
+                          S: <span>{review.Story}</span>
+                        </h3>
+                      </div>
+                    </div>
+                    <p>{review.Review}</p>
+                    <ul
+                      className={`${styles.descriptions} ${styles["small-screen-descriptions"]}`}
+                    >
+                      <li>{review.Descriptions[0]}</li>
+                      <li>{review.Descriptions[1]}</li>
+                    </ul>
+                  </div>
+                </div>
+                <div>
+                  <h2
+                    className={`${styles.score} ${styles["large-screen-score"]}`}
+                    style={{
+                      color:
+                        review.Rating <= 2
+                          ? "red"
+                          : review.Rating >= 4
+                          ? "green"
+                          : "yellow",
+                    }}
+                  >
+                    {review.Rating}
+                    <span>/5</span>
+                  </h2>
+                </div>
+                <div
+                  className={`${styles.ratings} ${styles["large-screen-ratings"]}`}
+                >
+                  <h3>
+                    Acting: <span>{review.Acting}</span>
+                  </h3>
+                  <h3>
+                    Story: <span>{review.Story}</span>
+                  </h3>
+                </div>
+                <ul
+                  className={`${styles.descriptions} ${styles["large-screen-descriptions"]}`}
+                >
+                  <li>{review.Descriptions[0]}</li>
+                  <li>{review.Descriptions[1]}</li>
+                </ul>
+                <div className={styles.date}>
+                  {formatDate(review.UpdatedAt)}
+                </div>
+              </Link>
+
+              {showingAdvanced && (
+                <section className={styles["advanced-section"]}>
+                  <div className={styles["comments-section"]}>
+                    <h1>Comments</h1>
+                    <ul>
+                      {review.Comments.map((comment) => (
+                        <li>{iconMap[comment.content] || comment.content}</li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className={styles["share-section"]}>
+                    <div>
+                      <h1>Friends Share:</h1>
+                      <ToggleSwitch toggled={review.FriendsShare} />
+                    </div>
+
+                    <div>
+                      <h1>Public Share:</h1>
+                      <ToggleSwitch
+                        toggled={review.PublicShare}
+                        onToggle={() => {}}
+                      />
+                    </div>
+
+                    <p>Can Change these in the review of the movie page</p>
+                  </div>
+                </section>
+              )}
+            </>
+          ))
+        ) : (
+          <p style={{ color: "white" }}>No films to display.</p>
+        )}
+      </section>
+
+      <section className={styles.pagination}>
+        {currentPage > 1 && (
+          <button onClick={() => handlePageChange(currentPage - 1)}>
+            <span className={styles.back}>
+              <FaArrowCircleLeft />
+            </span>
+            Previous
+          </button>
+        )}
+        {currentPage < totalPages && (
+          <button onClick={() => handlePageChange(currentPage + 1)}>
+            Next
+            <span className={styles.forward}>
+              <FaArrowCircleRight />
+            </span>
+          </button>
+        )}
+      </section>
+    </section>
+  );
+}
+
+export default MyRatedSection;

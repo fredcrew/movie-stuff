@@ -10,7 +10,7 @@ export async function POST(req) {
   const UserID = decodedToken.id;
 
   const url = new URL(req.url);
-  const mediaID = url.searchParams.get("mediaID");
+  const mediaId = Number(url.searchParams.get("mediaId"));
 
   const type = url.searchParams.get("type");
 
@@ -22,7 +22,7 @@ export async function POST(req) {
       const newUserWatchlist = new watchListModel({
         UserID,
         WatchLists: [
-          { WatchListName: "My WatchList", media: [{ mediaID, type }] },
+          { WatchListName: "My WatchList", media: [{ mediaId, type }] },
         ],
       });
 
@@ -35,11 +35,11 @@ export async function POST(req) {
 
     if (userWatchlist.WatchLists.length === 1) {
       const alreadyListed = userWatchlist.WatchLists[0].media.findIndex(
-        (index) => index === mediaID
+        (index) => index === mediaId
       );
 
       if (alreadyListed === -1) {
-        userWatchlist.WatchLists[0].media.push({ mediaID, type });
+        userWatchlist.WatchLists[0].media.push({ mediaId, type });
         await userWatchlist.save();
         return NextResponse.json(
           { message: "Added to Watchlist" },
