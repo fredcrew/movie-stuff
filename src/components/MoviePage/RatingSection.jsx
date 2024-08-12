@@ -75,6 +75,7 @@ function RatingSection({ mediaId, mediaType }) {
       if (response.ok) {
         setActivated(false);
         enableScroll();
+        setSubmitted("Submitted");
       }
     } catch (error) {
       console.log(error);
@@ -202,12 +203,11 @@ function RatingSection({ mediaId, mediaType }) {
     Authentic: "Authentic",
     Moving: "Moving",
     Stupid: "Stupid",
-    Quirky: "Quirky",
     Bizarre: "Bizarre",
     Suspenseful: "Suspenseful",
     Romantic: "Romantic",
     Dark: "Dark",
-    Hilarious: "Hilarious",
+    Funny: "Funny",
     Intimate: "Intimate",
     ActionPacked: "Action-Packed",
   };
@@ -253,7 +253,11 @@ function RatingSection({ mediaId, mediaType }) {
         onClick={activateRating}
         disabled={!user}
       >
-        {user ? "Rate the Film" : "Log In to Rate"}
+        {user && submitted !== "Submitted"
+          ? "Rate the Film"
+          : user && submitted === "Submitted"
+          ? "Submitted"
+          : "Log In to Rate"}
       </button>
 
       {activated && (
@@ -262,7 +266,10 @@ function RatingSection({ mediaId, mediaType }) {
             <section className={styles["rating-section"]}>
               <div
                 className={styles["main-rating"]}
-                onClick={(e) => e.stopPropagation()}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  e.preventDefault();
+                }}
               >
                 {[...Array(5)].map((star, i) => {
                   const ratingValue = i + 1;
@@ -338,7 +345,10 @@ function RatingSection({ mediaId, mediaType }) {
                 <div className={styles["category-ratings"]}>
                   <div
                     className={styles["category-rating"]}
-                    onClick={(e) => e.stopPropagation()}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      e.preventDefault();
+                    }}
                   >
                     <div className={styles["star-rating"]}>
                       <StarRating
@@ -353,7 +363,10 @@ function RatingSection({ mediaId, mediaType }) {
 
                   <div
                     className={styles["category-rating"]}
-                    onClick={(e) => e.stopPropagation()}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      e.preventDefault();
+                    }}
                   >
                     <div className={styles["star-rating"]}>
                       <StarRating
@@ -391,7 +404,10 @@ function RatingSection({ mediaId, mediaType }) {
                     name="Select"
                     value={review.Descriptions[0]}
                     onChange={(e) => handleAttributeChange(0, e)}
-                    onClick={(e) => e.stopPropagation()}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      e.preventDefault();
+                    }}
                   >
                     <option value="">Select...</option>
                     {Object.keys(filmAttributes).map((key) => (

@@ -7,7 +7,6 @@ import Overview from "./Overview";
 import RatingSection from "./RatingSection";
 import FilmRatings from "./FilmRatings";
 import WatchListFunctions from "./WatchListFunctions";
-import Banner from "./Banner";
 const YTLink = "https://www.youtube.com/embed/";
 
 async function TopSection({ mediaId, mediaType }) {
@@ -39,7 +38,6 @@ async function TopSection({ mediaId, mediaType }) {
 
   return (
     <div className={styles["movie-page"]}>
-      {/* <Banner mediaId={mediaId} mediaType={mediaType} /> */}
       <img src={filmBanner} alt="film Banner" className={styles.banner} />
 
       <section className={styles["poster-section"]}>

@@ -45,12 +45,11 @@ export async function GET(req) {
       authentic: filmRatings.Authentic || 0,
       moving: filmRatings.Moving || 0,
       stupid: filmRatings.Stupid || 0,
-      quirky: filmRatings.Quirky || 0,
       bizarre: filmRatings.Bizarre || 0,
       suspenseful: filmRatings.Suspenseful || 0,
       romantic: filmRatings.Romantic || 0,
       dark: filmRatings.Dark || 0,
-      hilarious: filmRatings.Hilarious || 0,
+      Funny: filmRatings.Funny || 0,
       intimate: filmRatings.Intimate || 0,
       actionPacked: filmRatings.ActionPacked || 0,
     };

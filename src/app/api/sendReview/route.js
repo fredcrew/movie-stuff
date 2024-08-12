@@ -16,12 +16,11 @@ const filmAttributes = {
   Authentic: "Authentic",
   Moving: "Moving",
   Stupid: "Stupid",
-  Quirky: "Quirky",
   Bizarre: "Bizarre",
   Suspenseful: "Suspenseful",
   Romantic: "Romantic",
   Dark: "Dark",
-  Hilarious: "Hilarious",
+  Funny: "Funny",
   Intimate: "Intimate",
   ActionPacked: "Action-Packed",
 };
