@@ -1,4 +1,4 @@
-const apiKey = process.env.API_KEY;
+const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
 const img_url = "https://image.tmdb.org/t/p/w780";
 
 export async function getFilmBackdrop(mediaId, mediaType) {

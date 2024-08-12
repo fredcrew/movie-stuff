@@ -11,9 +11,11 @@
 .banner {
     width: 100%;
     max-width: var(--desktop-width);
-    position: relative;
     margin: 10px 0;
     height: auto;
+    max-height: 200px;
+    position: sticky;
+    top: 0;
 }
 
 .poster-section {

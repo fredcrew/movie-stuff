@@ -5,7 +5,6 @@ import styles from "./AllReviews.module.css";
 import { IoIosArrowDropdownCircle } from "react-icons/io";
 const APIKEY = "bacf2fc34ab8b71db7949942e4b1d87f";
 const imageURL = "https://image.tmdb.org/t/p/w500";
-import Image from "next/image";
 import ProfilePicture from "@/components/UserImages/ProfilePicture";
 
 function AllReviews({ friends }) {
@@ -117,8 +116,6 @@ function AllReviews({ friends }) {
             <div className={styles["poster-details-small-screen"]}>
               <img
                 src={imageURL + currentReview.movieData.poster_path}
-                // width={100}
-                // height={200}
                 alt="Movie Stuff"
                 className={styles["movie-poster"]}
               />

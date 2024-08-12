@@ -102,6 +102,10 @@ export async function GET(req) {
 
     userFilms = await Promise.all(userFilms.map(addTmdbToFilms));
 
+    if (UserId !== UserID) {
+      userFilms = userFilms.filter((film) => film.FriendsShare);
+    }
+
     if (searchQuery) {
       userFilms = userFilms.filter((film) =>
         film.title.toLowerCase().includes(searchQuery.toLowerCase())

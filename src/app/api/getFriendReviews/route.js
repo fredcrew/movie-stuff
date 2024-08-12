@@ -4,11 +4,15 @@ import encryptDeterministic from "../../../Functions/EncryptDeterministic";
 import userModel from "../../../models/userModel";
 import userRated from "../../../models/RatedFilmsModel";
 import CryptoJS from "crypto-js";
-const key = "dfregfdrfa";
+const key = process.env.ENCRYPTION_KEY;
 
 export async function GET(req) {
   const url = new URL(req.url);
   const friend = url.searchParams.get("friend");
+
+  const token = req.cookies.get("token").value;
+  const decodedToken = jwt.verify(JWT, secret);
+  const UserID = decodedToken.id;
 
   try {
     await connectDb();
@@ -46,7 +50,11 @@ export async function GET(req) {
       reviews.push(review);
     });
 
-    const friendReviews = reviews.reverse();
+    let friendReviews = reviews.reverse();
+
+    if (friendID !== UserID) {
+      friendReviews = friendReviews.filter((friend) => friend.FriendsShare);
+    }
 
     if (friendReviews) {
       return NextResponse.json(

@@ -4,11 +4,17 @@ import userModel from "../../../models/userModel";
 import UserRated from "../../../models/RatedFilmsModel";
 import { NextResponse } from "next/server";
 import cryptoJS from "crypto-js";
-const key = "dfregfdrfa";
+const key = process.env.ENCRYPTION_KEY;
+const secret = process.env.JWT_SECRET;
+import jwt from "jsonwebtoken";
 
 export async function GET(req) {
   const url = new URL(req.url);
   const friend = url.searchParams.get("friend");
+  const JWT = req.cookies.get("token").value;
+  const decodedToken = jwt.verify(JWT, secret);
+  const UserID = decodedToken.id;
+
   try {
     await connectDb();
     let data = [];
@@ -50,8 +56,8 @@ export async function GET(req) {
       return NextResponse.json({ error: "nothing Rated" }, { status: 404 });
     }
 
-    const NoFStars = friendRatedModel.Reviews.filter(
-      (review) => review.Rating === "5"
+    let NoFStars = friendRatedModel.Reviews.filter(
+      (review) => review.Rating === 5
     );
 
     let totalRating = 0;
@@ -86,8 +92,13 @@ export async function GET(req) {
       recentReviews.push({
         mediaId: review.mediaId,
         mediaType: review.MediaType,
+        FriendsShare: review.FriendsShare,
       });
     });
+
+    if (UserID !== friendID) {
+      recentReviews = recentReviews.filter((review) => review.FriendsShare);
+    }
 
     const reversedArray = recentReviews.reverse();
 
@@ -95,22 +106,17 @@ export async function GET(req) {
 
     data.push({ recentReviews: updatedRecentReviews });
 
-    let FStarReviews = [];
+    let FStarReviews = NoFStars.map((FStarReview) => ({
+      mediaId: FStarReview.mediaId,
+      mediaType: FStarReview.MediaType,
+      FriendsShare: FStarReview.FriendsShare,
+    }));
 
-    const stuff = friendRatedModel.Reviews.filter(
-      (FReview) => FReview.Rating === "5"
-    );
-
-    if (stuff.length > 0) {
-      stuff.forEach((FStarReview) => {
-        FStarReviews.push({
-          mediaId: FStarReview.mediaId,
-          mediaType: FStarReview.MediaType,
-        });
-      });
+    if (UserID !== friendID) {
+      FStarReviews = FStarReviews.filter((review) => review.FriendsShare);
       data.push({ FStarReviews: FStarReviews });
     } else {
-      data.push({ FStarReviews: [] });
+      data.push({ FStarReviews: FStarReviews });
     }
 
     return NextResponse.json({ data }, { status: 200 });

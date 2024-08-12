@@ -3,11 +3,11 @@ import { getFilmBackdrop } from "./Fetches";
 import { getFilmData, getVideoTrailer } from "@/Fetches/TMDBFetches";
 import MovieStuffRatings from "./MovieStuffRating";
 import styles from "./TopSection.module.css";
-import PopCornBucket from "../../../public/popcornBucket.png";
 import Overview from "./Overview";
 import RatingSection from "./RatingSection";
 import FilmRatings from "./FilmRatings";
 import WatchListFunctions from "./WatchListFunctions";
+import Banner from "./Banner";
 const YTLink = "https://www.youtube.com/embed/";
 
 async function TopSection({ mediaId, mediaType }) {
@@ -39,7 +39,7 @@ async function TopSection({ mediaId, mediaType }) {
 
   return (
     <div className={styles["movie-page"]}>
-      <img src={filmBanner} alt="film Banner" className={styles.banner} />
+      <Banner mediaId={mediaId} mediaType={mediaType} />
       <section className={styles["poster-section"]}>
         <img
           src={filmData.poster}

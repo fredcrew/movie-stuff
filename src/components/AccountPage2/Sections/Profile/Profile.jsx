@@ -1,11 +1,9 @@
 "use client";
-import React, { useEffect, useState, useCallback } from "react";
+import React, { useEffect, useState } from "react";
 import styles from "./Profile.module.css";
-import Image from "next/image";
 import HandleClick from "@/Functions/HandleClick";
 import useGetFriendData from "@/Fetches/getFriendData";
 const imageURL = "https://image.tmdb.org/t/p/w500";
-const APIKEY = "bacf2fc34ab8b71db7949942e4b1d87f";
 import Link from "next/link";
 
 function Profile({ currentFriend }) {
@@ -99,8 +97,6 @@ function Profile({ currentFriend }) {
                       <img
                         src={imageURL + movie.FStarData.poster_path}
                         alt="Five Star Film"
-                        // width={100}
-                        // height={180}
                       />
                     </Link>
                   ))
