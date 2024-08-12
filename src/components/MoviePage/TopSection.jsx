@@ -3,13 +3,12 @@ import { getFilmBackdrop } from "./Fetches";
 import { getFilmData, getVideoTrailer } from "@/Fetches/TMDBFetches";
 import MovieStuffRatings from "./MovieStuffRating";
 import styles from "./TopSection.module.css";
-import PopCornBucket from "../../Media/popcornBucket.png";
+import PopCornBucket from "../../../public/popcornBucket.png";
 import Overview from "./Overview";
 import RatingSection from "./RatingSection";
 import FilmRatings from "./FilmRatings";
 import WatchListFunctions from "./WatchListFunctions";
 const YTLink = "https://www.youtube.com/embed/";
-import Poster from "../../Media/Oppenheimer.jpg";
 
 async function TopSection({ mediaId, mediaType }) {
   const filmBanner = await getFilmBackdrop(mediaId, mediaType);
@@ -66,7 +65,7 @@ async function TopSection({ mediaId, mediaType }) {
               <h2 className={styles["score-title"]}>External</h2>
               <div>
                 <img
-                  src={Poster}
+                  src="/popcornBucket.png"
                   alt="popcornBucket"
                   className={styles["bucket"]}
                 />
@@ -76,7 +75,11 @@ async function TopSection({ mediaId, mediaType }) {
             <div className={styles["score-item"]}>
               <h2 className={styles["score-title"]}>Movie Stuff</h2>
               <div>
-                <img src={Poster} alt="Bucket" className={styles["bucket"]} />
+                <img
+                  src="/popcornBucket.png"
+                  alt="Bucket"
+                  className={styles["bucket"]}
+                />
                 <MovieStuffRatings mediaId={mediaId} />{" "}
               </div>
             </div>

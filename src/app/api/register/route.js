@@ -5,6 +5,7 @@ import userModel from "../../../models/userModel";
 import cryptoJS from "crypto-js";
 import connectDb from "../../../lib/dbConnect";
 const key = process.env.ENCRYPTION_KEY;
+import watchListModel from "@/models/WatchListModel";
 
 export async function POST(req) {
   const { FirstName, LastName, Email, Password, UserName, Age } =
@@ -52,6 +53,13 @@ export async function POST(req) {
     });
 
     await newUser.save();
+
+    const newWatchList = new watchListModel({
+      UserID: newUser._id,
+      WatchLists: [{ WatchListName: "My WatchList", media: [] }],
+    });
+
+    await newWatchList.save();
 
     return NextResponse.json(
       { message: "User created successfully" },
