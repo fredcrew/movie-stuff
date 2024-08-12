@@ -22,11 +22,16 @@ export async function GET(req) {
     const result = await userRated.aggregate([
       {
         $match: {
-          "Reviews.mediaId": Number(mediaId),
+          "Reviews.mediaId": mediaId,
         },
       },
       {
         $unwind: "$Reviews",
+      },
+      {
+        $match: {
+          "Reviews.mediaId": mediaId,
+        },
       },
       {
         $facet: {
@@ -51,7 +56,6 @@ export async function GET(req) {
             {
               $match: {
                 "Reviews.FriendsShare": true,
-                "Reviews.mediaId": Number(mediaId),
               },
             },
             {
@@ -66,7 +70,7 @@ export async function GET(req) {
       },
     ]);
 
-    const publicShareReviews = result[0].publicShareReviews;
+    let publicShareReviews = result[0].publicShareReviews;
     let friendsShareReviews = result[0].friendsShareReviews;
 
     const fetchUserDetails = async (userId) => {
