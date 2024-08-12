@@ -39,7 +39,9 @@ async function TopSection({ mediaId, mediaType }) {
 
   return (
     <div className={styles["movie-page"]}>
-      <Banner mediaId={mediaId} mediaType={mediaType} />
+      {/* <Banner mediaId={mediaId} mediaType={mediaType} /> */}
+      <img src={filmBanner} alt="film Banner" className={styles.banner} />
+
       <section className={styles["poster-section"]}>
         <img
           src={filmData.poster}

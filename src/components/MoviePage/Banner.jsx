@@ -9,7 +9,6 @@ function Banner({ mediaId, mediaType }) {
   useEffect(() => {
     const getBanner = async () => {
       const filmBanner = await getFilmBackdrop(mediaId, mediaType);
-      console.log(filmBanner);
       setBanner(filmBanner);
     };
     getBanner();
