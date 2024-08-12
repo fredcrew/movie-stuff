@@ -7,11 +7,18 @@ import Image from "next/image";
 import { BiSolidLike, BiSolidDislike } from "react-icons/bi";
 import { FcLike } from "react-icons/fc";
 import { MdQuestionMark } from "react-icons/md";
+import { useApi } from "@/Functions/APIContext";
+import ProfilePicture from "../UserImages/ProfilePicture";
+import Stars from "@/Functions/Stars";
 
 function PublicReviews({ mediaId }) {
-  const [reviews, setReviews] = useState([]);
+  const [publicReviews, setPublicReviews] = useState([]);
+  const [friendReviews, setFriendReviews] = useState([]);
   const [activeReview, setActiveReview] = useState(null);
   const [comment, setComment] = useState("");
+  const [activeFriendReview, setActiveFriendReview] = useState(null);
+
+  const { user } = useApi();
 
   const sendLikes = async (type) => {
     try {
@@ -96,7 +103,13 @@ function PublicReviews({ mediaId }) {
 
   const deactivate = () => {
     setActiveReview(null);
+    setActiveFriendReview(null);
     enableScroll();
+  };
+
+  const activateFriendReview = (review) => {
+    setActiveFriendReview(review);
+    disableScroll();
   };
 
   useEffect(() => {
@@ -109,7 +122,8 @@ function PublicReviews({ mediaId }) {
         const data = await response.json();
 
         if (response.status === 200) {
-          setReviews(data);
+          setPublicReviews(data.publicShareReviews);
+          setFriendReviews(data.friendsShareReviews);
         } else {
           setReviews([]);
         }
@@ -133,8 +147,8 @@ function PublicReviews({ mediaId }) {
             activeReview ? styles["active"] : ""
           }`}
         >
-          {reviews && reviews.length > 0 ? (
-            reviews.map((review, i) => (
+          {publicReviews && publicReviews.length > 0 ? (
+            publicReviews.map((review, i) => (
               <div className={styles["selected-review"]} key={i}>
                 <div
                   onClick={() => activate(review)}
@@ -143,13 +157,14 @@ function PublicReviews({ mediaId }) {
                   }`}
                 >
                   <div className={styles["top-section"]}>
-                    <Image
-                      src={Poster}
-                      width={33}
-                      height={33}
-                      alt="reviewer-profile-picture"
-                    />
-                    <h1>FredCrew</h1>
+                    <div className={styles["profile-picture"]}>
+                      <ProfilePicture fontSize={20} user={review.review} />
+                    </div>
+
+                    <h1>{review.review.userName}</h1>
+                    <div className={styles["rating"]}>
+                      <Stars score={review.review.Rating} size={0.8} />
+                    </div>
                   </div>
                   <p>{review.review.Review}</p>
                 </div>
@@ -202,8 +217,92 @@ function PublicReviews({ mediaId }) {
         </div>
       </section>
 
-      {activeReview && (
+      {(activeReview || activeFriendReview) && (
         <div className={styles["overlay"]} onClick={deactivate}></div>
+      )}
+
+      {user ? (
+        <section
+          className={`${styles["recent-reviews-section"]} ${
+            activeReview ? styles["active"] : ""
+          }`}
+        >
+          <h1>Friend Reviews</h1>
+          <div
+            className={`${styles["recent-reviews-parent"]} ${
+              activeReview ? styles["active"] : ""
+            }`}
+          >
+            {friendReviews && friendReviews.length > 0 ? (
+              friendReviews.map((review, i) => (
+                <div className={styles["selected-review"]} key={i}>
+                  <div
+                    onClick={() => activateFriendReview(review)}
+                    className={`${styles["recent-review"]} ${
+                      activeReview === review ? styles["active"] : ""
+                    }`}
+                  >
+                    <div className={styles["top-section"]}>
+                      <div className={styles["profile-picture"]}>
+                        <ProfilePicture fontSize={20} user={review.review} />
+                      </div>
+                      <h1>{review.review.userName}</h1>
+                      <div className={styles["rating"]}>
+                        <Stars score={review.review.Rating} size={0.8} />
+                      </div>{" "}
+                    </div>
+                    <p>{review.review.Review}</p>
+                  </div>
+                  {activeFriendReview === review && (
+                    <>
+                      <div className={styles["like-section"]}>
+                        <BiSolidLike
+                          className={styles["item"]}
+                          style={{ color: "yellow" }}
+                          onClick={() => sendLikes("BiSolidLike", review)}
+                        />
+                        <FcLike
+                          className={styles["item"]}
+                          onClick={() => sendLikes("FcLike")}
+                        />
+                        <BiSolidDislike
+                          className={styles["item"]}
+                          onClick={() => sendLikes("BiSolidDislike")}
+                        />
+                        <MdQuestionMark
+                          className={styles["item"]}
+                          style={{ color: "lightblue" }}
+                          onClick={() => sendLikes("MdQuestionMark")}
+                        />
+                      </div>
+
+                      <div className={styles["comment-section"]}>
+                        <h1>Add a comment</h1>
+                        <div>
+                          <textarea
+                            onChange={(e) => setComment(e.target.value)}
+                          ></textarea>
+                          <button
+                            onClick={(e) => {
+                              sendComment();
+                              e.preventDefault();
+                            }}
+                          >
+                            Submit
+                          </button>
+                        </div>
+                      </div>
+                    </>
+                  )}
+                </div>
+              ))
+            ) : (
+              <div style={{ color: "white" }}>No Reviews</div>
+            )}
+          </div>
+        </section>
+      ) : (
+        <div></div>
       )}
     </>
   );

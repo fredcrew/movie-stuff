@@ -3,13 +3,13 @@ import { getFilmBackdrop } from "./Fetches";
 import { getFilmData, getVideoTrailer } from "@/Fetches/TMDBFetches";
 import MovieStuffRatings from "./MovieStuffRating";
 import styles from "./TopSection.module.css";
-import Image from "next/image";
-import bucket from "../../Media/popcornBucket.png";
+import PopCornBucket from "../../Media/popcornBucket.png";
 import Overview from "./Overview";
 import RatingSection from "./RatingSection";
 import FilmRatings from "./FilmRatings";
 import WatchListFunctions from "./WatchListFunctions";
 const YTLink = "https://www.youtube.com/embed/";
+import Poster from "../../Media/Oppenheimer.jpg";
 
 async function TopSection({ mediaId, mediaType }) {
   const filmBanner = await getFilmBackdrop(mediaId, mediaType);
@@ -40,18 +40,10 @@ async function TopSection({ mediaId, mediaType }) {
 
   return (
     <div className={styles["movie-page"]}>
-      <Image
-        src={filmBanner}
-        width={780}
-        height={70}
-        alt="film Banner"
-        className={styles.banner}
-      />
+      <img src={filmBanner} alt="film Banner" className={styles.banner} />
       <section className={styles["poster-section"]}>
-        <Image
+        <img
           src={filmData.poster}
-          width={120}
-          height={140}
           className={styles.poster}
           alt="movie poster"
         />
@@ -73,11 +65,10 @@ async function TopSection({ mediaId, mediaType }) {
             <div className={styles["score-item"]}>
               <h2 className={styles["score-title"]}>External</h2>
               <div>
-                <Image
-                  src={bucket}
-                  width={50}
-                  height={35}
-                  alt="Popcorn Bucket"
+                <img
+                  src={Poster}
+                  alt="popcornBucket"
+                  className={styles["bucket"]}
                 />
                 <p className={styles["score-value"]}>{filmData.rating}%</p>
               </div>{" "}
@@ -85,7 +76,7 @@ async function TopSection({ mediaId, mediaType }) {
             <div className={styles["score-item"]}>
               <h2 className={styles["score-title"]}>Movie Stuff</h2>
               <div>
-                <Image src={bucket} width={50} height={35} alt="Bucket" />
+                <img src={Poster} alt="Bucket" className={styles["bucket"]} />
                 <MovieStuffRatings mediaId={mediaId} />{" "}
               </div>
             </div>

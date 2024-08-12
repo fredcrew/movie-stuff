@@ -42,8 +42,10 @@ export async function POST(req) {
     }
 
     const review = userRating.Reviews.find(
-      (review) => review.mediaID === Number(mediaId)
+      (review) => review.mediaId === Number(mediaId)
     );
+
+    console.log(review);
 
     if (!review) {
       return NextResponse.json({ message: "error occured" }, { status: 404 });

@@ -44,10 +44,8 @@ function SimilarFilms({ mediaId, mediaType }) {
                 key={film.id}
                 className={styles["similar-film"]}
               >
-                <Image
+                <img
                   src={img_url + film.poster_path}
-                  width={115}
-                  height={165}
                   className={styles["similar-film-poster"]}
                   alt="Movie Stuff"
                 />

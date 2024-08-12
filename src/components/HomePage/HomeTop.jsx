@@ -110,11 +110,11 @@ async function HomeTop() {
       <div className="news-list">
         {news.map((article, index) => (
           <div key={index} className="news-item">
-            <Image
+            <img
               src={article.urlToImage}
               alt="Article"
-              width={200}
-              height={200}
+              // width={200}
+              // height={200}
             />
             <div className="news-item-content">
               <h3>{article.title.slice(0, 100)}</h3>

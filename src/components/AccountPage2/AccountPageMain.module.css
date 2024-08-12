@@ -100,6 +100,14 @@
  .nav-bar-stat:nth-child(1) {
   margin-left: 40px;
  }
+
+ .sign-up-main {
+  width: 90vw;
+ }
+
+ .sign-up-window {
+  width: 100%;
+ }
 }
 
 
@@ -118,13 +126,18 @@
   }
   
   .sign-up-main {
-    width: 40vw;
-    margin: auto;
-    grid-template-columns: repeat(2, 0fr);
-    display: grid;
-    gap: 50px;
-    align-content: center;
-    margin-top: 4%;
+    width: 80vw;
+    height: fit-content;
+    margin-bottom: 400px;
+    margin-top: 30px;
+  }
+
+  @media (min-width: 900px) {
+    .sign-up-main {
+      margin-left: calc(50% - 12.5vw);
+
+    }
+
   }
   
   

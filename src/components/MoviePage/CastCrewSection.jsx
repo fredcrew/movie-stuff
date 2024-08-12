@@ -4,7 +4,6 @@ import React, { useState, useEffect } from "react";
 import styles from "./CastCrewSection.module.css";
 import { getCreditsData } from "@/Fetches/TMDBFetches";
 import { getFilmData } from "@/Fetches/TMDBFetches";
-import Image from "next/image";
 const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
 const img_url = "https://image.tmdb.org/t/p/w500";
 
@@ -173,7 +172,7 @@ function CastCrew({ mediaId, mediaType }) {
                   className={styles["result"]}
                   onClick={() => personClicked(member.id)}
                 >
-                  <Image
+                  <img
                     src={member.profilePath}
                     height={35}
                     width={30}
@@ -197,7 +196,7 @@ function CastCrew({ mediaId, mediaType }) {
                   className={styles["result"]}
                   onClick={() => personClicked(member.id)}
                 >
-                  <Image
+                  <img
                     src={member.profilePath}
                     height={35}
                     width={30}
@@ -274,10 +273,10 @@ function CastCrew({ mediaId, mediaType }) {
           {personDetails && personDetails.profilePath ? (
             <div className={styles["person"]}>
               <div className={styles["person-top"]}>
-                <Image
+                <img
                   src={personDetails.profilePath}
-                  height={220}
-                  width={160}
+                  // height={220}
+                  // width={160}
                   className={styles["person-image"]}
                 />
                 <div className={styles["person-info"]}>
@@ -310,12 +309,11 @@ function CastCrew({ mediaId, mediaType }) {
                 <div className={styles["person-films"]}>
                   {personDetailsKnownFor && personDetailsKnownFor.length > 0 ? (
                     personDetailsKnownFor.map((movie) => (
-                      <Image
+                      <img
                         src={img_url + movie.poster_path}
-                        width={100}
-                        height={150}
                         alt="known for film"
                         key={movie.poster_path}
+                        className={styles["person-films-image"]}
                       />
                     ))
                   ) : (
@@ -329,12 +327,11 @@ function CastCrew({ mediaId, mediaType }) {
                 <div className={styles["person-films"]}>
                   {personDetails.movies && personDetails.movies.length > 0 ? (
                     personDetails.movies.map((movie) => (
-                      <Image
+                      <img
                         src={img_url + movie.poster_path}
-                        width={100}
-                        height={150}
                         alt="known for film"
                         key={movie.poster_path}
+                        className={styles["person-films-image"]}
                       />
                     ))
                   ) : (
@@ -348,12 +345,11 @@ function CastCrew({ mediaId, mediaType }) {
                 <div className={styles["person-films"]}>
                   {personImages && personImages.length > 0 ? (
                     personImages.map((image) => (
-                      <Image
+                      <img
                         src={img_url + image.file_path}
-                        width={100}
-                        height={150}
                         alt="known for film"
                         key={image.file_path}
+                        className={styles["person-films-image"]}
                       />
                     ))
                   ) : (

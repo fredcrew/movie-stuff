@@ -160,11 +160,9 @@ function Messaging({ activeFriend }) {
             </p>
             {message.FilmDetails && (
               <div className={styles.filmDetails}>
-                <Image
+                <img
                   src={`https://image.tmdb.org/t/p/w500${message.FilmDetails.poster_path}`}
                   alt={message.FilmDetails.title}
-                  width={100}
-                  height={100}
                 />
                 <h3>{message.FilmDetails.title}</h3>
               </div>

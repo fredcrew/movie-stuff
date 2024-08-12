@@ -25,8 +25,9 @@
 }
 
 .poster {
-    width: 33vw;
+    width: 140px;
     height: auto;
+    max-height: 270px;
     object-fit: cover;
     border-radius: 2px;
     border: 1px solid teal;
@@ -94,6 +95,12 @@
     text-align: center;
     position: relative;
     margin: 0;
+ }
+
+ .bucket {
+  width: 33px;
+  height: 33px;
+  object-fit: cover;
  }
 
  .score-item div {
@@ -230,6 +237,7 @@
     
     .poster {
       width: 20%;
+      height: auto;
       border-radius: 5px;
       height: fit-content;
     }

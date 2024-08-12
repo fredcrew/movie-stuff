@@ -116,6 +116,8 @@
   .person-top img {
     object-fit: cover;
     border-radius: 5px;
+    width: 160px;
+    height: 220px;
   }
 
   .person-info {
@@ -145,6 +147,11 @@
     font-weight: 600;
     margin-top: 8px;
     margin-bottom: 8px;
+  }
+
+  .person-films-image {
+    width: 100px;
+    height: 150px;
   }
 
   .biography-main {

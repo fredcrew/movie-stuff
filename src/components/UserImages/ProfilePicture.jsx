@@ -1,5 +1,4 @@
 import React from "react";
-import Image from "next/image";
 import "./ProfilePicture.css";
 
 function ProfilePicture({ user, fontSize = 40 }) {

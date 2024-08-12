@@ -7,14 +7,23 @@ import filmModel from "../../../models/FilmDataModel";
 import mongoose from "mongoose";
 
 const filmAttributes = {
-  EmotionalImpact: "Emotionally Impacting",
-  VisuallyStunning: "Visually Stunning",
-  ThoughtProvoking: "Thought Provoking",
-  Stupid: "Stupid",
-  Fun: "Fun",
   FeelGood: "Feel Good",
-  Inspiring: "Inspiring",
-  Intense: "Intense",
+  Fun: "Fun",
+  ThoughtProvoking: "Thought Provoking",
+  EmotionallyImpacting: "Emotionally Impacting",
+  Powerful: "Powerful",
+  Gripping: "Gripping",
+  Authentic: "Authentic",
+  Moving: "Moving",
+  Stupid: "Stupid",
+  Quirky: "Quirky",
+  Bizarre: "Bizarre",
+  Suspenseful: "Suspenseful",
+  Romantic: "Romantic",
+  Dark: "Dark",
+  Hilarious: "Hilarious",
+  Intimate: "Intimate",
+  ActionPacked: "Action-Packed",
 };
 
 export async function POST(req) {

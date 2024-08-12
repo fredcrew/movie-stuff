@@ -36,14 +36,23 @@ export async function GET(req) {
     };
 
     const descriptions = {
-      emotionalImpact: filmRatings.EmotionalImpact || 0,
-      visuallyStunning: filmRatings.VisuallyStunning || 0,
-      thoughtProvoking: filmRatings.ThoughtProvoking || 0,
-      stupid: filmRatings.Stupid || 0,
-      fun: filmRatings.Fun || 0,
       feelGood: filmRatings.FeelGood || 0,
-      inspiring: filmRatings.Inspiring || 0,
-      intense: filmRatings.Intense || 0,
+      fun: filmRatings.Fun || 0,
+      thoughtProvoking: filmRatings.ThoughtProvoking || 0,
+      emotionallyImpacting: filmRatings.EmotionallyImpacting || 0,
+      powerful: filmRatings.Powerful || 0,
+      gripping: filmRatings.Gripping || 0,
+      authentic: filmRatings.Authentic || 0,
+      moving: filmRatings.Moving || 0,
+      stupid: filmRatings.Stupid || 0,
+      quirky: filmRatings.Quirky || 0,
+      bizarre: filmRatings.Bizarre || 0,
+      suspenseful: filmRatings.Suspenseful || 0,
+      romantic: filmRatings.Romantic || 0,
+      dark: filmRatings.Dark || 0,
+      hilarious: filmRatings.Hilarious || 0,
+      intimate: filmRatings.Intimate || 0,
+      actionPacked: filmRatings.ActionPacked || 0,
     };
 
     const sortedDescriptions = Object.entries(descriptions)

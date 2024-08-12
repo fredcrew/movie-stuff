@@ -115,10 +115,10 @@ function AllReviews({ friends }) {
         {friendReviews && friendReviews.length > 0 ? (
           <section className={styles["film-parent"]}>
             <div className={styles["poster-details-small-screen"]}>
-              <Image
+              <img
                 src={imageURL + currentReview.movieData.poster_path}
-                width={100}
-                height={200}
+                // width={100}
+                // height={200}
                 alt="Movie Stuff"
                 className={styles["movie-poster"]}
               />

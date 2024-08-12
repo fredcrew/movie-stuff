@@ -102,8 +102,7 @@
     position: absolute;
     z-index: 11;
     background-color: darkslategrey;
-    width: 100%;
-    right: 20px;
+    width: 90%;
     border-radius: 5px;
     font-size: 15px;
     display: grid;
@@ -111,11 +110,12 @@
     justify-content: space-between;
     height: fit-content;
     height: 30px;
+    right: 40px;
   }
   
   .dropdown div {
     display: flex;
-    justify-content: space-around;
+    justify-content: space-between;
     align-items: center;
     height: fit-content;
     margin: 0;
@@ -126,7 +126,7 @@
     font-size: 15px;
     font-weight: 400;
     color: white;
-    margin: 5px 0 0 5px;
+    margin: 7px 10px 0 5px;
   }
   
   

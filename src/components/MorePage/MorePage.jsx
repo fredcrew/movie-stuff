@@ -249,10 +249,10 @@ function MorePageMain({ mediaId, mediaType, type }) {
             <div className={styles["back-arrow"]} onClick={(e) => nextImage(e)}>
               <IoIosArrowDropdownCircle />
             </div>
-            <Image
+            <img
               src={img_url + currentImages[currentIndex]}
-              width={100}
-              height={100}
+              // width={100}
+              // height={100}
               alt="Movie Stuff"
               className={styles["chosen-image"]}
             />

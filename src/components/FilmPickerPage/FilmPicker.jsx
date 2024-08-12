@@ -343,11 +343,11 @@ const FilmPickerMain = () => {
               HandleClick(recommendations[currentRecommendation].poster_path)
             }
           >
-            <Image
+            <img
               src={img_url + recommendations[currentRecommendation].poster_path}
               alt="moviestuff"
-              height={100}
-              width={100}
+              // height={100}
+              // width={100}
             />
             <div>
               <h2>{recommendations[currentRecommendation].title}</h2>

@@ -413,7 +413,7 @@ function AccountPageMain() {
                   name="Age"
                   onChange={handleChange}
                   className={styles["input-field"]}
-                  placeholder="Choose a username"
+                  placeholder="Enter your age"
                 />
               </div>
               <div className={styles["input-group"]}>
@@ -476,12 +476,12 @@ function AccountPageMain() {
                 Upload Profile Picture
               </label>
               <div className={styles["profile-pic-placeholder"]}>
-                <Image
+                <img
                   src={profilePicUrl}
-                  alt="Banner"
+                  alt="Profile Picture"
                   className={styles["profile-pic-image"]}
-                  width={100}
-                  height={100}
+                  // width={100}
+                  // height={100}
                 />
               </div>
               <input

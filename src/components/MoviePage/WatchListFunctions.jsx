@@ -4,6 +4,7 @@ import { FaRegHeart, FaHeart } from "react-icons/fa";
 import styles from "./WatchListFunction.module.css";
 import { PiShareFatFill } from "react-icons/pi";
 import CryptoJS from "crypto-js";
+import { useApi } from "@/Functions/APIContext";
 const key = "dfregfdrfa";
 
 function WatchListFunctions({ mediaId, mediaType }) {
@@ -16,8 +17,7 @@ function WatchListFunctions({ mediaId, mediaType }) {
   const [chosenFriend, setChosenFriend] = useState("");
 
   const [currentPopUpWatchlist, setCurrentPopUpWatchlist] = useState("");
-
-  const isLoggedIn = true;
+  const { user } = useApi();
 
   const checkWatchlist = useCallback(async () => {
     try {
@@ -189,7 +189,7 @@ function WatchListFunctions({ mediaId, mediaType }) {
 
   return (
     <>
-      {isLoggedIn && watchlistCount && watchlistCount > 0 ? (
+      {user && watchlistCount > 0 ? (
         <div className={styles["heart-section"]}>
           <div onClick={heartToggle}>
             {liked ? (
@@ -198,17 +198,20 @@ function WatchListFunctions({ mediaId, mediaType }) {
               <FaRegHeart className={styles.heart} />
             )}
           </div>
-          <PiShareFatFill
-            className={styles.share}
-            onClick={() => {
-              setShowFriendsPopUp(true);
-              getMyFriends();
-              disableScroll();
-            }}
-          />
         </div>
       ) : (
-        <div></div>
+        user && (
+          <div className={styles["heart-section"]}>
+            <PiShareFatFill
+              className={styles.share}
+              onClick={() => {
+                setShowFriendsPopUp(true);
+                getMyFriends();
+                disableScroll();
+              }}
+            />
+          </div>
+        )
       )}
 
       {showWatchlistsPopUp && (

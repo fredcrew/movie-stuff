@@ -223,7 +223,7 @@ function Header() {
                     },
                   }}
                 >
-                  <Image
+                  <img
                     src={
                       img_url +
                       (result.poster_path
@@ -232,8 +232,8 @@ function Header() {
                     }
                     alt=""
                     className={styles.resultPoster}
-                    width={100}
-                    height={100}
+                    // width={100}
+                    // height={100}
                   />
                   <div className={styles.resultDetails}>
                     <h1 className={styles.resultTitle}>

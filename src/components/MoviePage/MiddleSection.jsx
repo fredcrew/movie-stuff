@@ -63,18 +63,16 @@ async function MiddleSection({ mediaId, mediaType }) {
           <h1>Images </h1>
           <div className={styles["images-parent"]}>
             {movieImages !== undefined ? (
-              movieImages.backdrops
-                .slice(0, 8)
-                .map((image) => (
-                  <Image
-                    key={image.file_path}
-                    src={img_url + image.file_path}
-                    className={styles["movie-image"]}
-                    width={200}
-                    height={100}
-                    alt="moviestuff image"
-                  />
-                ))
+              movieImages.backdrops.slice(0, 8).map((image) => (
+                <img
+                  key={image.file_path}
+                  src={img_url + image.file_path}
+                  className={styles["movie-image"]}
+                  // width={200}
+                  // height={100}
+                  alt="moviestuff image"
+                />
+              ))
             ) : (
               <div></div>
             )}

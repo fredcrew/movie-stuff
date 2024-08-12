@@ -96,11 +96,11 @@ function Profile({ currentFriend }) {
                       }}
                       onClick={() => HandleClick(movie.FStarData.poster_path)}
                     >
-                      <Image
+                      <img
                         src={imageURL + movie.FStarData.poster_path}
                         alt="Five Star Film"
-                        width={100}
-                        height={180}
+                        // width={100}
+                        // height={180}
                       />
                     </Link>
                   ))
@@ -127,11 +127,11 @@ function Profile({ currentFriend }) {
                       }}
                       onClick={() => HandleClick(movie.MovieData.poster_path)}
                     >
-                      <Image
+                      <img
                         src={imageURL + movie.MovieData.poster_path}
                         alt="Five Star Film"
-                        width={100}
-                        height={180}
+                        // width={100}
+                        // height={180}
                       />
                     </Link>
                   ))
