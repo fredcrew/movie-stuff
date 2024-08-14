@@ -12,6 +12,7 @@ import RatingSection from "./RatingSection";
 import FilmRatings from "./FilmRatings";
 import WatchListFunctions from "./WatchListFunctions";
 import Genres from "./Genres";
+import NumberReviews from "./NumberReviews";
 const YTLink = "https://www.youtube.com/embed/";
 
 async function TopSection({ mediaId, mediaType }) {
@@ -82,40 +83,43 @@ async function TopSection({ mediaId, mediaType }) {
       <div className={styles["large-screen-yt-video-section"]}>
         <section className={styles["details-section"]}>
           <h1>Details</h1>
-
-          <div className={styles["detail-bit"]}>
-            <p className={styles["detail-title"]}>DIRECTOR</p>
-            <p className={styles["detail-content"]}>
-              {credits.crewList[0].name}
-            </p>
-          </div>
-
-          <div className={styles["detail-bit"]}>
-            <p className={styles["detail-title"]}>RUNTIME</p>
-            <p className={styles["detail-content"]}>{filmData.runtime}</p>
-          </div>
-
-          <div className={styles["detail-bit"]}>
-            <p className={styles["detail-title"]}>RELEASE DATE</p>
-            <p className={styles["detail-content"]}>
-              {filmData.releaseDate
-                ? filmData.releaseDate
-                : filmData.firstAirDate}
-            </p>
-          </div>
-
-          {mediaType === "movie" && (
+          <div className={styles["details"]}>
             <div className={styles["detail-bit"]}>
-              <p className={styles["detail-title"]}>BOX OFFICE</p>
+              <p className={styles["detail-title"]}>DIRECTOR</p>
               <p className={styles["detail-content"]}>
-                ${filmData.revenue.toLocaleString()}
+                {credits.crewList[0].name}
               </p>
             </div>
-          )}
-          <Genres
-            genres={filmData.genres}
-            mediaType={mediaType ? mediaType : null}
-          />
+
+            <div className={styles["detail-bit"]}>
+              <p className={styles["detail-title"]}>RUNTIME</p>
+              <p className={styles["detail-content"]}>{filmData.runtime}</p>
+            </div>
+
+            <div className={styles["detail-bit"]}>
+              <p className={styles["detail-title"]}>RELEASE DATE</p>
+              <p className={styles["detail-content"]}>
+                {filmData.releaseDate
+                  ? filmData.releaseDate
+                  : filmData.firstAirDate}
+              </p>
+            </div>
+
+            <NumberReviews mediaId={mediaId} />
+
+            {mediaType === "movie" && (
+              <div className={styles["detail-bit"]}>
+                <p className={styles["detail-title"]}>BOX OFFICE</p>
+                <p className={styles["detail-content"]}>
+                  ${filmData.revenue.toLocaleString()}
+                </p>
+              </div>
+            )}
+            <Genres
+              genres={filmData.genres}
+              mediaType={mediaType ? mediaType : null}
+            />
+          </div>
         </section>
 
         <iframe
@@ -125,7 +129,7 @@ async function TopSection({ mediaId, mediaType }) {
           allowFullScreen
           referrerPolicy="no-referrer"
           className={styles["movie-video"]}
-        ></iframe>
+        />
       </div>
 
       <FilmRatings mediaId={mediaId} mediaType={mediaType} />

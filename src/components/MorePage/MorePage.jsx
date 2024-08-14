@@ -110,7 +110,7 @@ function MorePageMain({ mediaId, mediaType, type }) {
     const distance = startTouchX - endTouchX;
 
     const threshold = 80;
-    4;
+    console.log(distance);
     if (distance > threshold) {
       nextImage(e);
     } else if (distance < -threshold) {

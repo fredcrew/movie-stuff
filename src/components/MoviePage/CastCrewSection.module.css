@@ -119,6 +119,8 @@
     border-radius: 5px;
     width: 160px;
     height: 220px;
+    border: 1px solid teal;
+
   }
 
   .person-info {
@@ -252,6 +254,39 @@
     .person {
       margin: auto;
       width: var(--desktop-width);
+    }
+
+    .person-top img {
+      object-fit: cover;
+      border-radius: 3px;
+      width: 210px;
+      height: auto;
+      border: 1px solid teal;
+    }
+
+    .person-films-image {
+      width: 130px;
+      height: auto;
+    }
+
+    .person-overview h1, .person-films-section h1 {
+      font-size: 21px;
+    }
+
+    .biography-main p {
+      font-size: 17px;
+    }
+
+    .fade-overlay {
+      height: 65px;
+    }
+
+    .person-top h1 {
+      font-size: 30px;
+    }
+
+    .person-top h2 {
+      font-size: 23px;
     }
   }
   

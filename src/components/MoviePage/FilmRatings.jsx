@@ -7,6 +7,7 @@ import styles from "./FilmRatings.module.css";
 import { Pie } from "react-chartjs-2";
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from "chart.js";
 import ChartDataLabels from "chartjs-plugin-datalabels";
+import { enableScroll, disableScroll } from "@/Functions/Scroll";
 
 ChartJS.register(ArcElement, Tooltip, Legend, ChartDataLabels);
 
@@ -94,21 +95,6 @@ function FilmRatings({ mediaId }) {
         },
       },
     },
-  };
-
-  const disableScroll = () => {
-    const scrollY = window.scrollY;
-    document.body.style.position = "fixed";
-    document.body.style.width = "100%";
-    document.body.style.top = `-${scrollY}px`;
-  };
-
-  const enableScroll = () => {
-    const scrollY = document.body.style.top;
-    document.body.style.position = "";
-    document.body.style.width = "";
-    document.body.style.top = "";
-    window.scrollTo(0, parseInt(scrollY || "0") * -1);
   };
 
   return (

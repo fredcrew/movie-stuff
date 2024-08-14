@@ -5,6 +5,9 @@ import styles from "./CastCrewSection.module.css";
 import { getCreditsData } from "@/Fetches/TMDBFetches";
 import { getFilmData } from "@/Fetches/TMDBFetches";
 const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
+import { enableScroll, disableScroll } from "@/Functions/Scroll";
+import Link from "next/link";
+import HandleClick from "@/Functions/HandleClick";
 const img_url = "https://image.tmdb.org/t/p/w500";
 
 function CastCrew({ mediaId, mediaType }) {
@@ -39,21 +42,6 @@ function CastCrew({ mediaId, mediaType }) {
     };
     getData();
   }, [mediaId, mediaType]);
-
-  const disableScroll = () => {
-    const scrollY = window.scrollY;
-    document.body.style.position = "fixed";
-    document.body.style.width = "100%";
-    document.body.style.top = `-${scrollY}px`;
-  };
-
-  const enableScroll = () => {
-    const scrollY = document.body.style.top;
-    document.body.style.position = "";
-    document.body.style.width = "";
-    document.body.style.top = "";
-    window.scrollTo(0, parseInt(scrollY || "0") * -1);
-  };
 
   const exitPerson = (e) => {
     e.preventDefault();
@@ -117,7 +105,7 @@ function CastCrew({ mediaId, mediaType }) {
           : null,
         knownForDep: dataOne.known_for_department,
         BirthDay: dataOne.birthday,
-        movies: dataTwo.cast.slice(0, 9),
+        movies: dataTwo.cast.slice(0, 12),
       };
 
       setPersonDetails(personDetails);
@@ -275,8 +263,6 @@ function CastCrew({ mediaId, mediaType }) {
               <div className={styles["person-top"]}>
                 <img
                   src={personDetails.profilePath}
-                  // height={220}
-                  // width={160}
                   className={styles["person-image"]}
                 />
                 <div className={styles["person-info"]}>
@@ -309,12 +295,26 @@ function CastCrew({ mediaId, mediaType }) {
                 <div className={styles["person-films"]}>
                   {personDetailsKnownFor && personDetailsKnownFor.length > 0 ? (
                     personDetailsKnownFor.map((movie) => (
-                      <img
-                        src={img_url + movie.poster_path}
-                        alt="known for film"
-                        key={movie.poster_path}
-                        className={styles["person-films-image"]}
-                      />
+                      <Link
+                        href={{
+                          pathname: "/MoviePage",
+                          query: {
+                            mediaId: movie.id,
+                            mediaType: "movie",
+                          },
+                        }}
+                      >
+                        <img
+                          src={img_url + movie.poster_path}
+                          alt="known for film"
+                          key={movie.poster_path}
+                          className={styles["person-films-image"]}
+                          onClick={(e) => {
+                            HandleClick(movie.poster_path);
+                            e.stopPropagation();
+                          }}
+                        />
+                      </Link>
                     ))
                   ) : (
                     <div style={{ color: "white" }}>No Results</div>
@@ -327,12 +327,26 @@ function CastCrew({ mediaId, mediaType }) {
                 <div className={styles["person-films"]}>
                   {personDetails.movies && personDetails.movies.length > 0 ? (
                     personDetails.movies.map((movie) => (
-                      <img
-                        src={img_url + movie.poster_path}
-                        alt="known for film"
-                        key={movie.poster_path}
-                        className={styles["person-films-image"]}
-                      />
+                      <Link
+                        href={{
+                          pathname: "/MoviePage",
+                          query: {
+                            mediaId: movie.id,
+                            mediaType: "movie",
+                          },
+                        }}
+                      >
+                        <img
+                          src={img_url + movie.poster_path}
+                          alt="known for film"
+                          key={movie.poster_path}
+                          className={styles["person-films-image"]}
+                          onClick={(e) => {
+                            HandleClick(movie.poster_path);
+                            e.stopPropagation();
+                          }}
+                        />
+                      </Link>
                     ))
                   ) : (
                     <div style={{ color: "white" }}>No Results</div>

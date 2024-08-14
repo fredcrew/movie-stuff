@@ -329,6 +329,12 @@
       color: darkgrey;
     }
 
+    .details {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
     .details-grid {
       width: fit-content;
       margin-top: 0;
@@ -372,6 +378,7 @@
 
     .details-section h1 {
       font-size: 20px;
+      margin-bottom: 0;
     }
 
     .detail-title {
@@ -384,17 +391,14 @@
       margin-right: 10px;
     }
 
-    .large-screen-yt-video-section {
-      display: flex;
-      align-items: center;
-      height: fit-content;
-    }
 
     .large-screen-yt-video-section .movie-video {
-      height: 330px;
-      width: 80%;
+      height: 500px;
+      width: var(--content-width);
+      max-width: var(--desktop-width);
       border-radius: 5px;
       display: block;
+      margin: 30px 0;
     }
 
     .genre-films-parent {

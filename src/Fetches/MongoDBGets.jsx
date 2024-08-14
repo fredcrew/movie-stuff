@@ -1,9 +1,9 @@
-export async function getFilmRatings(mediaID) {
+export async function getFilmRatings(mediaId) {
   try {
     const response = await fetch(`/api/getFilmRatings`, {
       method: "GET",
       headers: {
-        authorization: `${mediaID}`,
+        authorization: `${mediaId}`,
       },
     });
 

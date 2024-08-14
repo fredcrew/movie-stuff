@@ -3,7 +3,6 @@
 import React, { useState, useEffect } from "react";
 import styles from "./MiddleSection.module.css";
 import Link from "next/link";
-import Image from "next/image";
 import HandleClick from "@/Functions/HandleClick";
 const img_url = "https://image.tmdb.org/t/p/w500";
 const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
