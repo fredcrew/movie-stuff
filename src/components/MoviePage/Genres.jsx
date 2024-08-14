@@ -82,6 +82,7 @@ function Genres({ genres, mediaType }) {
                       query: { mediaId: film.id, mediaType: "movie" },
                     }}
                     onClick={() => HandleClick(film.poster_path)}
+                    key={film.poster_path}
                   >
                     <img src={img_url + film.poster_path} alt="film poster" />
                   </Link>
