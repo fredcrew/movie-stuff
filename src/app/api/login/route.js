@@ -5,6 +5,7 @@ import encryptDeterministic from "../../../Functions/EncryptDeterministic";
 import bcrypt from "bcrypt";
 import generateToken from "../../../Functions/generateToken";
 import { serialize } from "cookie";
+const key = process.env.ENCRYPTION_KEY;
 
 export async function POST(req) {
   if (req.method !== "POST") {
@@ -18,8 +19,6 @@ export async function POST(req) {
     connectDb();
 
     const { UserName, Password } = await req.json();
-
-    const key = "dfregfdrfa";
 
     const encryptedUserNameCheck = encryptDeterministic(UserName, key);
 
@@ -43,7 +42,7 @@ export async function POST(req) {
         secure: process.env.NODE_ENV !== "development",
         sameSite: "Strict",
         path: "/",
-        maxAge: 60 * 60 * 24,
+        maxAge: 60 * 60 * 24 * 7,
       });
 
       return NextResponse.json(

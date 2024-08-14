@@ -13,6 +13,7 @@ import BackdropDetails from "./BackdropDetails";
 import TopOfWeek from "./TopOfWeek";
 import "./Home.css";
 import MoviesForAllMain from "./MoviesForAll/moviesForAll";
+import BackgroundImage from "./BackgroundImage";
 
 async function HomeTop() {
   const functionData = await fetchBackgroundImage();
@@ -25,12 +26,13 @@ async function HomeTop() {
 
   return (
     <div className="home-page">
-      <img
+      {/* <img
         src={movieImagePath}
         alt="Movie Stuff Film of the week"
         id="background-image"
-      />
-      <BackdropDetails details={functionData} />
+      /> */}
+      <BackgroundImage />
+      {/* <BackdropDetails details={functionData} /> */}
 
       <TopOfWeek />
 
