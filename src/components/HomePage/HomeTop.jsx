@@ -1,23 +1,18 @@
 import React from "react";
 import MovieCard from "../MovieCard/MovieCard";
 import {
-  fetchBackgroundImage,
   getTrendingMovies,
   getTrendingShows,
   getNowPlaying,
   getUpcoming,
 } from "../../Fetches/TMDBFetches";
 import { fetchMovieNews } from "../../Fetches/NewsFetch";
-import Image from "next/image";
-import BackdropDetails from "./BackdropDetails";
 import TopOfWeek from "./TopOfWeek";
 import "./Home.css";
 import MoviesForAllMain from "./MoviesForAll/moviesForAll";
 import BackgroundImage from "./BackgroundImage";
 
 async function HomeTop() {
-  const functionData = await fetchBackgroundImage();
-  const movieImagePath = functionData?.movieImagePath;
   const trendingMovies = await getTrendingMovies();
   const trendingShows = await getTrendingShows();
   const nowPlaying = await getNowPlaying();
@@ -26,13 +21,7 @@ async function HomeTop() {
 
   return (
     <div className="home-page">
-      {/* <img
-        src={movieImagePath}
-        alt="Movie Stuff Film of the week"
-        id="background-image"
-      /> */}
       <BackgroundImage />
-      {/* <BackdropDetails details={functionData} /> */}
 
       <TopOfWeek />
 

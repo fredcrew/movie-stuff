@@ -10,6 +10,7 @@ function Profile({ currentFriend }) {
   const [recentReviews, setRecentReviews] = useState([]);
   const [fiveStarFilms, setFiveStarFilms] = useState([]);
   const [friendData, setFriendData] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   const getFriendData = useGetFriendData(
     currentFriend,
@@ -20,9 +21,69 @@ function Profile({ currentFriend }) {
 
   useEffect(() => {
     if (currentFriend !== null) {
-      getFriendData(currentFriend);
+      setLoading(true);
+      getFriendData(currentFriend).finally(() => setLoading(false));
     }
   }, [currentFriend, getFriendData]);
+
+  if (loading) {
+    return (
+      <section className={styles["profile"]}>
+        {friendData ? (
+          <section className={styles["profile-details"]}>
+            <div className={styles["detail"]}>
+              <h1>FULL NAME</h1>
+              <p></p>
+            </div>
+
+            <div className={styles["detail"]}>
+              <h1>NUMBER OF REVIEWS</h1>
+              <p></p>
+            </div>
+
+            <div className={styles["detail"]}>
+              <h1>NUMBER OF FIVE STARS</h1>
+              <p></p>
+            </div>
+
+            <div className={styles["detail"]}>
+              <h1>AVERAGE SCORE</h1>
+              <p></p>
+            </div>
+
+            <div className={styles["detail"]}>
+              <h1>TOTAL MOVIES WATCHED</h1>
+              <p></p>
+            </div>
+
+            <div className={styles["detail"]}>
+              <h1>AVERAGE MOVIE LENGTH</h1>
+              <p></p>
+            </div>
+
+            <div className={styles["detail"]}>
+              <h1>Number of Comments</h1>
+              <p></p>
+            </div>
+          </section>
+        ) : (
+          <div></div>
+        )}
+
+        <section className={styles["films-section"]}>
+          <div className={styles["film-section"]}>
+            <h1>Five Star Films</h1>
+            <div className={styles["films"]}></div>
+          </div>
+
+          <div className={styles["film-section"]}>
+            <h1>Recent Reviews</h1>
+            <div className={styles["films"]}></div>
+          </div>
+        </section>
+      </section>
+    );
+  }
 
   return (
     <>
@@ -126,8 +187,6 @@ function Profile({ currentFriend }) {
                       <img
                         src={imageURL + movie.MovieData.poster_path}
                         alt="Five Star Film"
-                        // width={100}
-                        // height={180}
                       />
                     </Link>
                   ))

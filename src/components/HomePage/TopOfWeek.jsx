@@ -5,43 +5,9 @@ import Link from "next/link";
 import HandleClick from "@/Functions/HandleClick";
 const img_url = "https://image.tmdb.org/t/p/w500";
 
-const genreNames = {
-  28: "Action",
-  12: "Adventure",
-  16: "Animation",
-  35: "Comedy",
-  80: "Crime",
-  99: "Documentary",
-  18: "Drama",
-  10751: "Family",
-  14: "Fantasy",
-  36: "History",
-  27: "Horror",
-  10402: "Music",
-  9648: "Mystery",
-  10749: "Romance",
-  878: "Science Fiction",
-  10770: "TV Movie",
-  53: "Thriller",
-  10752: "War",
-  37: "Western",
-};
-const genreIds = Object.fromEntries(
-  Object.entries(genreNames).map(([id, name]) => [name, id])
-);
-
 function TopOfWeek() {
   const [topFilm, setTopFilm] = useState([]);
-  const [personalTopFilmData, setPersonalTopFilmData] = useState({
-    genres: [],
-    maxRuntime: 120,
-    minRuntime: 0,
-    maxReleaseDate: "",
-    minReleaseDate: "",
-  });
-
   const [personalFilm, setPersonalFilm] = useState({});
-  const [hasDiscovered, setHasDiscovered] = useState(false);
 
   const fetchFilmDetails = async (filmIds) => {
     const filmPromises = filmIds.map(async (id) => {
@@ -97,103 +63,23 @@ function TopOfWeek() {
     getMovies();
   }, []);
 
-  const personalFilmData = (filmData) => {
-    let genres = [];
-    let minRuntime = filmData[0].runtime;
-    let maxRuntime = filmData[0].runtime;
-    let minReleaseDate = filmData[0].release_date;
-    let maxReleaseDate = filmData[0].release_date;
-
-    filmData.forEach((film) => {
-      if (film.runtime < minRuntime) {
-        minRuntime = film.runtime;
-      }
-
-      if (film.runtime > maxRuntime) {
-        maxRuntime = film.runtime;
-      }
-
-      const filmYear = Number(film.release_date.substring(0, 4));
-      const minYear = Number(minReleaseDate.substring(0, 4));
-      const maxYear = Number(maxReleaseDate.substring(0, 4));
-
-      if (
-        filmYear < minYear ||
-        (filmYear === minYear && film.release_date < minReleaseDate)
-      ) {
-        minReleaseDate = film.release_date;
-      }
-
-      if (
-        filmYear > maxYear ||
-        (filmYear === maxYear && film.release_date > maxReleaseDate)
-      ) {
-        maxReleaseDate = film.release_date;
-      }
-
-      film.genres.forEach((genre) => {
-        if (!genres.includes(genre.name)) {
-          genres.push(genre.name);
-        }
-      });
-    });
-
-    setPersonalTopFilmData({
-      genres: genres.slice(0, 4),
-      maxRuntime,
-      minRuntime,
-      maxReleaseDate,
-      minReleaseDate,
-    });
-  };
-
-  const personalTopFilmDiscover = useCallback(async () => {
-    const { genres, maxReleaseDate, minReleaseDate, minRuntime, maxRuntime } =
-      personalTopFilmData;
-
-    const genreIdsArray = genres.map((genre) => genreIds[genre]).slice(0, 3);
-
-    try {
-      const response = await fetch(
-        `https://api.themoviedb.org/3/discover/movie?api_key=${apiKey}&with_genres=${genreIdsArray.join(
-          ","
-        )}&with_runtime.gte=${minRuntime}&with_runtime.lte=${maxRuntime}&release_date.gte=${minReleaseDate}&release_date.lte=${maxReleaseDate}`
-      );
-
-      const data = await response.json();
-
-      setPersonalFilm(data.results[0]);
-    } catch (error) {
-      console.log(error);
-    }
-  }, [personalTopFilmData]);
-
   useEffect(() => {
     const getPersonalWeeklyFilm = async () => {
       try {
         const response = await fetch("/api/getPersonalWeeklyFilm");
-
         const data = await response.json();
 
         if (response.status === 200) {
-          const filmIds = data.latestFilmIds;
-          const filmData = await fetchFilmDetails(filmIds);
-
-          personalFilmData(filmData);
+          setPersonalFilm(data.personalTopFilm);
+        } else {
+          console.log(data.error || "Error fetching personal top film.");
         }
       } catch (error) {
-        console.log(error);
+        console.log("Error fetching personal top film:", error);
       }
     };
     getPersonalWeeklyFilm();
   }, []);
-
-  useEffect(() => {
-    if (personalTopFilmData.maxReleaseDate !== "" && !hasDiscovered) {
-      setHasDiscovered(true);
-      personalTopFilmDiscover();
-    }
-  }, [personalTopFilmData, hasDiscovered, personalTopFilmDiscover]);
 
   return (
     <section id="top-week-section">
