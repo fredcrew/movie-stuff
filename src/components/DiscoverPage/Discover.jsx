@@ -3,7 +3,6 @@ import React, { useState, useEffect, useCallback } from "react";
 import styles from "./Discover.module.css";
 const apikey = "bacf2fc34ab8b71db7949942e4b1d87f";
 import { FaArrowsUpDown } from "react-icons/fa6";
-import Image from "next/image";
 import Link from "next/link";
 import HandleClick from "@/Functions/HandleClick";
 const imageURL = "https://image.tmdb.org/t/p/w500";
@@ -408,7 +407,9 @@ function Discover() {
         <button
           onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
           disabled={currentPage === 1}
-        ></button>
+        >
+          {"<"}
+        </button>
 
         <div className={styles["results"]}>
           {Array.isArray(results) && results.length > 0 ? (
@@ -439,7 +440,7 @@ function Discover() {
         </div>
         <button
           onClick={() => setCurrentPage((prev) => prev + 1)}
-          disabled={currentPage === totalPages}
+          disabled={currentPage === totalPages * 4}
         >
           {">"}
         </button>

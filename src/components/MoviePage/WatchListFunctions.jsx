@@ -6,6 +6,7 @@ import { PiShareFatFill } from "react-icons/pi";
 import CryptoJS from "crypto-js";
 import { useApi } from "@/Functions/APIContext";
 const key = "dfregfdrfa";
+import { enableScroll, disableScroll } from "@/Functions/Scroll";
 
 function WatchListFunctions({ mediaId, mediaType }) {
   const [liked, setLiked] = useState(false);
@@ -120,21 +121,6 @@ function WatchListFunctions({ mediaId, mediaType }) {
     }
   };
 
-  const disableScroll = () => {
-    const scrollY = window.scrollY;
-    document.body.style.position = "fixed";
-    document.body.style.width = "100%";
-    document.body.style.top = `-${scrollY}px`;
-  };
-
-  const enableScroll = () => {
-    const scrollY = document.body.style.top;
-    document.body.style.position = "";
-    document.body.style.width = "";
-    document.body.style.top = "";
-    window.scrollTo(0, parseInt(scrollY || "0") * -1);
-  };
-
   const getMyFriends = async () => {
     try {
       const response = await fetch("/api/getMyFriends", {
@@ -189,7 +175,7 @@ function WatchListFunctions({ mediaId, mediaType }) {
 
   return (
     <>
-      {user && watchlistCount > 0 ? (
+      {user && watchlistCount === 0 ? (
         <div className={styles["heart-section"]}>
           <div onClick={heartToggle}>
             {liked ? (
@@ -202,6 +188,13 @@ function WatchListFunctions({ mediaId, mediaType }) {
       ) : (
         user && (
           <div className={styles["heart-section"]}>
+            <div onClick={heartToggle}>
+              {liked ? (
+                <FaHeart className={styles.heart} />
+              ) : (
+                <FaRegHeart className={styles.heart} />
+              )}
+            </div>
             <PiShareFatFill
               className={styles.share}
               onClick={() => {

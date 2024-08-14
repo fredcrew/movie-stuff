@@ -19,9 +19,10 @@ export async function fetchBackgroundImage() {
     const randomNumberImages = Math.floor(
       Math.random() * filteredImages.length
     );
-    const movieImagePath = `${img_url}${
-      filteredImages[randomNumberImages].file_path
-    }?${Math.random()}`;
+
+    const timestamp = new Date().getTime();
+
+    const movieImagePath = `${img_url}${filteredImages[randomNumberImages].file_path}?t=${timestamp}`;
 
     const apiLink = `https://api.themoviedb.org/3/movie/${movieId}?api_key=${apiKey}`;
     const response2 = await fetch(apiLink);

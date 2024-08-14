@@ -25,6 +25,8 @@ function Header() {
 
   const { user } = useApi();
 
+  const searchInputRef = useRef(null);
+
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
@@ -112,6 +114,11 @@ function Header() {
     checkLoginStatus();
   }, []);
 
+  const handleSearchIconClick = () => {
+    setShowSearchBar(true);
+    searchInputRef.current.focus();
+  };
+
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth > 800) {
@@ -162,7 +169,7 @@ function Header() {
                 ? "translate(-50%, 123px)"
                 : "translate(-50%, 103px)"
               : isScreenSmall
-              ? "translate(-50%, -150px)"
+              ? "translate(-50%, -180px)"
               : "",
           }}
         >
@@ -193,13 +200,14 @@ function Header() {
         <div className={styles.searchBarContainer}>
           <IoSearch
             className={styles["search-icon"]}
-            onClick={() => setShowSearchBar((prev) => !prev)}
+            onClick={handleSearchIconClick}
             style={{
               display: showSearchBar || showMobileMenu ? "none" : "block",
             }}
           />
           <input
             type="text"
+            ref={searchInputRef}
             className={`${styles["search-bar"]} ${
               showSearchBar ? styles["search-bar-expanded"] : ""
             }`}
@@ -232,8 +240,6 @@ function Header() {
                     }
                     alt=""
                     className={styles.resultPoster}
-                    // width={100}
-                    // height={100}
                   />
                   <div className={styles.resultDetails}>
                     <h1 className={styles.resultTitle}>

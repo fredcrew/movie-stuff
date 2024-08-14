@@ -221,6 +221,62 @@
 
 
 
+
+
+
+  /* Genres */
+  
+  .backdrop {
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100vw; 
+    height: 100vh; 
+    backdrop-filter: blur(15px);   
+    -webkit-backdrop-filter: blur(15px);   
+    z-index: 1000; 
+    padding: 20px;
+}
+
+.backdrop h1 {
+  font-size: 22px;
+  font-weight: 400;
+  margin: 0;
+  margin-bottom: 15px;
+}
+
+.genre-films-parent {
+  width: var(--content-width);
+  max-width: var(--desktop-width);
+}
+
+.genre-films {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px; 
+  width: 100%;
+  overflow-y: scroll;
+  height: 80vh;
+}
+
+.genre-films a {
+  width: 30%;
+}
+
+.genre-films img {
+  border: 1px solid teal;
+  border-radius: 2px;
+  width: 100%;
+}
+
+.year-director {
+  color: darkgrey;
+}
+
+
+
+
+
   @media (min-width: 900px) {
     .banner {
       height: 120px;
@@ -267,9 +323,10 @@
     }
 
     .year-director {
-      width: 50px;
-      font-size: 25px;
+      width: fit-content;
+      font-size: 20px;
       margin-top: 10px;
+      color: darkgrey;
     }
 
     .details-grid {
@@ -339,4 +396,21 @@
       border-radius: 5px;
       display: block;
     }
+
+    .genre-films-parent {
+      margin: auto;
+    }
+
+    .backdrop h1 {
+      font-size: 25px;
+    }
+    
+    .genre-films {
+      height: 90vh;
+    }
+    
+    .genre-films a {
+      width: calc(20% - 10px);
+    }
+    
   }

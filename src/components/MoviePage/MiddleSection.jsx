@@ -6,12 +6,12 @@ import {
   getVideoTrailers,
 } from "@/Fetches/TMDBFetches";
 import { fetchMovieNews } from "@/Fetches/NewsFetch";
-import Image from "next/image";
 const YTLink = "https://www.youtube.com/embed/";
 import styles from "./MiddleSection.module.css";
 import CastCrew from "./CastCrewSection";
 import SimilarFilms from "./SimilarFilms";
 import PublicReviews from "./PublicReviews";
+import { ShowMoreImages, ShowMoreVideos } from "./ShowMoreButtons";
 const img_url = "https://image.tmdb.org/t/p/w500";
 
 async function MiddleSection({ mediaId, mediaType }) {
@@ -60,19 +60,22 @@ async function MiddleSection({ mediaId, mediaType }) {
         <SimilarFilms mediaId={mediaId} mediaType={mediaType} />
 
         <section className={styles["images-section"]}>
-          <h1>Images </h1>
+          <div className={styles["headers"]}>
+            <h1>Images </h1>
+            <ShowMoreImages mediaId={mediaId} mediaType={mediaType} />
+          </div>
           <div className={styles["images-parent"]}>
             {movieImages !== undefined ? (
-              movieImages.backdrops.slice(0, 8).map((image) => (
-                <img
-                  key={image.file_path}
-                  src={img_url + image.file_path}
-                  className={styles["movie-image"]}
-                  // width={200}
-                  // height={100}
-                  alt="moviestuff image"
-                />
-              ))
+              movieImages.backdrops
+                .slice(0, 8)
+                .map((image) => (
+                  <img
+                    key={image.file_path}
+                    src={img_url + image.file_path}
+                    className={styles["movie-image"]}
+                    alt="moviestuff image"
+                  />
+                ))
             ) : (
               <div></div>
             )}
@@ -80,7 +83,10 @@ async function MiddleSection({ mediaId, mediaType }) {
         </section>
 
         <section className={styles["videos-section"]}>
-          <h1>Videos</h1>
+          <div className={styles["headers"]}>
+            <h1>Videos </h1>
+            <ShowMoreVideos mediaId={mediaId} mediaType={mediaType} />
+          </div>
           <div className={styles["videos-parent"]}>
             {Array.isArray(videoTrailers) && videoTrailers.length > 0 ? (
               videoTrailers.slice(0, 7).map((item) => (

@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Image from "next/image";
 import ProfileSection from "./Sections/Profile/ProfileSection";
 import MyRatedSection from "./Sections/RatingSection/MyRatedSection";
 import MyAccountSection from "./Sections/AccountSection/AccountSection";
@@ -10,16 +9,14 @@ import styles from "./AccountPageMain.module.css";
 import { useApi } from "@/Functions/APIContext";
 import { uploadFiles } from "@/Functions/UploadFile";
 import { checkLoginStatus } from "@/Fetches/MongoDBPosts";
-import DefaultProfilePicture from "../../Media/Oppenheimer.jpg";
 import Link from "next/link";
 import TopBar from "./TopBar";
 import useGetFriendData from "@/Fetches/getFriendData";
-import { getFilmData } from "@/Fetches/TMDBFetches";
 
 function AccountPageMain() {
   const [activeSection, setActiveSection] = useState("");
   const [signUpSection, setSignUpSection] = useState("LogOn");
-  const [profilePicUrl, setProfilePicUrl] = useState(DefaultProfilePicture);
+  const [profilePicUrl, setProfilePicUrl] = useState();
   const [signUpMessage, setSignUpMessage] = useState("");
   const [showingCreateProfile, setShowingCreateProfile] = useState(false);
 
@@ -120,7 +117,7 @@ function AccountPageMain() {
         document.cookie = `token=${responseData.token}; Path=/; Max-Age=${
           60 * 60 * 24 * 7
         }; SameSite=Strict; Secure`;
-        window.location.href = "/AccountPage";
+        window.location.href = "/";
       } else if (response.status === 401) {
         setSignUpMessage("Incorrect Details");
       }

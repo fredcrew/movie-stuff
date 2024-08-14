@@ -15,7 +15,7 @@ function FriendsMain() {
   const [activeSectionIndex, setActiveSectionIndex] = useState(0);
   const [showDropdown, setShowDropdown] = useState(false);
   const [dropdownData, setDropdownData] = useState("");
-  const [myFriends, setMyFriends] = useState(null);
+  const [myFriends, setMyFriends] = useState([]);
   const [activeFriend, setActiveFriend] = useState(null);
   const [buttonText, setButtonText] = useState("All Reviews");
   const [areMutualFriends, setAreMutualFriends] = useState(false);
@@ -177,8 +177,6 @@ function FriendsMain() {
     setFiveStarFilms
   );
 
-  console.log(friendData);
-
   useEffect(() => {
     if (activeFriend) {
       getFriendData(activeFriend);
@@ -197,7 +195,9 @@ function FriendsMain() {
         )}
 
         <div className="lhs-buttons">
-          <button onClick={handleButtonClick}>{buttonText}</button>
+          <button onClick={handleButtonClick} disabled={myFriends.length === 0}>
+            {buttonText}
+          </button>
         </div>
         {activeSectionIndex !== 0 ? (
           <div className="friend-names">

@@ -18,7 +18,19 @@
   .recent-news-section, .cast-crew-section, .similar-section, .images-section, .videos-section {
     width: 100%;
     margin: auto;
-    margin-top: 30px;
+    margin-top: 40px;
+  }
+
+  .headers {
+    width: 100%;
+    display: flex;
+    margin-bottom: 13px;
+    justify-content: space-between;
+  }
+
+  .show-more-button {
+    font-size: 18px;
+    color: lightblue;
   }
 
   .recent-news-section h1, .recent-reviews-section h1, .similar-section h1, .images-section h1, .videos-section h1 {
@@ -26,7 +38,7 @@
     color: darkgrey;
     font-family: var(--font-one);
     font-weight: 500;
-    margin-bottom: 13px;
+    margin: 0;
   }
 
   .recent-news-parent {

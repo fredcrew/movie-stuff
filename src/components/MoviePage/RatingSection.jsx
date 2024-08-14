@@ -8,13 +8,13 @@ import { IoIosArrowDown } from "react-icons/io";
 import StarRating from "./StarRating";
 import { useApi } from "@/Functions/APIContext";
 import ToggleSwitch from "./ToggleSwitch";
+import MainRating from "./MainStarRating";
+import { filmAttributes } from "@/Functions/FilmAttributes";
+import { enableScroll, disableScroll } from "@/Functions/Scroll";
 
 function RatingSection({ mediaId, mediaType }) {
   const [activated, setActivated] = useState(false);
   const [submitted, setSubmitted] = useState("Submit Rating");
-  const [rating, setRating] = useState(null);
-  const [ratingMeaning, setRatingMeaning] = useState("");
-  const [hover, setHover] = useState(0);
   const [arrowRotate, setArrowRotate] = useState(true);
 
   const { user } = useApi();
@@ -35,9 +35,9 @@ function RatingSection({ mediaId, mediaType }) {
 
   const [review, setReview] = useState({
     mediaId: mediaId,
-    Rating: null,
-    Acting: null,
-    Story: null,
+    Rating: 0,
+    Acting: 0,
+    Story: 0,
     Review: "",
     FriendsShare: false,
     PublicShare: true,
@@ -49,9 +49,9 @@ function RatingSection({ mediaId, mediaType }) {
     e.stopPropagation();
     try {
       if (
-        review.Rating === null &&
-        review.Acting === null &&
-        review.Story === null &&
+        review.Rating === 0 &&
+        review.Acting === 0 &&
+        review.Story === 0 &&
         review.Descriptions &&
         Array.isArray(review.Descriptions) &&
         review.Descriptions.every((desc) => desc === "")
@@ -111,8 +111,6 @@ function RatingSection({ mediaId, mediaType }) {
             Descriptions: Descriptions || ["", ""],
             MediaType: mediaType,
           });
-
-          setRating(Rating);
         } else {
           setReview({
             mediaId: mediaId,
@@ -134,82 +132,11 @@ function RatingSection({ mediaId, mediaType }) {
     getReview();
   }, [mediaId, mediaType]);
 
-  useEffect(() => {
-    if (rating !== null) {
-      setHover(rating);
-    }
-  }, [rating, setHover]);
-
-  const handleMouseMove = (i, event) => {
-    const rect = event.target.getBoundingClientRect();
-    const x = event.clientX - rect.left;
-
-    if (x > 25) {
-      setHover(i + 0.5);
-    } else {
-      setHover(i);
-    }
-  };
-
-  const showNoHalfStar = () => {
-    if (rating !== null) {
-      setHover(rating);
-    } else {
-      setHover(0);
-    }
-  };
-
-  const getRatingMeaning = (hover) => {
-    switch (hover) {
-      case 0.5:
-      case 1:
-        return "Awful Film";
-      case 1.5:
-      case 2:
-        return "Pretty Rubbish";
-      case 2.5:
-      case 3:
-        return "Getting Better";
-      case 3.5:
-      case 4:
-        return "Good";
-      case 4.5:
-        return "Really Good";
-      case 5:
-        return "Amazing";
-      default:
-        return "";
-    }
-  };
-
-  useEffect(() => {
-    setRatingMeaning(getRatingMeaning(hover));
-  }, [hover]);
-
   const updateSectionScore = (score, type) => {
     setReview((prevReview) => ({
       ...prevReview,
       [type]: score,
     }));
-  };
-
-  const filmAttributes = {
-    FeelGood: "Feel Good",
-    Fun: "Fun",
-    ThoughtProvoking: "Thought Provoking",
-    EmotionallyImpacting: "Emotionally Impacting",
-    Powerful: "Powerful",
-    Gripping: "Gripping",
-    Authentic: "Authentic",
-    Moving: "Moving",
-    Stupid: "Stupid",
-    Bizarre: "Bizarre",
-    Suspenseful: "Suspenseful",
-    Romantic: "Romantic",
-    Dark: "Dark",
-    Funny: "Funny",
-    Intimate: "Intimate",
-    ActionPacked: "Action-Packed",
   };
 
   const handleAttributeChange = (index, event) => {
@@ -219,21 +146,6 @@ function RatingSection({ mediaId, mediaType }) {
       newDescriptions[index] = value;
       return { ...prevReview, Descriptions: newDescriptions };
     });
-  };
-
-  const disableScroll = () => {
-    const scrollY = window.scrollY;
-    document.body.style.position = "fixed";
-    document.body.style.width = "100%";
-    document.body.style.top = `-${scrollY}px`;
-  };
-
-  const enableScroll = () => {
-    const scrollY = document.body.style.top;
-    document.body.style.position = "";
-    document.body.style.width = "";
-    document.body.style.top = "";
-    window.scrollTo(0, parseInt(scrollY || "0") * -1);
   };
 
   const activateRating = () => {
@@ -264,138 +176,48 @@ function RatingSection({ mediaId, mediaType }) {
         <div className={styles["backdrop"]} onClick={exitRating}>
           {submitted !== "Submitted Review" ? (
             <section className={styles["rating-section"]}>
-              <div
-                className={styles["main-rating"]}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  e.preventDefault();
-                }}
-              >
-                {[...Array(5)].map((star, i) => {
-                  const ratingValue = i + 1;
+              <MainRating
+                defaultRating={review.Rating ?? 0}
+                sectionScore={(score) =>
+                  updateSectionScore(Number(score), "Rating")
+                }
+              />
 
-                  return (
-                    <label key={i}>
-                      <input
-                        type="radio"
-                        name="rating"
-                        className={styles["categories-rating"]}
-                        value={ratingValue}
-                      />
-
-                      {hover % 1 !== 0 && ratingValue - 0.5 === hover ? (
-                        <FaRegStarHalfStroke
-                          size={40}
-                          onMouseMove={(event) =>
-                            handleMouseMove(ratingValue - 0.5, event)
-                          }
-                          style={{ color: "darkcyan" }}
-                          onClick={(e) => {
-                            setRating(ratingValue - 0.5);
-                            setReview((prevReview) => ({
-                              ...prevReview,
-                              Rating: hover,
-                            }));
-                            e.stopPropagation();
-                          }}
-                          onMouseLeave={showNoHalfStar}
-                        />
-                      ) : ratingValue > hover ? (
-                        <FaRegStar
-                          size={40}
-                          onMouseMove={(event) =>
-                            handleMouseMove(ratingValue - 0.5, event)
-                          }
-                          onMouseLeave={showNoHalfStar}
-                          style={{ color: "darkcyan" }}
-                        />
-                      ) : (
-                        <FaStar
-                          size={40}
-                          onMouseMove={() =>
-                            handleMouseMove(ratingValue - 0.5, event)
-                          }
-                          style={{ color: "darkcyan" }}
-                          onMouseLeave={showNoHalfStar}
-                          onClick={(e) => {
-                            setRating(ratingValue);
-                            setReview((prevReview) => ({
-                              ...prevReview,
-                              Rating: hover,
-                            }));
-                            e.stopPropagation();
-                          }}
-                        />
-                      )}
-                    </label>
-                  );
-                })}
-                <h2
-                  style={{
-                    marginTop: "5px",
-                    scale: "1.2",
+              <div className={styles["category-ratings"]}>
+                <div
+                  className={styles["category-rating"]}
+                  onClick={(e) => {
+                    e.stopPropagation();
                   }}
-                  className={styles["rating-meaning"]}
                 >
-                  {ratingMeaning ? ratingMeaning : "Overall Score"}
-                </h2>
+                  <div className={styles["star-rating"]}>
+                    <StarRating
+                      sectionScore={(score) =>
+                        updateSectionScore(Number(score), "Acting")
+                      }
+                      defaultRating={review.Story ?? 0}
+                    />
+                  </div>
+                  <h3 className={styles["category-name"]}>Acting</h3>
+                </div>
+
+                <div
+                  className={styles["category-rating"]}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                  }}
+                >
+                  <div className={styles["star-rating"]}>
+                    <StarRating
+                      sectionScore={(score) =>
+                        updateSectionScore(Number(score), "Story")
+                      }
+                      defaultRating={review.Story ?? 0}
+                    />
+                  </div>
+                  <h3 className={styles["category-name"]}>Story</h3>
+                </div>
               </div>
-
-              {review.Rating !== null ? (
-                <div className={styles["category-ratings"]}>
-                  <div
-                    className={styles["category-rating"]}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      e.preventDefault();
-                    }}
-                  >
-                    <div className={styles["star-rating"]}>
-                      <StarRating
-                        sectionScore={(score) =>
-                          updateSectionScore(score, "Acting")
-                        }
-                        defaultRating={review.Acting}
-                      />
-                    </div>
-                    <h3 className={styles["category-name"]}>Acting</h3>
-                  </div>
-
-                  <div
-                    className={styles["category-rating"]}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      e.preventDefault();
-                    }}
-                  >
-                    <div className={styles["star-rating"]}>
-                      <StarRating
-                        sectionScore={(score) =>
-                          updateSectionScore(score, "Story")
-                        }
-                        defaultRating={review.Story}
-                      />
-                    </div>
-                    <h3 className={styles["category-name"]}>Story</h3>
-                  </div>
-                </div>
-              ) : (
-                <div className={styles["category-ratings"]}>
-                  <div className={styles["category-rating"]}>
-                    <div className={styles["star-rating"]}>
-                      <StarRating sectionScore={0} />
-                    </div>
-                    <h3 className={styles["category-name"]}>Acting</h3>
-                  </div>
-
-                  <div className={styles["category-rating"]}>
-                    <div className={styles["star-rating"]}>
-                      <StarRating sectionScore={0} />
-                    </div>
-                    <h3 className={styles["category-name"]}>Story</h3>
-                  </div>
-                </div>
-              )}
 
               <div className={styles["describe-section"]}>
                 <h1>Describe the film:</h1>
@@ -445,7 +267,6 @@ function RatingSection({ mediaId, mediaType }) {
               <button className={styles["submit-button"]} onClick={sendReview}>
                 {submitted}
               </button>
-
               <div className={styles["advanced-section"]}>
                 <h1
                   onClick={(e) => {

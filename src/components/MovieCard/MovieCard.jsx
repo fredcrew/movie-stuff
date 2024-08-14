@@ -56,10 +56,6 @@ function MovieCard({
     document.documentElement.style.setProperty("--dominant-color", "black");
   };
 
-  const handleClick = () => {
-    sessionStorage.setItem("backgroundColor", backgroundColor);
-  };
-
   function getRating() {
     if (voteCount === 0) {
       return "N/A";
@@ -71,7 +67,6 @@ function MovieCard({
   return (
     <Link
       id={id}
-      onClick={handleClick}
       href={{
         pathname: "/MoviePage",
         query: { mediaId: id, mediaType },

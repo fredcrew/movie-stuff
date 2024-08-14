@@ -76,7 +76,6 @@
   
   .top-section input {
     height: 8px;
-    right: 20px;
     position: relative;
     width: 70%; 
     padding: 10px 15px;  
@@ -176,6 +175,7 @@
     .top-section {
       width: 95vw;
     }
+
     .bottom-sections {
       height: fit-content;
       background-color: var(--section-color);
@@ -206,7 +206,7 @@
 
     .top-section input {
       width: 20vw;
-      right: 40px;
+      right: 8px;
     }
 
     .messaging-toggle {

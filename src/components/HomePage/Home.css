@@ -89,16 +89,16 @@
   align-items: center;
   color: whitesmoke;
   flex-wrap: wrap;
+  margin-bottom: 100px;
+  margin-top: -150px;
 }
 
 .ms-top-film-whole {
   width: 400px;
   margin: auto;
-  height: 75px;
+  max-width: 90vw;
   border-radius: 10px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-  margin-bottom: 40px;
-  margin-top: -150px;
   background-color: rgba(71, 61, 64, 0.6);
   text-decoration: none;
   transition: all 0.2s ease-in-out;
@@ -106,7 +106,6 @@
   justify-content: left;
   align-items: center;
   padding: 5px;
-  min-width: fit-content;
 }
 
 .ms-top-film-whole:hover {
@@ -144,6 +143,10 @@
   text-align: left;
   font-family: var(--font-two);
   margin: 0;
+  overflow: hidden;
+  white-space: nowrap; /* Prevent text from wrapping */
+  text-overflow: ellipsis; /* Add ellipsis (...) when text overflows */
+  width: 94%; 
 }
 
 #trending-header {
@@ -296,25 +299,26 @@ margin-bottom: 0;
     display: none;
   }
 
+  #top-week-section {
+    gap: 30px
+  }
+
+  #ms-top-title {
+    font-size: 19px;
+  }
+
+
+  .ms-top-film-title {
+    font-size: 19px;
+  }
 
   .movie-stuff-intro-main {
     bottom: 250px;
     width: 100vw;
   }
 
-  .ms-top-film-whole {
-    width: 80vw;
-    height: 70px;
-    margin-top: -180px;
-  }
-
-  #ms-top-title {
-    font-size: 17px;
-    margin-bottom: 3px;
-  }
-
-  .ms-top-film-title {
-    font-size: 20px;
+  #top-week-section {
+    margin-top: -200px;
   }
 
   .news-list {

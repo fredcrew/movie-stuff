@@ -2,8 +2,6 @@
 
 import React, { useState, useEffect } from "react";
 import styles from "./publicReviews.module.css";
-import Poster from "../../Media/Oppenheimer.jpg";
-import Image from "next/image";
 import { BiSolidLike, BiSolidDislike } from "react-icons/bi";
 import { FcLike } from "react-icons/fc";
 import { MdQuestionMark } from "react-icons/md";

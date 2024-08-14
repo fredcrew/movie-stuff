@@ -2,8 +2,6 @@
 
 import React, { useEffect, useState } from "react";
 import styles from "./MorePage.module.css";
-const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
-import Poster from "../../Media/Oppenheimer.jpg";
 const img_url = "https://image.tmdb.org/t/p/w500";
 import {
   getVideoTrailers,
@@ -11,8 +9,8 @@ import {
   getMovieImages,
 } from "@/Fetches/TMDBFetches";
 const YTLink = "https://www.youtube.com/embed/";
-import Image from "next/image";
 import { IoIosArrowDropdownCircle } from "react-icons/io";
+import { enableScroll, disableScroll } from "@/Functions/Scroll";
 
 function MorePageMain({ mediaId, mediaType, type }) {
   const [videoTrailers, setVideoTrailers] = useState([]);
@@ -72,21 +70,6 @@ function MorePageMain({ mediaId, mediaType, type }) {
     getImages();
   }, [mediaId, mediaType]);
 
-  const disableScroll = () => {
-    const scrollY = window.scrollY;
-    document.body.style.position = "fixed";
-    document.body.style.width = "100%";
-    document.body.style.top = `-${scrollY}px`;
-  };
-
-  const enableScroll = () => {
-    const scrollY = document.body.style.top;
-    document.body.style.position = "";
-    document.body.style.width = "";
-    document.body.style.top = "";
-    window.scrollTo(0, parseInt(scrollY || "0") * -1);
-  };
-
   const openImage = (images, index) => {
     setIsOpen(true);
     setCurrentImages(
@@ -97,15 +80,15 @@ function MorePageMain({ mediaId, mediaType, type }) {
     disableScroll();
   };
 
-  const prevImage = (event) => {
-    event.stopPropagation();
+  const prevImage = (e) => {
+    e.stopPropagation();
     setCurrentIndex((prevIndex) =>
       prevIndex > 0 ? prevIndex - 1 : currentImages.length - 1
     );
   };
 
-  const nextImage = (event) => {
-    event.stopPropagation();
+  const nextImage = (e) => {
+    e.stopPropagation();
     setCurrentIndex((prevIndex) =>
       prevIndex < currentImages.length - 1 ? prevIndex + 1 : 0
     );
@@ -126,8 +109,8 @@ function MorePageMain({ mediaId, mediaType, type }) {
   const handleTouchEnd = (e) => {
     const distance = startTouchX - endTouchX;
 
-    const threshold = 50;
-
+    const threshold = 80;
+    4;
     if (distance > threshold) {
       nextImage(e);
     } else if (distance < -threshold) {
@@ -246,13 +229,17 @@ function MorePageMain({ mediaId, mediaType, type }) {
             className={styles["image-info"]}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className={styles["back-arrow"]} onClick={(e) => nextImage(e)}>
+            <div
+              className={styles["back-arrow"]}
+              onClick={(e) => {
+                nextImage(e);
+                e.stopPropagation();
+              }}
+            >
               <IoIosArrowDropdownCircle />
             </div>
             <img
               src={img_url + currentImages[currentIndex]}
-              // width={100}
-              // height={100}
               alt="Movie Stuff"
               className={styles["chosen-image"]}
             />

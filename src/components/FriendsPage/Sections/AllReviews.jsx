@@ -156,7 +156,9 @@ function AllReviews({ friends }) {
             </div>
           </section>
         ) : (
-          <h2 style={{ color: "cyan" }}>Loading...</h2>
+          <h2 style={{ color: "cyan" }}>
+            {friends && friends.length === 0 ? "No friends" : "Loading..."}
+          </h2>
         )}
         <div className={styles["forward-arrow"]}>
           <IoIosArrowDropdownCircle onClick={goToNextReview} />

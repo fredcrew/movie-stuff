@@ -1,40 +1,24 @@
 import React from "react";
 import { getFilmBackdrop } from "./Fetches";
-import { getFilmData, getVideoTrailer } from "@/Fetches/TMDBFetches";
+import {
+  getFilmData,
+  getVideoTrailer,
+  getCreditsData,
+} from "@/Fetches/TMDBFetches";
 import MovieStuffRatings from "./MovieStuffRating";
 import styles from "./TopSection.module.css";
 import Overview from "./Overview";
 import RatingSection from "./RatingSection";
 import FilmRatings from "./FilmRatings";
 import WatchListFunctions from "./WatchListFunctions";
+import Genres from "./Genres";
 const YTLink = "https://www.youtube.com/embed/";
 
 async function TopSection({ mediaId, mediaType }) {
   const filmBanner = await getFilmBackdrop(mediaId, mediaType);
   const filmData = await getFilmData(mediaId, mediaType);
   const videoTrailer = await getVideoTrailer(mediaId, mediaType);
-
-  const genreNames = {
-    28: "Action",
-    12: "Adventure",
-    16: "Animation",
-    35: "Comedy",
-    80: "Crime",
-    99: "Documentary",
-    18: "Drama",
-    10751: "Family",
-    14: "Fantasy",
-    36: "History",
-    27: "Horror",
-    10402: "Music",
-    9648: "Mystery",
-    10749: "Romance",
-    878: "Science Fiction",
-    10770: "TV Movie",
-    53: "Thriller",
-    10752: "War",
-    37: "Western",
-  };
+  const credits = await getCreditsData(mediaId, mediaType);
 
   return (
     <div className={styles["movie-page"]}>
@@ -50,14 +34,14 @@ async function TopSection({ mediaId, mediaType }) {
         <div className={styles["top-details"]}>
           <div>
             <h1>{filmData.title}</h1>
-            <p className={styles["year-director"]}>
+            <div className={styles["year-director"]}>
               <span>
                 {filmData.releaseDate
                   ? filmData.releaseDate.slice(0, 4)
                   : filmData.firstAirDate.slice(0, 4)}
               </span>{" "}
-              <span>•</span> <span>Ryan Coogler</span>
-            </p>
+              <span>•</span> <span>{credits.crewList[0].name}</span>
+            </div>
           </div>
 
           <div className={styles["details-grid"]}>
@@ -101,21 +85,14 @@ async function TopSection({ mediaId, mediaType }) {
 
           <div className={styles["detail-bit"]}>
             <p className={styles["detail-title"]}>DIRECTOR</p>
-            <p className={styles["detail-content"]}>Christopher Nolan</p>
+            <p className={styles["detail-content"]}>
+              {credits.crewList[0].name}
+            </p>
           </div>
 
           <div className={styles["detail-bit"]}>
             <p className={styles["detail-title"]}>RUNTIME</p>
             <p className={styles["detail-content"]}>{filmData.runtime}</p>
-          </div>
-
-          <div className={styles["detail-bit"]}>
-            <p className={styles["detail-title"]}>GENRES</p>
-            <div className={styles["detail-content"]}>
-              {filmData.genres.map((genre, index) => (
-                <p key={index}>{genreNames[genre.id]}</p>
-              ))}
-            </div>
           </div>
 
           <div className={styles["detail-bit"]}>
@@ -135,6 +112,10 @@ async function TopSection({ mediaId, mediaType }) {
               </p>
             </div>
           )}
+          <Genres
+            genres={filmData.genres}
+            mediaType={mediaType ? mediaType : null}
+          />
         </section>
 
         <iframe

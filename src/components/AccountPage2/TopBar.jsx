@@ -1,19 +1,18 @@
 import React from "react";
 import ProfilePicture from "../UserImages/ProfilePicture";
-import Image from "next/image";
 import styles from "./AccountPageMain.module.css";
 
 function TopBar({ personData }) {
   const year =
     personData?.joined && typeof personData.joined === "string"
-      ? personData.joined.slice(5, 7) + "/" + personData.joined.slice(0, 4) // Display only the year
+      ? personData.joined.slice(5, 7) + "/" + personData.joined.slice(0, 4)
       : "N/A";
 
   return (
     <nav className={styles["nav-bar"]}>
       <div className={styles["prof-name"]}>
         <div className={styles["profile-picture"]}>
-          <ProfilePicture user={personData} fontSize={30} />
+          <ProfilePicture user={personData} fontSize={35} />
         </div>
         <h1>{personData?.friendUserName}</h1>
       </div>
