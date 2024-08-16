@@ -2,45 +2,65 @@
 
 import React, { useEffect, useState } from "react";
 import "./Home.css";
-const img_url = "https://image.tmdb.org/t/p/original";
-const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
-const trendingMoviesLink = `https://api.themoviedb.org/3/trending/movie/week?api_key=${apiKey}`;
 import Link from "next/link";
 import { FaChevronCircleDown } from "react-icons/fa";
 import HandleClick from "@/Functions/HandleClick";
 
 function BackgroundImage() {
-  const [poster, setPoster] = useState("");
-  const [details, setDetails] = useState({});
+  const [imagePath, setImagePath] = useState("");
+  const [data, setData] = useState({});
+  const cacheKey = "background-image-data";
+
+  useEffect(() => {
+    const cachedData = localStorage.getItem(cacheKey);
+
+    if (cachedData) {
+      const parsedData = JSON.parse(cachedData);
+      const now = Date.now();
+
+      // Use cached data if not older than 2 minutes
+      if (now - parsedData.timestamp < 120000) {
+        setImagePath(parsedData.movieImagePath);
+        setData(parsedData.data);
+        return;
+      }
+    }
+
+    async function fetchData() {
+      try {
+        const response = await fetch("/api/fetch-background-image"); // Call the API route
+        const result = await response.json();
+        setImagePath(result.movieImagePath);
+        setData(result.data);
+
+        // Cache data with a timestamp
+        localStorage.setItem(
+          cacheKey,
+          JSON.stringify({
+            ...result,
+            timestamp: Date.now(),
+          })
+        );
+      } catch (error) {
+        console.error("Error fetching movie data:", error);
+      }
+    }
+
+    fetchData();
+
+    const intervalId = setInterval(fetchData, 60000);
+
+    return () => clearInterval(intervalId);
+  }, []);
 
   const handleScroll = () => {
     window.scrollBy({ top: 700, left: 0, behavior: "smooth" });
   };
 
-  useEffect(() => {
-    async function fetchData() {
-      try {
-        const res = await fetch("/api/todos");
-        if (!res.ok) {
-          throw new Error("Network response was not ok");
-        }
-        const data = await res.json();
-        setPoster(data.movieImagePath);
-        setDetails(data.data);
-      } catch (error) {
-        setError(error.message);
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    fetchData();
-  }, []);
-
   return (
     <>
       <img
-        src={poster}
+        src={imagePath}
         alt="Movie Stuff Film of the week"
         id="background-image"
       />
@@ -56,12 +76,12 @@ function BackgroundImage() {
         className="image-details-whole"
         href={{
           pathname: "/MoviePage",
-          query: { mediaId: details.id, mediaType: "movie" },
+          query: { mediaId: data.id, mediaType: "movie" },
         }}
         onClick={() => HandleClick(details.poster_path)}
       >
         <h1 id="trending-image-header">Trending:</h1>
-        <h2 id="image-title">{details ? details.title : "Loading..."}</h2>
+        <h2 id="image-title">{data ? data.title : "Loading..."}</h2>
       </Link>
     </>
   );
