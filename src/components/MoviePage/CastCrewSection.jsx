@@ -296,6 +296,7 @@ function CastCrew({ mediaId, mediaType }) {
                   {personDetailsKnownFor && personDetailsKnownFor.length > 0 ? (
                     personDetailsKnownFor.map((movie) => (
                       <Link
+                        key={movie.id}
                         href={{
                           pathname: "/MoviePage",
                           query: {
@@ -307,7 +308,6 @@ function CastCrew({ mediaId, mediaType }) {
                         <img
                           src={img_url + movie.poster_path}
                           alt="known for film"
-                          key={movie.poster_path}
                           className={styles["person-films-image"]}
                           onClick={(e) => {
                             HandleClick(movie.poster_path);
