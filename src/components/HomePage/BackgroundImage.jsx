@@ -5,57 +5,25 @@ import "./Home.css";
 import Link from "next/link";
 import { FaChevronCircleDown } from "react-icons/fa";
 import HandleClick from "@/Functions/HandleClick";
+import { fetchBackgroundImage } from "@/Fetches/TMDBFetches";
 
 function BackgroundImage() {
   const [imagePath, setImagePath] = useState("");
-  const [data, setData] = useState({});
-  const cacheKey = "background-image-data";
-
-  useEffect(() => {
-    const cachedData = localStorage.getItem(cacheKey);
-
-    if (cachedData) {
-      const parsedData = JSON.parse(cachedData);
-      const now = Date.now();
-
-      // Use cached data if not older than 2 minutes
-      if (now - parsedData.timestamp < 120000) {
-        setImagePath(parsedData.movieImagePath);
-        setData(parsedData.data);
-        return;
-      }
-    }
-
-    async function fetchData() {
-      try {
-        const response = await fetch("/api/fetch-background-image"); // Call the API route
-        const result = await response.json();
-        setImagePath(result.movieImagePath);
-        setData(result.data);
-
-        // Cache data with a timestamp
-        localStorage.setItem(
-          cacheKey,
-          JSON.stringify({
-            ...result,
-            timestamp: Date.now(),
-          })
-        );
-      } catch (error) {
-        console.error("Error fetching movie data:", error);
-      }
-    }
-
-    fetchData();
-
-    const intervalId = setInterval(fetchData, 60000);
-
-    return () => clearInterval(intervalId);
-  }, []);
+  const [datas, setData] = useState({});
 
   const handleScroll = () => {
     window.scrollBy({ top: 700, left: 0, behavior: "smooth" });
   };
+
+  useEffect(() => {
+    const getData = async () => {
+      const { movieImagePath, data } = await fetchBackgroundImage();
+
+      setData(data);
+      setImagePath(movieImagePath);
+    };
+    getData();
+  }, []);
 
   return (
     <>
@@ -76,12 +44,12 @@ function BackgroundImage() {
         className="image-details-whole"
         href={{
           pathname: "/MoviePage",
-          query: { mediaId: data.id, mediaType: "movie" },
+          query: { mediaId: datas.id, mediaType: "movie" },
         }}
         onClick={() => HandleClick(details.poster_path)}
       >
         <h1 id="trending-image-header">Trending:</h1>
-        <h2 id="image-title">{data ? data.title : "Loading..."}</h2>
+        <h2 id="image-title">{datas ? datas.title : "Loading..."}</h2>
       </Link>
     </>
   );

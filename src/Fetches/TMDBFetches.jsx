@@ -1,17 +1,89 @@
+// const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
+// const baseURL = "https://api.themoviedb.org/3";
+
+// const img_url = "https://image.tmdb.org/t/p/original";
+// const trendingMoviesLink = `https://api.themoviedb.org/3/trending/movie/week?api_key=${apiKey}`;
+
+// export async function fetchBackgroundImage() {
+//   try {
+//     const response = await fetch(trendingMoviesLink);
+//     const moviesResponse = await response.json();
+//     const randomNumberMovies = Math.floor(
+//       Math.random() * moviesResponse.results.length
+//     );
+//     const movieId = moviesResponse.results[randomNumberMovies].id;
+//     const apiUrl = `https://api.themoviedb.org/3/movie/${movieId}/images?api_key=${apiKey}`;
+//     const imagesResponse = await (await fetch(apiUrl)).json();
+//     const filteredImages = imagesResponse.backdrops.filter(
+//       (movie) => movie.width > 2000
+//     );
+
+//     const randomNumberImages = Math.floor(
+//       Math.random() * filteredImages.length
+//     );
+
+//     const movieImagePath = `${img_url}${filteredImages[randomNumberImages].file_path}`;
+
+//     const apiLink = `https://api.themoviedb.org/3/movie/${movieId}?api_key=${apiKey}`;
+//     const response2 = await fetch(apiLink);
+//     const movieData = await response2.json();
+
+//     if (!movieData) {
+//       throw new Error("Movie data not found");
+//     }
+
+//     const posterPath = `${img_url}${movieData.poster_path}`;
+//     const rating = Math.round(movieData.vote_average * 10);
+
+//     const data = {
+//       title: movieData.title,
+//       overview: movieData.overview,
+//       rating: rating,
+//       posterPath: posterPath,
+//       id: movieData.id,
+//       width: filteredImages[randomNumberImages].width,
+//       height: filteredImages[randomNumberImages].height,
+//     };
+
+//     return {
+//       movieId,
+//       movieImagePath,
+//       data,
+//     };
+//   } catch (error) {
+//     console.error("Error fetching movie data:", error);
+//     throw new Error("Internal server error");
+//   }
+// }
+
 const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
 const baseURL = "https://api.themoviedb.org/3";
 
 const img_url = "https://image.tmdb.org/t/p/original";
 const trendingMoviesLink = `https://api.themoviedb.org/3/trending/movie/week?api_key=${apiKey}`;
 
+let cachedData = null;
+let cacheTimestamp = null;
+const cacheDuration = 60 * 60 * 1000; // 1 hour in milliseconds
+
 export async function fetchBackgroundImage() {
+  // Check if the cache is still valid
+  const now = Date.now();
+  if (cachedData && cacheTimestamp && now - cacheTimestamp < cacheDuration) {
+    console.log("Serving from cache");
+    return cachedData;
+  }
+
   try {
+    // Fetch trending movies
     const response = await fetch(trendingMoviesLink);
     const moviesResponse = await response.json();
     const randomNumberMovies = Math.floor(
       Math.random() * moviesResponse.results.length
     );
     const movieId = moviesResponse.results[randomNumberMovies].id;
+
+    // Fetch movie images
     const apiUrl = `https://api.themoviedb.org/3/movie/${movieId}/images?api_key=${apiKey}`;
     const imagesResponse = await (await fetch(apiUrl)).json();
     const filteredImages = imagesResponse.backdrops.filter(
@@ -24,6 +96,7 @@ export async function fetchBackgroundImage() {
 
     const movieImagePath = `${img_url}${filteredImages[randomNumberImages].file_path}`;
 
+    // Fetch movie details
     const apiLink = `https://api.themoviedb.org/3/movie/${movieId}?api_key=${apiKey}`;
     const response2 = await fetch(apiLink);
     const movieData = await response2.json();
@@ -35,6 +108,7 @@ export async function fetchBackgroundImage() {
     const posterPath = `${img_url}${movieData.poster_path}`;
     const rating = Math.round(movieData.vote_average * 10);
 
+    // Prepare data to be cached
     const data = {
       title: movieData.title,
       overview: movieData.overview,
@@ -45,11 +119,14 @@ export async function fetchBackgroundImage() {
       height: filteredImages[randomNumberImages].height,
     };
 
-    return {
+    cachedData = {
       movieId,
       movieImagePath,
       data,
     };
+    cacheTimestamp = now; // Update cache timestamp
+
+    return cachedData;
   } catch (error) {
     console.error("Error fetching movie data:", error);
     throw new Error("Internal server error");
