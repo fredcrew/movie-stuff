@@ -29,10 +29,10 @@ function SimilarFilms({ mediaId, mediaType }) {
   return (
     <>
       <section className={styles["similar-section"]}>
-        <h1>Recommended Films</h1>
+        <h1>Recommended</h1>
         <div className={styles["similar-films-parent"]}>
           {similar &&
-            similar.slice(0, 13).map((film) => (
+            similar.slice(0, 16).map((film) => (
               <Link
                 href={{
                   pathname: "/MoviePage",

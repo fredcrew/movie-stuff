@@ -22,7 +22,6 @@ async function HomeTop() {
   return (
     <div className="home-page">
       <BackgroundImage />
-
       <TopOfWeek />
 
       <header id="trending-header">Trending Movies This Week</header>
@@ -101,12 +100,7 @@ async function HomeTop() {
       <div className="news-list">
         {news.map((article, index) => (
           <div key={index} className="news-item">
-            <img
-              src={article.urlToImage}
-              alt="Article"
-              // width={200}
-              // height={200}
-            />
+            <img src={article.urlToImage} alt="Article" />
             <div className="news-item-content">
               <h3>{article.title.slice(0, 100)}</h3>
               <p>{article.description}</p>

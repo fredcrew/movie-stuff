@@ -1,61 +1,31 @@
 const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
-const img_url = "https://image.tmdb.org/t/p/original";
-const trendingMoviesLink = `https://api.themoviedb.org/3/trending/movie/week?api_key=${apiKey}`;
+const baseURL = "https://api.themoviedb.org/3";
+
+async function fetchFromTMDb(endpoint) {
+  try {
+    const response = await fetch(`${baseURL}${endpoint}?api_key=${apiKey}`);
+    const data = await response.json();
+    return data.results || [];
+  } catch (error) {
+    console.error("Error fetching data from TMDb:", error);
+    return [];
+  }
+}
 
 export async function getTrendingMovies() {
-  try {
-    const trendingMoviesAPILink =
-      "https://api.themoviedb.org/3/trending/movie/week";
-
-    const response = await fetch(`${trendingMoviesAPILink}?api_key=${apiKey}`);
-    const data = await response.json();
-
-    const trendingMovies = data.results;
-
-    return trendingMovies;
-  } catch (error) {
-    console.log(error);
-  }
+  return await fetchFromTMDb("/trending/movie/week");
 }
 
 export async function getTrendingShows() {
-  const trendingShowsAPILink = "https://api.themoviedb.org/3/trending/tv/week";
-
-  try {
-    const response = await fetch(`${trendingShowsAPILink}?api_key=${apiKey}`);
-    const data = await response.json();
-
-    const results = data.results;
-    return results;
-  } catch (error) {
-    console.log(error);
-  }
+  return await fetchFromTMDb("/trending/tv/week");
 }
 
 export async function getNowPlaying() {
-  const nowPlayingAPILink = "https://api.themoviedb.org/3/movie/now_playing";
-
-  try {
-    const response = await fetch(`${nowPlayingAPILink}?api_key=${apiKey}`);
-    const data = await response.json();
-    const results = data.results;
-    return results;
-  } catch (error) {
-    console.log(error);
-  }
+  return await fetchFromTMDb("/movie/now_playing");
 }
 
 export async function getUpcoming() {
-  const upcomingAPILink = "https://api.themoviedb.org/3/movie/upcoming";
-
-  try {
-    const response = await fetch(`${upcomingAPILink}?api_key=${apiKey}`);
-    const data = await response.json();
-    const result = data.results;
-    return result;
-  } catch (error) {
-    console.log(error);
-  }
+  return await fetchFromTMDb("/movie/upcoming");
 }
 
 export async function getVideoTrailer(mediaId, mediaType) {

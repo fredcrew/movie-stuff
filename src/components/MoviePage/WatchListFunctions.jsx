@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState, useCallback } from "react";
+import React, { useEffect, useState } from "react";
 import { FaRegHeart, FaHeart } from "react-icons/fa";
 import styles from "./WatchListFunction.module.css";
 import { PiShareFatFill } from "react-icons/pi";
@@ -16,31 +16,31 @@ function WatchListFunctions({ mediaId, mediaType }) {
   const [showFriendsPopUp, setShowFriendsPopUp] = useState(false);
   const [myFriends, setMyFriends] = useState([]);
   const [chosenFriend, setChosenFriend] = useState("");
-
   const [currentPopUpWatchlist, setCurrentPopUpWatchlist] = useState("");
   const { user } = useApi();
 
-  const checkWatchlist = useCallback(async () => {
-    try {
-      const response = await fetch(`/api/checkWatchlist?mediaId=${mediaId}`);
-
-      const data = await response.json();
-
-      if (response.status === 201) {
-        setLiked(true);
-        setWatchlistCount(data.count);
-      } else if (response.status === 400) {
-        setLiked(false);
-        setWatchlistCount(data.count);
-      }
-    } catch (error) {
-      console.log(`errorBoy: ${error}`);
-    }
-  }, [mediaId]);
-
   useEffect(() => {
+    const checkWatchlist = async () => {
+      try {
+        const response = await fetch(`/api/checkWatchlist?mediaId=${mediaId}`);
+
+        const data = await response.json();
+
+        if (response.status === 201) {
+          setLiked(true);
+          setWatchlistCount(data.count);
+        } else if (response.status === 400) {
+          setLiked(false);
+          setWatchlistCount(data.count);
+        } else {
+          return;
+        }
+      } catch (error) {
+        console.log(error);
+      }
+    };
     checkWatchlist();
-  }, [mediaId, checkWatchlist]);
+  }, [mediaId]);
 
   const addWatchListFilm = async () => {
     try {

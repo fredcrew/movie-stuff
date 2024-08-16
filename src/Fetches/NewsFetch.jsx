@@ -16,6 +16,6 @@ export async function fetchMovieNews(query) {
     return data.articles;
   } catch (error) {
     console.error("Error fetching news:", error);
-    return []; // or handle error as appropriate
+    return [];
   }
 }

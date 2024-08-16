@@ -18,59 +18,23 @@ function BackgroundImage() {
   };
 
   useEffect(() => {
-    async function fetchBackgroundImage() {
+    async function fetchData() {
       try {
-        const response = await fetch(trendingMoviesLink);
-        const moviesResponse = await response.json();
-        const randomNumberMovies = Math.floor(
-          Math.random() * moviesResponse.results.length
-        );
-        const movieId = moviesResponse.results[randomNumberMovies].id;
-        const apiUrl = `https://api.themoviedb.org/3/movie/${movieId}/images?api_key=${apiKey}`;
-        const imagesResponse = await (await fetch(apiUrl)).json();
-        const filteredImages = imagesResponse.backdrops.filter(
-          (movie) => movie.width > 2000
-        );
-
-        const randomNumberImages = Math.floor(
-          Math.random() * filteredImages.length
-        );
-
-        const timestamp = new Date().getTime();
-
-        const movieImagePath = `${img_url}${filteredImages[randomNumberImages].file_path}?t=${timestamp}`;
-
-        const apiLink = `https://api.themoviedb.org/3/movie/${movieId}?api_key=${apiKey}`;
-        const response2 = await fetch(apiLink);
-        const movieData = await response2.json();
-
-        if (!movieData) {
-          throw new Error("Movie data not found");
+        const res = await fetch("/api/todos");
+        if (!res.ok) {
+          throw new Error("Network response was not ok");
         }
-
-        const posterPath = `${img_url}${movieData.poster_path}`;
-        const rating = Math.round(movieData.vote_average * 10);
-
-        const data = {
-          title: movieData.title,
-          overview: movieData.overview,
-          rating: rating,
-          posterPath: posterPath,
-          id: movieData.id,
-          width: filteredImages[randomNumberImages].width,
-          height: filteredImages[randomNumberImages].height,
-        };
-
-        setPoster(posterPath);
-        setDetails(data);
-
-        return { movieId, movieImagePath, data };
+        const data = await res.json();
+        setPoster(data.movieImagePath);
+        setDetails(data.data);
       } catch (error) {
-        console.log("There is an error", error);
-        return null;
+        setError(error.message);
+      } finally {
+        setLoading(false);
       }
     }
-    fetchBackgroundImage();
+
+    fetchData();
   }, []);
 
   return (

@@ -260,8 +260,14 @@
     font-size: 16px;
     font-weight: 500;
     height: 20px;
-
   }
+
+  .searchDropdown {
+    width: 48vw;
+    left: -23px;
+    top: 10px;
+  }
+
   
 
   .search-bar-expanded::placeholder {

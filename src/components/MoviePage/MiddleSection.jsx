@@ -5,18 +5,17 @@ import {
   getMovieImages,
   getVideoTrailers,
 } from "@/Fetches/TMDBFetches";
-import { fetchMovieNews } from "@/Fetches/NewsFetch";
 const YTLink = "https://www.youtube.com/embed/";
 import styles from "./MiddleSection.module.css";
 import CastCrew from "./CastCrewSection";
 import SimilarFilms from "./SimilarFilms";
 import PublicReviews from "./PublicReviews";
 import { ShowMoreImages, ShowMoreVideos } from "./ShowMoreButtons";
+import News from "./news";
 const img_url = "https://image.tmdb.org/t/p/w500";
 
 async function MiddleSection({ mediaId, mediaType }) {
   const filmData = await getFilmData(mediaId, mediaType);
-  const news = await fetchMovieNews(filmData.title);
   const videoTrailer = await getVideoTrailer(mediaId, mediaType);
   const movieImages = await getMovieImages(mediaId, mediaType);
   const videoTrailers = await getVideoTrailers(mediaId, mediaType);
@@ -31,25 +30,9 @@ async function MiddleSection({ mediaId, mediaType }) {
           allowFullScreen
           referrerPolicy="no-referrer"
           className={styles["movie-video"]}
-        ></iframe>
+        />
 
-        <section className={styles["recent-news-section"]}>
-          <h1>Related News</h1>
-          <div className={styles["recent-news-parent"]}>
-            {news &&
-              news.slice(0, 3).map((single, index) => (
-                <div className={styles["recent-news"]} key={index}>
-                  <img
-                    src={single.urlToImage}
-                    height={120}
-                    width={170}
-                    alt="Recent News"
-                  />
-                  <p>{single.description}</p>
-                </div>
-              ))}
-          </div>
-        </section>
+        <News title={filmData.title} />
       </section>
 
       <PublicReviews mediaId={mediaId} />
