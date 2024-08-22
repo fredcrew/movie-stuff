@@ -19,8 +19,6 @@ export async function GET(req) {
 
     const encryptedFriendUserName = encryptDeterministic(searchValue, key);
 
-    console.log(encryptedFriendUserName);
-
     const existingFriend = await userModel.findOne({
       UserNameCheck: encryptedFriendUserName,
     });

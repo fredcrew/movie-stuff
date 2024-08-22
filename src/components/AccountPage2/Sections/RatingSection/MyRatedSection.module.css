@@ -1,7 +1,6 @@
 .whole {
     flex: 1;
     height: fit-content;
-    margin: 0 10px;
     overflow-y: scroll;
     max-height: 130vh;
     width: var(--content-width);
@@ -64,6 +63,9 @@
   
   .media-main {
       margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 70px;
   }
   
   .topright {
@@ -132,7 +134,7 @@
     font-size: 13px;
     margin-top: 0px;
     font-weight: 200;
-    max-height: 100px;
+    /* max-height: 100px; */
     overflow-y: scroll;
   }
   
@@ -230,7 +232,7 @@
     background-color: transparent;
     color: darkgrey;
     border: 0;
-    font-size: 17px;
+    font-size: 14px;
     z-index: 10000;
   }
 
@@ -273,19 +275,20 @@
 
   .share-section {
     color: white;
-    padding: 10px;
+    padding: 0px;
   }
 
   .share-section div {
     width: fit-content;
     display: flex;
-    gap: 20px;
-    margin-bottom: 15px;
+    gap: 0px;
+    margin-bottom: 10px;
     align-items: center;
+    margin-right: 5px;
   }
 
   .share-section h1 {
-    width: 150px;
+    width: 130px;
     font-weight: 400x;
   }
 
@@ -323,19 +326,17 @@
 
   @media (max-width: 900px) {
     .whole {
-        width: calc(95vw - 0px);
+        width: calc(95vw);
         margin: auto;
-        padding: 15px 5px;
+        padding: 15px 0px;
         height: fit-content;
         max-height: 80vh;
         overflow-x: hidden;
         position: relative;
-        right: 1.5%;
-
     }
 
     .top-section {
-        display: flex;
+        display: grid;
         flex-direction: column;
         width: 100%; 
         background-color: var(--section-color);
@@ -351,7 +352,7 @@
     }
 
     .options {
-        width: 100px;
+        width: 90px;
         align-items: center;
         margin: 0;
     }
@@ -371,6 +372,7 @@
         font-size: 16px;
         padding: 10px 7px;
     }
+
 
     .movie {
         height: fit-content;
@@ -397,16 +399,25 @@
     }
 
     .movie-poster-details h1 {
-        font-size: 14px;
+        font-size: 18px;
         margin-top: 0px;
     }
 
-    .movie-details p {
+    .truncated {
         max-height: 100px;
-        font-size: 13px;
+        font-size: 14px;
         height: fit-content;
         margin-bottom: 0px;
         margin-top: 3px;
+        overflow-y: hidden;
+    }
+
+    .fullOverview {
+      max-height: none;
+      font-size: 14px;
+      height: fit-content;
+      margin-bottom: 0px;
+      margin-top: 3px;
     }
 
     .all-scores {
@@ -415,7 +426,7 @@
     }
 
     .small-screen-score {
-        font-size: 20px;
+        font-size: 25px;
         text-align: left;
         height: fit-content;
         padding: 0;
@@ -446,7 +457,7 @@
     .small-screen-ratings h3 {
         padding: 0;
         margin: 0;
-        font-size: 14px;
+        font-size: 17px;
     }
 
     .small-screen-ratings span {

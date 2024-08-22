@@ -12,8 +12,6 @@ export async function POST(req) {
 
   const { newPassword, oldPassword } = await req.json();
 
-  console.log(oldPassword, newPassword);
-
   try {
     await connectDb();
     const user = await userModel.findOne({ _id: UserID });

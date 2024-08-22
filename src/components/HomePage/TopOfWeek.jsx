@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect } from "react";
 const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
 import Link from "next/link";
 import HandleClick from "@/Functions/HandleClick";
@@ -8,26 +8,6 @@ const img_url = "https://image.tmdb.org/t/p/w500";
 function TopOfWeek() {
   const [topFilm, setTopFilm] = useState([]);
   const [personalFilm, setPersonalFilm] = useState({});
-
-  const fetchFilmDetails = async (filmIds) => {
-    const filmPromises = filmIds.map(async (id) => {
-      try {
-        const response = await fetch(
-          `https://api.themoviedb.org/3/movie/${id}?api_key=${apiKey}`
-        );
-        if (!response.ok) {
-          throw new Error(`Failed to fetch data for film ID ${id}`);
-        }
-        return await response.json();
-      } catch (error) {
-        console.error(`Error fetching data for film ID ${id}:`, error);
-        return null;
-      }
-    });
-
-    const filmsData = await Promise.all(filmPromises);
-    return filmsData.filter((film) => film !== null);
-  };
 
   useEffect(() => {
     const trendingMoviesAPILink =
@@ -61,33 +41,6 @@ function TopOfWeek() {
     }
 
     getMovies();
-  }, []);
-
-  useEffect(() => {
-    async function fetchMovieNews() {
-      const url = new URL("https://newsapi.org/v2/everything");
-      url.searchParams.append("q", "movies");
-      url.searchParams.append("language", "en");
-      url.searchParams.append("apiKey", "da69f5c7a372465195f0242004a870a4");
-      url.searchParams.append("pageSize", 6);
-
-      try {
-        const response = await fetch(url.toString());
-
-        if (!response.ok) {
-          throw new Error("Failed to fetch news");
-        }
-
-        const data = await response.json();
-        console.log(data);
-        return data.articles;
-      } catch (error) {
-        console.error("Error fetching news:", error);
-        return [];
-      }
-    }
-
-    fetchMovieNews();
   }, []);
 
   useEffect(() => {

@@ -57,7 +57,8 @@
     border-radius: 5px;
     display: flex;
     border: solid 1px teal;
-    scroll-snap-align: start
+    scroll-snap-align: start;
+    text-decoration: none;
   }
 
   .recent-news img {

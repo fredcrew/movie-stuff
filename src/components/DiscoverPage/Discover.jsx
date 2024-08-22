@@ -24,7 +24,6 @@ function useViewportWidth() {
 function Discover() {
   const [genreDropdownShowing, setGenreDropdownShowing] = useState(false);
   const [people, setPeople] = useState("");
-  const [selectedPerson, setSelectedPerson] = useState("");
   const [results, setResults] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState([]);
@@ -387,7 +386,6 @@ function Discover() {
                   key={person.id}
                   onClick={() => {
                     handlePersonClick(person.id);
-                    setSelectedPerson(person.name);
                     setPeople("");
                     setSearchValue(person.name);
                   }}

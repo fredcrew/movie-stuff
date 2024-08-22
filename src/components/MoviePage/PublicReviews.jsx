@@ -133,7 +133,12 @@ function PublicReviews({ mediaId }) {
         >
           {publicReviews && publicReviews.length > 0 ? (
             publicReviews.map((review, i) => (
-              <div className={styles["selected-review"]} key={i}>
+              <div
+                className={`${styles["selected-review"]} ${
+                  activeReview ? styles["active"] : ""
+                }`}
+                key={i}
+              >
                 <div
                   onClick={() => activate(review)}
                   className={`${styles["recent-review"]} ${

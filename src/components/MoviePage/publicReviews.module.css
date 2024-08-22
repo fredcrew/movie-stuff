@@ -45,6 +45,7 @@
     height: 30px;
   }
 
+
   .profile-picture {
     margin-right: 10px;
     width: 33px;
@@ -75,48 +76,43 @@
     z-index: 30;
   }
 
-.recent-reviews-section.active, .recent-reviews-parent.active {
-    width: 65vw;
-    max-width: none;
-    height: 350px;
-  }
-
-  .recent-reviews-parent.active {
-    padding: 20px 40px;
-  }
-
   .recent-review.active {
     z-index: 100;
-    scale: 1.2;
+    scale: 1;
   }
 
-  .selected-review {
+  .selected-review.active {
     z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 380px;
+    gap: 0;
+
   }
 
   .like-section, .comment-section {
     z-index: 100;
-    width: calc(340px * 1.27);
+    width: 100%;
     background-color: darkcyan;
     height: 50px;
     border-radius: 20px;
     margin: 0;
     position: relative;
-    right: 35px;
-    top: 20px;
+    top: 3px;
     display: flex;
     justify-content: space-around;
     align-items: center;
   }
 
   .comment-section {
-    top: 27px;
+    top: 6px;
     height: 120px;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     padding: 10px;
-    width: calc(340px * 1.27 - 20px);
+    width: 94%;
   }
 
   .comment-section h1 {
@@ -125,7 +121,7 @@
   }
 
   .comment-section textarea {
-    width: 120%;
+    width: 100%;
     height: 40px;
     border-radius: 5px;
     font-size: 16px;
@@ -209,6 +205,8 @@
     .recent-review.active {
       scale: 1;
     }
+
+  
   }
 
 

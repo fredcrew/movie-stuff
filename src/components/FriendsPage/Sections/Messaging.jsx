@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useRef, useCallback } from "react";
 import styles from "./Messaging.module.css";
 import CryptoJS from "crypto-js";
-import Image from "next/image";
+import MovieCard from "@/components/MovieCard/MovieCard";
 
 const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
 const key = "dfregfdrfa";
@@ -36,7 +36,9 @@ function Messaging({ activeFriend }) {
         `https://api.themoviedb.org/3/${type}/${filmId}?api_key=${apiKey}`
       );
       if (response.ok) {
-        return response.json();
+        const filmDetails = await response.json();
+        filmDetails.type = type;
+        return filmDetails;
       } else {
         console.log("Failed to fetch film details");
         return null;
@@ -90,7 +92,6 @@ function Messaging({ activeFriend }) {
             try {
               const parsedMessage = JSON.parse(decryptedMessage);
               if (Array.isArray(parsedMessage) && parsedMessage.length === 2) {
-                console.log("hjuh");
                 const [filmId, type] = parsedMessage;
                 filmDetails = await fetchFilmDetails(type, filmId);
               }
@@ -159,13 +160,17 @@ function Messaging({ activeFriend }) {
               {message.FilmDetails ? "" : message.Message}
             </p>
             {message.FilmDetails && (
-              <div className={styles.filmDetails}>
-                <img
-                  src={`https://image.tmdb.org/t/p/w500${message.FilmDetails.poster_path}`}
-                  alt={message.FilmDetails.title}
-                />
-                <h3>{message.FilmDetails.title}</h3>
-              </div>
+              <MovieCard
+                key={message.FilmDetails.id}
+                title={message.FilmDetails.title}
+                posterPath={message.FilmDetails.poster_path}
+                id={message.FilmDetails.id}
+                overview={message.FilmDetails.overview}
+                voteAverage={message.FilmDetails.vote_average}
+                voteCount={message.FilmDetail.vote_count}
+                imgURL={"https://image.tmdb.org/t/p/w500"}
+                mediaType={message.filmDetails.type}
+              />
             )}
           </div>
         ))}

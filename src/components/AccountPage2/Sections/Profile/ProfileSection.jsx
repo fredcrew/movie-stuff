@@ -7,7 +7,9 @@ import { FaPlus } from "react-icons/fa6";
 const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
 const imageURL = "https://image.tmdb.org/t/p/w500";
 import { useApi } from "@/Functions/APIContext";
+import { enableScroll, disableScroll } from "@/Functions/Scroll";
 import Link from "next/link";
+import MovieCard from "@/components/MovieCard/MovieCard";
 
 function ProfileSection() {
   const [watchLists, setWatchLists] = useState(null);
@@ -86,21 +88,6 @@ function ProfileSection() {
   const exitWatchListMenu = () => {
     setShowCreateWatchList(false);
     enableScroll();
-  };
-
-  const disableScroll = () => {
-    const scrollY = window.scrollY;
-    document.body.style.position = "fixed";
-    document.body.style.width = "100%";
-    document.body.style.top = `-${scrollY}px`;
-  };
-
-  const enableScroll = () => {
-    const scrollY = document.body.style.top;
-    document.body.style.position = "";
-    document.body.style.width = "";
-    document.body.style.top = "";
-    window.scrollTo(0, parseInt(scrollY || "0") * -1);
   };
 
   const createWatchList = async () => {
@@ -198,7 +185,7 @@ function ProfileSection() {
           )}
 
           <button
-            className={`${styles.buttonMain} ${styles["add-watchlist"]}`}
+            className={styles["add-watchlist"]}
             onClick={creatWatchlistMenu}
           >
             Add Watchlist{" "}
@@ -211,13 +198,17 @@ function ProfileSection() {
         <div className={styles["watchlist-films"]}>
           {Array.isArray(fetchedData) && fetchedData.length > 0 ? (
             fetchedData.map((film) => (
-              <Link className={styles.film} href="/MoviePage" key={film.id}>
-                <img src={imageURL + film.poster_path} alt="moviestuff" />
-                <h1>{film.title ? film.title : film.name}</h1>
-                <div className={styles["scores"]}>
-                  <p>{Math.round(film.vote_average * 10)}%</p>
-                </div>
-              </Link>
+              <MovieCard
+                key={film.id}
+                title={film.original_title}
+                posterPath={film.poster_path}
+                id={film.id}
+                overview={film.overview}
+                voteAverage={film.vote_average}
+                voteCount={film.vote_count}
+                imgURL={"https://image.tmdb.org/t/p/w500"}
+                mediaType="movie"
+              />
             ))
           ) : (
             <div></div>

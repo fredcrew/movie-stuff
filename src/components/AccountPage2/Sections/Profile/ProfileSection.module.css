@@ -15,7 +15,6 @@
     max-width: var(--desktop-width);
     margin: auto;
     height: fit-content;
-    padding-bottom: 20px;       
     border-radius: 5px;
     background-color: var(--section-color);
   }
@@ -23,61 +22,54 @@
 .nav {
     height: 60px;
     display: flex;
-    gap: 10px;
+    gap: 15px;
+    overflow-x: scroll;
+    align-items: center;
+    width: calc(var(--content-width) -15px);
+    max-width: calc(var(--desktop-width) -15px);
+    overflow-y: hidden;
+    margin-left: 15px;
   }
-
-.buttonMain {
-    position: relative;
-    top: 5px;
-    left: 20px;
-    height: 40px;
-    border-radius: 10px;
-    font-size: 13px;
-}
 
 .button {
     padding: 10px 20px;
-    margin-right: 10px;
-    margin-top: 10px;
     color: white;
     cursor: pointer;
     border: 2px solid var(--button-color-two);
-    background-color: var(--button-color-two); 
-    position: relative;
-    top: 5px;
-    left: 20px;
     height: 40px;
     border-radius: 10px;
     font-size: 13px;
+    width: fit-content;
+    min-width: fit-content;
+}
+
+.add-watchlist {
+  background: none;
+  border: var(--button-color-two) solid 2px;
+  color: white;
+  height: 40px;
+  border-radius: 10px;
+  font-size: 13px;
+  padding: 10px 20px;
+  min-width: fit-content;
 }
 
 .delete-button {
   border: 1px solid var(--accent-color);
   background-color: transparent;
-  position: relative;
-  top: 5px;
-  left: 20px;
   height: 40px;
   border-radius: 10px;
   font-size: 13px;
   padding: 2px 13px;
-  margin-right: 10px;
   color: white;
   cursor: pointer;
+  margin: 15px 10px 15px 15px;
 }
 
 .button:hover {
   background-color: var(--button-color-two-hover);
 }
 
-.add-watchlist {
-    background: none;
-    border: var(--button-color-two) solid 2px;
-    margin-top: 10px;
-    width: fit-content;
-    color: white;
-    padding: 10px 20px;
-}
 
 .add-watchlist:hover {
     background-color: var(--button-color-two-hover);
@@ -91,49 +83,10 @@
 }
 
 .watchlist-films {
-  margin: 20px;
   display: flex;
   flex-wrap: wrap;
-  gap: 30px;
-}
-
-.film {
-  width: fit-content;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-decoration: none;
-}
-
-.film img {
-  width: 130px;
-  border-radius: 2px;
-  border: 1px solid teal;
-  height: auto;
-}
-
-.watchlist-films h1 {
-  font-size: 16px;
-  margin-top: 4px;
-  margin-bottom: 5px;
-  max-width: 130px;
-  color: white;
-  font-family: Georgia, 'Times New Roman', Times, serif;
-  font-weight: 600;
-  text-align: center;
-}
-
-.scores {
-  display: flex;
-  justify-content: space-around;
-  width: 100%;
-  color: white;
-  font-size: 17px;
-  font-family: 'Roboto', sans-serif;
-  font-weight: 600;
-  height: fit-content;
-  position: relative;
-  bottom: 15px;
+  gap: 10px;
+  margin-left: 15px;
 }
 
 .add-watchlist-section {

@@ -106,13 +106,13 @@
       width: 35%;
       display: flex;
       flex-direction: column;
+      gap: 20px;
     }
 
     .my-details-section div {
-      display: flex;
-      border-radius: 20px;
       width: fit-content;
-      flex-wrap: wrap;
+      height: fit-content;
+      color: aquamarine;
     }
 
     .my-details-section p {
@@ -120,12 +120,12 @@
       font-size: 18px;
       color: whitesmoke;
       font-weight: 100;
+      margin: 0;
     }
 
     .my-details-section h1 {
-      margin-bottom: 0px;
       font-weight: 500;
-      margin-right: 10px;
+      margin: 0;
     }
 
 

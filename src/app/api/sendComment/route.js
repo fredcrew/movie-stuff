@@ -45,8 +45,6 @@ export async function POST(req) {
       (review) => review.mediaId === Number(mediaId)
     );
 
-    console.log(review);
-
     if (!review) {
       return NextResponse.json({ message: "error occured" }, { status: 404 });
     }

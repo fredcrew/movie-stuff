@@ -1,21 +1,31 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import MoviesForAll from "./moviesForAllList";
+import MovieLists from "./moviesLists";
 import Link from "next/link";
 import "./moviesForAll.css";
 import HandleClick from "@/Functions/HandleClick";
 
 const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
 
+function getRandomList(lists) {
+  const keys = Object.keys(lists);
+  const randomKey = keys[Math.floor(Math.random() * keys.length)];
+  return lists[randomKey];
+}
+
 function MoviesForAllMain() {
   const [moviesData, setMoviesData] = useState([]);
+  const [selectedList, setSelectedList] = useState(null);
 
   useEffect(() => {
+    const list = getRandomList(MovieLists);
+    setSelectedList(list);
+
     async function fetchMoviesData() {
       const newData = [];
-      for (const movieTitle in MoviesForAll.movies) {
-        const movieID = MoviesForAll.movies[movieTitle].ID;
+      for (const movieTitle in list.movies) {
+        const movieID = list.movies[movieTitle].ID;
         try {
           const response = await fetch(
             `https://api.themoviedb.org/3/movie/${movieID}?api_key=${apiKey}`
@@ -43,9 +53,11 @@ function MoviesForAllMain() {
     }
   }
 
+  if (!selectedList) return null;
+
   return (
     <section className="page1">
-      <header className="movies-all-title">Movies For All</header>
+      <header className="movies-all-title">{selectedList.theme}</header>
       <section id="movie-main">
         {moviesData.map((movieData) => (
           <Link

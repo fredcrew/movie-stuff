@@ -477,8 +477,6 @@ function AccountPageMain() {
                   src={profilePicUrl}
                   alt="Profile Picture"
                   className={styles["profile-pic-image"]}
-                  // width={100}
-                  // height={100}
                 />
               </div>
               <input

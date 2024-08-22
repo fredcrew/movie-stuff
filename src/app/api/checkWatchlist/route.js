@@ -7,9 +7,24 @@ const secret = "jdfgJMNdfgFFG";
 export async function GET(req) {
   const url = new URL(req.url);
   const mediaId = Number(url.searchParams.get("mediaId"));
-  const JWT = req.cookies.get("token").value;
-  const decodedToken = jwt.verify(JWT, secret);
+
+  let JWT = req.cookies.get("token");
+
+  if (!JWT) {
+    return NextResponse.json({ message: "Token not found" }, { status: 404 });
+  }
+
+  JWT = JWT.value;
+
+  let decodedToken;
+  try {
+    decodedToken = jwt.verify(JWT, secret);
+  } catch (error) {
+    return NextResponse.json({ message: "Invalid token" }, { status: 400 });
+  }
+
   const UserID = decodedToken.id;
+
   try {
     await connectDb();
 

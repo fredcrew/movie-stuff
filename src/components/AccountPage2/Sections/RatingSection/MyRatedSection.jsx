@@ -23,6 +23,8 @@ function MyRatedSection({ user }) {
   const [loading, setLoading] = useState(false);
   const [showingAdvanced, setShowingAdvanced] = useState(false);
   const [isCurrentUsers, setIsCurrentUsers] = useState(Boolean);
+  const [selectedReview, setSelectedReview] = useState(null);
+  const [fullOverview, setFullOverview] = useState(false);
 
   const filters = ["all", "tv", "movie"];
   const [filterType, setFilterType] = useState(filters[0]);
@@ -183,6 +185,7 @@ function MyRatedSection({ user }) {
                       e.stopPropagation();
                       e.preventDefault();
                       setShowingAdvanced(!showingAdvanced);
+                      setSelectedReview(review.mediaId);
                     }}
                   >
                     Advanced
@@ -232,7 +235,32 @@ function MyRatedSection({ user }) {
                         </h3>
                       </div>
                     </div>
-                    <p>{review.Review}</p>
+                    <p
+                      className={
+                        fullOverview
+                          ? styles.fullOverview
+                          : styles.truncatedOverview
+                      }
+                      onClick={(e) => {
+                        if (review.Review.length > 200) {
+                          setFullOverview(!fullOverview);
+                          setSelectedReview(review.mediaId);
+                        } else {
+                          setFullOverview(false);
+                        }
+
+                        e.stopPropagation();
+                        e.preventDefault();
+                      }}
+                      style={{
+                        maxHeight:
+                          fullOverview && selectedReview === review.mediaId
+                            ? "none"
+                            : "100px",
+                      }}
+                    >
+                      {review.Review}
+                    </p>
                     <ul
                       className={`${styles.descriptions} ${styles["small-screen-descriptions"]}`}
                     >
@@ -278,17 +306,23 @@ function MyRatedSection({ user }) {
                 </div>
               </Link>
 
-              {showingAdvanced && (
+              {showingAdvanced && selectedReview === review.mediaId && (
                 <section className={styles["advanced-section"]}>
                   <div className={styles["comments-section"]}>
                     <h1>Comments</h1>
-                    <ul>
-                      {review.Comments.map((comment, index) => (
-                        <li key={index}>
-                          {iconMap[comment.content] || comment.content}
-                        </li>
-                      ))}
-                    </ul>
+                    {review.Comments.length === 0 ? (
+                      <p style={{ color: "white", fontSize: "13px" }}>
+                        No Comments
+                      </p>
+                    ) : (
+                      <ul>
+                        {review.Comments.map((comment, index) => (
+                          <li key={index}>
+                            {iconMap[comment.content] || comment.content}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
 
                   <div className={styles["share-section"]}>
@@ -299,13 +333,8 @@ function MyRatedSection({ user }) {
 
                     <div>
                       <h1>Public Share:</h1>
-                      <ToggleSwitch
-                        toggled={review.PublicShare}
-                        onToggle={() => {}}
-                      />
+                      <ToggleSwitch toggled={review.PublicShare} />
                     </div>
-
-                    <p>Can Change these in the review of the movie page</p>
                   </div>
                 </section>
               )}

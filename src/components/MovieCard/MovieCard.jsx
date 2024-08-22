@@ -30,7 +30,7 @@ function MovieCard({
   const handleMouseEnter = async () => {
     const img = document.createElement("img");
     img.crossOrigin = "Anonymous";
-    img.src = `https://image.tmdb.org/t/p/w500${filmData.posterPath}?api_key=bacf2fc34ab8b71db7949942e4b1d87f`;
+    img.src = `https://image.tmdb.org/t/p/w500${filmData.posterPath}`;
     try {
       await new Promise((resolve, reject) => {
         img.onload = resolve;

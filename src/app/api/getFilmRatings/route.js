@@ -37,21 +37,19 @@ export async function GET(req) {
 
     const descriptions = {
       feelGood: filmRatings.FeelGood || 0,
-      fun: filmRatings.Fun || 0,
       thoughtProvoking: filmRatings.ThoughtProvoking || 0,
-      emotionallyImpacting: filmRatings.EmotionallyImpacting || 0,
       powerful: filmRatings.Powerful || 0,
-      gripping: filmRatings.Gripping || 0,
-      authentic: filmRatings.Authentic || 0,
       moving: filmRatings.Moving || 0,
-      stupid: filmRatings.Stupid || 0,
+      ridiculous: filmRatings.Ridiculous || 0,
+      quirky: filmRatings.Quirky || 0,
       bizarre: filmRatings.Bizarre || 0,
       suspenseful: filmRatings.Suspenseful || 0,
-      romantic: filmRatings.Romantic || 0,
       dark: filmRatings.Dark || 0,
-      Funny: filmRatings.Funny || 0,
       intimate: filmRatings.Intimate || 0,
-      actionPacked: filmRatings.ActionPacked || 0,
+      exciting: filmRatings.Exciting || 0,
+      cinemtic: filmRatings.Cinematic || 0,
+      stylish: filmRatings.Stylish || 0,
+      epic: filmRatings.Epic || 0,
     };
 
     const sortedDescriptions = Object.entries(descriptions)

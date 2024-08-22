@@ -144,8 +144,8 @@
   font-family: var(--font-two);
   margin: 0;
   overflow: hidden;
-  white-space: nowrap; /* Prevent text from wrapping */
-  text-overflow: ellipsis; /* Add ellipsis (...) when text overflows */
+  white-space: nowrap; 
+  text-overflow: ellipsis;
   width: 94%; 
 }
 
@@ -311,6 +311,16 @@ margin-bottom: 0;
   .ms-top-film-title {
     font-size: 19px;
   }
+
+  #trending-header {
+    position: relative;
+    right: 50px;
+  }
+
+  .trending-movies-section, .trending-shows-section {
+    right: 43px;
+  }
+  
 
   .movie-stuff-intro-main {
     bottom: 250px;

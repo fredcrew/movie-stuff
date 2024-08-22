@@ -5,25 +5,7 @@ import connectDb from "../../../lib/dbConnect";
 const secret = "jdfgJMNdfgFFG";
 import filmModel from "../../../models/FilmDataModel";
 import mongoose from "mongoose";
-
-const filmAttributes = {
-  FeelGood: "Feel Good",
-  Fun: "Fun",
-  ThoughtProvoking: "Thought Provoking",
-  EmotionallyImpacting: "Emotionally Impacting",
-  Powerful: "Powerful",
-  Gripping: "Gripping",
-  Authentic: "Authentic",
-  Moving: "Moving",
-  Stupid: "Stupid",
-  Bizarre: "Bizarre",
-  Suspenseful: "Suspenseful",
-  Romantic: "Romantic",
-  Dark: "Dark",
-  Funny: "Funny",
-  Intimate: "Intimate",
-  ActionPacked: "Action-Packed",
-};
+import { filmAttributes } from "@/Functions/FilmAttributes";
 
 export async function POST(req) {
   const session = await mongoose.startSession();

@@ -62,6 +62,10 @@
         flex-direction: column;
     }
 
+    .films {
+        width: 94vw;
+    }
+
 
     .films-section {
         gap: 40px;

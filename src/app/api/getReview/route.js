@@ -15,7 +15,7 @@ export async function GET(req) {
   let JWT = req.cookies.get("token");
 
   if (!JWT) {
-    return NextResponse({ message: "token not found" }, { status: 404 });
+    return NextResponse.json({ message: "Token not found" }, { status: 404 });
   }
 
   JWT = JWT.value;

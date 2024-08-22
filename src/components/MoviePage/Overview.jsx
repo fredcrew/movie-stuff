@@ -6,7 +6,7 @@ function Overview({ overview, tagLine }) {
   const [isExpanded, setIsExpanded] = useState(false);
 
   const toggleOverview = () => {
-    setIsExpanded(true);
+    setIsExpanded(!isExpanded);
   };
 
   return (

@@ -33,10 +33,21 @@ function Footer() {
           </li>
         </ul>
       </div>
+
       <div className="footer-section">
-        <h2>Contact Us</h2>
-        <p>Email: contact@moviestuff.com</p>
-        <p>Phone: +1234567890</p>
+        <h2>Data Attribution</h2>
+        <p>
+          Media data provided by{" "}
+          <Link
+            href="https://www.themoviedb.org"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ color: "lightblue" }}
+          >
+            The Movie Database - TMDB
+          </Link>
+          .
+        </p>
       </div>
     </footer>
   );
