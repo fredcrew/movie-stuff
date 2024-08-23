@@ -47,18 +47,10 @@ function RatingSection({ mediaId, mediaType }) {
 
   const sendReview = async (e) => {
     e.stopPropagation();
+    if (review.Rating === 0) {
+      return;
+    }
     try {
-      if (
-        review.Rating === 0 &&
-        review.Acting === 0 &&
-        review.Story === 0 &&
-        review.Descriptions &&
-        Array.isArray(review.Descriptions) &&
-        review.Descriptions.every((desc) => desc === "")
-      ) {
-        return;
-      }
-
       const response = await fetch("/api/sendReview", {
         method: "POST",
         headers: {

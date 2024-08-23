@@ -1,56 +1,21 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import HandleClick from "@/Functions/HandleClick";
 import "./MovieCard.css";
-import ColorThief from "colorthief";
 
 function MovieCard({
   title,
   posterPath,
   id,
-  overview,
   voteAverage,
   imgURL,
-  name,
   voteCount,
   mediaType,
 }) {
-  const rating = Math.round(voteAverage * 10);
-
-  const filmData = { title, overview, rating, posterPath, id, name, voteCount };
-
-  const [backgroundColor, setBackgroundColor] = useState("");
-
   useEffect(() => {
-    setBackgroundColor("black");
     document.documentElement.style.setProperty("--dominant-color", "black");
   }, []);
-
-  const handleMouseEnter = async () => {
-    const img = document.createElement("img");
-    img.crossOrigin = "Anonymous";
-    img.src = `https://image.tmdb.org/t/p/w500${filmData.posterPath}`;
-    try {
-      await new Promise((resolve, reject) => {
-        img.onload = resolve;
-        img.onerror = reject;
-      });
-      const colorThief = new ColorThief();
-      const dominantColor = colorThief.getColor(img);
-      const darkenedColor = dominantColor.map((component) =>
-        Math.round(component / 3.5)
-      );
-      const darkenedColorString = `rgb(${darkenedColor.join(",")})`;
-      setBackgroundColor(darkenedColorString);
-      document.documentElement.style.setProperty(
-        "--dominant-color",
-        darkenedColorString
-      );
-    } catch (error) {
-      console.error("Error extracting colors:", error);
-    }
-  };
 
   const handleMouseLeave = () => {
     document.documentElement.style.setProperty("--dominant-color", "black");
@@ -71,7 +36,7 @@ function MovieCard({
         pathname: "/MoviePage",
         query: { mediaId: id, mediaType },
       }}
-      onMouseEnter={handleMouseEnter}
+      onMouseEnter={() => HandleClick(posterPath)}
       onMouseLeave={handleMouseLeave}
       className="movie-display"
     >

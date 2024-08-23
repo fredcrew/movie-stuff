@@ -5,7 +5,6 @@ import styles from "./SearchPage.module.css";
 const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
 const img_url = "https://image.tmdb.org/t/p/w500";
 import HandleClick from "@/Functions/HandleClick";
-import Image from "next/image";
 import Link from "next/link";
 
 const SearchPageMain = () => {
@@ -96,7 +95,11 @@ const SearchPageMain = () => {
                   className={styles.poster}
                 />
                 <div className={styles["movie-info"]}>
-                  <h1 className={styles.title}>{search.title}</h1>
+                  <h1 className={styles.title}>
+                    {search.title && search.title.length > 30
+                      ? search.title.slice(0, 30) + "..."
+                      : search.title}
+                  </h1>
                   <h3 className={styles.release}>
                     {search.release_date
                       ? search.release_date.substring(0, 4)

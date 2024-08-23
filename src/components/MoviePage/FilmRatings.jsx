@@ -102,8 +102,12 @@ function FilmRatings({ mediaId }) {
       <nav
         className={styles["film-ratings-section"]}
         onClick={() => {
-          setViewPieChart(true);
-          disableScroll();
+          if (filmRatings.SortedDescriptions.length < 2) {
+            return;
+          } else {
+            setViewPieChart(true);
+            disableScroll();
+          }
         }}
       >
         {filmRatings && filmRatings.Story ? (
@@ -151,7 +155,9 @@ function FilmRatings({ mediaId }) {
                 return <h1 key={index}>{formattedLabel}</h1>;
               })}
             </div>
-            <h1 className={styles["view-chart-title"]}>View Pie Chart</h1>
+            {filmRatings.SortedDescriptions.length >= 2 && (
+              <h1 className={styles["view-chart-title"]}>View Pie Chart</h1>
+            )}
           </>
         ) : (
           <div className={styles["no-reviews-title"]}>

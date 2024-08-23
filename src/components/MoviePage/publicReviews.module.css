@@ -78,7 +78,6 @@
 
   .recent-review.active {
     z-index: 100;
-    scale: 1;
   }
 
   .selected-review.active {
@@ -88,7 +87,6 @@
     align-items: center;
     height: 380px;
     gap: 0;
-
   }
 
   .like-section, .comment-section {

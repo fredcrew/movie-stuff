@@ -22,7 +22,9 @@ function NumberReviews({ mediaId }) {
     <>
       <div className={styles["detail-bit"]}>
         <p className={styles["detail-title"]}>Number of Reviews</p>
-        <p className={styles["detail-content"]}>{noReviews.NumberReviews}</p>
+        <p className={styles["detail-content"]}>
+          {noReviews.NumberReviews || 0}
+        </p>
       </div>
     </>
   );

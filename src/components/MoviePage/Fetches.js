@@ -17,7 +17,7 @@ export async function getFilmBackdrop(mediaId, mediaType) {
     return backdropPosterFull;
   } catch (error) {
     console.log(`Error in question: ${error}`);
-    return "error";
+    return;
   }
 }
 

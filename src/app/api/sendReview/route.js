@@ -52,7 +52,7 @@ export async function POST(req) {
         ],
       });
     } else {
-      const existingReviewIndex = userReviewDocument.Reviews.findIndex(
+      var existingReviewIndex = userReviewDocument.Reviews.findIndex(
         (review) => review.mediaId === Number(mediaId)
       );
 
@@ -77,76 +77,77 @@ export async function POST(req) {
 
     await userReviewDocument.save({ session });
 
-    let film = await filmModel.findOne({ mediaId: mediaId }).session(session);
+    if (existingReviewIndex === -1) {
+      let film = await filmModel.findOne({ mediaId: mediaId }).session(session);
 
-    if (!film) {
-      const newFilmData = {
-        mediaId: Number(mediaId),
-        rating: {
-          score: parseFloat(Rating),
-          amount: Rating !== 0 ? 1 : 0,
-        },
-        story: {
-          score: parseFloat(Story),
-          amount: Story !== 0 ? 1 : 0,
-        },
-        acting: {
-          score: parseFloat(Acting),
-          amount: Acting !== 0 ? 1 : 0,
-        },
-        filmOrShow: MediaType,
-      };
+      if (!film) {
+        const newFilmData = {
+          mediaId: Number(mediaId),
+          rating: {
+            score: parseFloat(Rating),
+            amount: Rating !== 0 ? 1 : 0,
+          },
+          story: {
+            score: parseFloat(Story),
+            amount: Story !== 0 ? 1 : 0,
+          },
+          acting: {
+            score: parseFloat(Acting),
+            amount: Acting !== 0 ? 1 : 0,
+          },
+          filmOrShow: MediaType,
+        };
 
-      if (Descriptions && Array.isArray(Descriptions)) {
-        Descriptions.forEach((description) => {
-          if (filmAttributes[description]) {
-            newFilmData[description] = 1;
-          }
-        });
+        if (Descriptions && Array.isArray(Descriptions)) {
+          Descriptions.forEach((description) => {
+            if (filmAttributes[description]) {
+              newFilmData[description] = 1;
+            }
+          });
+        }
+        const newFilm = new filmModel(newFilmData);
+        await newFilm.save({ session });
+      } else {
+        film.rating.score =
+          Rating !== 0
+            ? (film.rating.score * film.rating.amount + Rating) /
+              (film.rating.amount + 1)
+            : film.rating.score;
+
+        film.rating.amount =
+          Rating !== 0 ? film.rating.amount + 1 : film.rating.amount;
+
+        film.story.score =
+          Story !== 0
+            ? (film.story.score * film.story.amount + Story) /
+              (film.story.amount + 1)
+            : film.story.score;
+
+        film.story.amount =
+          Story !== 0 ? film.story.amount + 1 : film.story.amount;
+
+        film.acting.score =
+          Acting !== 0
+            ? (film.acting.score * film.acting.amount + Acting) /
+              (film.acting.amount + 1)
+            : film.acting.score;
+
+        film.acting.amount =
+          Acting !== 0 ? film.acting.amount + 1 : film.acting.amount;
+
+        if (Descriptions && Array.isArray(Descriptions)) {
+          Descriptions.forEach((description) => {
+            if (filmAttributes[description]) {
+              film[description] = film[description] + 1;
+            }
+          });
+        }
+
+        await film.save({ session });
       }
-      const newFilm = new filmModel(newFilmData);
-      await newFilm.save({ session });
-    } else {
-      film.rating.score =
-        Rating !== 0
-          ? (film.rating.score * film.rating.amount + Rating) /
-            (film.rating.amount + 1)
-          : film.rating.score;
-
-      film.rating.amount =
-        Rating !== 0 ? film.rating.amount + 1 : film.rating.amount;
-
-      film.story.score =
-        Story !== 0
-          ? (film.story.score * film.story.amount + Story) /
-            (film.story.amount + 1)
-          : film.story.score;
-
-      film.story.amount =
-        Story !== 0 ? film.story.amount + 1 : film.story.amount;
-
-      film.acting.score =
-        Acting !== 0
-          ? (film.acting.score * film.acting.amount + Acting) /
-            (film.acting.amount + 1)
-          : film.acting.score;
-
-      film.acting.amount =
-        Acting !== 0 ? film.acting.amount + 1 : film.acting.amount;
-
-      if (Descriptions && Array.isArray(Descriptions)) {
-        Descriptions.forEach((description) => {
-          if (filmAttributes[description]) {
-            film[description] = film[description] + 1;
-          }
-        });
-      }
-
-      await film.save({ session });
     }
 
     await session.commitTransaction();
-    session.endSession();
 
     return NextResponse.json(
       { message: "Review submitted successfully" },
@@ -154,11 +155,11 @@ export async function POST(req) {
     );
   } catch (error) {
     await session.abortTransaction();
-    session.endSession();
-    console.error("Error:", error);
     return NextResponse.json(
       { error: "Internal server error" },
       { status: 500 }
     );
+  } finally {
+    session.endSession();
   }
 }

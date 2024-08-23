@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import styles from "./FilmPicker.module.css";
-import Image from "next/image";
 import HandleClick from "@/Functions/HandleClick";
 const img_url = "https://image.tmdb.org/t/p/w500";
 import Link from "next/link";
