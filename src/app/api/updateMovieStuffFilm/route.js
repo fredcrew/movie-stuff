@@ -1,0 +1,42 @@
+import { NextResponse } from "next/server";
+import connectDb from "../../../lib/dbConnect";
+import MovieStuffFilm from "@/models/movieStuffFilm";
+
+const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
+
+export async function POST(req) {
+  try {
+    await connectDb();
+
+    const trendingMoviesAPILink = "https://api.themoviedb.org/3/movie/popular";
+    const response = await fetch(`${trendingMoviesAPILink}?api_key=${apiKey}`);
+    const data = await response.json();
+
+    const mostPopularMovie = data.results[0];
+    if (!mostPopularMovie) {
+      return NextResponse.json(
+        { error: "No popular movie found." },
+        { status: 404 }
+      );
+    }
+
+    const result = await MovieStuffFilm.findOneAndUpdate(
+      {},
+      { mediaId: mostPopularMovie.id },
+      { upsert: true, new: true }
+    );
+
+    console.log("yoyoyoyo", result);
+
+    return NextResponse.json(
+      { message: "Successfully updated top film of the week.", film: result },
+      { status: 200 }
+    );
+  } catch (error) {
+    console.error("Error in POST request:", error);
+    return NextResponse.json(
+      { error: "Internal server error" },
+      { status: 500 }
+    );
+  }
+}

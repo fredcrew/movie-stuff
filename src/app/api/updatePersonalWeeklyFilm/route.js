@@ -1,9 +1,8 @@
 import connectDb from "../../../lib/dbConnect";
 import { NextResponse } from "next/server";
-import jwt from "jsonwebtoken";
 import userRated from "../../../models/RatedFilmsModel";
-const secret = process.env.JWT_SECRET;
 const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
+import userModel from "../../../models/userModel";
 
 const genreNames = {
   28: "Action",
@@ -30,19 +29,6 @@ const genreNames = {
 const genreIds = Object.fromEntries(
   Object.entries(genreNames).map(([id, name]) => [name, id])
 );
-
-function getMonday(date) {
-  const day = date.getDay();
-  const diff = date.getDate() - day + (day === 0 ? -6 : 1);
-  return new Date(date.setDate(diff)).setHours(0, 0, 0, 0);
-}
-
-function getPreviousMonday(date) {
-  const monday = new Date(date);
-  const previousMonday = getMonday(monday);
-  const previousMondayDate = new Date(previousMonday);
-  return previousMondayDate;
-}
 
 async function fetchFilmDetails(filmIds) {
   const filmPromises = filmIds.map(async (id) => {
@@ -122,31 +108,16 @@ async function fetchPersonalTopFilm(filmData) {
   }
 }
 
-export async function GET(req) {
-  let JWT = req.cookies.get("token");
-
-  if (!JWT) {
-    return NextResponse.json({ error: "Invalid Token" }, { status: 401 });
-  }
-
-  JWT = JWT.value;
-
+export async function POST(req) {
   try {
     await connectDb();
-    const decodedToken = jwt.verify(JWT, secret);
-    const UserId = decodedToken.id;
 
-    const ratedFilms = await userRated.findOne({ UserId });
+    const allRatedFilms = await userRated.find({});
 
-    if (ratedFilms) {
-      const now = new Date();
-
-      const previousMonday = getPreviousMonday(now);
-
+    for (const ratedFilms of allRatedFilms) {
+      const UserId = ratedFilms.UserId;
       const rated = ratedFilms.Reviews.reverse().filter(
-        (film) =>
-          film.MediaType === "movie" &&
-          new Date(film.updatedAt) < previousMonday
+        (film) => film.MediaType === "movie"
       );
 
       if (rated.length >= 4) {
@@ -156,23 +127,20 @@ export async function GET(req) {
         const filmData = await fetchFilmDetails(latestIDs);
         const personalTopFilm = await fetchPersonalTopFilm(filmData);
 
-        return NextResponse.json({ personalTopFilm }, { status: 200 });
-      } else {
-        return NextResponse.json(
-          { error: "Not enough rated films." },
-          { status: 401 }
-        );
+        if (personalTopFilm) {
+          const mediaId = personalTopFilm.id;
+
+          await userModel.findByIdAndUpdate(UserId, {
+            $set: { personalTopFilm: mediaId },
+          });
+        }
       }
-    } else {
-      return NextResponse.json(
-        { error: "No rated films found for this user." },
-        { status: 400 }
-      );
     }
+    return NextResponse.json(
+      { message: "Successfully updated personal top films for all users." },
+      { status: 200 }
+    );
   } catch (error) {
-    if (error.name === "JsonWebTokenError") {
-      return NextResponse.json({ error: "Invalid Token" }, { status: 401 });
-    }
     return NextResponse.json(
       { error: "Internal server error" },
       { status: 500 }

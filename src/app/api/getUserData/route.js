@@ -55,6 +55,7 @@ export async function GET(req) {
         lastName: decryptedLastName,
         ProfilePicture: ProfilePicture,
         age: user.Age,
+        personalFilm: user.personalTopFilm,
       },
       { status: 201 }
     );
