@@ -9,8 +9,8 @@
     max-width: var(--desktop-width);
     margin: 10px 0;
     height: auto;
-    max-height: 200px;
     position: sticky;
+    max-height: none;
     top: 0;
 }
 
@@ -43,7 +43,7 @@
     margin-left: 5px;
 }
 
-.top-details h1 {
+.top-title {
     color: azure;
     opacity: 0.9;
     font-family: var(--font-two);
@@ -275,7 +275,8 @@
 
   @media (min-width: 900px) {
     .banner {
-      height: 120px;
+      max-height: 40vh;
+      height: auto;
       margin: auto;
       position: relative;
       left: 8%;
@@ -314,8 +315,13 @@
       flex-wrap: wrap;
     }
 
-    .top-details h1 {
-      font-size: 25px;
+
+    .top-title {
+      font-size: 23px;
+      max-width: 435px;
+      white-space: nowrap;         
+      overflow-x: hidden;            
+      text-overflow: ellipsis;  
     }
 
     .year-director {
@@ -358,14 +364,26 @@
     .tag-overview {
       width: 135%;
       max-width: none;
+      max-height: 140px;
+      overflow-y: scroll;
+    }
+
+    .tag-overview::-webkit-scrollbar {
+      display: none;
     }
 
     .tag-overview h1 {
       font-size: 20px;
+      margin: 0;
+      max-width: 650px;
+      white-space: nowrap;         
+      overflow-x: hidden;            
+      text-overflow: ellipsis;  
     }
 
     .tag-overview p {
       font-size: 16px;
+      margin: 0;
     }
 
     .details-section {

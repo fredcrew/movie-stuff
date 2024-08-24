@@ -64,6 +64,7 @@
   }
 
 
+
   .detail-title {
     font-size: 13px;
     color: darkgrey;
@@ -84,7 +85,7 @@
     margin-top: 0;
     display: flex;
     gap: 20px;
-    overflow-x: scroll;
+    overflow-x: hidden;
     margin: 0;
   }
 

@@ -36,14 +36,14 @@ async function TopSection({ mediaId, mediaType }) {
 
         <div className={styles["top-details"]}>
           <div>
-            <h1>{filmData.title}</h1>
+            <h1 className={styles["top-title"]}>{filmData.title}</h1>
             <div className={styles["year-director"]}>
               <span>
                 {filmData.releaseDate
                   ? filmData.releaseDate.slice(0, 4)
                   : filmData.firstAirDate.slice(0, 4)}
               </span>{" "}
-              <span>•</span> <span>{credits.crewList[0].name}</span>
+              <span>•</span> <span>{credits.director.name}</span>
             </div>
           </div>
 
@@ -89,7 +89,7 @@ async function TopSection({ mediaId, mediaType }) {
             <div className={styles["detail-bit"]}>
               <p className={styles["detail-title"]}>DIRECTOR</p>
               <p className={styles["detail-content"]}>
-                {credits.crewList[0].name}
+                {credits.director.name}
               </p>
             </div>
 

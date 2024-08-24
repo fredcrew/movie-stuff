@@ -194,6 +194,16 @@ export async function getCreditsData(mediaId, mediaType) {
       }
     });
 
+    let director = data.crew.filter(
+      (person) => person.known_for_department === "Directing"
+    );
+
+    if (director.length > 0) {
+      director = director[0];
+    } else {
+      director = data.crew[0];
+    }
+
     const filteredCrewList = Array.from(uniqueCrewMembers.values())
       .filter((crew) => crew.profilePath)
       .slice(0, 12);
@@ -211,6 +221,7 @@ export async function getCreditsData(mediaId, mediaType) {
     const results = {
       crewList: filteredCrewList,
       castList: castMembers,
+      director,
     };
 
     return results;

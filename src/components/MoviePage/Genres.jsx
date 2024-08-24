@@ -58,7 +58,10 @@ function Genres({ genres, mediaType }) {
     <>
       <div className={styles["detail-bit"]}>
         <p className={styles["detail-title"]}>GENRES</p>
-        <div className={styles["detail-content"]}>
+        <div
+          className={styles["detail-content"]}
+          style={{ overflowX: genres.length > 3 ? "scroll" : "hidden" }}
+        >
           {genres.map((genre, index) => (
             <p key={index} onClick={() => activateGenre(genre.id)}>
               {genreNames[genre.id]}

@@ -8,7 +8,7 @@ const img_url = "https://image.tmdb.org/t/p/w500";
 
 function TopOfWeek() {
   const [topFilm, setTopFilm] = useState([]);
-  const [personalFilm, setPersonalFilm] = useState({});
+  const [personalFilm, setPersonalFilm] = useState();
 
   const { user } = useApi();
 
@@ -19,8 +19,10 @@ function TopOfWeek() {
           `https://api.themoviedb.org/3/movie/${user.personalTopFilm}?api_key=${apiKey}`
         );
 
-        const data = await response.json();
-        setPersonalFilm(data);
+        if (response.ok) {
+          const data = await response.json();
+          setPersonalFilm(data);
+        }
       }
     };
     getPersonalFilm();
@@ -57,27 +59,26 @@ function TopOfWeek() {
         </div>
       </Link>
 
-      <Link
-        className="ms-top-film-whole"
-        href={{
-          pathname: "/MoviePage",
-          query: { mediaId: personalFilm.id, mediaType: "movie" },
-        }}
-        onMouseEnter={() => HandleClick(personalFilm.poster_path)}
-        style={{
-          display: Object.keys(personalFilm).length !== 0 ? "flex" : "none",
-        }}
-      >
-        <img
-          src={img_url + personalFilm.poster_path}
-          className="ms-top-poster"
-          alt="moviestuff personal film of the week"
-        />
-        <div className="ms-top-film-details">
-          <h1 id="ms-top-title">Your Personal film of the week</h1>
-          <h1 className="ms-top-film-title">{personalFilm.title}</h1>
-        </div>
-      </Link>
+      {typeof personalFilm === "object" && (
+        <Link
+          className="ms-top-film-whole"
+          href={{
+            pathname: "/MoviePage",
+            query: { mediaId: personalFilm.id, mediaType: "movie" },
+          }}
+          onMouseEnter={() => HandleClick(personalFilm.poster_path)}
+        >
+          <img
+            src={img_url + personalFilm.poster_path}
+            className="ms-top-poster"
+            alt="moviestuff personal film of the week"
+          />
+          <div className="ms-top-film-details">
+            <h1 id="ms-top-title">Your Personal film of the week</h1>
+            <h1 className="ms-top-film-title">{personalFilm.title}</h1>
+          </div>
+        </Link>
+      )}
     </section>
   );
 }
