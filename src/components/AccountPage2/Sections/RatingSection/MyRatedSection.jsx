@@ -357,6 +357,7 @@ function MyRatedSection({ user }) {
               </>
             ) : (
               <Link
+                key={review.mediaId}
                 href={{
                   pathname: "/MoviePage",
                   query: {
