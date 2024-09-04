@@ -3,15 +3,17 @@ import connectDb from "../../../lib/dbConnect";
 import encryptDeterministic from "../../../Functions/EncryptDeterministic";
 import userModel from "../../../models/userModel";
 import userRated from "../../../models/RatedFilmsModel";
-import CryptoJS from "crypto-js";
+import cryptoJS from "crypto-js";
 const key = process.env.ENCRYPTION_KEY;
+const secret = process.env.JWT_SECRET;
+import jwt from "jsonwebtoken";
 
 export async function GET(req) {
   const url = new URL(req.url);
   const friend = url.searchParams.get("friend");
 
   const token = req.cookies.get("token").value;
-  const decodedToken = jwt.verify(JWT, secret);
+  const decodedToken = jwt.verify(token, secret);
   const UserID = decodedToken.id;
 
   try {
@@ -23,15 +25,15 @@ export async function GET(req) {
       UserNameCheck: encryptedFriendUserName,
     });
 
-    const decryptedLastName = CryptoJS.AES.decrypt(
+    const decryptedLastName = cryptoJS.AES.decrypt(
       friendUserModel.Email,
       key
-    ).toString(CryptoJS.enc.Utf8);
+    ).toString(cryptoJS.enc.Utf8);
 
-    const decryptedFirstName = CryptoJS.AES.decrypt(
+    const decryptedFirstName = cryptoJS.AES.decrypt(
       friendUserModel.FirstName,
       key
-    ).toString(CryptoJS.enc.Utf8);
+    ).toString(cryptoJS.enc.Utf8);
 
     if (!friendUserModel) {
       return NextResponse.json(

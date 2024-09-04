@@ -9,7 +9,7 @@ const generateToken = (user) => {
   const secret = "jdfgJMNdfgFFG";
 
   const options = {
-    expiresIn: "1h",
+    expiresIn: "4d",
   };
 
   return jwt.sign(payload, secret, options);

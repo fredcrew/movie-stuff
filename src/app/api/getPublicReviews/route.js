@@ -114,24 +114,32 @@ export async function GET(req) {
             };
           })
       );
-      return enhancedReviews;
+
+      const newEnhancedReviews = enhancedReviews.filter(
+        (review) => review.review.Review !== ""
+      );
+
+      return newEnhancedReviews;
     };
 
     if (token) {
       token = token.value;
+
       try {
         const decodedToken = jwt.verify(token, secret);
-        const currentUserId = decodedToken.id;
+        currentUserId = decodedToken.id;
 
         const friendModel = await friendsModel.findOne({
           UserID: currentUserId,
         });
 
         if (friendModel) {
-          const friendsList = friendModel.FriendsList;
+          const friendsList = friendModel.FriendsList.map(
+            (friend) => friend.FriendID
+          );
 
-          friendsShareReviews = friendsShareReviews.filter(
-            (review) => !friendsList.includes(review.UserId)
+          friendsShareReviews = friendsShareReviews.filter((review) =>
+            friendsList.includes(review.UserId)
           );
         } else {
           friendsShareReviews = [];
@@ -142,6 +150,10 @@ export async function GET(req) {
     } else {
       friendsShareReviews = [];
     }
+
+    publicShareReviews = publicShareReviews.filter(
+      (review) => review.UserId !== currentUserId
+    );
 
     const enhancedPublicShareReviews = await enhanceReviewsWithUserDetails(
       publicShareReviews,

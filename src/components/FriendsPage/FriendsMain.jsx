@@ -124,20 +124,6 @@ function FriendsMain() {
     setIsMessagingShowing(false);
   }, []);
 
-  const fetchMovieData = useCallback(async (movieId, type) => {
-    const mediatype = JSON.parse(type);
-    const url = `https://api.themoviedb.org/3/${mediatype}/${movieId}?api_key=${APIKEY}`;
-    const response = await fetch(url);
-
-    if (!response.ok) {
-      console.error(`Failed to fetch movie data for ID ${movieId}`);
-      return null;
-    }
-
-    const data = await response.json();
-    return data;
-  }, []);
-
   useEffect(() => {
     const checkIfMutualFriends = async () => {
       const response = await fetch(
@@ -226,7 +212,7 @@ function FriendsMain() {
             )}
           </div>
         ) : (
-          <h1 className="recent-friend-reviews">Recent Friend Reviews</h1>
+          <h1 className="recent-friend-reviews">All Recents</h1>
         )}
         <div className="add-friends-section">
           <input

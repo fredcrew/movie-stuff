@@ -5,10 +5,8 @@ import Profile from "./Profile";
 import styles from "./ProfileSection.module.css";
 import { FaPlus } from "react-icons/fa6";
 const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
-const imageURL = "https://image.tmdb.org/t/p/w500";
 import { useApi } from "@/Functions/APIContext";
 import { enableScroll, disableScroll } from "@/Functions/Scroll";
-import Link from "next/link";
 import MovieCard from "@/components/MovieCard/MovieCard";
 
 function ProfileSection() {

@@ -1,7 +1,7 @@
 .nav {
     width: var(--content-width);
     max-width: var(--desktop-width);
-    margin: 100px auto;
+    margin: 0 auto;
 }
 
 .nav h1 {
@@ -59,38 +59,11 @@
 
 .chosen-image {
     width: 25vw;
-    border-radius: 10px;
+    border-radius: 5px;
     height: auto;
 }
 
-.back-arrow {
-    transform: rotate(90deg);
-    color: cyan;
-    scale: 5;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    object-fit: contain;
-    transition: all 0.3s ease-in-out;
 
-}
-
-.forward-arrow {
-    transform: rotate(270deg);
-    color: cyan;
-    scale: 5;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    object-fit: contain;
-    transition: all 0.3s ease-in-out;
-}
-
-.forward-arrow:hover, .back-arrow:hover {
-    scale: 3.9;
-}
 
 
 
@@ -116,6 +89,6 @@
     }
 
     .chosen-image {
-        width: 70vw;
+        width: 80vw;
     }
 }

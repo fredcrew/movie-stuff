@@ -43,6 +43,10 @@ const UserSchema = new mongoose.Schema(
       type: Number,
       default: 0,
     },
+    PushTokens: {
+      type: Array,
+      default: [],
+    },
   },
   { timestamps: true }
 );

@@ -5,6 +5,13 @@ import MovieStuffFilm from "@/models/movieStuffFilm";
 const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
 
 export async function POST(req) {
+  const today = new Date();
+  const dayOfWeek = today.getDay();
+
+  if (dayOfWeek !== 1) {
+    return NextResponse.json({ error: "Not a monday" }, { status: 400 });
+  }
+
   try {
     await connectDb();
 

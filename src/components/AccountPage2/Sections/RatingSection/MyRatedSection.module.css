@@ -46,11 +46,11 @@
   }
   
   .searchbar {
-      height: 5px;
-      width: 200px; 
+      height: 4px;
+      width: 190px; 
       padding: 9px 3px;  
       border: 1px solid #ccc;  
-      border-radius: 10px;  
+      border-radius: 5px;  
       box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);  
       font-size: 12px; 
       color: white;  
@@ -65,7 +65,14 @@
       margin-top: 20px;
       display: flex;
       flex-direction: column;
-      gap: 70px;
+  }
+
+  .simple-view-parent {
+    gap: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    margin: 20px auto 0 auto;
+    justify-content: center;
   }
   
   .topright {
@@ -134,7 +141,6 @@
     font-size: 13px;
     margin-top: 0px;
     font-weight: 200;
-    /* max-height: 100px; */
     overflow-y: scroll;
   }
   
@@ -322,6 +328,19 @@
     top: 2px;
   }
 
+  .buttons-main {
+    display: flex;
+    justify-content: space-evenly;
+    gap: 10px;
+}
+
+.simpleViewPoster {
+  width: calc((900px / 5) - 20px);
+  height: auto;
+  border-radius: 3px;
+  border: 1px solid teal;
+}
+
 
 
   @media (max-width: 900px) {
@@ -330,49 +349,60 @@
         margin: auto;
         padding: 15px 0px;
         height: fit-content;
-        max-height: 80vh;
+        max-height: none;
         overflow-x: hidden;
         position: relative;
+        overflow-y: hidden;
     }
 
     .top-section {
         display: grid;
         flex-direction: column;
         width: 100%; 
-        background-color: var(--section-color);
+        justify-content: center;
     }
 
     .topright {
         gap: 10px;
         margin: 0 auto;
         flex-direction: row;
-        margin-top: 20px;
+        margin-top: 10px;
         justify-content: space-between;
         width: 90vw;
     }
-
+    
     .options {
-        width: 90px;
-        align-items: center;
-        margin: 0;
+      width: calc(33.33% - 20px);
+      align-items: center;
+      margin: 0;
+      height: 27px;
+      flex: 1;
     }
 
     .buttons-main {
         display: flex;
         justify-content: space-evenly;
+        gap: 10px;
+        flex-grow: 1;
+        width: 100%;
+        margin: auto;
     }
 
-    .buttons {
+    .filter-button {
         color: white;
-        min-width: 60px;
+        flex: 1;
       }
 
     .searchbar {
-        width: 25vw;
+        width: calc(33.33% - 20px);
         font-size: 16px;
-        padding: 10px 7px;
+        padding: 10px 5px;
     }
 
+    .simpleViewPoster {
+      width: 100px;
+    }
+    
 
     .movie {
         height: fit-content;

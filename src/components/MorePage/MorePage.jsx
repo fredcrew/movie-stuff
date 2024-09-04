@@ -218,37 +218,17 @@ function MorePageMain({ mediaId, mediaType, type }) {
         )}
       </nav>
       {isOpen && (
-        <div
-          className={styles["backdrop"]}
-          onClick={exitImage}
-          onTouchStart={handleTouchStart}
-          onTouchEnd={handleTouchEnd}
-          onTouchMove={handleTouchMove}
-        >
-          <div
-            className={styles["image-info"]}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div
-              className={styles["back-arrow"]}
-              onClick={(e) => {
-                nextImage(e);
-                e.stopPropagation();
-              }}
-            >
-              <IoIosArrowDropdownCircle />
-            </div>
+        <div className={styles["backdrop"]} onClick={exitImage}>
+          <div className={styles["image-info"]} onClick={exitImage}>
             <img
               src={img_url + currentImages[currentIndex]}
               alt="Movie Stuff"
               className={styles["chosen-image"]}
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
+              onTouchMove={handleTouchMove}
+              onClick={(e) => e.stopPropagation()}
             />
-            <div
-              className={styles["forward-arrow"]}
-              onClick={(e) => prevImage(e)}
-            >
-              <IoIosArrowDropdownCircle />
-            </div>
           </div>
         </div>
       )}

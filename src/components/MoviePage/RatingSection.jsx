@@ -2,8 +2,6 @@
 
 import React, { useState, useEffect } from "react";
 import styles from "./RatingSection.module.css";
-import { FaRegStarHalfStroke, FaRegStar } from "react-icons/fa6";
-import { FaStar } from "react-icons/fa";
 import { IoIosArrowDown } from "react-icons/io";
 import StarRating from "./StarRating";
 import { useApi } from "@/Functions/APIContext";

@@ -12,7 +12,7 @@ function TopBar({ personData }) {
     <nav className={styles["nav-bar"]}>
       <div className={styles["prof-name"]}>
         <div className={styles["profile-picture"]}>
-          <ProfilePicture user={personData} fontSize={35} />
+          <ProfilePicture user={personData} fontSize={35} HEIGHT={60} />
         </div>
         <h1>{personData?.friendUserName}</h1>
       </div>

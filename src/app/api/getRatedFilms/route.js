@@ -22,13 +22,19 @@ export async function GET(req) {
   const page = parseInt(url.searchParams.get("page")) || 1;
   const limit = parseInt(url.searchParams.get("limit")) || 10;
   const filterType = url.searchParams.get("filterType") || "all";
-  const selectedGenre = url.searchParams.get("selectedGenre") || "";
+  let selectedGenre = url.searchParams.get("selectedGenre") || "";
   const sortBy = url.searchParams.get("sortBy") || "default";
   const searchQuery = url.searchParams.get("search") || "";
 
   let JWT = req.cookies.get("token").value;
   const decodedToken = jwt.verify(JWT, secret);
   const UserId = decodedToken.id;
+
+  if (selectedGenre === "sci-fi") {
+    selectedGenre = "Science Fiction";
+  } else if (!selectedGenre) {
+    selectedGenre = "all";
+  }
 
   let isCurrentUser;
 
@@ -112,12 +118,17 @@ export async function GET(req) {
       );
     }
 
-    if (selectedGenre) {
-      userFilms = userFilms.filter((film) =>
-        film.genres
-          .map((genre) => genre.toLowerCase())
-          .includes(selectedGenre.toLowerCase())
-      );
+    const normalizedSelectedGenre = selectedGenre.toLowerCase();
+
+    if (normalizedSelectedGenre !== "all") {
+      userFilms = userFilms.filter((film) => {
+        return (
+          film.genres &&
+          film.genres.some(
+            (genre) => genre.toLowerCase() === normalizedSelectedGenre
+          )
+        );
+      });
     }
 
     if (sortBy === "lowest") {

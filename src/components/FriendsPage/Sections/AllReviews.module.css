@@ -12,149 +12,117 @@
 }
 
 .movie-poster {
-    width: 15vw;
-    border-radius: 10px;
+    width: 367px;
+    border-radius: 5px;
     height: auto;
+    margin: auto;
+    border: 1px solid teal;
+    z-index: 10;
+    position: relative;
 }
 
-.details-section {
+.gradient-overlay {
+    position: absolute;
+    bottom: 2px;
+    left: 29.7%;
+    height: 30%;
+    background: linear-gradient(to bottom, rgba(100, 100, 100, 0.0) 0%, rgba(0, 0, 0, 1) 100%);
+    z-index: 20;
+    width: calc(40.7% - 10px);
+    border-radius: 5px;
+    padding: 5px;
+}
+
+.title {
     color: cyan;
-    width: calc(50%);
-    display: flex;
-    flex-direction: column;
-    margin-top: auto;
-    margin: auto 5vw 10px 10px;
+    font-family: var(--font-one);
+    margin: 0;
 }
 
-.film-title-score-large-screen {
+.middle-row {
     display: flex;
     align-items: center;
-    gap: 20px;
+    justify-content: space-between;
+    width: 82%;
+    margin: 0;
+}
+
+.friend-name {
     color: aquamarine;
-}
-
-.film-title-score-small-screen {
-    display: none;
-}
-
-.prof-title {
-    display: flex;
-    gap: 10px;
+    font-family: var(--font-two);
+    margin: 0;
+    font-size: 20px;
+    margin-left: 5px;
 }
 
 .profile-picture {
-    width: 50px;
-    height: 50px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
-    object-fit: cover;
+    object-fit: contain;
 }
 
-.friend-review p {
-    max-width: 30vw;
-    font-weight: 200;
+.review {
+    color: lightblue;
+    max-height: 60px;
+    overflow-y: scroll;
+    margin: 0;
 }
 
-.friend-review h3 {
-    margin: 0 auto;
-    font-weight: 300;
-    font-size: 17px;
-}
-
-.forward-arrow, .back-arrow {
-    font-size: 40px;
-    background-color: grey;
-    border-radius: 50%;
-    width: 50px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 50px;
-    transition: all 0.3s ease-in-out;
-}
-
-.forward-arrow:hover, .back-arrow:hover {
-    scale: 0.9;
-}
-
-.back-arrow {
-    transform: rotate(90deg);
-}
-
-.forward-arrow {
-    transform: rotate(270deg);
+.nextButton {
+    background-color: lightblue;
+    padding: 5px 35px;
+    border: none;
+    border-radius: 5px;
+    color: darkslategray;
+    font-weight: 500;
+    position: absolute;
+    right: 30%;
+    margin-top: 5px;
 }
 
 
 @media (max-width: 900px) {
-    .forward-arrow, .back-arrow {
-        width: 30px;
-        height: 30px;
-    }
 
     .film-parent {
         align-items: center;
         justify-content: center;
     }
 
-    .poster-details-small-screen {
-        margin: auto;
-    }
-
-    .profile-picture {
-        height: 35px;
-        width: 35px;
-        border-radius: 50%;
-    }
-
-    .film-title-score-small-screen {
-        display: flex;
-        align-items: center;
-        flex-direction: column;
-        gap: 0px;
-        color: aquamarine;
-        width: 33vw;
-        justify-content: center;
-    }
-
-    .details-section {
-        height: fit-content;
-    }
-
-    .film-title-score-small-screen h1 {
-        font-size: 15px;
-        text-align: center;
-        margin: 0;
-        margin-bottom: 5px;
-    }
-
-    .film-title-score-small-screen span {
-        margin: 0;
-    }
-    
-    .film-title-score-large-screen {
-        display: none;
-    }
-
     .movie-poster {
-        width: 33vw;
+        width: 75vw;
         height: auto;
     }
 
-    .prof-title {
-        align-items: center;
-        margin-bottom: 0;
+    .gradient-overlay {
+        left: 10%;
+        height: 33%;
+        width: calc(80% - 10px);
     }
 
-    .prof-title h3 {
-        font-size: 18px;
-        margin-bottom: 3px;
+    .profile-picture {
+        width: 30px;
+        height: 30px;
     }
 
-    .friend-review p {
-        max-width: none;
-        max-height: 150px;
-        overflow-y: scroll;
-        font-size: 13px;
-        margin-top: 0;
+    .middle-row {
+        width: 100%;
+        margin-top: -10px;
     }
+
+    .friend-name {
+        color: aquamarine;
+        font-family: var(--font-two);
+        margin: 0;
+        font-size: 17px;
+    }
+
+    .review {
+        margin-top: -10px;
+    }
+
+    .nextButton {
+        display: none;
+    }
+
 }

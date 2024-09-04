@@ -1,19 +1,24 @@
 import React from "react";
 import "./ProfilePicture.css";
 
-function ProfilePicture({ user, fontSize = 40 }) {
+function ProfilePicture({ user, fontSize = 40, HEIGHT = 35 }) {
   if (!user) {
     return <div></div>;
   }
 
   return (
     <>
-      <div className="background-div">
+      <div className="background-div" style={{ width: HEIGHT, height: HEIGHT }}>
         {user.ProfilePicture !== "" ? (
           <img
             src={user.ProfilePicture}
             alt="Movie Stuff"
             className="prof-pic"
+            style={{
+              width: "100%",
+              height: "100%",
+              borderRadius: 50,
+            }}
           />
         ) : (
           <span className="initials" style={{ fontSize: `${fontSize}px` }}>

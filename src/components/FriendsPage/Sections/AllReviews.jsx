@@ -1,11 +1,11 @@
 "use client";
 
 import React, { useEffect, useState, useCallback } from "react";
-import styles from "./AllReviews.module.css";
-import { IoIosArrowDropdownCircle } from "react-icons/io";
+
 const APIKEY = "bacf2fc34ab8b71db7949942e4b1d87f";
-const imageURL = "https://image.tmdb.org/t/p/w500";
-import ProfilePicture from "@/components/UserImages/ProfilePicture";
+import TinderCard from "react-tinder-card";
+import ReviewCard from "./ReviewCard";
+import styles from "./AllReviews.module.css";
 
 function AllReviews({ friends }) {
   const [friendReviews, setFriendReviews] = useState([]);
@@ -60,16 +60,6 @@ function AllReviews({ friends }) {
     }
   }, []);
 
-  const formatDate = (isoDate) => {
-    const date = new Date(isoDate);
-
-    const month = String(date.getMonth() + 1).padStart(2, "0");
-    const day = String(date.getDate()).padStart(2, "0");
-    const year = date.getFullYear();
-
-    return `${month}/${day}/${year}`;
-  };
-
   useEffect(() => {
     if (friends && friends.length > 0) {
       const fetchAllReviews = async () => {
@@ -95,75 +85,23 @@ function AllReviews({ friends }) {
     setCurrentIndex((prevIndex) => (prevIndex + 1) % friendReviews.length);
   };
 
-  const goToPreviousReview = () => {
-    setCurrentIndex(
-      (prevIndex) =>
-        (prevIndex - 1 + friendReviews.length) % friendReviews.length
-    );
-  };
-
   const currentReview = friendReviews[currentIndex] || {};
 
   return (
     <>
-      <nav className={styles["parent"]}>
-        <div className={styles["back-arrow"]} onClick={goToPreviousReview}>
-          <IoIosArrowDropdownCircle />
-        </div>
+      {friendReviews.length > 0 && (
+        <TinderCard
+          key={currentIndex}
+          onSwipe={goToNextReview}
+          preventSwipe={["up", "down", "right"]}
+        >
+          <ReviewCard friendReview={currentReview} />
 
-        {friendReviews && friendReviews.length > 0 ? (
-          <section className={styles["film-parent"]}>
-            <div className={styles["poster-details-small-screen"]}>
-              <img
-                src={imageURL + currentReview.movieData.poster_path}
-                alt="Movie Stuff"
-                className={styles["movie-poster"]}
-              />
-              <div className={styles["film-title-score-small-screen"]}>
-                <h1>
-                  {currentReview.movieData.title
-                    ? currentReview.movieData.title
-                    : currentReview.movieData.name}
-                </h1>
-                <span>
-                  {Math.round(currentReview.movieData.vote_average * 10)}%
-                </span>
-              </div>
-            </div>
-            <div className={styles["details-section"]}>
-              <div className={styles["film-title-score-large-screen"]}>
-                <h1>
-                  {currentReview.movieData.title
-                    ? currentReview.movieData.title
-                    : currentReview.movieData.name}
-                </h1>
-                <span>
-                  {Math.round(currentReview.movieData.vote_average * 10)}%
-                </span>
-              </div>
-
-              <div className={styles["prof-title"]}>
-                <div className={styles["profile-picture"]}>
-                  <ProfilePicture user={currentReview} fontSize={23} />
-                </div>
-                <h3>{currentReview.friendUserName} said:</h3>
-              </div>
-              <div className={styles["friend-review"]}>
-                <p>{currentReview.review.Review}</p>
-                <h3>{currentReview.friendUserName} gave: 90%</h3>
-                <h3> Date: {formatDate(currentReview.review.updatedAt)}</h3>
-              </div>
-            </div>
-          </section>
-        ) : (
-          <h2 style={{ color: "cyan" }}>
-            {friends && friends.length === 0 ? "No friends" : "Loading..."}
-          </h2>
-        )}
-        <div className={styles["forward-arrow"]}>
-          <IoIosArrowDropdownCircle onClick={goToNextReview} />
-        </div>
-      </nav>
+          <button className={styles["nextButton"]} onClick={goToNextReview}>
+            Next
+          </button>
+        </TinderCard>
+      )}
     </>
   );
 }

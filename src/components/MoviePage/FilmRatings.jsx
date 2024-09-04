@@ -174,7 +174,6 @@ function FilmRatings({ mediaId }) {
             enableScroll();
           }}
         >
-          {" "}
           {pieChartData ? (
             <Pie
               data={pieChartData}
