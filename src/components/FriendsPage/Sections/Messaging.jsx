@@ -17,11 +17,8 @@ function Messaging({ activeFriend }) {
       const messageToSend = filmInfoArray
         ? JSON.stringify(filmInfoArray)
         : inputValue;
-      const encryptedValue = CryptoJS.AES.encrypt(
-        messageToSend,
-        key
-      ).toString();
-      sendMessage(encryptedValue);
+
+      sendMessage(messageToSend);
     }
   };
 
@@ -49,7 +46,7 @@ function Messaging({ activeFriend }) {
     }
   };
 
-  const sendMessage = async (encryptedValue) => {
+  const sendMessage = async (message) => {
     try {
       const response = await fetch("/api/sendMessage", {
         method: "POST",
@@ -57,8 +54,9 @@ function Messaging({ activeFriend }) {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          message: encryptedValue,
+          message,
           activeFriend: activeFriend,
+          isFilm: false,
         }),
       });
 

@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import React, { useEffect } from "react";
 import Link from "next/link";
 import HandleClick from "@/Functions/HandleClick";
 import "./MovieCard.css";
@@ -7,6 +7,7 @@ import "./MovieCard.css";
 function MovieCard({
   title,
   posterPath,
+  name,
   id,
   voteAverage,
   imgURL,

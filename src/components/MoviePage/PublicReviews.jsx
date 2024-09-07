@@ -10,7 +10,7 @@ import ProfilePicture from "../UserImages/ProfilePicture";
 import Stars from "@/Functions/Stars";
 import { enableScroll, disableScroll } from "@/Functions/Scroll";
 
-function PublicReviews({ mediaId }) {
+function PublicReviews({ mediaId, title }) {
   const [publicReviews, setPublicReviews] = useState([]);
   const [friendReviews, setFriendReviews] = useState([]);
   const [activeReview, setActiveReview] = useState(null);
@@ -30,6 +30,7 @@ function PublicReviews({ mediaId }) {
           UserId: activeReview.UserId,
           content: type,
           mediaId,
+          title,
         }),
       });
 
@@ -59,6 +60,7 @@ function PublicReviews({ mediaId }) {
           UserId: activeReview.UserId,
           content: comment,
           mediaId,
+          title,
         }),
       });
 

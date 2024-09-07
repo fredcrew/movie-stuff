@@ -3,9 +3,7 @@ import React, { useEffect, useState } from "react";
 import { FaRegHeart, FaHeart } from "react-icons/fa";
 import styles from "./WatchListFunction.module.css";
 import { PiShareFatFill } from "react-icons/pi";
-import CryptoJS from "crypto-js";
 import { useApi } from "@/Functions/APIContext";
-const key = "dfregfdrfa";
 import { enableScroll, disableScroll } from "@/Functions/Scroll";
 
 function WatchListFunctions({ mediaId, mediaType }) {
@@ -146,11 +144,10 @@ function WatchListFunctions({ mediaId, mediaType }) {
   const submit = () => {
     const messageToSend = `[${mediaId}, "${mediaType}"]`;
 
-    const encryptedValue = CryptoJS.AES.encrypt(messageToSend, key).toString();
-    sendMessage(encryptedValue);
+    sendMessage(messageToSend);
   };
 
-  const sendMessage = async (encryptedValue) => {
+  const sendMessage = async (message) => {
     try {
       const response = await fetch("/api/sendMessage", {
         method: "POST",
@@ -158,8 +155,9 @@ function WatchListFunctions({ mediaId, mediaType }) {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          message: encryptedValue,
+          message,
           activeFriend: chosenFriend,
+          isFilm: true,
         }),
       });
 

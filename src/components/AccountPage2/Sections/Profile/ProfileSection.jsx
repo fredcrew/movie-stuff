@@ -198,7 +198,7 @@ function ProfileSection() {
             fetchedData.map((film) => (
               <MovieCard
                 key={film.id}
-                title={film.original_title}
+                title={film.title || film.name}
                 posterPath={film.poster_path}
                 id={film.id}
                 overview={film.overview}

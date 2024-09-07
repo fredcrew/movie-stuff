@@ -35,7 +35,10 @@ async function MiddleSection({ mediaId, mediaType }) {
         <News title={filmData.title} />
       </section>
 
-      <PublicReviews mediaId={mediaId} />
+      <PublicReviews
+        mediaId={mediaId}
+        title={filmData.title || filmData.name}
+      />
 
       <section className={styles["page"]}>
         <CastCrew mediaId={mediaId} mediaType={mediaType} />
