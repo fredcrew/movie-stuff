@@ -23,6 +23,7 @@ export async function POST(req) {
       Descriptions,
       MediaType,
       PublicShare,
+      genres,
       FriendsShare,
     } = await req.json();
 
@@ -48,6 +49,7 @@ export async function POST(req) {
             MediaType,
             PublicShare,
             FriendsShare,
+            Genres: genres,
           },
         ],
       });
@@ -66,6 +68,7 @@ export async function POST(req) {
         MediaType,
         PublicShare,
         FriendsShare,
+        Genres: genres,
       };
 
       if (existingReviewIndex > -1) {

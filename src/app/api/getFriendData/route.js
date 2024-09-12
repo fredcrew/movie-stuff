@@ -71,6 +71,32 @@ export async function GET(req) {
         ? totalRating / friendRatedModel.Reviews.length
         : 0;
 
+    let topGenresWithPercentage;
+
+    if (friendRatedModel.Reviews.length > 0) {
+      let genreCount = {};
+
+      friendRatedModel.Reviews.forEach((review) => {
+        if (review.Genres && Array.isArray(review.Genres)) {
+          review.Genres.forEach((genre) => {
+            genreCount[genre] = (genreCount[genre] || 0) + 1;
+          });
+        }
+      });
+
+      topGenresWithPercentage = Object.keys(genreCount)
+        .sort((a, b) => genreCount[b] - genreCount[a])
+        .slice(0, 4)
+        .map((genre) => ({
+          genre,
+          count: genreCount[genre],
+          percentage: (
+            (genreCount[genre] / friendRatedModel.Reviews.length) *
+            100
+          ).toFixed(2),
+        }));
+    }
+
     const friendData = {
       firstName: friendFirstName,
       lastName: friendLastName,
@@ -82,6 +108,7 @@ export async function GET(req) {
       Comments: friendUserModel.Comments,
       joined,
       friendUserName,
+      topGenres: topGenresWithPercentage,
     };
 
     data.push(friendData);

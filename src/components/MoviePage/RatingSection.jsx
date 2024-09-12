@@ -10,7 +10,7 @@ import MainRating from "./MainStarRating";
 import { filmAttributes } from "@/Functions/FilmAttributes";
 import { enableScroll, disableScroll } from "@/Functions/Scroll";
 
-function RatingSection({ mediaId, mediaType }) {
+function RatingSection({ mediaId, mediaType, genres }) {
   const [activated, setActivated] = useState(false);
   const [submitted, setSubmitted] = useState("Submit Rating");
   const [arrowRotate, setArrowRotate] = useState(true);
@@ -41,6 +41,7 @@ function RatingSection({ mediaId, mediaType }) {
     PublicShare: true,
     Descriptions: ["", ""],
     MediaType: mediaType,
+    genres
   });
 
   const sendReview = async (e) => {

@@ -136,7 +136,7 @@ async function TopSection({ mediaId, mediaType }) {
 
       <FilmRatings mediaId={mediaId} mediaType={mediaType} />
 
-      <RatingSection mediaId={mediaId} mediaType={mediaType} />
+      <RatingSection mediaId={mediaId} mediaType={mediaType} genres={filmData.genres}/>
     </div>
   );
 }
