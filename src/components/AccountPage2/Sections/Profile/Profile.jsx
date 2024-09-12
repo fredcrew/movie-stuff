@@ -162,7 +162,7 @@ function Profile({ currentFriend }) {
               </div>
 
               <div className={styles["detail"]}>
-                <h1>Number of Comments</h1>
+                <h1>NUMBER OF COMMENTS</h1>
                 <p>{friendData.Comments}</p>
               </div>
             </section>
