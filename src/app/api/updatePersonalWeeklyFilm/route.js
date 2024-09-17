@@ -108,7 +108,7 @@ async function fetchPersonalTopFilm(filmData) {
   }
 }
 
-export async function POST(req) {
+export async function GET(req) {
   const today = new Date();
   const dayOfWeek = today.getDay();
 
@@ -137,12 +137,16 @@ export async function POST(req) {
         if (personalTopFilm) {
           const mediaId = personalTopFilm.id;
 
+          console.log(mediaId);
+
           await userModel.findByIdAndUpdate(UserId, {
             $set: { personalTopFilm: mediaId },
           });
         }
       }
     }
+
+    console.log("dfg");
     return NextResponse.json(
       { message: "Successfully updated personal top films for all users." },
       { status: 200 }

@@ -14,9 +14,9 @@ function TopOfWeek() {
 
   useEffect(() => {
     const getPersonalFilm = async () => {
-      if (user && user.personalTopFilm !== 0) {
+      if (user && user.personalFilm !== 0) {
         const response = await fetch(
-          `https://api.themoviedb.org/3/movie/${user.personalTopFilm}?api_key=${apiKey}`
+          `https://api.themoviedb.org/3/movie/${user.personalFilm}?api_key=${apiKey}`
         );
 
         if (response.ok) {
@@ -26,6 +26,18 @@ function TopOfWeek() {
       }
     };
     getPersonalFilm();
+  }, [user]);
+
+  useEffect(() => {
+    const test = async () => {
+      const response = await fetch("/api/updatePersonalWeeklyFilm", {
+        method: "GET",
+      });
+
+      const data = await response.json();
+    };
+
+    test();
   }, []);
 
   useEffect(() => {
