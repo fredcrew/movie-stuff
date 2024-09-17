@@ -4,10 +4,6 @@ import MovieStuffFilm from "@/models/movieStuffFilm";
 
 const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
 
-export async function GET() {
-  return NextResponse.json({ message: "success" }, { status: 200 });
-}
-
 export async function GET(req) {
   const today = new Date();
   const dayOfWeek = today.getDay();

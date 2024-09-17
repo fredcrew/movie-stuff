@@ -146,7 +146,6 @@ export async function GET(req) {
       }
     }
 
-    console.log("dfg");
     return NextResponse.json(
       { message: "Successfully updated personal top films for all users." },
       { status: 200 }
