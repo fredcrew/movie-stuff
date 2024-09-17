@@ -112,9 +112,9 @@ export async function GET(req) {
   const today = new Date();
   const dayOfWeek = today.getDay();
 
-  // if (dayOfWeek !== 1) {
-  //   return NextResponse.json({ error: "Not a monday" }, { status: 400 });
-  // }
+  if (dayOfWeek !== 1) {
+    return NextResponse.json({ error: "Not a monday" }, { status: 400 });
+  }
 
   try {
     await connectDb();
@@ -145,6 +145,8 @@ export async function GET(req) {
         }
       }
     }
+
+    console.log("jhujh");
 
     return NextResponse.json(
       { message: "Successfully updated personal top films for all users." },
