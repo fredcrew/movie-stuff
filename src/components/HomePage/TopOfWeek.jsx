@@ -29,18 +29,6 @@ function TopOfWeek() {
   }, [user]);
 
   useEffect(() => {
-    const test = async () => {
-      const response = await fetch("/api/updatePersonalWeeklyFilm", {
-        method: "GET",
-      });
-
-      const data = await response.json();
-    };
-
-    test();
-  }, []);
-
-  useEffect(() => {
     const getTopFilm = async () => {
       const response = await fetch(`/api/getMovieStuffFilm`);
 
