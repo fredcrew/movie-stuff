@@ -50,8 +50,8 @@ function MoviesForAllMain() {
     <section className="page1">
       <header className="movies-all-title">{selectedList.theme}</header>
       <section id="movie-main">
-        {moviesData.map((movieData) => (
-          <MovieCard movieData={movieData} />
+        {moviesData.map((movieData, index) => (
+          <MovieCard movieData={movieData} key={index} />
         ))}
       </section>
     </section>
