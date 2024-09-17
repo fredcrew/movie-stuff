@@ -14,6 +14,10 @@ function MovieCard({ movieData }) {
     }
   }
 
+  const handleMouseLeave = () => {
+    document.documentElement.style.setProperty("--dominant-color", "black");
+  };
+
   return (
     <Link
       className="singular-movie-main"
@@ -22,14 +26,15 @@ function MovieCard({ movieData }) {
         query: { mediaId: movieData.id, mediaType: "movie" },
       }}
       onMouseEnter={() => HandleClick(movieData.poster_path)}
+      onMouseLeave={handleMouseLeave}
       key={movieData.id}
       style={{
         backgroundImage: `url(https://image.tmdb.org/t/p/original/${movieData.poster_path})`,
       }}
     >
       <h1 id="movie-title">
-        {movieData.title.length > 23
-          ? movieData.title.slice(0, 23) + "..."
+        {movieData.title.length > 31
+          ? movieData.title.slice(0, 31) + "..."
           : movieData.title}
       </h1>
       <h2 id="movie-score">{getRating(movieData)}</h2>
