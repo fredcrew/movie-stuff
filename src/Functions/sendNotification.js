@@ -1,3 +1,5 @@
+import { messaging } from "./firebase-admin";
+
 export async function sendPushNotification(expoPushToken, body, title) {
   const message = {
     to: expoPushToken,
@@ -20,3 +22,29 @@ export async function sendPushNotification(expoPushToken, body, title) {
     console.error("Error sending notification:", error);
   }
 }
+
+// import { messaging } from "./firebase-admin";
+
+// export async function sendPushNotification(fcmToken, body, title) {
+//   const message = {
+//     token: fcmToken, // Use the FCM token here
+//     notification: {
+//       title, // Notification title
+//       body, // Notification body
+//     },
+//     android: {
+//       priority: "high", // Set priority for Android notifications
+//       notification: {
+//         sound: "default", // Ensure sound is played on Android
+//       },
+//     },
+//   };
+
+//   try {
+//     // Use Firebase Admin SDK to send the notification
+//     const response = await messaging.send(message);
+//     console.log("Successfully sent message:", response);
+//   } catch (error) {
+//     console.error("Error sending notification:", error);
+//   }
+// }

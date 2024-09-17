@@ -1,11 +1,20 @@
-import { NextResponse } from "next/server";
+// import { NextResponse } from "next/server";
 // import connectDb from "../../../lib/dbConnect";
 // import MovieStuffFilm from "@/models/movieStuffFilm";
 
 // const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
 
-export async function GET() {
-  return NextResponse.json({ message: "success" }, { status: 200 });
+// export async function GET() {
+//   return NextResponse.json({ message: "success" }, { status: 200 });
+// }
+
+export default async function handler(req, res) {
+  if (req.method === "GET") {
+    return res.status(200).json({ message: "success" });
+  } else {
+    res.setHeader("Allow", ["GET"]);
+    return res.status(405).json({ sdf: "defrg" });
+  }
 }
 
 // export async function GET(req) {
