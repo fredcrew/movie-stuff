@@ -25,6 +25,8 @@
     color: white;
     position: relative;
     z-index: 1; 
+    font-weight: 500;
+    font-size: 13;
 }
 
 .singular-movie-main {

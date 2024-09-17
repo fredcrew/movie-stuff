@@ -71,6 +71,32 @@ export async function GET(req) {
         ? totalRating / friendRatedModel.Reviews.length
         : 0;
 
+    let topYearsWithPercentage;
+
+    if (friendRatedModel.Reviews.length > 0) {
+      let yearCount = {};
+
+      friendRatedModel.Reviews.forEach((review) => {
+        if (review.ReleaseDate) {
+          console.log(review);
+          yearCount[review.ReleaseDate.slice(0, 3)] =
+            (yearCount[review.ReleaseDate.slice(0, 3)] || 0) + 1;
+        }
+      });
+
+      topYearsWithPercentage = Object.keys(yearCount)
+        .sort((a, b) => yearCount[b] - yearCount[a])
+        .slice(0, 6)
+        .map((year) => ({
+          year,
+          count: yearCount[year],
+          percentage: (
+            (yearCount[year] / friendRatedModel.Reviews.length) *
+            100
+          ).toFixed(1),
+        }));
+    }
+
     let topGenresWithPercentage;
 
     if (friendRatedModel.Reviews.length > 0) {
@@ -93,45 +119,30 @@ export async function GET(req) {
           percentage: (
             (genreCount[genre] / friendRatedModel.Reviews.length) *
             100
-          ).toFixed(2),
+          ).toFixed(1),
         }));
     }
 
-    const friendData = {
-      firstName: friendFirstName,
-      lastName: friendLastName,
-      Banner: friendUserModel.Banner,
-      ProfilePicture: friendUserModel.ProfilePicture,
-      NoReviews: friendRatedModel.Reviews.length,
-      NoFStars: NoFStars.length,
-      AverageRating: averageRating.toFixed(2),
-      Comments: friendUserModel.Comments,
-      joined,
-      friendUserName,
-      topGenres: topGenresWithPercentage,
-    };
-
-    data.push(friendData);
-
-    let recentReviews = [];
+    let totalHoursWatched = 0;
 
     friendRatedModel.Reviews.forEach((review) => {
-      recentReviews.push({
-        mediaId: review.mediaId,
-        mediaType: review.MediaType,
-        FriendsShare: review.FriendsShare,
-      });
+      if (review.MediaType === "movie") {
+        totalHoursWatched += Number(review.Runtime);
+      }
     });
+
+    let recentReviews = friendRatedModel.Reviews.map((review) => ({
+      mediaId: review.mediaId,
+      mediaType: review.MediaType,
+      FriendsShare: review.FriendsShare,
+      genres: review.Genres,
+    }));
 
     if (UserID !== friendID) {
       recentReviews = recentReviews.filter((review) => review.FriendsShare);
     }
 
-    const reversedArray = recentReviews.reverse();
-
-    const updatedRecentReviews = reversedArray.slice(0, 5);
-
-    data.push({ recentReviews: updatedRecentReviews });
+    const updatedRecentReviews = recentReviews.reverse().slice(0, 5);
 
     let FStarReviews = NoFStars.map((FStarReview) => ({
       mediaId: FStarReview.mediaId,
@@ -141,10 +152,32 @@ export async function GET(req) {
 
     if (UserID !== friendID) {
       FStarReviews = FStarReviews.filter((review) => review.FriendsShare);
-      data.push({ FStarReviews: FStarReviews });
-    } else {
-      data.push({ FStarReviews: FStarReviews });
     }
+
+    const friendData = {
+      firstName: friendFirstName,
+      lastName: friendLastName,
+      ProfilePicture: friendUserModel.ProfilePicture,
+      NoReviews: friendRatedModel.Reviews.length,
+      NoFStars: FStarReviews.length,
+      AverageRating: averageRating.toFixed(2),
+      Comments: friendUserModel.Comments,
+      joined,
+      friendUserName,
+      topGenres: topGenresWithPercentage,
+      topYears: topYearsWithPercentage,
+      totalHoursWatched,
+      averageRuntime:
+        totalHoursWatched /
+        friendRatedModel.Reviews.filter(
+          (review) => review.MediaType === "movie"
+        ).length,
+    };
+
+    data.push(friendData);
+
+    data.push({ recentReviews: updatedRecentReviews });
+    data.push({ FStarReviews });
 
     return NextResponse.json({ data }, { status: 200 });
   } catch (error) {

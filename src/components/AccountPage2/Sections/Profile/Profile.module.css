@@ -14,14 +14,14 @@
 
 .detail h1 {
     font-family: var(--font-one);
-    font-size: 15px;
+    font-size: 13px;
     margin-bottom: 3px;
 }
 
 .detail p {
     border-top: 1px solid darkslategray;
     border-bottom: 1px solid darkslategray;
-    padding: 4px 0;
+    padding: 2px 0;
     width: 350px;
     font-size: 18px;
     margin: 0;
@@ -66,6 +66,10 @@
         width: 94vw;
     }
 
+    .detail p {
+        max-width: none;
+        width: 100%;
+    }
 
     .films-section {
         gap: 40px;

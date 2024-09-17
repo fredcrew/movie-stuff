@@ -11,13 +11,13 @@ import TopBar from "../AccountPage2/TopBar";
 import useGetFriendData from "@/Fetches/getFriendData";
 
 function FriendsMain() {
-  const sections = ["AllReviews", "Profile", "Reviewed"];
+  const sections = ["AllReviews", "Profile", "Reviewed", "Message"];
   const [activeSectionIndex, setActiveSectionIndex] = useState(0);
   const [showDropdown, setShowDropdown] = useState(false);
   const [dropdownData, setDropdownData] = useState("");
   const [myFriends, setMyFriends] = useState([]);
   const [activeFriend, setActiveFriend] = useState(null);
-  const [buttonText, setButtonText] = useState("All Reviews");
+  const [buttonText, setButtonText] = useState("All");
   const [areMutualFriends, setAreMutualFriends] = useState(false);
   const [isMessagingShowing, setIsMessagingShowing] = useState(false);
   const [userData, setUserData] = useState();
@@ -37,9 +37,25 @@ function FriendsMain() {
     };
   }, []);
 
+  useEffect(() => {
+    if (buttonText === "Message") {
+      setIsMessagingShowing(true);
+    } else {
+      setIsMessagingShowing(false);
+    }
+  }, [buttonText]);
+
   const handleButtonClick = () => {
     setActiveSectionIndex((activeSectionIndex + 1) % sections.length);
-    setButtonText(activeSectionIndex === 0 ? "Review" : "Profile");
+    setButtonText(
+      activeSectionIndex === 0
+        ? "Profile"
+        : activeSectionIndex === 1
+        ? "Reviews"
+        : activeSectionIndex === 3
+        ? "All"
+        : "Message"
+    );
   };
 
   const handleClick = async () => {
@@ -171,21 +187,49 @@ function FriendsMain() {
 
   return (
     <>
-      <header className="top-section">
-        {userData ? (
-          <div className="your-profile-picture">
-            <ProfilePicture user={userData} fontSize={22} />
-          </div>
-        ) : (
-          <div></div>
-        )}
+      <div>
+        <header className="top-section">
+          {userData ? (
+            <div className="your-profile-picture">
+              <ProfilePicture user={userData} fontSize={22} />
+            </div>
+          ) : (
+            <div></div>
+          )}
 
-        <div className="lhs-buttons">
-          <button onClick={handleButtonClick} disabled={myFriends.length === 0}>
-            {buttonText}
-          </button>
-        </div>
-        {activeSectionIndex !== 0 ? (
+          <div className="lhs-buttons">
+            <button
+              onClick={handleButtonClick}
+              disabled={myFriends.length === 0}
+            >
+              {buttonText}
+            </button>
+          </div>
+
+          <div className="add-friends-section">
+            <input
+              type="text"
+              placeholder="Add friends"
+              onKeyUp={handleSubmit}
+              onChange={handleChange}
+            />
+
+            {showDropdown && (
+              <div className="dropdown">
+                <div>
+                  <h1>{dropdownData}</h1>
+                  {dropdownData === "No user found" ? (
+                    <div></div>
+                  ) : (
+                    <button onClick={handleClick}>Add</button>
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
+        </header>
+
+        {myFriends.length > 1 && activeSectionIndex !== 0 && (
           <div className="friend-names">
             {Array.isArray(myFriends) && myFriends.length > 0 ? (
               myFriends.map((friend) => (
@@ -211,41 +255,8 @@ function FriendsMain() {
               <div>No Friends</div>
             )}
           </div>
-        ) : (
-          <h1 className="recent-friend-reviews">All Recents</h1>
         )}
-        <div className="add-friends-section">
-          <input
-            type="text"
-            placeholder="Add friends"
-            onKeyUp={handleSubmit}
-            onChange={handleChange}
-          />
-
-          {showDropdown && (
-            <div className="dropdown">
-              <div>
-                <h1>{dropdownData}</h1>
-                {dropdownData === "No user found" ? (
-                  <div></div>
-                ) : (
-                  <button onClick={handleClick}>Add</button>
-                )}
-              </div>
-            </div>
-          )}
-        </div>
-        {areMutualFriends ? (
-          <aside
-            className="messaging-toggle"
-            onClick={() => setIsMessagingShowing(!isMessagingShowing)}
-          >
-            Message
-          </aside>
-        ) : (
-          <div></div>
-        )}
-      </header>
+      </div>
 
       <div className="bottom-sections">
         <section
@@ -284,7 +295,13 @@ function FriendsMain() {
             </div>
           ))}
         </section>
-        {isMessagingShowing && <Messaging activeFriend={activeFriend} />}
+        {isMessagingShowing ? (
+          areMutualFriends ? (
+            <Messaging activeFriend={activeFriend} />
+          ) : (
+            <h1>Need to be mutual friends to message</h1>
+          )
+        ) : null}
       </div>
     </>
   );

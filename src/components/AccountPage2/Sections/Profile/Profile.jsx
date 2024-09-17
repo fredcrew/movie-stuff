@@ -5,6 +5,8 @@ import HandleClick from "@/Functions/HandleClick";
 import useGetFriendData from "@/Fetches/getFriendData";
 const imageURL = "https://image.tmdb.org/t/p/w500";
 import Link from "next/link";
+import FavGenres from "./subSections/favGenres";
+import FavYears from "./subSections/faveYears";
 
 function Profile({ currentFriend }) {
   const [recentReviews, setRecentReviews] = useState([]);
@@ -25,29 +27,6 @@ function Profile({ currentFriend }) {
       getFriendData(currentFriend).finally(() => setLoading(false));
     }
   }, [currentFriend, getFriendData]);
-
-  const genreNames = {
-    28: "Action",
-    12: "Adventure",
-    16: "Animation",
-    35: "Comedy",
-    80: "Crime",
-    99: "Documentary",
-    18: "Drama",
-    10751: "Family",
-    14: "Fantasy",
-    36: "History",
-    27: "Horror",
-    10402: "Music",
-    9648: "Mystery",
-    10749: "Romance",
-    878: "Science Fiction",
-    10770: "TV Movie",
-    53: "Thriller",
-    10752: "War",
-    37: "Western",
-  };
-
 
   if (loading) {
     return (
@@ -108,6 +87,13 @@ function Profile({ currentFriend }) {
     );
   }
 
+  function convertMinutesToHoursMinutes(minutes) {
+    const hours = Math.floor(minutes / 60);
+    const remainingMinutes = (minutes % 60).toFixed(0);
+
+    return `${hours}hrs ${remainingMinutes}mins`;
+  }
+
   return (
     <>
       {recentReviews && recentReviews.length > 0 ? (
@@ -136,30 +122,16 @@ function Profile({ currentFriend }) {
 
               <div className={styles["detail"]}>
                 <h1>TOTAL HOURS OF MOVIES WATCHED</h1>
-                <p>{(friendData.totalLength / 60).toFixed(1)} Hours</p>
-              </div>
-
-              <div className={styles["detail"]}>
-                <h1>TOTAL MOVIES WATCHED</h1>
-                <p>{genreNames[friendData.topGenres[0].genre]} - {friendData.topGenres[0].percentage}%</p>
+                <p>{(friendData.totalHoursWatched / 60).toFixed(1)}Hrs</p>
               </div>
 
               <div className={styles["detail"]}>
                 <h1>AVERAGE MOVIE LENGTH</h1>
-                <p>
-                  {(
-                    friendData.totalLength /
-                    friendData.NoFilmsWatched /
-                    60
-                  ).toFixed(1)}{" "}
-                  Hours
-                </p>
+                <p>{convertMinutesToHoursMinutes(friendData.averageRuntime)}</p>
               </div>
 
-              <div className={styles["detail"]}>
-                <h1>MOST POPULAR GENRE</h1>
-                <p>{genreNames[friendData.topGenres[0].genre]} - {friendData.topGenres[0].percentage}%</p>
-              </div>
+              <FavGenres friendData={friendData} />
+              <FavYears friendData={friendData} />
 
               <div className={styles["detail"]}>
                 <h1>NUMBER OF COMMENTS</h1>

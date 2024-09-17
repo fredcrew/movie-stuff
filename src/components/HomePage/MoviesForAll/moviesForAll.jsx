@@ -2,9 +2,8 @@
 
 import React, { useEffect, useState } from "react";
 import MovieLists from "./moviesLists";
-import Link from "next/link";
 import "./moviesForAll.css";
-import HandleClick from "@/Functions/HandleClick";
+import MovieCard from "./card";
 
 const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
 
@@ -45,14 +44,6 @@ function MoviesForAllMain() {
     fetchMoviesData();
   }, []);
 
-  function getRating(movieData) {
-    if (movieData.vote_count === 0) {
-      return "N/A";
-    } else {
-      return `${Math.round(movieData.vote_average * 10)}%`;
-    }
-  }
-
   if (!selectedList) return null;
 
   return (
@@ -60,21 +51,7 @@ function MoviesForAllMain() {
       <header className="movies-all-title">{selectedList.theme}</header>
       <section id="movie-main">
         {moviesData.map((movieData) => (
-          <Link
-            className="singular-movie-main"
-            href={{
-              pathname: "/MoviePage",
-              query: { mediaId: movieData.id, mediaType: "movie" },
-            }}
-            onMouseEnter={() => HandleClick(movieData.poster_path)}
-            key={movieData.id}
-            style={{
-              backgroundImage: `url(https://image.tmdb.org/t/p/original/${movieData.poster_path})`,
-            }}
-          >
-            <h1 id="movie-title">{movieData.title}</h1>
-            <h2 id="movie-score">{getRating(movieData)}</h2>
-          </Link>
+          <MovieCard movieData={movieData} />
         ))}
       </section>
     </section>

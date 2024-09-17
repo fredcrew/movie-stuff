@@ -6,7 +6,6 @@ async function fetchMovieData(movieId, type) {
   const response = await fetch(url);
 
   if (!response.ok) {
-    console.error(`Failed to fetch movie data for ID ${movieId}`);
     return null;
   }
 
@@ -41,17 +40,8 @@ const useGetFriendData = (
         );
 
         setRecentReviews(reviewsWithMovieData.slice(0, 5));
-        let totalLength = 0;
-        let NoFilmsWatched = 0;
 
-        reviewsWithMovieData.forEach((runtime) => {
-          if (runtime.MovieData.runtime) {
-            totalLength += runtime.MovieData.runtime;
-            NoFilmsWatched += 1;
-          }
-        });
-
-        const friendStuff = { ...data.data[0], totalLength, NoFilmsWatched };
+        const friendStuff = { ...data.data[0] };
         setFriendData(friendStuff);
       } else {
         setRecentReviews([]);

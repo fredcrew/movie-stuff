@@ -136,7 +136,13 @@ async function TopSection({ mediaId, mediaType }) {
 
       <FilmRatings mediaId={mediaId} mediaType={mediaType} />
 
-      <RatingSection mediaId={mediaId} mediaType={mediaType} genres={filmData.genres}/>
+      <RatingSection
+        mediaId={mediaId}
+        mediaType={mediaType}
+        genres={filmData.genres}
+        releaseDate={filmData.releaseDate}
+        runtime={mediaType === "movie" ? filmData.runtimeMins : 0}
+      />
     </div>
   );
 }

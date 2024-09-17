@@ -105,11 +105,12 @@
         width: 100vw;
         z-index: 100;
         max-width: none;
-        height: 60vh;
+        height: 70vh;
     }
 
     .message{
         padding: 4px 7px;
+        overflow-x: hidden;
     }
 
     .text-section input {

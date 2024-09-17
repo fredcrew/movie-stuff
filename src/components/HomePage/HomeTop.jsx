@@ -11,6 +11,7 @@ import TopOfWeek from "./TopOfWeek";
 import "./Home.css";
 import MoviesForAllMain from "./MoviesForAll/moviesForAll";
 import BackgroundImage from "./BackgroundImage";
+import GenreMovies from "./MoviesForAll/genreFilms";
 
 async function HomeTop() {
   const trendingMovies = await getTrendingMovies();
@@ -95,6 +96,8 @@ async function HomeTop() {
           />
         ))}
       </div>
+
+      <GenreMovies />
 
       <header id="trending-header">Recent News</header>
       <div className="news-list">

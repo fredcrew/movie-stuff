@@ -24,10 +24,8 @@
     width: var(--desktop-width);
     max-width: var(--content-width);
     height: 60px;
-    margin: 30px auto;
-    background-color: var(--section-color);
+    margin: 0px auto;
     border-radius: 5px 0 0 5px;
-    border: 1px solid darkslategray;    
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -42,32 +40,38 @@
     position: relative;
     left: 10px;
   }
-  
-  .friend-names {
-    max-width: 350px;
-    display: flex;
-    overflow-x: scroll;
-  }
+
   
   .lhs-buttons button {
     margin-right: 10px;
     background-color: var(--button-color-two);
     border: none;
-    font-size: 14px;
+    font-size: 12px;
     font-weight: 600;
     color: white;
-    padding: 7px 30px;
+    padding: 7px 70px;
     border-radius: 5px;
+  }
+
+  .friend-names {
+    display: flex;
+    overflow-x: scroll;
+    margin: 0 auto;
+    width: var(--content-width);
+    max-width: var(--desktop-width);
+    justify-content: center;
+    gap: 15px;
+    
   }
   
   .friend-name {
-    margin-right: 10px;
     height: 30px;
-    width: 120px;
+    width: 150px;
     font-size: 13px;
     color: white;
     border-radius: 5px;
     border: none;
+
   }
   
   .friend-names::-webkit-scrollbar {
@@ -77,7 +81,7 @@
   .top-section input {
     height: 8px;
     position: relative;
-    width: 70%; 
+    width: 100%; 
     padding: 10px 15px;  
     border: 1px solid #ccc;  
     border-radius: 5px;  
@@ -101,7 +105,7 @@
     position: absolute;
     z-index: 11;
     background-color: darkslategrey;
-    width: 90%;
+    width: 140%;
     border-radius: 5px;
     font-size: 15px;
     display: grid;
@@ -109,7 +113,6 @@
     justify-content: space-between;
     height: fit-content;
     height: 30px;
-    right: 40px;
   }
   
   .dropdown div {
@@ -187,13 +190,12 @@
     }
   
     .friend-names {
-      width: 30%;
-      margin-left: -40px;
+      margin: 0 auto;
     }
   
     .lhs-buttons button {
       margin-left: 20px;
-      padding: 7px 10px;
+      padding: 7px 40px;
       border-radius: 5px;
     }
 
@@ -204,35 +206,14 @@
       border-radius: 5px;
     }
 
-    .top-section input {
-      width: 20vw;
+    .dropdown {
+      width: 100%;
       right: 8px;
     }
 
-    .messaging-toggle {
-      right: 0px;
-    }
-
-    .messaging-toggle div {
-      height: 2px;
-      margin: -8px 0;
-    }
-
-    .messaging-toggle:hover div:nth-child(1) {
-      transform: rotate(45deg) translate(6px, 6px);
-      width: 15px;
-      border-radius: 10px;
-    }
-
-    .messaging-toggle:hover div:nth-child(2) {
-      display: none;
-    }
-    
-    
-    .messaging-toggle:hover div:nth-child(3) {
-      transform: rotate(-45deg) translate(0px, 0px);
-      width: 15px;
-      border-radius: 10px;
+    .top-section input {
+      width: 40vw;
+      right: 8px;
     }
   }
   

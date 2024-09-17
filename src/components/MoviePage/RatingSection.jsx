@@ -10,7 +10,13 @@ import MainRating from "./MainStarRating";
 import { filmAttributes } from "@/Functions/FilmAttributes";
 import { enableScroll, disableScroll } from "@/Functions/Scroll";
 
-function RatingSection({ mediaId, mediaType, genres }) {
+function RatingSection({
+  mediaId,
+  mediaType,
+  genres = [],
+  releaseDate = "",
+  runtime = 0,
+}) {
   const [activated, setActivated] = useState(false);
   const [submitted, setSubmitted] = useState("Submit Rating");
   const [arrowRotate, setArrowRotate] = useState(true);
@@ -41,7 +47,6 @@ function RatingSection({ mediaId, mediaType, genres }) {
     PublicShare: true,
     Descriptions: ["", ""],
     MediaType: mediaType,
-    genres
   });
 
   const sendReview = async (e) => {
@@ -60,6 +65,9 @@ function RatingSection({ mediaId, mediaType, genres }) {
           Story: Number(review.Story),
           Rating: Number(review.Rating),
           Acting: Number(review.Acting),
+          genres: genres.map((genre) => genre.id),
+          releaseDate: releaseDate.slice(0, 4),
+          runtime,
         }),
       });
 

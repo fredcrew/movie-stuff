@@ -11,7 +11,6 @@ const cacheDuration = 60 * 30 * 1000;
 export async function fetchBackgroundImage() {
   const now = Date.now();
   if (cachedData && cacheTimestamp && now - cacheTimestamp < cacheDuration) {
-    console.log("Serving from cache");
     return cachedData;
   }
 
@@ -158,6 +157,7 @@ export async function getFilmData(mediaId, mediaType) {
       id: filmAPI.id,
       releaseDate: filmAPI.release_date,
       runtime: runtime,
+      runtimeMins: filmAPI.runtime || 0,
       genres: filmAPI.genres,
       budget: filmAPI.budget,
       revenue: filmAPI.revenue,

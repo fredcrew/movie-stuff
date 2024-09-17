@@ -166,10 +166,10 @@ function Header() {
           style={{
             transform: showMobileMenu
               ? isLoggedIn
-                ? "translate(-50%, 123px)"
-                : "translate(-50%, 103px)"
+                ? "translate(0, 123px)"
+                : "translate(0, 103px)"
               : isScreenSmall
-              ? "translate(-50%, -180px)"
+              ? "translate(0, -180px)"
               : "",
           }}
         >
@@ -289,6 +289,11 @@ function Header() {
           <div></div>
         </div>
       </header>
+
+      <div
+        className={showMobileMenu ? `${styles["test"]}` : `${styles[""]}`}
+        onClick={() => setShowMobileMenu(false)}
+      ></div>
     </>
   );
 }

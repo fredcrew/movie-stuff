@@ -118,7 +118,7 @@
     .my-details-section p {
       text-align: left;
       font-size: 18px;
-      color: whitesmoke;
+      color: aquamarine;
       font-weight: 100;
       margin: 0;
     }
@@ -126,6 +126,7 @@
     .my-details-section h1 {
       font-weight: 500;
       margin: 0;
+      color: cyan;
     }
 
 
