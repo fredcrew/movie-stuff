@@ -112,9 +112,9 @@ export async function POST(req) {
   const today = new Date();
   const dayOfWeek = today.getDay();
 
-  if (dayOfWeek !== 1) {
-    return NextResponse.json({ error: "Not a monday" }, { status: 400 });
-  }
+  // if (dayOfWeek !== 1) {
+  //   return NextResponse.json({ error: "Not a monday" }, { status: 400 });
+  // }
 
   try {
     await connectDb();
