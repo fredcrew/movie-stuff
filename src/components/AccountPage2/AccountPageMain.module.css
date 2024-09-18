@@ -2,9 +2,10 @@
     width: var(--content-width);
     max-width: var(--desktop-width);
     margin: auto;
-    margin-top: 20px;
+    margin-top: 30px;
     display: flex;
     justify-content: space-between;
+    margin-bottom: 0;
 }
 
 .prof-name {
@@ -37,6 +38,7 @@
     font-size: 23px;
     margin-bottom: 5px;
     margin-top: 5px;
+    font-family: var(--font-one);
 }
 
 .nav-bar-stat div {
@@ -55,7 +57,7 @@
   display: flex;
   justify-content: space-evenly;
   width: 30%;
-  margin-top: 5px;
+  margin-top: 0px;
 }
 
 .sections-nav button {
@@ -75,11 +77,13 @@
 
   .sections-nav {
     width: fit-content;
+    margin-top: -10px;
   }
-
 
   .nav-bar {
     margin-bottom: 20px;
+    margin-top: 10px;
+
   }
 
   .prof-name img {

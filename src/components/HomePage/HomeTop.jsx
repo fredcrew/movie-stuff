@@ -102,13 +102,18 @@ async function HomeTop() {
       <header id="trending-header">Recent News</header>
       <div className="news-list">
         {news.map((article, index) => (
-          <div key={index} className="news-item">
+          <a
+            key={index}
+            className="news-item"
+            href={article.url}
+            target="_blank"
+          >
             <img src={article.urlToImage} alt="Article" />
             <div className="news-item-content">
               <h3>{article.title.slice(0, 100)}</h3>
               <p>{article.description}</p>
             </div>
-          </div>
+          </a>
         ))}
       </div>
     </div>

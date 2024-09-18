@@ -34,6 +34,16 @@ export async function POST(req) {
       });
     }
 
+    // adding follower onto your friendModel
+
+    if (updated) {
+      const yourFriendModel = await friendsModel.findOne({ UserID });
+      if (yourFriendModel) {
+        yourFriendModel.Followers.push({ FriendID: userID });
+        await yourFriendModel.save();
+      }
+    }
+
     if (updated) {
       await friendModel.save();
       return NextResponse.json(
@@ -47,7 +57,6 @@ export async function POST(req) {
       );
     }
   } catch (error) {
-    console.log(error);
     return NextResponse.json(
       { error: "Internal server error" },
       { status: 500 }

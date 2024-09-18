@@ -157,6 +157,8 @@ function RatingSection({
     enableScroll();
   };
 
+  const title = mediaType === "movie" ? "Movie" : "Series";
+
   return (
     <>
       <button
@@ -165,7 +167,7 @@ function RatingSection({
         disabled={!user}
       >
         {user && submitted !== "Submitted"
-          ? "Rate the Film"
+          ? `Rate the ${title}`
           : user && submitted === "Submitted"
           ? "Submitted"
           : "Log In to Rate"}

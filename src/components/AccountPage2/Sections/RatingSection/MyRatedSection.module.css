@@ -2,7 +2,6 @@
     flex: 1;
     height: fit-content;
     overflow-y: scroll;
-    max-height: 130vh;
     width: var(--content-width);
     width: var(--desktop-width);
     margin: auto;
@@ -135,13 +134,15 @@
       font-size: 16px;
       margin-bottom: 5px;
       margin-top: 0;
+      font-family: sans-serif;
   }
 
   .movie-details p {
-    font-size: 13px;
+    font-size: 14px;
     margin-top: 0px;
-    font-weight: 200;
+    font-weight: 500;
     overflow-y: scroll;
+    font-family: sans-serif;
   }
   
 
@@ -212,6 +213,8 @@
 
   .descriptions {
     color: aquamarine;
+    font-family: sans-serif;
+    width: fit-content;
   }
 
   .descriptions h3 {
@@ -224,7 +227,7 @@
   
   .date {
       font-size: 15px;
-      margin-left: 100px;
+      margin-left: 50px;
       color: cyan;
       font-family: sans-serif;
       width: 150px;
@@ -341,6 +344,10 @@
   border: 1px solid teal;
 }
 
+.smallScreenDate {
+  display: none;
+}
+
 
 
   @media (max-width: 900px) {
@@ -448,6 +455,7 @@
       height: fit-content;
       margin-bottom: 0px;
       margin-top: 3px;
+
     }
 
     .all-scores {
@@ -497,6 +505,7 @@
     .small-screen-descriptions {
         display: block;
         text-align: left;
+        margin-top: -5px;
       }
 
     .descriptions li {
@@ -505,6 +514,10 @@
     
     .large-screen-descriptions {
       display: none;
+    }
+
+    .smallScreenDate {
+      display: block;
     }
 
     .date {

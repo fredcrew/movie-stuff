@@ -29,6 +29,7 @@ export async function GET(req) {
     const email = user.Email;
     const userName = user.UserName;
     const ProfilePicture = user.ProfilePicture;
+    const age = user.Age;
 
     const decryptedFirstName = cryptoJS.AES.decrypt(firstName, key).toString(
       cryptoJS.enc.Utf8
@@ -46,6 +47,10 @@ export async function GET(req) {
       cryptoJS.enc.Utf8
     );
 
+    const decryptedAge = cryptoJS.AES.decrypt(age, key).toString(
+      cryptoJS.enc.Utf8
+    );
+
     return NextResponse.json(
       {
         fullName: `${decryptedFirstName} ${decryptedLastName}`,
@@ -54,7 +59,7 @@ export async function GET(req) {
         firstName: decryptedFirstName,
         lastName: decryptedLastName,
         ProfilePicture: ProfilePicture,
-        age: user.Age,
+        age: decryptedAge,
         personalFilm: user.personalTopFilm,
       },
       { status: 201 }

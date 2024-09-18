@@ -272,7 +272,7 @@ function MyRatedSection({ user }) {
                           maxHeight:
                             fullOverview && selectedReview === review.mediaId
                               ? "none"
-                              : "100px",
+                              : "110px",
                         }}
                       >
                         {review.Review}
@@ -351,6 +351,13 @@ function MyRatedSection({ user }) {
                         <h1>Public Share:</h1>
                         <ToggleSwitch toggled={review.PublicShare} />
                       </div>
+
+                      <h1
+                        className={styles.smallScreenDate}
+                        style={{ fontSize: "13px", width: "200px" }}
+                      >
+                        {formatDate(review.UpdatedAt)}
+                      </h1>
                     </div>
                   </section>
                 )}

@@ -6,6 +6,7 @@ import CryptoJS from "crypto-js";
 import Error from "next/error";
 import { uploadFiles } from "@/Functions/UploadFile";
 const key = "dfregfdrfa";
+import Link from "next/link";
 
 function SettingsSection({ user }) {
   const [newFirstName, setNewFirstName] = useState("");
@@ -22,7 +23,6 @@ function SettingsSection({ user }) {
 
   const handleImageUpload = (type, event) => {
     const file = event.target.files[0];
-    console.log(file);
 
     setImages((prevState) => ({
       ...prevState,
@@ -295,9 +295,13 @@ function SettingsSection({ user }) {
               type="button"
               className={styles["delete-button"]}
               onClick={() => setConfirmPassword(true)}
+              style={{ backgroundColor: "red" }}
             >
               Delete Account
             </button>
+            <Link href="/PrivacyPolicy" className={styles["policy-button"]}>
+              Privacy Policy
+            </Link>
           </div>
         </form>
       </main>

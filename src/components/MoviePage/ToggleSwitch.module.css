@@ -7,6 +7,7 @@
     transition: all 0.1s ease-in-out;
     position: relative;
     top: 6px;
+    border: none;
 }
 
 .toggle-button .thumb {
@@ -16,7 +17,7 @@
     background-color: white;
     position: absolute;
     transition: left 0.3s ease-in-out;
-    top: 2px;
+    top: 3px;
     left: 3px;
 }
 
@@ -26,5 +27,5 @@
 
 .toggled .thumb {
     position: absolute;
-    left: 27px;
+    left: 29px;
 }

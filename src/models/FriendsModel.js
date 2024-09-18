@@ -12,6 +12,11 @@ const FriendsModelSchema = new mongoose.Schema(
         AcceptedRequest: Boolean,
       },
     ],
+    Followers: [
+      {
+        FriendID: String,
+      },
+    ],
   },
   { timestamps: false }
 );

@@ -29,8 +29,6 @@ export async function POST(req) {
       runtime,
     } = await req.json();
 
-    console.log(runtime);
-
     const JWT = req.cookies.get("token").value;
     const decodedToken = jwt.verify(JWT, secret);
     const UserID = decodedToken.id;

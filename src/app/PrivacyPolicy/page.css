@@ -1,0 +1,10 @@
+#page {
+    background-color: var(--dominant-color, rgb(20, 40, 40));
+}
+
+.mainView {
+    width: var(--content-width);
+    max-width: var(--desktop-width);
+    margin: 20px auto;
+    color: cyan;
+}

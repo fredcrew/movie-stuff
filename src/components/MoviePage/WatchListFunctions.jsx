@@ -226,7 +226,7 @@ function WatchListFunctions({ mediaId, mediaType }) {
             <div className={styles["popup-buttons"]}>
               <button
                 onClick={() => {
-                  setShowFriendsPopUp(false);
+                  setShowWatchlistsPopUp(false);
                   enableScroll();
                 }}
               >
@@ -255,7 +255,9 @@ function WatchListFunctions({ mediaId, mediaType }) {
                     onClick={() => setChosenFriend(friend.friendUserName)}
                     style={{
                       backgroundColor:
-                        chosenFriend === friend ? "navy" : "#3A3A42",
+                        chosenFriend === friend.friendUserName
+                          ? "navy"
+                          : "#3A3A42",
                     }}
                   >
                     {friend.friendUserName}

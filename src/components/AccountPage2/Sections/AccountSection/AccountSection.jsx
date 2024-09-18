@@ -7,6 +7,8 @@ function MyAccountSection() {
   const [myFriends, setMyFriends] = useState([]);
   const [requestedList, setRequestedList] = useState([]);
   const [removedFriend, setRemovedFriend] = useState("Remove");
+  const [followers, setFollowers] = useState([]);
+  const [blockedTitle, setBlockedTitle] = useState("Block");
 
   const { user } = useApi();
 
@@ -22,6 +24,7 @@ function MyAccountSection() {
 
       if (response.status === 200) {
         setRequestedList(data.friends);
+        setFollowers(data.myFollowers);
       }
     } catch (error) {
       console.log(error);
@@ -92,6 +95,25 @@ function MyAccountSection() {
     }
   };
 
+  const blockFriend = async (friendUserName) => {
+    try {
+      const response = await fetch(
+        `/api/blockFriend?friendUserName=${friendUserName}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      );
+      if (response.status === 200) {
+        setBlockedTitle("Blocked");
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
   return (
     <>
       <main className={styles["my-account-section"]}>
@@ -138,6 +160,25 @@ function MyAccountSection() {
               </div>
             )}
           </section>
+
+          <section className={styles["my-friends-section"]}>
+            <h1 className={styles["title"]}>Friends With Me</h1>
+            {Array.isArray(followers) && followers.length > 0 ? (
+              followers.map((friend) => (
+                <div className={styles["friend-details"]} key={friend}>
+                  <h2>{friend}</h2>
+                  <div className={styles["button-group"]}>
+                    <button onClick={() => blockFriend(friend)}>
+                      {blockedTitle}
+                    </button>
+                  </div>
+                </div>
+              ))
+            ) : (
+              <div className={styles["no-title"]}>No Followers</div>
+            )}
+          </section>
+
           <h1 className={styles["my-details-title"]}>My Details</h1>
 
           {user ? (

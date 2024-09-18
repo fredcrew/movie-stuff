@@ -19,6 +19,7 @@ export async function POST(req) {
     const encryptedUserName = cryptoJS.AES.encrypt(UserName, key).toString();
     const encryptedFirstName = cryptoJS.AES.encrypt(FirstName, key).toString();
     const encryptedLastName = cryptoJS.AES.encrypt(LastName, key).toString();
+    const encryptedAge = cryptoJS.AES.encrypt(Age, key).toString();
 
     const existingUser = await userModel.findOne({
       UserNameCheck: encryptedUserNameCheck,
@@ -47,7 +48,7 @@ export async function POST(req) {
       UserName: encryptedUserName,
       UserNameCheck: encryptedUserNameCheck,
       Password: hashedPassword,
-      Age,
+      Age: encryptedAge,
       Banner: "",
       ProfilePicture: "",
     });

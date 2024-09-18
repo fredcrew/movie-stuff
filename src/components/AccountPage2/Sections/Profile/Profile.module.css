@@ -2,7 +2,7 @@
     width: var(--content-width);
     max-width: var(--desktop-width);
     margin: auto;
-    margin-top: 30px;
+    margin-top: 10px;
     display: flex;
     gap: 15%;
 }
@@ -25,6 +25,7 @@
     width: 350px;
     font-size: 18px;
     margin: 0;
+    font-family: var(--font-one);
 }
 
 .films-section {
@@ -43,7 +44,7 @@
 .films {
     display: flex;
     gap: 10px;
-    width: 440px;
+    width: 470px;
     overflow-x: scroll;
 }
 

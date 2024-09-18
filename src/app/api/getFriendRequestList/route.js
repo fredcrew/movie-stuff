@@ -54,9 +54,30 @@ export async function GET(req) {
       }
     }
 
-    return NextResponse.json({ friends: updatedFriends }, { status: 200 });
+    // getFollowers
+    let myFollowers = [];
+    const myFriendsList = await friendsModel.findOne({ UserID: id });
+
+    if (myFriendsList) {
+      for (const friend of myFriendsList.Followers) {
+        const friendDetails = await userModel.findOne({ _id: friend.FriendID });
+
+        if (friendDetails) {
+          const decryptedUserName = cryptoJS.AES.decrypt(
+            friendDetails.UserName,
+            key
+          ).toString(cryptoJS.enc.Utf8);
+
+          myFollowers.push(decryptedUserName);
+        }
+      }
+    }
+
+    return NextResponse.json(
+      { friends: updatedFriends, myFollowers },
+      { status: 200 }
+    );
   } catch (error) {
-    console.error("Error:", error);
     return NextResponse.json(
       { error: "Internal server error" },
       { status: 500 }

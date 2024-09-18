@@ -11,12 +11,13 @@
 }
 
 .watchlist {
-    width: var(--content-width);
+    width: calc(var(--content-width) - 15px);
     max-width: var(--desktop-width);
     margin: auto;
     height: fit-content;
     border-radius: 5px;
     background-color: var(--section-color);
+    padding: 0 10px;
   }
 
 .nav {
@@ -28,7 +29,6 @@
     width: calc(var(--content-width) -15px);
     max-width: calc(var(--desktop-width) -15px);
     overflow-y: hidden;
-    margin-left: 15px;
   }
 
 .button {

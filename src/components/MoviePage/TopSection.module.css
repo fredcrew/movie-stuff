@@ -96,9 +96,9 @@
  }
 
  .bucket {
-  width: 33px;
-  height: 33px;
   object-fit: cover;
+  aspect-ratio: 1 / 1;
+  position: relative;
  }
 
  .score-item div {

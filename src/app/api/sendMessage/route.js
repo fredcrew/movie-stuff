@@ -7,6 +7,7 @@ import getFriendID from "../../../Functions/getFriendID";
 import CryptoJS from "crypto-js";
 const key = "dfregfdrfa";
 import { sendPushNotification } from "@/Functions/sendNotification";
+import userModel from "../../../models/userModel";
 
 export async function POST(req) {
   const data = await req.json();

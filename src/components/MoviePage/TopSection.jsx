@@ -52,9 +52,29 @@ async function TopSection({ mediaId, mediaType }) {
               <h2 className={styles["score-title"]}>External</h2>
               <div>
                 <img
-                  src="/popcornBucket.png"
+                  src={
+                    filmData.rating > 75
+                      ? "/bestScore.png"
+                      : filmData.rating < 50
+                      ? "/worstScore.png"
+                      : "/mediumScore.png"
+                  }
                   alt="popcornBucket"
                   className={styles["bucket"]}
+                  style={{
+                    width:
+                      filmData.rating > 75
+                        ? "38px"
+                        : filmData.rating <= 50
+                        ? "40px"
+                        : "30px",
+                    bottom:
+                      filmData.rating > 75
+                        ? "6px"
+                        : filmData.rating <= 50
+                        ? "4px"
+                        : "",
+                  }}
                 />
                 <p className={styles["score-value"]}>{filmData.rating}%</p>
               </div>{" "}
@@ -63,9 +83,29 @@ async function TopSection({ mediaId, mediaType }) {
               <h2 className={styles["score-title"]}>Movie Stuff</h2>
               <div>
                 <img
-                  src="/popcornBucket.png"
+                  src={
+                    filmData.rating > 75
+                      ? "/bestScore.png"
+                      : filmData.rating < 50
+                      ? "/worstScore.png"
+                      : "/mediumScore.png"
+                  }
                   alt="Bucket"
                   className={styles["bucket"]}
+                  style={{
+                    width:
+                      filmData.rating > 75
+                        ? "38px"
+                        : filmData.rating <= 50
+                        ? "40px"
+                        : "30px",
+                    bottom:
+                      filmData.rating > 75
+                        ? "6px"
+                        : filmData.rating <= 50
+                        ? "4px"
+                        : "",
+                  }}
                 />
                 <MovieStuffRatings mediaId={mediaId} />{" "}
               </div>
@@ -113,7 +153,10 @@ async function TopSection({ mediaId, mediaType }) {
               <div className={styles["detail-bit"]}>
                 <p className={styles["detail-title"]}>BOX OFFICE</p>
                 <p className={styles["detail-content"]}>
-                  ${filmData.revenue.toLocaleString()}
+                  $
+                  {(
+                    Math.round(filmData.revenue / 100000) * 100000
+                  ).toLocaleString()}
                 </p>
               </div>
             )}

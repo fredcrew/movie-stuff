@@ -137,8 +137,6 @@ export async function GET(req) {
         if (personalTopFilm) {
           const mediaId = personalTopFilm.id;
 
-          console.log(mediaId);
-
           await userModel.findByIdAndUpdate(UserId, {
             $set: { personalTopFilm: mediaId },
           });
