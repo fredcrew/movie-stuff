@@ -2,8 +2,7 @@ import { NextResponse } from "next/server";
 import jwt from "jsonwebtoken";
 import watchListModel from "../../../models/WatchListModel";
 import connectDb from "../../../lib/dbConnect";
-const secret = "jdfgJMNdfgFFG";
-
+const secret = process.env.JWT_SECRET;
 export async function POST(req) {
   const JWT = req.cookies.get("token").value;
   const decodedToken = jwt.verify(JWT, secret);

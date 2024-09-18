@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import jwt from "jsonwebtoken";
 import userModel from "../../../models/userModel";
 import connectDb from "../../../lib/dbConnect";
-const secret = "jdfgJMNdfgFFG";
+const secret = process.env.JWT_SECRET;
 import bcrypt from "bcrypt";
 
 export async function POST(req) {

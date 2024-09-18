@@ -4,10 +4,7 @@ import encryptDeterministic from "../../../Functions/EncryptDeterministic";
 import userModel from "../../../models/userModel";
 import friendsModel from "../../../models/FriendsModel";
 import connectDb from "../../../lib/dbConnect";
-const secret = "jdfgJMNdfgFFG";
-const key = "dfregfdrfa";
-
-export async function POST(req) {
+const secret = process.env.JWT_SECRETconst key = process.enc.ENCRYPTION_KEY;export async function POST(req) {
   try {
     await connectDb();
 

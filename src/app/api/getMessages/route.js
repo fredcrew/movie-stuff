@@ -2,7 +2,7 @@ import getFriendID from "../../../Functions/getFriendID";
 import jwt from "jsonwebtoken";
 import connectDb from "../../../lib/dbConnect";
 import { NextResponse } from "next/server";
-const secret = "jdfgJMNdfgFFG";
+const secret = process.env.JWT_SECRET;
 import messagesModel from "../../../models/MessagesModel";
 
 export async function GET(req) {

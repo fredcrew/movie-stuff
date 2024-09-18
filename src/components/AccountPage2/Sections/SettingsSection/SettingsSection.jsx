@@ -5,7 +5,7 @@ import styles from "./SettingsSection.module.css";
 import CryptoJS from "crypto-js";
 import Error from "next/error";
 import { uploadFiles } from "@/Functions/UploadFile";
-const key = "dfregfdrfa";
+const key = process.enc.ENCRYPTION_KEY;
 import Link from "next/link";
 
 function SettingsSection({ user }) {
@@ -141,7 +141,7 @@ function SettingsSection({ user }) {
   const handleLogOut = async (e) => {
     e.preventDefault();
     try {
-      const response = await fetch("/api/logOut");
+      await fetch("/api/logOut");
 
       window.location.href = "/AccountPage";
     } catch (error) {

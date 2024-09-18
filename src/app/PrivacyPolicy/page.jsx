@@ -87,7 +87,7 @@ function MorePage() {
           age) at any time through your account settings.
         </p>
 
-        <h2 style={{ color: "aquamarine" }}>Children's Privacy</h2>
+        <h2 style={{ color: "aquamarine" }}>Children&#39;s Privacy</h2>
         <p>
           This website is not intended for users under the age of 13, and we do
           not specifically design content for children. We do not knowingly
@@ -107,7 +107,6 @@ function MorePage() {
           If you have any questions or concerns regarding your privacy, please
           contact us at:
         </p>
-        <p>Email: frederick.virginiacottage@gmail.com</p>
       </div>
       <Footer />
     </div>

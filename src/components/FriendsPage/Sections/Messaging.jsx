@@ -4,7 +4,7 @@ import CryptoJS from "crypto-js";
 import MovieCard from "@/components/MovieCard/MovieCard";
 
 const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
-const key = "dfregfdrfa";
+const key = process.env.MESSAGING_ENCRYPTION_KEY;
 
 function Messaging({ activeFriend }) {
   const [inputValue, setInputValue] = useState("");
@@ -37,11 +37,9 @@ function Messaging({ activeFriend }) {
         filmDetails.type = type;
         return filmDetails;
       } else {
-        console.log("Failed to fetch film details");
         return null;
       }
     } catch (error) {
-      console.error("Error fetching film details:", error);
       return null;
     }
   };

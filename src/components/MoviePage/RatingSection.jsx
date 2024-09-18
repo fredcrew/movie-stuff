@@ -20,6 +20,7 @@ function RatingSection({
   const [activated, setActivated] = useState(false);
   const [submitted, setSubmitted] = useState("Submit Rating");
   const [arrowRotate, setArrowRotate] = useState(true);
+  const [filmReleased, setFilmReleased] = useState(true);
 
   const { user } = useApi();
 
@@ -123,6 +124,10 @@ function RatingSection({
             MediaType: mediaType,
           });
         }
+        if (response.status === 404) {
+          const data = await response.json();
+          setFilmReleased(data.released);
+        }
       } catch (error) {
         console.log(`Errors: ${error}`);
       }
@@ -164,12 +169,14 @@ function RatingSection({
       <button
         className={styles["rate-button"]}
         onClick={activateRating}
-        disabled={!user}
+        disabled={!user || !filmReleased || submitted === "Submitted"}
       >
-        {user && submitted !== "Submitted"
+        {submitted !== "Submitted" && filmReleased
           ? `Rate the ${title}`
-          : user && submitted === "Submitted"
+          : submitted === "Submitted" && filmReleased
           ? "Submitted"
+          : !filmReleased
+          ? "Yet to be released"
           : "Log In to Rate"}
       </button>
 

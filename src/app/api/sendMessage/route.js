@@ -2,12 +2,12 @@ import { NextResponse } from "next/server";
 import jwt from "jsonwebtoken";
 import messagesModel from "../../../models/MessagesModel";
 import connectDb from "../../../lib/dbConnect";
-const secret = "jdfgJMNdfgFFG";
+const secret = process.env.JWT_SECRET;
 import getFriendID from "../../../Functions/getFriendID";
 import CryptoJS from "crypto-js";
-const key = "dfregfdrfa";
 import { sendPushNotification } from "@/Functions/sendNotification";
 import userModel from "../../../models/userModel";
+const messageKey = process.env.MESSAGING_ENCRYPTION_KEY;
 
 export async function POST(req) {
   const data = await req.json();
@@ -15,7 +15,7 @@ export async function POST(req) {
   const message = data.message;
   const isFilm = data.isFilm;
 
-  const encryptedMessage = CryptoJS.AES.encrypt(message, key).toString();
+  const encryptedMessage = CryptoJS.AES.encrypt(message, messageKey).toString();
 
   let notificationBody = "";
   let notificationTitle = "You have a new Message";

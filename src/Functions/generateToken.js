@@ -1,4 +1,5 @@
 import jwt from "jsonwebtoken";
+const secret = process.env.JWT_SECRET;
 
 const generateToken = (user) => {
   const payload = {
@@ -6,10 +7,8 @@ const generateToken = (user) => {
     userNameCheck: user.UserNameCheck,
   };
 
-  const secret = "jdfgJMNdfgFFG";
-
   const options = {
-    expiresIn: "4d",
+    expiresIn: "1m",
   };
 
   return jwt.sign(payload, secret, options);

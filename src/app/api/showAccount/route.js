@@ -16,8 +16,7 @@ export async function POST(req) {
 
     token = token.value;
 
-    const secret = "jdfgJMNdfgFFG";
-
+    const secret = process.env.JWT_SECRET;
     let decodedToken;
     try {
       decodedToken = jwt.verify(token, secret);

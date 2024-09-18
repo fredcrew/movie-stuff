@@ -3,11 +3,8 @@ import connectDb from "../../../lib/dbConnect";
 import friendsModel from "../../../models/FriendsModel";
 import userModel from "../../../models/userModel";
 import jwt from "jsonwebtoken";
-const secret = "jdfgJMNdfgFFG";
-import cryptoJS from "crypto-js";
-const key = "dfregfdrfa";
-
-export async function GET(req) {
+const secret = process.env.JWT_SECRETimport cryptoJS from "crypto-js";
+const key = process.enc.ENCRYPTION_KEY;export async function GET(req) {
   const JWT = req.cookies.get("token").value;
   const decodedToken = jwt.verify(JWT, secret);
   const UserID = decodedToken.id;

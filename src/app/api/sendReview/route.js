@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import jwt from "jsonwebtoken";
 import userRated from "../../../models/RatedFilmsModel";
 import connectDb from "../../../lib/dbConnect";
-const secret = "jdfgJMNdfgFFG";
+const secret = process.env.JWT_SECRET;
 import filmModel from "../../../models/FilmDataModel";
 import mongoose from "mongoose";
 import { filmAttributes } from "@/Functions/FilmAttributes";

@@ -1,5 +1,5 @@
 import encryptDeterministic from "./EncryptDeterministic";
-const key = "dfregfdrfa";
+const key = process.enc.ENCRYPTION_KEY;
 import userModel from "../models/userModel";
 
 async function getFriendID(friendUserName) {

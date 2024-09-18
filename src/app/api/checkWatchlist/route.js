@@ -2,8 +2,7 @@ import connectDb from "../../../lib/dbConnect";
 import { NextResponse } from "next/server";
 import jwt from "jsonwebtoken";
 import watchListModel from "../../../models/WatchListModel";
-const secret = "jdfgJMNdfgFFG";
-
+const secret = process.env.JWT_SECRET;
 export async function GET(req) {
   const url = new URL(req.url);
   const mediaId = Number(url.searchParams.get("mediaId"));

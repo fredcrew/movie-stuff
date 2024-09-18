@@ -2,7 +2,8 @@ import connectDb from "../../../lib/dbConnect";
 import { NextResponse } from "next/server";
 import userRated from "../../../models/RatedFilmsModel";
 import jwt from "jsonwebtoken";
-const secret = "jdfgJMNdfgFFG";
+const secret = process.env.JWT_SECRET;
+import fetchFilm from "../../../Fetches/fetchFilm";
 
 export async function GET(req) {
   if (req.method !== "GET") {
@@ -45,10 +46,28 @@ export async function GET(req) {
       if (data) {
         return NextResponse.json({ data }, { status: 201 });
       } else {
-        return NextResponse.json(
-          { error: "Not reviewed film" },
-          { status: 404 }
-        );
+        const data = await fetchFilm(mediaId);
+        const releaseDate = data.releaseDate;
+
+        const filmDate = new Date(releaseDate);
+        const today = new Date();
+
+        filmDate.setHours(0, 0, 0, 0);
+        today.setHours(0, 0, 0, 0);
+
+        const isReleased = filmDate < today;
+
+        if (isReleased) {
+          return NextResponse.json(
+            { error: "Not reviewed film", released: true },
+            { status: 404 }
+          );
+        } else {
+          return NextResponse.json(
+            { error: "Not reviewed film", released: false },
+            { status: 404 }
+          );
+        }
       }
     } else {
       return NextResponse.json(
@@ -57,7 +76,6 @@ export async function GET(req) {
       );
     }
   } catch (error) {
-    console.log(error);
     return NextResponse.json(
       { error: "Internal server error" },
       { status: 500 }

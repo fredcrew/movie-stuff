@@ -2,8 +2,7 @@ import connectDb from "../../../lib/dbConnect";
 import encryptDeterministic from "../../../Functions/EncryptDeterministic";
 import userModel from "../../../models/userModel";
 import { NextResponse } from "next/server";
-const key = "dfregfdrfa";
-
+const key = process.enc.ENCRYPTION_KEY;
 export async function GET(req) {
   if (req.method !== "GET") {
     return NextResponse.json(
