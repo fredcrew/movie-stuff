@@ -6,7 +6,7 @@ import friendsModel from "../../../models/FriendsModel";
 import encryptDeterministic from "../../../Functions/EncryptDeterministic";
 
 const secret = process.env.JWT_SECRET;
-const key = process.enc.ENCRYPTION_KEY;
+const key = process.env.ENCRYPTION_KEY;
 export async function POST(req) {
   const JWT = req.cookies.get("token").value;
   const decodedToken = jwt.verify(JWT, secret);

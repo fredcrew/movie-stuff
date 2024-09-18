@@ -5,7 +5,7 @@ import userModel from "../../../models/userModel";
 import friendsModel from "../../../models/FriendsModel";
 const secret = process.env.JWT_SECRET;
 import cryptoJS from "crypto-js";
-const key = process.enc.ENCRYPTION_KEY;
+const key = process.env.ENCRYPTION_KEY;
 export async function GET(req) {
   const JWT = req.cookies.get("token").value;
   const decodedToken = jwt.verify(JWT, secret);

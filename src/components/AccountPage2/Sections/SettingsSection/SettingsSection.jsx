@@ -5,7 +5,7 @@ import styles from "./SettingsSection.module.css";
 import CryptoJS from "crypto-js";
 import Error from "next/error";
 import { uploadFiles } from "@/Functions/UploadFile";
-const key = process.enc.ENCRYPTION_KEY;
+const key = process.env.ENCRYPTION_KEY;
 import Link from "next/link";
 
 function SettingsSection({ user }) {
