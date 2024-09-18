@@ -3,7 +3,9 @@ import jwt from "jsonwebtoken";
 import encryptDeterministic from "../../../Functions/EncryptDeterministic";
 import userModel from "../../../models/userModel";
 import friendsModel from "../../../models/FriendsModel";
-const secret = process.env.JWT_SECRETconst key = process.enc.ENCRYPTION_KEY;export async function POST(req) {
+const secret = process.env.JWT_SECRET;
+const key = process.enc.ENCRYPTION_KEY;
+export async function POST(req) {
   try {
     const JWT = req.cookies.get("token").value;
 
