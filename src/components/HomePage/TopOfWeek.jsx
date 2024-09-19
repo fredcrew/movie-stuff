@@ -38,6 +38,13 @@ function TopOfWeek() {
     getTopFilm();
   }, []);
 
+  // useEffect(() => {
+  //   const getFilm = async () => {
+  //     await fetch("/api/updateMovieStuffFilm");
+  //   };
+  //   getFilm();
+  // }, []);
+
   return (
     <section id="top-week-section">
       <Link
@@ -59,7 +66,7 @@ function TopOfWeek() {
         </div>
       </Link>
 
-      {typeof personalFilm === "object" && (
+      {personalFilm && personalFilm.id && (
         <Link
           className="ms-top-film-whole"
           href={{
