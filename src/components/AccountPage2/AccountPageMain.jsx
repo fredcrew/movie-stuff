@@ -137,11 +137,7 @@ function AccountPageMain() {
       [type]: file,
     }));
 
-    if (type === "Banner") {
-      setBannerUrl(file.name);
-    } else {
-      setProfilePicUrl(file.name);
-    }
+    setProfilePicUrl(file.name);
   };
 
   async function handleSignUpSubmit(event) {
@@ -190,7 +186,6 @@ function AccountPageMain() {
         setSignUpMessage("Email already exists");
         return;
       } else {
-        console.log("Failed:", response.status);
         return;
       }
     } catch (error) {

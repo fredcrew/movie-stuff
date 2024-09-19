@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./Header.module.css";
-import logo from "../../Media/Logo.png";
+import logo from "../../Media/MSLogoNew.png";
 const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
 const img_url = "https://image.tmdb.org/t/p/w500";
 import { useApi } from "@/Functions/APIContext";

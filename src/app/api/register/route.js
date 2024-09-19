@@ -49,17 +49,15 @@ export async function POST(req) {
       UserNameCheck: encryptedUserNameCheck,
       Password: hashedPassword,
       Age: encryptedAge,
-      Banner: "",
       ProfilePicture: "",
     });
-
-    await newUser.save();
 
     const newWatchList = new watchListModel({
       UserID: newUser._id,
       WatchLists: [{ WatchListName: "My WatchList", media: [] }],
     });
 
+    await newUser.save();
     await newWatchList.save();
 
     return NextResponse.json(

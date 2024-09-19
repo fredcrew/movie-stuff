@@ -25,7 +25,7 @@ const UserSchema = new mongoose.Schema(
       unique: true,
     },
     Age: {
-      type: Number,
+      type: String,
       required: true,
     },
     Password: {
