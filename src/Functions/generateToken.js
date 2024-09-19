@@ -8,7 +8,7 @@ const generateToken = (user) => {
   };
 
   const options = {
-    expiresIn: "1m",
+    expiresIn: "21d",
   };
 
   return jwt.sign(payload, secret, options);

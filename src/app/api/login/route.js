@@ -42,7 +42,7 @@ export async function POST(req) {
         secure: process.env.NODE_ENV !== "development",
         sameSite: "Strict",
         path: "/",
-        maxAge: 60 * 60 * 24 * 7,
+        maxAge: 60 * 60 * 24 * 21,
       });
 
       return NextResponse.json(
