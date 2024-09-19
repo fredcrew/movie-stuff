@@ -252,57 +252,77 @@ function FriendsMain() {
                 </button>
               ))
             ) : (
-              <div>No Friends</div>
+              <h1>No Friends</h1>
             )}
           </div>
         )}
       </div>
 
-      <div className="bottom-sections">
-        <section
-          className="main-section"
+      {myFriends.length > 0 ? (
+        <div className="bottom-sections">
+          <section
+            className="main-section"
+            style={{
+              width: isMessagingShowing
+                ? windowWidth < 900
+                  ? "0%"
+                  : "65%"
+                : "100%",
+              opacity: isMessagingShowing
+                ? windowWidth < 900
+                  ? "0"
+                  : "1"
+                : "1",
+              backgroundColor:
+                activeSectionIndex === 0 ? "transparent" : "transparent",
+            }}
+          >
+            {sections.map((section, index) => (
+              <div
+                key={index}
+                style={{
+                  display: index === activeSectionIndex ? "block" : "none",
+                }}
+              >
+                {section === "AllReviews" && <AllReviews friends={myFriends} />}
+                {section === "Profile" && (
+                  <>
+                    <TopBar personData={fiveStarFilms} />
+                    <Profile currentFriend={activeFriend} />
+                  </>
+                )}
+
+                {section === "Reviewed" && (
+                  <>
+                    <MyRatedSection user={activeFriend} />
+                  </>
+                )}
+              </div>
+            ))}
+          </section>
+          {isMessagingShowing ? (
+            areMutualFriends ? (
+              <Messaging activeFriend={activeFriend} />
+            ) : (
+              <h1 style={{ fontSize: "14px", color: "grey" }}>
+                Need to be mutual friends to message
+              </h1>
+            )
+          ) : null}
+        </div>
+      ) : (
+        <h1
           style={{
-            width: isMessagingShowing
-              ? windowWidth < 900
-                ? "0%"
-                : "65%"
-              : "100%",
-            opacity: isMessagingShowing ? (windowWidth < 900 ? "0" : "1") : "1",
-            backgroundColor:
-              activeSectionIndex === 0 ? "transparent" : "transparent",
+            textAlign: "center",
+            fontSize: "14px",
+            color: "grey",
+            fontFamily: "sans-serif",
+            marginTop: "40px",
           }}
         >
-          {sections.map((section, index) => (
-            <div
-              key={index}
-              style={{
-                display: index === activeSectionIndex ? "block" : "none",
-              }}
-            >
-              {section === "AllReviews" && <AllReviews friends={myFriends} />}
-              {section === "Profile" && (
-                <>
-                  <TopBar personData={fiveStarFilms} />
-                  <Profile currentFriend={activeFriend} />
-                </>
-              )}
-
-              {section === "Reviewed" && (
-                <>
-                  <MyRatedSection user={activeFriend} />
-                </>
-              )}
-            </div>
-          ))}
-        </section>
-        {isMessagingShowing ? (
-          areMutualFriends ? (
-            <Messaging activeFriend={activeFriend} />
-          ) : (
-            <h1>Need to be mutual friends to message</h1>
-          )
-        ) : null}
-      </div>
+          Add friends to see what they have watched
+        </h1>
+      )}
     </>
   );
 }

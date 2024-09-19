@@ -205,10 +205,13 @@ function Profile({ currentFriend }) {
       ) : (
         <h1
           style={{
-            color: "white",
+            color: "lightgrey",
             width: "100%",
             textAlign: "center",
             height: "fit-content",
+            fontFamily: "sans-serif",
+            fontSize: "17px",
+            margin: "20px 0 0 0",
           }}
         >
           Profile will appear when a first review has been completed
