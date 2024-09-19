@@ -126,7 +126,7 @@ function RatingSection({
         }
         if (response.status === 404) {
           const data = await response.json();
-          setFilmReleased(data.released);
+          setFilmReleased(data.isReleased);
         }
       } catch (error) {
         console.log(`Errors: ${error}`);
@@ -171,13 +171,13 @@ function RatingSection({
         onClick={activateRating}
         disabled={!user || !filmReleased || submitted === "Submitted"}
       >
-        {submitted !== "Submitted" && filmReleased
-          ? `Rate the ${title}`
-          : submitted === "Submitted" && filmReleased
-          ? "Submitted"
-          : !filmReleased
+        {!filmReleased
           ? "Yet to be released"
-          : "Log In to Rate"}
+          : !user
+          ? "Log In to Rate"
+          : submitted === "Submitted"
+          ? "Submitted"
+          : `Rate the ${title}`}
       </button>
 
       {activated && (

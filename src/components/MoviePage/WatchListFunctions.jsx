@@ -79,7 +79,7 @@ function WatchListFunctions({ mediaId, mediaType }) {
       );
 
       if (response.status === 200) {
-        checkWatchlist();
+        setLiked(false);
       }
     } catch (error) {
       console.log(error);

@@ -6,17 +6,27 @@ const secret = process.env.JWT_SECRET;
 import fetchFilm from "../../../Fetches/fetchFilm";
 
 export async function GET(req) {
-  if (req.method !== "GET") {
-    return NextResponse.json(
-      { message: "Method not allowed" },
-      { status: 405 }
-    );
-  }
-
   let JWT = req.cookies.get("token");
 
+  const url = new URL(req.url);
+  const mediaId = url.searchParams.get("mediaId");
+
+  const data = await fetchFilm(mediaId);
+  const releaseDate = data.releaseDate;
+
+  const filmDate = new Date(releaseDate);
+  const today = new Date();
+
+  filmDate.setHours(0, 0, 0, 0);
+  today.setHours(0, 0, 0, 0);
+
+  let isReleased = filmDate < today;
+
   if (!JWT) {
-    return NextResponse.json({ message: "Token not found" }, { status: 404 });
+    return NextResponse.json(
+      { message: "Token not found", isReleased },
+      { status: 404 }
+    );
   }
 
   JWT = JWT.value;
@@ -25,59 +35,43 @@ export async function GET(req) {
   try {
     decodedToken = jwt.verify(JWT, secret);
   } catch (error) {
-    return NextResponse.json({ message: "Invalid token" }, { status: 400 });
+    return NextResponse.json(
+      { message: "Invalid token", isReleased },
+      { status: 400 }
+    );
   }
 
   const UserID = decodedToken.id;
-
-  const url = new URL(req.url);
-  const mediaId = url.searchParams.get("mediaId");
 
   try {
     await connectDb();
 
     let userReviewDocument = await userRated.findOne({ UserId: UserID });
 
+    let data;
+
     if (userReviewDocument && userReviewDocument.Reviews) {
-      let data = userReviewDocument.Reviews.find(
+      data = userReviewDocument.Reviews.find(
         (item) => item.mediaId === Number(mediaId)
       );
 
       if (data) {
         return NextResponse.json({ data }, { status: 201 });
       } else {
-        const data = await fetchFilm(mediaId);
-        const releaseDate = data.releaseDate;
-
-        const filmDate = new Date(releaseDate);
-        const today = new Date();
-
-        filmDate.setHours(0, 0, 0, 0);
-        today.setHours(0, 0, 0, 0);
-
-        const isReleased = filmDate < today;
-
-        if (isReleased) {
-          return NextResponse.json(
-            { error: "Not reviewed film", released: true },
-            { status: 404 }
-          );
-        } else {
-          return NextResponse.json(
-            { error: "Not reviewed film", released: false },
-            { status: 404 }
-          );
-        }
+        return NextResponse.json(
+          { error: "Not reviewed film", isReleased },
+          { status: 404 }
+        );
       }
     } else {
       return NextResponse.json(
-        { error: "User review document not found" },
+        { error: "User review document not found", isReleased },
         { status: 404 }
       );
     }
   } catch (error) {
     return NextResponse.json(
-      { error: "Internal server error" },
+      { error: "Internal server error", isReleased },
       { status: 500 }
     );
   }
