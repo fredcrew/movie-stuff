@@ -253,6 +253,19 @@ function CastCrew({ mediaId, mediaType }) {
                   )}
                 </div>
               )}
+
+              {mediaType === "tv" && (
+                <div className={styles["detail-bit"]}>
+                  <p className={styles["detail-title"]}>NUMBER OF EPISODES</p>
+                  {filmData.noEpisodes ? (
+                    <p className={styles["detail-content"]}>
+                      {filmData.noEpisodes}
+                    </p>
+                  ) : (
+                    <div>N/A</div>
+                  )}
+                </div>
+              )}
             </div>
           )}
         </section>

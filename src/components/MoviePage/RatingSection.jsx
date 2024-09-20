@@ -85,7 +85,9 @@ function RatingSection({
   useEffect(() => {
     const getReview = async () => {
       try {
-        const response = await fetch(`/api/getReview?mediaId=${mediaId}`);
+        const response = await fetch(
+          `/api/getReview?mediaId=${mediaId}&mediaType=${mediaType}`
+        );
 
         if (response.status === 201) {
           const datas = await response.json();

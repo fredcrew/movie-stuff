@@ -10,8 +10,9 @@ export async function GET(req) {
 
   const url = new URL(req.url);
   const mediaId = url.searchParams.get("mediaId");
+  const mediaType = url.searchParams.get("mediaType");
 
-  const data = await fetchFilm(mediaId);
+  const data = await fetchFilm(mediaId, mediaType);
   const releaseDate = data.releaseDate;
 
   const filmDate = new Date(releaseDate);
