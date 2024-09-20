@@ -133,10 +133,12 @@ async function TopSection({ mediaId, mediaType }) {
               </p>
             </div>
 
-            <div className={styles["detail-bit"]}>
-              <p className={styles["detail-title"]}>RUNTIME</p>
-              <p className={styles["detail-content"]}>{filmData.runtime}</p>
-            </div>
+            {mediaType === "movie" && (
+              <div className={styles["detail-bit"]}>
+                <p className={styles["detail-title"]}>RUNTIME</p>
+                <p className={styles["detail-content"]}>{filmData.runtime}</p>
+              </div>
+            )}
 
             <div className={styles["detail-bit"]}>
               <p className={styles["detail-title"]}>RELEASE DATE</p>

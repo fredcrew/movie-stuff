@@ -215,20 +215,22 @@ function CastCrew({ mediaId, mediaType }) {
                 )}
               </div>
 
-              <div className={styles["detail-bit"]}>
-                <p className={styles["detail-title"]}>BUDGET</p>
-                {filmData.budget ? (
-                  <p className={styles["detail-content"]}>
-                    ${filmData.budget.toLocaleString()}
-                  </p>
-                ) : (
-                  <div>N/A</div>
-                )}
-              </div>
+              {mediaType === "movie" && (
+                <div className={styles["detail-bit"]}>
+                  <p className={styles["detail-title"]}>BUDGET</p>
+                  {filmData.budget ? (
+                    <p className={styles["detail-content"]}>
+                      ${filmData.budget.toLocaleString()}
+                    </p>
+                  ) : (
+                    <div>N/A</div>
+                  )}
+                </div>
+              )}
 
               <div className={styles["detail-bit"]}>
                 <p className={styles["detail-title"]}>ORIGINAL LANGUAGE</p>
-                {filmData.budget ? (
+                {filmData.orginalLanguage ? (
                   <p className={styles["detail-content"]}>
                     {filmData.orginalLanguage === "en"
                       ? "English"

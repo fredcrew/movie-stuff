@@ -1,23 +1,17 @@
 .top-section {
     width: var(--content-width);
     max-width: var(--desktop-width);
-    margin: 40px auto 0 auto;
+    margin: 30px auto 0 auto;
     display: flex;
-    margin-bottom: 50px;
+    margin-bottom: 30px;
     align-items: center;
     position: relative;
     justify-content: space-around;
     z-index: 10;
     flex-wrap: wrap;
+
 }
 
-.top-section h1 {
-    text-align: left;
-    font-family: sans-serif;
-    font-weight: 400;
-    width: 200px;
-    color: white;
-}
 
 .dropdown-section {
     position: relative;
@@ -96,6 +90,7 @@
     position: relative;
     z-index: 10; 
     font-weight: 500;
+    margin-top: 10px;
 }
 
 .search::placeholder {
@@ -146,7 +141,6 @@
     margin: auto;
     display: flex;
     align-items: center;
-    justify-content: space-between;
     z-index: 1; 
 }
 
@@ -154,9 +148,10 @@
     width: var(--content-width);
     max-width: var(--desktop-width);
     height: fit-content;
-    margin: auto;
-    display: grid;
     grid-template-columns: repeat(3, 1fr);
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
 }
 
 .result {
@@ -176,10 +171,11 @@
     font-size: 20px;
     color: cornsilk;
     z-index: 0;
+    font-weight: 200;
 }
 
 .result img {
-    width: 200px;
+    width: 230px;
     margin: 0px auto;
     border-radius: 5px;
     z-index: 1;
@@ -187,21 +183,30 @@
     border: 1px solid teal;
 }
 
-.result-bottom-details {
-    color: white;
-    display: flex;
-    width: 50%;
-    margin: -20px auto;
+.bottom-buttons {
+    width: 100%;
     justify-content: space-around;
+    display: flex;
 }
 
-.results-section button {
+.bottom-buttons button {
+    height: 25px;
+    background-color: var(--button-color-one);
+    color: white;
+    width: 110px;
+    border-radius: 5px;
+    border: none;
+
+}
+
+
+
+/* .results-section button {
     font-size: 30px;
     scale: 0.7;
     border: none;
     border-radius: 20px;
-
-}
+} */
 
 .no-results-message {
     width: 90vw;
@@ -216,13 +221,6 @@
 
 
 
-
-    .top-section h1 {
-        width: 95vw;
-        text-align: left;
-        margin-left: 5px;
-    }
-
     .length-dropdown, .selectButton {
         margin-bottom: 10px;
         width: 45vw;        
@@ -232,6 +230,12 @@
         font-size: 16px;
         text-align: left;
         padding-left: 8px;
+    }
+
+    .results {
+        margin: auto;
+        display: block;
+        justify-content: space-between;
     }
 
     .search {

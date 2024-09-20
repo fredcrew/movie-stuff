@@ -297,8 +297,6 @@ function Discover() {
   return (
     <>
       <section className={styles["top-section"]}>
-        <h1>Start a search:</h1>
-
         <div className={styles["dropdown-section"]}>
           <button
             className={styles["selectButton"]}
@@ -402,13 +400,6 @@ function Discover() {
       </section>
 
       <section className={styles["results-section"]}>
-        <button
-          onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
-          disabled={currentPage === 1}
-        >
-          {"<"}
-        </button>
-
         <div className={styles["results"]}>
           {Array.isArray(results) && results.length > 0 ? (
             results.slice(startIndex, endIndex).map((movie) => (
@@ -426,23 +417,20 @@ function Discover() {
               >
                 <img src={imageURL + movie.poster_path} alt="moviestuff" />
                 <h1>{movie.title}</h1>
-                <div className={styles["result-bottom-details"]}>
-                  <p>{movie.release_date.substring(0, 4)}</p>
-                  <p>{Math.round(movie.vote_average * 10)}%</p>
-                </div>
               </Link>
             ))
           ) : (
             <div className={styles["no-results-message"]}>No results</div>
           )}
         </div>
-        <button
-          onClick={() => setCurrentPage((prev) => prev + 1)}
-          disabled={currentPage === totalPages * 4}
-        >
-          {">"}
-        </button>
       </section>
+
+      <div className={styles["bottom-buttons"]}>
+        <button onClick={() => setCurrentPage(currentPage - 1)}>
+          Previous
+        </button>
+        <button onClick={() => setCurrentPage(currentPage + 1)}>Next</button>
+      </div>
     </>
   );
 }
