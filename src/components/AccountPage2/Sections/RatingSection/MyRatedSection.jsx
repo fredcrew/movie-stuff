@@ -280,8 +280,16 @@ function MyRatedSection({ user }) {
                       <ul
                         className={`${styles.descriptions} ${styles["small-screen-descriptions"]}`}
                       >
-                        <li>{review.Descriptions[0]}</li>
-                        <li>{review.Descriptions[1]}</li>
+                        <li>
+                          {review.Descriptions && review.Descriptions[0]
+                            ? review.Descriptions[0]
+                            : "N/A"}
+                        </li>
+                        <li>
+                          {review.Descriptions && review.Descriptions[1]
+                            ? review.Descriptions[1]
+                            : "N/A"}
+                        </li>
                       </ul>
                     </div>
                   </div>
@@ -314,8 +322,16 @@ function MyRatedSection({ user }) {
                   <ul
                     className={`${styles.descriptions} ${styles["large-screen-descriptions"]}`}
                   >
-                    <li>{review.Descriptions[0]}</li>
-                    <li>{review.Descriptions[1]}</li>
+                    <li>
+                      {review.Descriptions && review.Descriptions[0]
+                        ? review.Descriptions[0]
+                        : "N/A"}
+                    </li>
+                    <li>
+                      {review.Descriptions && review.Descriptions[1]
+                        ? review.Descriptions[1]
+                        : "N/A"}
+                    </li>
                   </ul>
                   <div className={styles.date}>
                     {formatDate(review.UpdatedAt)}
