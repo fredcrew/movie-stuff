@@ -44,9 +44,23 @@ function MainRating({ sectionScore, defaultRating }) {
     }
   };
 
+  const getRatingMeaning = (rating) => {
+    if (rating === 5) return "Absolutely Amazing! A must-watch.";
+    if (rating === 4.5) return "Outstanding! Highly recommended.";
+    if (rating === 4) return "Great! Definitely worth watching.";
+    if (rating === 3.5) return "Good! Enjoyable with some flaws.";
+    if (rating === 3) return "Passed the time. Mixed Opinion.";
+    if (rating === 2.5) return "Average, fell short of potential.";
+    if (rating === 2) return "Pretty bad. Disappointing overall.";
+    if (rating === 1.5) return "Poor. Hard to enjoy.";
+    if (rating === 1) return "Really bad. Not recommended.";
+    if (rating === 0.5) return "Awful. Avoid at all costs.";
+    return "Not rated.";
+  };
+
   return (
     <>
-      <div style={{ display: "flex", marginBottom: "40px" }}>
+      <div style={{ display: "flex", marginBottom: "0px" }}>
         {[1, 2, 3, 4, 5].map((starNumber) => {
           return (
             <div
@@ -67,6 +81,7 @@ function MainRating({ sectionScore, defaultRating }) {
           );
         })}
       </div>
+      <h1 style={{ fontSize: "20px" }}>{getRatingMeaning(hover)}</h1>
     </>
   );
 }

@@ -18,7 +18,6 @@
     backdrop-filter: blur(15px);   
     -webkit-backdrop-filter: blur(15px);     
     z-index: 1000; 
-    padding: 20px;
   }  
 
 .backdrop h1 {
@@ -53,6 +52,7 @@
     align-items: center;
     position: relative;
     height: fit-content;
+    margin: 20px auto 0 auto;
 }
 
 .main-rating-meaning {
@@ -114,7 +114,7 @@
 }
 
 .textarea {
-  width: 98.5%;
+  width: calc(100% - 18px);
   height: 15vh;
   border: 2px blue solid;
   border-radius: 10px;
