@@ -158,6 +158,15 @@
   .recommendation {
     text-align: center;
   }
+
+  .recommendation img {
+    border: 1px solid teal;
+    box-shadow: 5px 5px 10px 3px rgba(0, 0, 0, 0.5);
+  }
+
+  .recommendation p {
+    font-size: 14px;
+  }
   
   .navigation-buttons {
     display: flex;
@@ -166,8 +175,8 @@
   }
   
   .nav-button {
-    padding: 10px 20px;
-    font-size: 1rem;
+    padding: 7px 25px;
+    font-size: 0.8rem;
     border: none;
     border-radius: 5px;
     background-color: #28a745;

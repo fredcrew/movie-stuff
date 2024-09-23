@@ -244,10 +244,16 @@ function MyRatedSection({ user }) {
                           className={`${styles.ratings} ${styles["small-screen-ratings"]}`}
                         >
                           <h3>
-                            A: <span>{review.Acting}</span>
+                            A:{" "}
+                            <span>
+                              {review && review.Acting ? review.Acting : "N/A"}
+                            </span>
                           </h3>
                           <h3>
-                            S: <span>{review.Story}</span>
+                            S:{" "}
+                            <span>
+                              {review && review.Story ? review.Story : "N/A"}
+                            </span>
                           </h3>
                         </div>
                       </div>
