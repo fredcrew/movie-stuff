@@ -1,5 +1,5 @@
-'use client';
-import React, { createContext, useContext, useEffect, useState } from 'react';
+"use client";
+import React, { createContext, useContext, useEffect, useState } from "react";
 
 const ApiContext = createContext();
 
@@ -12,14 +12,14 @@ export const ApiProvider = ({ children }) => {
 
   const fetchUserData = async () => {
     try {
-      const response = await fetch('/api/getUserData');
+      const response = await fetch("/api/getUserData");
       if (!response.ok) {
-        throw new Error('Failed to fetch user data');
+        throw new Error("Failed to fetch user data");
       }
       const data = await response.json();
       setUser(data);
     } catch (error) {
-      console.error('Failed to fetch user data:', error);
+      console.error("Failed to fetch user data:", error);
       setError(error.message);
     } finally {
       setLoading(false);

@@ -26,7 +26,7 @@
   }
 
   .show-more-button {
-    font-size: 18px;
+    font-size: 15px;
     color: lightblue;
   }
 
@@ -44,6 +44,7 @@
     gap: 15px;
     overflow-x: scroll;
     height: max-content;
+    overflow-y: hidden;
     max-width: 93vw;
     width: var(--desktop-width);    
     scroll-behavior: smooth; 
@@ -107,13 +108,13 @@
   .similar-film {
     border: 1px solid teal;
     object-fit: cover;
-    width: 115px;
-    height: 165px;
+    width: 113px;
+    aspect-ratio: 2 / 3;
   }
 
   .similar-film img {
     width: 115px;
-    height: 165px;
+    aspect-ratio: 2 / 3;
   }
 
 
@@ -208,12 +209,12 @@
 
     .similar-film {
       width: 160px;
-      height: auto;
+      aspect-ratio: 2 / 3;
     }
 
     .similar-film img {
       width: 160px;
-      height: auto;
+      aspect-ratio: 2 / 3;
     }
 
     .images-parent {

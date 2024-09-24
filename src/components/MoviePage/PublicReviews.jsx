@@ -5,10 +5,10 @@ import styles from "./publicReviews.module.css";
 import { BiSolidLike, BiSolidDislike } from "react-icons/bi";
 import { FcLike } from "react-icons/fc";
 import { MdQuestionMark } from "react-icons/md";
-import { useApi } from "@/Functions/APIContext";
 import ProfilePicture from "../UserImages/ProfilePicture";
 import Stars from "@/Functions/Stars";
 import { enableScroll, disableScroll } from "@/Functions/Scroll";
+import { useApi } from "@/Functions/APIContext";
 
 function PublicReviews({ mediaId, title }) {
   const [publicReviews, setPublicReviews] = useState([]);

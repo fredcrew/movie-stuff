@@ -1,10 +1,6 @@
 import React from "react";
 import { getFilmBackdrop } from "./Fetches";
-import {
-  getFilmData,
-  getVideoTrailer,
-  getCreditsData,
-} from "@/Fetches/TMDBFetches";
+import { getCreditsData } from "@/Fetches/TMDBFetches";
 import MovieStuffRatings from "./MovieStuffRating";
 import styles from "./TopSection.module.css";
 import Overview from "./Overview";
@@ -16,10 +12,14 @@ import NumberReviews from "./NumberReviews";
 import SeasonsInfo from "./seasonsInfo";
 const YTLink = "https://www.youtube.com/embed/";
 
-async function TopSection({ mediaId, mediaType }) {
+async function TopSection({
+  mediaId,
+  mediaType,
+  filmData,
+  videoTrailer,
+  filmRatings,
+}) {
   const filmBanner = await getFilmBackdrop(mediaId, mediaType);
-  const filmData = await getFilmData(mediaId, mediaType);
-  const videoTrailer = await getVideoTrailer(mediaId, mediaType);
   const credits = await getCreditsData(mediaId, mediaType);
 
   return (
@@ -107,7 +107,7 @@ async function TopSection({ mediaId, mediaType }) {
                         : "",
                   }}
                 />
-                <MovieStuffRatings mediaId={mediaId} />{" "}
+                <MovieStuffRatings filmRatings={filmRatings} />{" "}
               </div>
             </div>
           </div>
@@ -151,7 +151,7 @@ async function TopSection({ mediaId, mediaType }) {
               </p>
             </div>
 
-            <NumberReviews mediaId={mediaId} />
+            <NumberReviews filmRatings={filmRatings} />
 
             {mediaType === "movie" && (
               <div className={styles["detail-bit"]}>
@@ -171,11 +171,7 @@ async function TopSection({ mediaId, mediaType }) {
           </div>
         </section>
 
-        <SeasonsInfo
-          mediaId={mediaId}
-          mediaType={mediaType}
-          filmData={filmData}
-        />
+        {mediaType === "tv" && <SeasonsInfo filmData={filmData} />}
 
         <iframe
           src={YTLink + videoTrailer + "?autoplay=1&mute=1&controls=1"}
@@ -187,7 +183,7 @@ async function TopSection({ mediaId, mediaType }) {
         />
       </div>
 
-      <FilmRatings mediaId={mediaId} mediaType={mediaType} />
+      <FilmRatings filmRatings={filmRatings} />
 
       <RatingSection
         mediaId={mediaId}

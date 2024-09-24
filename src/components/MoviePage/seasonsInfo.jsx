@@ -6,7 +6,7 @@ import { enableScroll, disableScroll } from "@/Functions/Scroll";
 const img_url = "https://image.tmdb.org/t/p/w300";
 import {
   LineChart,
-  Line, // Import the Line component
+  Line,
   XAxis,
   YAxis,
   CartesianGrid,
@@ -15,7 +15,7 @@ import {
   ResponsiveContainer,
 } from "recharts";
 
-function SeasonsInfo({ mediaId, mediaType, filmData }) {
+function SeasonsInfo({ filmData }) {
   const [activated, setActivated] = useState(false);
   const [season, setSeason] = useState(null);
 
@@ -54,22 +54,20 @@ function SeasonsInfo({ mediaId, mediaType, filmData }) {
 
   return (
     <>
-      {mediaType === "tv" && (
-        <div className={styles["detail-bit"]}>
-          <p className={styles["detail-title"]}>SEASONS</p>
-          <div className={styles["detail-content"]}>
-            {Array.from({ length: filmData.noSeasons }, (_, index) => (
-              <p
-                key={index}
-                className={styles.ptag}
-                onClick={() => activateGenre(index + 1)}
-              >
-                {index + 1}
-              </p>
-            ))}
-          </div>
+      <div className={styles["detail-bit"]}>
+        <p className={styles["detail-title"]}>SEASONS</p>
+        <div className={styles["detail-content"]}>
+          {Array.from({ length: filmData.noSeasons }, (_, index) => (
+            <p
+              key={index}
+              className={styles.ptag}
+              onClick={() => activateGenre(index + 1)}
+            >
+              {index + 1}
+            </p>
+          ))}
         </div>
-      )}
+      </div>
 
       {activated && data && (
         <section className={styles["backdrop"]} onClick={deactivateGenre}>

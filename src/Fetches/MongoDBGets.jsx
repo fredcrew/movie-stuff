@@ -1,14 +1,11 @@
 export async function getFilmRatings(mediaId) {
   try {
-    const response = await fetch(`/api/getFilmRatings`, {
-      method: "GET",
-      headers: {
-        authorization: `${mediaId}`,
-      },
-    });
+    const response = await fetch(
+      `${process.env.NEXT_PUBLIC_BASE_URL}/api/getFilmRatings?mediaId=${mediaId}`
+    );
 
     if (!response.ok) {
-      throw new Error(`Error: ${response.status}`);
+      return;
     }
 
     const data = await response.json();
@@ -24,7 +21,6 @@ export async function getFilmRatings(mediaId) {
 
     return ratings;
   } catch (error) {
-    console.log(error);
     throw error;
   }
 }

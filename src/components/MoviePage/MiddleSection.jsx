@@ -1,10 +1,5 @@
 import React from "react";
-import {
-  getFilmData,
-  getVideoTrailer,
-  getMovieImages,
-  getVideoTrailers,
-} from "@/Fetches/TMDBFetches";
+import { getMovieImages, getVideoTrailers } from "@/Fetches/TMDBFetches";
 const YTLink = "https://www.youtube.com/embed/";
 import styles from "./MiddleSection.module.css";
 import CastCrew from "./CastCrewSection";
@@ -12,11 +7,15 @@ import SimilarFilms from "./SimilarFilms";
 import PublicReviews from "./PublicReviews";
 import { ShowMoreImages, ShowMoreVideos } from "./ShowMoreButtons";
 import News from "./news";
-const img_url = "https://image.tmdb.org/t/p/w500";
+const img_url = "https://image.tmdb.org/t/p/w300";
 
-async function MiddleSection({ mediaId, mediaType }) {
-  const filmData = await getFilmData(mediaId, mediaType);
-  const videoTrailer = await getVideoTrailer(mediaId, mediaType);
+async function MiddleSection({
+  mediaId,
+  mediaType,
+  filmData,
+  videoTrailer,
+  userData,
+}) {
   const movieImages = await getMovieImages(mediaId, mediaType);
   const videoTrailers = await getVideoTrailers(mediaId, mediaType);
 

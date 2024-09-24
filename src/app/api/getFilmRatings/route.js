@@ -3,14 +3,8 @@ import { NextResponse } from "next/server";
 import Film from "../../../models/FilmDataModel";
 
 export async function GET(req) {
-  if (req.method !== "GET") {
-    return NextResponse.json(
-      { message: "Method not allowed" },
-      { status: 405 }
-    );
-  }
-
-  const mediaId = req.headers.get("authorization");
+  const url = new URL(req.url);
+  const mediaId = url.searchParams.get("mediaId");
 
   try {
     await connectDb();
@@ -31,7 +25,7 @@ export async function GET(req) {
     const filmData = {
       Acting: filmRatings.acting.score,
       Story: filmRatings.story.score,
-      Rating: filmRatings.rating.score,
+      Rating: filmRatings.rating.score || "N/A",
       NumberReviews: filmRatings.rating.amount,
     };
 

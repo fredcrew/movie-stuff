@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { getFilmRatings } from "@/Fetches/MongoDBGets";
 import Stars from "@/Functions/Stars";
 import styles from "./FilmRatings.module.css";
 import { Pie } from "react-chartjs-2";
@@ -11,23 +10,9 @@ import { enableScroll, disableScroll } from "@/Functions/Scroll";
 
 ChartJS.register(ArcElement, Tooltip, Legend, ChartDataLabels);
 
-function FilmRatings({ mediaId }) {
-  const [filmRatings, setFilmRatings] = useState(null);
+function FilmRatings({ filmRatings }) {
   const [viewPieChart, setViewPieChart] = useState(false);
   const [pieChartData, setPieChartData] = useState(null);
-
-  useEffect(() => {
-    async function fetchData() {
-      try {
-        const ratings = await getFilmRatings(mediaId);
-        setFilmRatings(ratings);
-      } catch (error) {
-        console.error("Error fetching film ratings:", error);
-      }
-    }
-
-    fetchData();
-  }, [mediaId]);
 
   const formatLabel = (label) => {
     return label

@@ -154,6 +154,7 @@ export async function getFilmData(mediaId, mediaType) {
       tagLine: filmAPI.tagline,
       rating: rating,
       poster: poster,
+      posterPath: filmAPI.poster_path,
       id: filmAPI.id,
       releaseDate: filmAPI.release_date,
       runtime: runtime,

@@ -4,11 +4,11 @@ import React, { useState, useEffect } from "react";
 import styles from "./RatingSection.module.css";
 import { IoIosArrowDown } from "react-icons/io";
 import StarRating from "./StarRating";
-import { useApi } from "@/Functions/APIContext";
 import ToggleSwitch from "./ToggleSwitch";
 import MainRating from "./MainStarRating";
 import { filmAttributes } from "@/Functions/FilmAttributes";
 import { enableScroll, disableScroll } from "@/Functions/Scroll";
+import { useApi } from "@/Functions/APIContext";
 
 function RatingSection({
   mediaId,
@@ -186,6 +186,7 @@ function RatingSection({
         <div className={styles["backdrop"]} onClick={exitRating}>
           {submitted !== "Submitted Review" ? (
             <section className={styles["rating-section"]}>
+              <div></div>
               <MainRating
                 defaultRating={review.Rating ?? 0}
                 sectionScore={(score) =>
