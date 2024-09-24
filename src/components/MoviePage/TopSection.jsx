@@ -13,6 +13,7 @@ import FilmRatings from "./FilmRatings";
 import WatchListFunctions from "./WatchListFunctions";
 import Genres from "./Genres";
 import NumberReviews from "./NumberReviews";
+import SeasonsInfo from "./seasonsInfo";
 const YTLink = "https://www.youtube.com/embed/";
 
 async function TopSection({ mediaId, mediaType }) {
@@ -46,7 +47,6 @@ async function TopSection({ mediaId, mediaType }) {
               <span>•</span> <span>{credits.director.name}</span>
             </div>
           </div>
-
           <div className={styles["details-grid"]}>
             <div className={styles["score-item"]}>
               <h2 className={styles["score-title"]}>External</h2>
@@ -111,9 +111,11 @@ async function TopSection({ mediaId, mediaType }) {
               </div>
             </div>
           </div>
+
           <div className={styles["large-screen-overview"]}>
             <Overview overview={filmData.overview} tagLine={filmData.tagLine} />
           </div>
+
           <WatchListFunctions mediaId={mediaId} mediaType={mediaType} />
         </div>
       </section>
@@ -168,6 +170,12 @@ async function TopSection({ mediaId, mediaType }) {
             />
           </div>
         </section>
+
+        <SeasonsInfo
+          mediaId={mediaId}
+          mediaType={mediaType}
+          filmData={filmData}
+        />
 
         <iframe
           src={YTLink + videoTrailer + "?autoplay=1&mute=1&controls=1"}

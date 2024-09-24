@@ -167,6 +167,7 @@ export async function getFilmData(mediaId, mediaType) {
       lastAirDate: filmAPI.last_air_date,
       noSeasons: filmAPI.number_of_seasons,
       noEpisodes: filmAPI.number_of_episodes,
+      seasons: filmAPI.seasons || null,
     };
 
     return data;

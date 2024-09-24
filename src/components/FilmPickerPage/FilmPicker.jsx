@@ -224,6 +224,16 @@ const FilmPickerMain = () => {
     </section>
   );
 
+  useEffect(() => {
+    document.documentElement.style.setProperty("--dominant-color", "#1C1C1C");
+  }, []);
+
+  useEffect(() => {
+    if (filterPage === 5 && recommendations && currentRecommendation) {
+      HandleClick(recommendations[currentRecommendation].poster_path);
+    }
+  }, [filterPage, currentRecommendation, recommendations]);
+
   return (
     <div className={styles["container"]}>
       {filterPage === 0 && (
