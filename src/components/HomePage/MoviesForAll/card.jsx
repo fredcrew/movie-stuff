@@ -29,7 +29,7 @@ function MovieCard({ movieData }) {
       onMouseLeave={handleMouseLeave}
       key={movieData.id}
       style={{
-        backgroundImage: `url(https://image.tmdb.org/t/p/original/${movieData.poster_path})`,
+        backgroundImage: `url(https://image.tmdb.org/t/p/w300/${movieData.poster_path})`,
       }}
     >
       <h1 id="movie-title">
@@ -37,7 +37,6 @@ function MovieCard({ movieData }) {
           ? movieData.title.slice(0, 31) + "..."
           : movieData.title}
       </h1>
-      <h2 id="movie-score">{getRating(movieData)}</h2>
     </Link>
   );
 }

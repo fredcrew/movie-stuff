@@ -2,9 +2,8 @@
 
 import React, { useEffect, useState, useCallback } from "react";
 import styles from "./MyRatedSection.module.css";
-const imageURL = "https://image.tmdb.org/t/p/w500";
+const imageURL = "https://image.tmdb.org/t/p/w300";
 import Link from "next/link";
-import Image from "next/image";
 import { BiSolidLike, BiSolidDislike } from "react-icons/bi";
 import { FcLike } from "react-icons/fc";
 import { MdQuestionMark } from "react-icons/md";

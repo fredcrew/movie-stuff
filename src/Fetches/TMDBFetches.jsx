@@ -121,8 +121,10 @@ export async function getVideoTrailer(mediaId, mediaType) {
     );
     const data = await response.json();
 
-    const trailers = data.results.filter((obj) => /trailer/i.test(obj.name));
-    const key = trailers[0].key;
+    const trailers =
+      data.results && data.results.filter((obj) => /trailer/i.test(obj.name));
+
+    const key = trailers && trailers.length > 0 ? trailers[0].key : null;
     return key;
   } catch (error) {
     console.log(error);
@@ -148,6 +150,17 @@ export async function getFilmData(mediaId, mediaType) {
         )} mins`
       : "N/A";
 
+    const filteredSeasons =
+      filmAPI.seasons &&
+      filmAPI.seasons.filter((season) => {
+        const hasAirDate = season.air_date;
+        const seasonNamePattern = /^Season \d+$/;
+        const isValidName = seasonNamePattern.test(season.name);
+
+        return hasAirDate && isValidName;
+      });
+    const noSeasons = filmAPI.seasons ? filteredSeasons.length : 0;
+
     const data = {
       title: filmAPI.title ? filmAPI.title : filmAPI.name,
       overview: filmAPI.overview,
@@ -166,14 +179,14 @@ export async function getFilmData(mediaId, mediaType) {
       productionCompanies: filmAPI.production_companies,
       firstAirDate: filmAPI.first_air_date,
       lastAirDate: filmAPI.last_air_date,
-      noSeasons: filmAPI.number_of_seasons,
+      noSeasons,
       noEpisodes: filmAPI.number_of_episodes,
       seasons: filmAPI.seasons || null,
     };
 
     return data;
   } catch (error) {
-    console.log(`Error in question: ${error}`);
+    console.log(`Error in questionss: ${error}`);
   }
 }
 

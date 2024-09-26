@@ -25,54 +25,46 @@ async function HomeTop() {
       <BackgroundImage />
       <TopOfWeek />
 
-      <header id="trending-header">Trending Movies This Week</header>
-      <div className="trending-movies-section" id="trending-movies-section">
+      <header className="trending-header">Trending Movies This Week</header>
+      <div className="trending-section">
         {trendingMovies.map((movie) => (
           <MovieCard
             key={movie.id}
             title={movie.title}
             posterPath={movie.poster_path}
             id={movie.id}
-            overview={movie.overview}
             voteAverage={movie.vote_average}
             voteCount={movie.vote_count}
-            imgURL={"https://image.tmdb.org/t/p/w500"}
             mediaType="movie"
           />
         ))}
       </div>
 
-      <header id="trending-header">Trending Shows This Week</header>
-
-      <div className="trending-shows-section" id="trending-shows-section">
+      <header className="trending-header">Trending Shows This Week</header>
+      <div className="trending-section">
         {trendingShows.map((show) => (
           <MovieCard
             key={show.id}
             title={show.name}
             posterPath={show.poster_path}
             id={show.id}
-            overview={show.overview}
             voteAverage={show.vote_average}
             voteCount={show.vote_count}
-            imgURL={"https://image.tmdb.org/t/p/w500"}
             mediaType="tv"
           />
         ))}
       </div>
 
-      <header id="trending-header">Now In Theatres</header>
-
-      <div className="trending-shows-section" id="trending-shows-section">
+      <header className="trending-header">Now In Theatres</header>
+      <div className="trending-section">
         {nowPlaying.map((nowPlaying) => (
           <MovieCard
             key={nowPlaying.id}
             title={nowPlaying.original_title}
             posterPath={nowPlaying.poster_path}
             id={nowPlaying.id}
-            overview={nowPlaying.overview}
             voteAverage={nowPlaying.vote_average}
             voteCount={nowPlaying.vote_count}
-            imgURL={"https://image.tmdb.org/t/p/w500"}
             mediaType="movie"
           />
         ))}
@@ -80,18 +72,16 @@ async function HomeTop() {
 
       <MoviesForAllMain />
 
-      <header id="trending-header">New and Upcoming</header>
-      <div className="trending-shows-section" id="trending-shows-section">
+      <header className="trending-header">New and Upcoming</header>
+      <div className="trending-section">
         {upcoming.map((upcoming) => (
           <MovieCard
             key={upcoming.id}
             title={upcoming.original_title}
             posterPath={upcoming.poster_path}
             id={upcoming.id}
-            overview={upcoming.overview}
             voteAverage={upcoming.vote_average}
             voteCount={upcoming.vote_count}
-            imgURL={"https://image.tmdb.org/t/p/w500"}
             mediaType="movie"
           />
         ))}
@@ -99,7 +89,7 @@ async function HomeTop() {
 
       <GenreMovies />
 
-      <header id="trending-header">Recent News</header>
+      <header className="trending-header">Recent News</header>
       <div className="news-list">
         {news.map((article, index) => (
           <a

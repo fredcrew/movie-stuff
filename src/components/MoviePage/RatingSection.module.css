@@ -15,8 +15,8 @@
     left: 0; 
     width: 100vw; 
     height: 100vh; 
-    backdrop-filter: blur(30px);   
-    -webkit-backdrop-filter: blur(30px);     
+    backdrop-filter: blur(40px);   
+    -webkit-backdrop-filter: blur(40px);     
     z-index: 1000; 
   }  
 
@@ -29,6 +29,34 @@
   font-size: 24px;
   font-weight: 500;
 }
+
+.season-rating-bar {
+  width: 100%;
+}
+
+.seasons {
+  display: flex;
+  justify-content: space-around;
+  overflow-x: scroll;
+  gap: 20px;
+}
+
+.season-rating-bar h1{
+  text-align: left;
+  color: white;
+  width: 100%;
+  font-size: 20px;
+  margin: 0;
+  font-family: 'Open Sans', sans-serif;
+  margin-bottom: 15px;
+}
+
+.seasons p {
+  color: grey;
+  font-size: 30px;
+  cursor: pointer;
+}
+
 
 .rating-input, .categories-rating {
     display: none;
@@ -86,6 +114,7 @@
   text-align: center;
   margin: 0;
   color: aliceblue;
+  font-size: 15px;
 }
 
 .describe-section {
@@ -97,7 +126,8 @@
 .describe-section h1 {
   text-align: left;
   margin-bottom: 5px;
-  font-size: 17px;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .describe-section div {
@@ -105,30 +135,49 @@
   justify-content: space-between;
 }
 
-.describe-section select {
+.describe-section div select {
   height: 28px;
   width: 45%;
   color: aliceblue;
   background-color: darkslategray;
   border-radius: 5px;
+  appearance: none; 
+  padding-left: 5px;
+
 }
 
 .textarea {
-  width: calc(100% - 18px);
+  width: calc(100% - 14px);
   height: 15vh;
-  border: 2px blue solid;
-  border-radius: 10px;
+  border: 1px blue solid;
+  border-radius: 5px;
   font-size: 16px;
+  background-color: aliceblue;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.6); 
+
+}
+
+.textarea:focus {
+  border: 1px solid #2563eb; 
+  outline: none;
+  background-color: #eef3f9; 
 }
 
 .submit-button {
-  width: 40%;
+  width: 200px;
   height: 28px;
-  margin-top: 5px;
+  margin-top: 10px;
   border-radius: 5px;
-  background-color: var(--button-color-one);
+  background-color: #2563eb;
   color: white;
   border: none;
+  transition: background-color 0.3s ease;
+  box-shadow: 0 4px 6px rgba(40, 40, 40, 0.6)
+}
+
+.submit-button:hover {
+  background-color: #1d4ed8; 
+
 }
 
 .advanced-section {
@@ -163,6 +212,10 @@
   height: fit-content;
 }
 
+.arrow {
+  margin-left: 3px;
+  margin-top: 5px;
+  }
 
 @media (min-width: 900px) {
   .rate-button {
@@ -178,6 +231,11 @@
     color: black;
     font-size: 16px;
   }
+
+  .arrow {
+    margin-left: 7px;
+    margin-top: 3px;
+    }
 
   .rating-section {
     margin: auto;

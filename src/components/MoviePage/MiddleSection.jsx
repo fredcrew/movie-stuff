@@ -22,14 +22,16 @@ async function MiddleSection({
   return (
     <>
       <section className={styles["page"]}>
-        <iframe
-          src={YTLink + videoTrailer + "?autoplay=1&mute=1&controls=1"}
-          frameBorder="0"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowFullScreen
-          referrerPolicy="no-referrer"
-          className={styles["movie-video"]}
-        />
+        {videoTrailer && (
+          <iframe
+            src={YTLink + videoTrailer + "?autoplay=1&mute=1&controls=1"}
+            frameBorder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+            referrerPolicy="no-referrer"
+            className={styles["movie-video"]}
+          />
+        )}
 
         <News title={filmData.title} />
       </section>

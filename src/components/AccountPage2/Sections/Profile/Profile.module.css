@@ -51,7 +51,7 @@
 .films img {
     border-radius: 2px;
     object-fit: cover;
-    width: 110px;
+    width: 130px;
     height: auto;
     border: 1px solid teal;
 }

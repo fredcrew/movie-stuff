@@ -3,14 +3,13 @@ import React, { useEffect } from "react";
 import Link from "next/link";
 import HandleClick from "@/Functions/HandleClick";
 import "./MovieCard.css";
+const img_url = "https://image.tmdb.org/t/p/w300";
 
 function MovieCard({
   title,
   posterPath,
-  name,
   id,
   voteAverage,
-  imgURL,
   voteCount,
   mediaType,
 }) {
@@ -41,7 +40,7 @@ function MovieCard({
       onMouseLeave={handleMouseLeave}
       className="movie-display"
     >
-      <img src={`${imgURL}${posterPath}`} alt={title} className="poster" />
+      <img src={`${img_url}${posterPath}`} alt={title} className="poster" />
       <h3 className="movie-score">{getRating()}</h3>
       <h2>{title.length > 18 ? `${title.slice(0, 18)}...` : title}</h2>
     </Link>

@@ -9,6 +9,7 @@ import MainRating from "./MainStarRating";
 import { filmAttributes } from "@/Functions/FilmAttributes";
 import { enableScroll, disableScroll } from "@/Functions/Scroll";
 import { useApi } from "@/Functions/APIContext";
+import { IoIosArrowForward } from "react-icons/io";
 
 function RatingSection({
   mediaId,
@@ -16,11 +17,26 @@ function RatingSection({
   genres = [],
   releaseDate = "",
   runtime = 0,
+  filmData,
 }) {
   const [activated, setActivated] = useState(false);
   const [submitted, setSubmitted] = useState("Submit Rating");
   const [arrowRotate, setArrowRotate] = useState(true);
   const [filmReleased, setFilmReleased] = useState(true);
+  const [seasonRateShow, setSeasonRateShow] = useState(false);
+  const [chosenSeason, setChosenSeason] = useState(1);
+  const [review, setReview] = useState({
+    mediaId: mediaId,
+    Rating: 0,
+    Acting: 0,
+    Story: 0,
+    Review: "",
+    FriendsShare: true,
+    PublicShare: false,
+    Descriptions: ["", ""],
+    MediaType: mediaType,
+  });
+  const [allSeasonReviews, setAllSeasonReviews] = useState([]);
 
   const { user } = useApi();
 
@@ -38,17 +54,45 @@ function RatingSection({
     }));
   };
 
-  const [review, setReview] = useState({
-    mediaId: mediaId,
-    Rating: 0,
-    Acting: 0,
-    Story: 0,
-    Review: "",
-    FriendsShare: false,
-    PublicShare: true,
-    Descriptions: ["", ""],
-    MediaType: mediaType,
-  });
+  const sendSeasonReview = async (e) => {
+    e.stopPropagation();
+
+    const allRatingsAreZero = allSeasonReviews.every(
+      (review) => review.Rating === 0
+    );
+
+    if (allRatingsAreZero) {
+      return;
+    }
+
+    if (review.Rating === 0) {
+      alert("Need to give a main review first");
+      return;
+    }
+
+    allSeasonReviews.push({
+      FriendsShare: review.FriendsShare,
+      PublicShare: review.PublicShare,
+      mediaId,
+    });
+    try {
+      const response = await fetch("/api/sendSeasonReview", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ reviews: allSeasonReviews }),
+      });
+
+      if (response.status === 201) {
+        setActivated(false);
+        enableScroll();
+        setSubmitted("Submitted");
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   const sendReview = async (e) => {
     e.stopPropagation();
@@ -89,19 +133,23 @@ function RatingSection({
           `/api/getReview?mediaId=${mediaId}&mediaType=${mediaType}`
         );
 
-        if (response.status === 201) {
-          const datas = await response.json();
-          const data = datas.data;
-          const {
-            Acting,
-            Review,
-            Story,
-            Rating,
-            Descriptions,
-            FriendsShare,
-            PublicShare,
-          } = data;
+        const datas = await response.json();
+        const data = datas.data;
 
+        const {
+          Acting,
+          Review,
+          Story,
+          Rating,
+          Descriptions,
+          FriendsShare,
+          PublicShare,
+          SeasonReviews,
+        } = data;
+
+        setAllSeasonReviews(SeasonReviews || []);
+
+        if (response.status === 201) {
           setReview({
             mediaId,
             Rating,
@@ -125,6 +173,7 @@ function RatingSection({
             Descriptions: ["", ""],
             MediaType: mediaType,
           });
+          setAllSeasonReviews([]);
         }
         if (response.status === 404) {
           const data = await response.json();
@@ -145,6 +194,40 @@ function RatingSection({
     }));
   };
 
+  const updateSeasonScore = (score, season) => {
+    const existingReview = allSeasonReviews.findIndex(
+      (review) => review.seasonNumber === season
+    );
+
+    if (existingReview > -1) {
+      setAllSeasonReviews((prevSeasonReviews) => {
+        const updatedSeasonReviews = [...prevSeasonReviews];
+
+        updatedSeasonReviews[existingReview] = {
+          ...updatedSeasonReviews[existingReview],
+          Rating: Number(score),
+        };
+
+        return updatedSeasonReviews;
+      });
+    } else {
+      setAllSeasonReviews((prevSeasonReviews) => {
+        const updatedSeasonReviews = [...prevSeasonReviews];
+
+        updatedSeasonReviews.push({
+          seasonNumber: season,
+          Rating: Number(score),
+        });
+
+        return updatedSeasonReviews;
+      });
+    }
+  };
+
+  const handleSeasonChange = (seasonIndex) => {
+    setChosenSeason(seasonIndex);
+  };
+
   const handleAttributeChange = (index, event) => {
     const value = event.target.value;
     setReview((prevReview) => {
@@ -162,6 +245,7 @@ function RatingSection({
   const exitRating = () => {
     setActivated(false);
     enableScroll();
+    console.log(allSeasonReviews);
   };
 
   const title = mediaType === "movie" ? "Movie" : "Series";
@@ -186,98 +270,175 @@ function RatingSection({
         <div className={styles["backdrop"]} onClick={exitRating}>
           {submitted !== "Submitted Review" ? (
             <section className={styles["rating-section"]}>
-              <div></div>
-              <MainRating
-                defaultRating={review.Rating ?? 0}
-                sectionScore={(score) =>
-                  updateSectionScore(Number(score), "Rating")
-                }
-              />
-
-              <div className={styles["category-ratings"]}>
+              <div className={styles["season-rating-bar"]}>
                 <div
-                  className={styles["category-rating"]}
+                  style={{
+                    display: "flex",
+                    width: "fit-content",
+                    cursor: "pointer",
+                  }}
                   onClick={(e) => {
                     e.stopPropagation();
+                    setSeasonRateShow(!seasonRateShow);
                   }}
                 >
-                  <div className={styles["star-rating"]}>
-                    <StarRating
-                      sectionScore={(score) =>
-                        updateSectionScore(Number(score), "Acting")
-                      }
-                      defaultRating={review.Story ?? 0}
+                  <h1>Rate By Season</h1>
+                  <span>
+                    <IoIosArrowForward
+                      className={styles.arrow}
+                      style={{
+                        transform: seasonRateShow ? "rotate(90deg)" : "",
+                        transition: "all 0.3s ease",
+                        scale: 1.4,
+                        color: "white",
+                      }}
                     />
-                  </div>
-                  <h3 className={styles["category-name"]}>Acting</h3>
+                  </span>
                 </div>
 
-                <div
-                  className={styles["category-rating"]}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                  }}
-                >
-                  <div className={styles["star-rating"]}>
-                    <StarRating
-                      sectionScore={(score) =>
-                        updateSectionScore(Number(score), "Story")
-                      }
-                      defaultRating={review.Story ?? 0}
-                    />
-                  </div>
-                  <h3 className={styles["category-name"]}>Story</h3>
-                </div>
-              </div>
-
-              <div className={styles["describe-section"]}>
-                <h1>Describe the film:</h1>
-                <div>
-                  <select
-                    name="Select"
-                    value={review.Descriptions[0]}
-                    onChange={(e) => handleAttributeChange(0, e)}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      e.preventDefault();
-                    }}
-                  >
-                    <option value="">Select...</option>
-                    {Object.keys(filmAttributes).map((key) => (
-                      <option key={key} value={key}>
-                        {filmAttributes[key]}
-                      </option>
+                {seasonRateShow && (
+                  <div className={styles.seasons}>
+                    {Array.from({ length: filmData.noSeasons }, (_, index) => (
+                      <p
+                        key={index}
+                        style={{
+                          color: chosenSeason === index + 1 ? "white" : "grey",
+                        }}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleSeasonChange(index + 1);
+                        }}
+                      >
+                        S:{index + 1}
+                      </p>
                     ))}
-                  </select>
+                  </div>
+                )}
+              </div>
+              {!seasonRateShow ? (
+                <>
+                  <MainRating
+                    defaultRating={review.Rating ?? 0}
+                    sectionScore={(score) =>
+                      updateSectionScore(Number(score), "Rating")
+                    }
+                  />
 
-                  <select
-                    name="Select"
-                    value={review.Descriptions[1]}
-                    onChange={(e) => handleAttributeChange(1, e)}
+                  <div className={styles["category-ratings"]}>
+                    <div
+                      className={styles["category-rating"]}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                      }}
+                    >
+                      <div className={styles["star-rating"]}>
+                        <StarRating
+                          sectionScore={(score) =>
+                            updateSectionScore(Number(score), "Acting")
+                          }
+                          defaultRating={review.Story ?? 0}
+                        />
+                      </div>
+                      <h3 className={styles["category-name"]}>Acting</h3>
+                    </div>
+
+                    <div
+                      className={styles["category-rating"]}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                      }}
+                    >
+                      <div className={styles["star-rating"]}>
+                        <StarRating
+                          sectionScore={(score) =>
+                            updateSectionScore(Number(score), "Story")
+                          }
+                          defaultRating={review.Story ?? 0}
+                        />
+                      </div>
+                      <h3 className={styles["category-name"]}>Story</h3>
+                    </div>
+                  </div>
+
+                  <div className={styles["describe-section"]}>
+                    <div>
+                      <select
+                        name="Select"
+                        value={review.Descriptions[0]}
+                        onChange={(e) => handleAttributeChange(0, e)}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          e.preventDefault();
+                        }}
+                      >
+                        <option value="">Select...</option>
+                        {Object.keys(filmAttributes).map((key) => (
+                          <option key={key} value={key}>
+                            {filmAttributes[key]}
+                          </option>
+                        ))}
+                      </select>
+
+                      <select
+                        name="Select"
+                        value={review.Descriptions[1]}
+                        onChange={(e) => handleAttributeChange(1, e)}
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <option value="">Select...</option>
+                        {Object.keys(filmAttributes).map((key) => (
+                          <option key={key} value={key}>
+                            {filmAttributes[key]}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+                  <textarea
+                    cols="70"
+                    rows="20"
+                    value={review.Review}
+                    onChange={(e) =>
+                      setReview({ ...review, Review: e.target.value })
+                    }
                     onClick={(e) => e.stopPropagation()}
+                    className={styles.textarea}
+                  ></textarea>
+                  <button
+                    className={styles["submit-button"]}
+                    onClick={sendReview}
                   >
-                    <option value="">Select...</option>
-                    {Object.keys(filmAttributes).map((key) => (
-                      <option key={key} value={key}>
-                        {filmAttributes[key]}
-                      </option>
-                    ))}
-                  </select>
+                    {submitted}
+                  </button>
+                </>
+              ) : (
+                <div
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                  }}
+                >
+                  <MainRating
+                    defaultRating={
+                      allSeasonReviews.find(
+                        (review) => review.seasonNumber === chosenSeason
+                      )?.Rating || 0
+                    }
+                    sectionScore={(Rating) =>
+                      updateSeasonScore(Number(Rating), chosenSeason)
+                    }
+                  />
+
+                  <button
+                    className={styles["submit-button"]}
+                    onClick={sendSeasonReview}
+                  >
+                    Submit Rating
+                  </button>
                 </div>
-              </div>
-              <textarea
-                cols="70"
-                rows="20"
-                value={review.Review}
-                onChange={(e) =>
-                  setReview({ ...review, Review: e.target.value })
-                }
-                onClick={(e) => e.stopPropagation()}
-                className={styles.textarea}
-              ></textarea>
-              <button className={styles["submit-button"]} onClick={sendReview}>
-                {submitted}
-              </button>
+              )}
+
               <div className={styles["advanced-section"]}>
                 <h1
                   onClick={(e) => {

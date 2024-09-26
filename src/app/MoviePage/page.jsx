@@ -19,7 +19,7 @@ export default async function MoviePage({ searchParams }) {
 
   const filmRatings = await getFilmRatings(searchParams.mediaId);
 
-  if (!filmData || !videoTrailer) {
+  if (!filmData) {
     return (
       <div
         style={{

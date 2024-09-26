@@ -19,6 +19,7 @@ const UserRatedSchema = new mongoose.Schema(
         FriendsShare: Boolean,
         PublicShare: Boolean,
         Descriptions: Array,
+        SeasonReviews: { type: Array, default: [] },
         Genres: { type: Array, default: [] },
         ReleaseDate: String,
         Runtime: { type: Number, default: 0 },

@@ -201,10 +201,8 @@ function ProfileSection() {
                 title={film.title || film.name}
                 posterPath={film.poster_path}
                 id={film.id}
-                overview={film.overview}
                 voteAverage={film.vote_average}
                 voteCount={film.vote_count}
-                imgURL={"https://image.tmdb.org/t/p/w500"}
                 mediaType="movie"
               />
             ))

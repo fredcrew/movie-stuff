@@ -7,6 +7,7 @@ const imageURL = "https://image.tmdb.org/t/p/w500";
 import Link from "next/link";
 import FavGenres from "./subSections/favGenres";
 import FavYears from "./subSections/faveYears";
+import FavCategories from "./subSections/favCategories";
 
 function Profile({ currentFriend }) {
   const [recentReviews, setRecentReviews] = useState([]);
@@ -64,7 +65,22 @@ function Profile({ currentFriend }) {
             </div>
 
             <div className={styles["detail"]}>
-              <h1>Number of Comments</h1>
+              <h1>MOST POPULAR GENRE</h1>
+              <p></p>
+            </div>
+
+            <div className={styles["detail"]}>
+              <h1>MOST POPULAR DECADE</h1>
+              <p></p>
+            </div>
+
+            <div className={styles["detail"]}>
+              <h1>MOST POPULAR DESCRIPTION</h1>
+              <p></p>
+            </div>
+
+            <div className={styles["detail"]}>
+              <h1>NUMBER OF COMMENTS</h1>
               <p></p>
             </div>
           </section>
@@ -117,7 +133,7 @@ function Profile({ currentFriend }) {
 
               <div className={styles["detail"]}>
                 <h1>AVERAGE SCORE</h1>
-                <p>{friendData.AverageRating}/5</p>
+                <p>{Math.round(friendData.AverageRating * 20)}%</p>
               </div>
 
               <div className={styles["detail"]}>
@@ -132,6 +148,7 @@ function Profile({ currentFriend }) {
 
               <FavGenres friendData={friendData} />
               <FavYears friendData={friendData} />
+              <FavCategories friendData={friendData} />
 
               <div className={styles["detail"]}>
                 <h1>NUMBER OF COMMENTS</h1>

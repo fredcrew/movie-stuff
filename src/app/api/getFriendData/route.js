@@ -78,7 +78,6 @@ export async function GET(req) {
 
       friendRatedModel.Reviews.forEach((review) => {
         if (review.ReleaseDate) {
-          console.log(review);
           yearCount[review.ReleaseDate.slice(0, 3)] =
             (yearCount[review.ReleaseDate.slice(0, 3)] || 0) + 1;
         }
@@ -118,6 +117,31 @@ export async function GET(req) {
           count: genreCount[genre],
           percentage: (
             (genreCount[genre] / friendRatedModel.Reviews.length) *
+            100
+          ).toFixed(1),
+        }));
+    }
+    let topCategoriesWithPercentages;
+
+    if (friendRatedModel.Reviews.length > 0) {
+      let categoryCount = {};
+
+      friendRatedModel.Reviews.forEach((review) => {
+        if (review.Descriptions && Array.isArray(review.Descriptions)) {
+          review.Descriptions.forEach((description) => {
+            categoryCount[description] = (categoryCount[description] || 0) + 1;
+          });
+        }
+      });
+
+      topCategoriesWithPercentages = Object.keys(categoryCount)
+        .sort((a, b) => categoryCount[b] - categoryCount[a])
+        .slice(0, 4)
+        .map((description) => ({
+          description,
+          count: categoryCount[description],
+          percentage: (
+            (categoryCount[description] / friendRatedModel.Reviews.length) *
             100
           ).toFixed(1),
         }));
@@ -166,6 +190,7 @@ export async function GET(req) {
       friendUserName,
       topGenres: topGenresWithPercentage,
       topYears: topYearsWithPercentage,
+      topCategories: topCategoriesWithPercentages,
       totalHoursWatched,
       averageRuntime:
         totalHoursWatched /

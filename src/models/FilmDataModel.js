@@ -15,6 +15,15 @@ const actingSchema = new mongoose.Schema({
   amount: { type: Number, default: 0 },
 });
 
+const seasonReviewSchema = new mongoose.Schema(
+  {
+    seasonNumber: { type: Number, required: true },
+    Rating: { type: Number, default: 0 },
+    Number: { type: Number, default: 1 },
+  },
+  { _id: false }
+);
+
 const filmSchema = new mongoose.Schema(
   {
     mediaId: {
@@ -26,7 +35,7 @@ const filmSchema = new mongoose.Schema(
     story: storySchema,
     acting: actingSchema,
     filmOrShow: { type: String, default: null },
-
+    SeasonReviews: { type: [seasonReviewSchema], default: [] },
     FeelGood: { type: Number, default: 0 },
     ThoughtProvoking: { type: Number, default: 0 },
     Powerful: { type: Number, default: 0 },

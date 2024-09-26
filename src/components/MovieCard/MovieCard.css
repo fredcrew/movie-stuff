@@ -1,43 +1,49 @@
 .movie-display {
     text-decoration: none;
-    width: 128px;
     display: flex;
     flex-direction: column;
     align-items: center;
     z-index: 0;
+    width: 150px;
+    transition: all 0.4s ease;
+    padding: 7px;
+    position: relative;
+    height: 255px;
+}
+
+.movie-display:hover {
+    transform: scale(1.03);
 }
 
 .poster {
-    width: 140px;
-    border-radius: 5px;
-    border: 1px solid teal;
-    height: auto;
-    padding: 0;
-    margin: 0;
-    z-index: 0;
+    width: 150px;
+    border-radius: 3px;
+    border: 1px solid darkslategray;
+    aspect-ratio: 2 / 3;
+}
+
+.movie-display:hover .movie-score {
+    opacity: 1;
 }
 
 .movie-display h2 {
     font-size: 14px;
     font-weight: 100;
     color: beige;
-    margin: 0;
-    margin-top: 8px;
     font-family: var(--font-two);
     text-align: center;
     width: 140px;
-    margin-top: -32px;
+    margin: 0;
+    margin-top: 2px;
 }
 
 .movie-score {
-    position: relative;
-    bottom: 37px;
-    left: calc(50% - 12px);
-    border: 1px solid teal;
+    position: absolute;
+    border: 1px solid darkslategray;
     background-color: rgba(100, 100, 100, 0.8);
     width: 35px;
     height: 35px;
-    border-radius: 50% 0 5px 0;
+    border-radius: 50% 0 3px 0;
     display: flex;
     text-align: center;
     justify-content: center;
@@ -47,25 +53,12 @@
     font-weight: 400;
     font-size: 16px;
     z-index: 100;
-    margin: 0;
+    bottom: 22px;
+    right: 6px;
+    opacity: 0;
+    transition: all 0.5s ease-in-out;
 }
 
-
-.trending-movies-section, .trending-shows-section, .upcoming-section  {
-    margin-left: 50px;
-    display: flex;
-    overflow-x: scroll;
-}
-
-.movie-display, .show-display, .upcoming-display {
-    padding: 10px;
-    margin-top: 5px;
-    transition: all 0.4s ease;
-}
-
-.movie-display:hover, .show-display:hover, .upcoming-display:hover {
-    transform: scale(1.05);
-}
 
 @media (max-width: 900px) {
 
@@ -73,10 +66,6 @@
         margin-right: 0px;
         border-radius: 20px;
         width: 100px;
-    }
-
-    .trending-movies-section, .trending-shows-section {
-        gap: 15px;
     }
 
     .poster {

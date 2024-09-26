@@ -7,8 +7,7 @@ import styles from "./RatingSection.module.css";
 function StarRating({ sectionScore, defaultRating }) {
   const [subRating, setSubRating] = useState(defaultRating ?? null);
   const [subHover, setSubHover] = useState(0);
-  const starsRef = useRef(null); // Ref to the container of stars
-  const [touchStartRating, setTouchStartRating] = useState(0);
+  const starsRef = useRef(null);
 
   useEffect(() => {
     if (subRating !== null) {
@@ -45,7 +44,6 @@ function StarRating({ sectionScore, defaultRating }) {
   const handleTouchStart = (event) => {
     const touch = event.touches[0];
     const starIndex = getStarIndex(touch.clientX);
-    setTouchStartRating(starIndex);
     handleClick(starIndex);
   };
 
@@ -75,9 +73,9 @@ function StarRating({ sectionScore, defaultRating }) {
             className={styles["star"]}
           >
             {ratingValue > subHover ? (
-              <FaRegStar size={30} style={{ color: "green" }} />
+              <FaRegStar size={30} style={{ color: "gold" }} />
             ) : (
-              <FaStar size={30} style={{ color: "green" }} />
+              <FaStar size={30} style={{ color: "gold" }} />
             )}
           </div>
         );

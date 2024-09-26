@@ -16,7 +16,7 @@ export async function getFilmBackdrop(mediaId, mediaType) {
     const backdropPosterFull = img_url + backdropAPI.logos[0].file_path;
     return backdropPosterFull;
   } catch (error) {
-    console.log(`Error in question: ${error}`);
+    console.log(`Error in questions: ${error}`);
     return;
   }
 }

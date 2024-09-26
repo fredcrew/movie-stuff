@@ -8,9 +8,14 @@ function MainRating({ sectionScore, defaultRating }) {
   const [hover, setHover] = useState(0);
   const [subRating, setSubRating] = useState(defaultRating ?? 0);
 
+  // useEffect(() => {
+  //   setHover(subRating);
+  // }, [subRating]);
+
   useEffect(() => {
-    setHover(subRating);
-  }, [subRating]);
+    setSubRating(defaultRating);
+    setHover(defaultRating);
+  }, [defaultRating]);
 
   const handleMouseMove = (i, e) => {
     const rect = e.target.getBoundingClientRect();
@@ -71,11 +76,11 @@ function MainRating({ sectionScore, defaultRating }) {
               style={{ position: "relative" }}
             >
               {starNumber - 0.5 === hover ? (
-                <FaRegStarHalfStroke size={60} style={{ color: "darkcyan" }} />
+                <FaRegStarHalfStroke size={60} style={{ color: "lightblue" }} />
               ) : starNumber <= hover ? (
-                <FaStar size={60} style={{ color: "darkcyan" }} />
+                <FaStar size={60} style={{ color: "lightblue" }} />
               ) : (
-                <FaRegStar size={60} style={{ color: "darkcyan" }} />
+                <FaRegStar size={60} style={{ color: "lightblue" }} />
               )}
             </div>
           );

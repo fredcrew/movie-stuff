@@ -73,8 +73,13 @@ function FavGenres({ friendData }) {
           <div className="barchart-view">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={formattedData}>
-                <XAxis dataKey="genreName" />
-                <YAxis />
+                <XAxis
+                  dataKey="genreName"
+                  tick={{ fontWeight: "bold", fontSize: 14, fill: "white" }}
+                />
+                <YAxis
+                  tick={{ fontWeight: "bold", fontSize: 14, fill: "white" }}
+                />
                 <Tooltip />
                 <Legend />
                 <Bar dataKey="percentage" fill="#82ca9d" />

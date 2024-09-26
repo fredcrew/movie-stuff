@@ -191,6 +191,7 @@ async function TopSection({
         genres={filmData.genres}
         releaseDate={filmData.releaseDate}
         runtime={mediaType === "movie" ? filmData.runtimeMins : 0}
+        filmData={filmData}
       />
     </div>
   );

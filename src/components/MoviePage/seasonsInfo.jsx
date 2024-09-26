@@ -112,6 +112,7 @@ function SeasonsInfo({ filmData }) {
                   <CartesianGrid strokeDasharray="3 3" />
                   <XAxis
                     dataKey="season"
+                    tick={{ fontWeight: "bold", fontSize: 14, fill: "white" }}
                     label={{
                       value: "Season",
                       position: "insideBottomRight",
@@ -119,8 +120,10 @@ function SeasonsInfo({ filmData }) {
                     }}
                   />
                   <YAxis
+                    tick={{ fontWeight: "bold", fontSize: 14, fill: "white" }}
                     label={{
                       value: "Rating",
+
                       angle: -90,
                       position: "insideLeft",
                     }}

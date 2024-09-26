@@ -21,7 +21,7 @@ function FavYears({ friendData }) {
   };
 
   const newData = friendData.topYears.slice(0, 4).map((item) => ({
-    percentage: parseFloat(item.percentage),
+    Percentage: parseFloat(item.percentage),
     label: item.year + "0s",
   }));
 
@@ -51,11 +51,16 @@ function FavYears({ friendData }) {
           <div className="barchart-view">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={newData}>
-                <XAxis dataKey="label" />
-                <YAxis />
+                <XAxis
+                  dataKey="label"
+                  tick={{ fontWeight: "bold", fontSize: 14, fill: "white" }}
+                />
+                <YAxis
+                  tick={{ fontWeight: "bold", fontSize: 14, fill: "white" }}
+                />
                 <Tooltip />
                 <Legend />
-                <Bar dataKey="percentage" fill="#82ca9d" />
+                <Bar dataKey="Percentage" fill="#82ca9d" />
               </BarChart>
             </ResponsiveContainer>
           </div>

@@ -42,7 +42,7 @@
 
 .search-bar {
   width: 15vw;
-  border-radius: 10px;
+  border-radius: 7px;
   border: none;
   height: 20px;
   padding: 2px 2px 2px 10px;
@@ -51,7 +51,6 @@
   color: white;
   border: 1px solid teal;
   opacity: 0.8;
-  margin-bottom: 3px;
 }
 
 .search-bar::placeholder {

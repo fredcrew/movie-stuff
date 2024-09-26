@@ -161,10 +161,8 @@ function Messaging({ activeFriend }) {
                 title={message.FilmDetails.title}
                 posterPath={message.FilmDetails.poster_path}
                 id={message.FilmDetails.id}
-                overview={message.FilmDetails.overview}
                 voteAverage={message.FilmDetails.vote_average}
                 voteCount={message.FilmDetails.vote_count}
-                imgURL={"https://image.tmdb.org/t/p/w500"}
                 mediaType={message.FilmDetails.type}
               />
             )}

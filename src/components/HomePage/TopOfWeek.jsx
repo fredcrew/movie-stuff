@@ -4,7 +4,7 @@ const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
 import Link from "next/link";
 import HandleClick from "@/Functions/HandleClick";
 import { useApi } from "@/Functions/APIContext";
-const img_url = "https://image.tmdb.org/t/p/w500";
+const img_url = "https://image.tmdb.org/t/p/w300";
 
 function TopOfWeek() {
   const [topFilm, setTopFilm] = useState([]);
