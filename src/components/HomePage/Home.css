@@ -267,6 +267,11 @@ margin-bottom: 0;
 
 @media (max-width: 900px) {
 
+  .movie-stuff-intro-main h1 {
+    font-size: 35px;
+    width: 100vw;
+  }
+
   .movie-stuff-intro-main h3 {
     width: 75vw;
     margin-top: 10px;
@@ -306,12 +311,8 @@ margin-bottom: 0;
   }
 
   .trending-header {
+    left: 5px;
     position: relative;
-    right: 50px;
-  }
-
-  .trending-section {
-    right: 43px;
   }
   
 
