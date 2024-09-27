@@ -16,7 +16,8 @@ export async function POST(req) {
       return new Response("Invalid reviews format", { status: 400 });
     }
 
-    const { mediaId, FriendsShare, PublicShare } = reviews[reviews.length - 1];
+    const { mediaId, FriendsShare, PublicShare, title, posterPath } =
+      reviews[reviews.length - 1];
 
     const seasonReviews = reviews.slice(0, reviews.length - 1);
 
@@ -46,6 +47,8 @@ export async function POST(req) {
       SeasonReviews: seasonReviews,
       PublicShare,
       FriendsShare,
+      Title: title,
+      PosterPath: posterPath,
     };
 
     if (existingReviewIndex > -1) {

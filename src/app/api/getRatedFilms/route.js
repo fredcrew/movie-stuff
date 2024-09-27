@@ -7,7 +7,28 @@ import jwt from "jsonwebtoken";
 
 const key = process.env.ENCRYPTION_KEY;
 const secret = process.env.JWT_SECRET;
-const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
+
+const genreNames = {
+  28: "action",
+  12: "adventure",
+  16: "animation",
+  35: "comedy",
+  80: "crime",
+  99: "documentary",
+  18: "drama",
+  10751: "family",
+  14: "fantasy",
+  36: "history",
+  27: "horror",
+  10402: "music",
+  9648: "mystery",
+  10749: "romance",
+  878: "sci-fi",
+  10770: "tv movie",
+  53: "thriller",
+  10752: "war",
+  37: "western",
+};
 
 export async function GET(req) {
   if (req.method !== "GET") {
@@ -69,13 +90,8 @@ export async function GET(req) {
       userFilms = userFilms.filter((film) => film.MediaType === filterType);
     }
 
-    const addTmdbToFilms = async (film) => {
+    const getData = async (film) => {
       try {
-        const response = await fetch(
-          `https://api.themoviedb.org/3/${film.MediaType}/${film.mediaId}?api_key=${apiKey}`
-        );
-        const data = await response.json();
-
         return {
           Rating: film.Rating,
           Comments: film.Comments,
@@ -87,12 +103,9 @@ export async function GET(req) {
           Review: film.Review,
           UpdatedAt: film.updatedAt,
           mediaId: film.mediaId,
-          name: data.name ? data.name : null,
-          Title: data.title ? data.title : null,
-          title: data.title ? data.title : data.name,
-          poster: data.poster_path,
-          vote_average: Math.round(data.vote_average * 10),
-          genres: data.genres.map((genre) => genre.name),
+          title: film.Title,
+          poster: film.PosterPath,
+          genres: film.Genres.map((genre) => genreNames[genre]),
         };
       } catch (error) {
         console.error("Error fetching film details:", error);
@@ -106,7 +119,7 @@ export async function GET(req) {
       }
     };
 
-    userFilms = await Promise.all(userFilms.map(addTmdbToFilms));
+    userFilms = await Promise.all(userFilms.map(getData));
 
     if (UserId !== UserID) {
       userFilms = userFilms.filter((film) => film.FriendsShare);

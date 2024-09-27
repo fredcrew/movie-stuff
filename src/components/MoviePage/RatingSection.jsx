@@ -74,6 +74,8 @@ function RatingSection({
       FriendsShare: review.FriendsShare,
       PublicShare: review.PublicShare,
       mediaId,
+      title: filmData.title,
+      posterPath: filmData.posterPath,
     });
     try {
       const response = await fetch("/api/sendSeasonReview", {
@@ -113,6 +115,8 @@ function RatingSection({
           genres: genres.map((genre) => genre.id),
           releaseDate: releaseDate.slice(0, 4),
           runtime,
+          title: filmData.title,
+          posterPath: filmData.posterPath,
         }),
       });
 

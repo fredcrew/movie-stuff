@@ -19,6 +19,8 @@ const UserRatedSchema = new mongoose.Schema(
         FriendsShare: Boolean,
         PublicShare: Boolean,
         Descriptions: Array,
+        Title: String,
+        PosterPath: String,
         SeasonReviews: { type: Array, default: [] },
         Genres: { type: Array, default: [] },
         ReleaseDate: String,

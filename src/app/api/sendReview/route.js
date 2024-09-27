@@ -27,6 +27,8 @@ export async function POST(req) {
       FriendsShare,
       releaseDate,
       runtime,
+      title,
+      posterPath,
     } = await req.json();
 
     const JWT = req.cookies.get("token").value;
@@ -54,6 +56,8 @@ export async function POST(req) {
             Genres: genres,
             ReleaseDate: releaseDate,
             Runtime: Number(runtime),
+            Title: title,
+            PosterPath: posterPath,
           },
         ],
       });
@@ -75,6 +79,8 @@ export async function POST(req) {
         Genres: genres,
         ReleaseDate: releaseDate,
         Runtime: Number(runtime),
+        Title: title,
+        PosterPath: posterPath,
       };
 
       if (existingReviewIndex > -1) {
