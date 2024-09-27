@@ -32,61 +32,61 @@ function Profile({ currentFriend }) {
   if (loading) {
     return (
       <section className={styles["profile"]}>
-        {friendData ? (
-          <section className={styles["profile-details"]}>
-            <div className={styles["detail"]}>
-              <h1>FULL NAME</h1>
-              <p></p>
-            </div>
+        {/* {friendData ? ( */}
+        <section className={styles["profile-details"]}>
+          <div className={styles["detail"]}>
+            <h1>FULL NAME</h1>
+            <p></p>
+          </div>
 
-            <div className={styles["detail"]}>
-              <h1>NUMBER OF REVIEWS</h1>
-              <p></p>
-            </div>
+          <div className={styles["detail"]}>
+            <h1>NUMBER OF REVIEWS</h1>
+            <p></p>
+          </div>
 
-            <div className={styles["detail"]}>
-              <h1>NUMBER OF FIVE STARS</h1>
-              <p></p>
-            </div>
+          <div className={styles["detail"]}>
+            <h1>NUMBER OF FIVE STARS</h1>
+            <p></p>
+          </div>
 
-            <div className={styles["detail"]}>
-              <h1>AVERAGE SCORE</h1>
-              <p></p>
-            </div>
+          <div className={styles["detail"]}>
+            <h1>AVERAGE SCORE</h1>
+            <p></p>
+          </div>
 
-            <div className={styles["detail"]}>
-              <h1>TOTAL MOVIES WATCHED</h1>
-              <p></p>
-            </div>
+          <div className={styles["detail"]}>
+            <h1>TOTAL MOVIES WATCHED</h1>
+            <p></p>
+          </div>
 
-            <div className={styles["detail"]}>
-              <h1>AVERAGE MOVIE LENGTH</h1>
-              <p></p>
-            </div>
+          <div className={styles["detail"]}>
+            <h1>AVERAGE MOVIE LENGTH</h1>
+            <p></p>
+          </div>
 
-            <div className={styles["detail"]}>
-              <h1>MOST POPULAR GENRE</h1>
-              <p></p>
-            </div>
+          <div className={styles["detail"]}>
+            <h1>MOST POPULAR GENRE</h1>
+            <p></p>
+          </div>
 
-            <div className={styles["detail"]}>
-              <h1>MOST POPULAR DECADE</h1>
-              <p></p>
-            </div>
+          <div className={styles["detail"]}>
+            <h1>MOST POPULAR DECADE</h1>
+            <p></p>
+          </div>
 
-            <div className={styles["detail"]}>
-              <h1>MOST POPULAR DESCRIPTION</h1>
-              <p></p>
-            </div>
+          <div className={styles["detail"]}>
+            <h1>MOST POPULAR DESCRIPTION</h1>
+            <p></p>
+          </div>
 
-            <div className={styles["detail"]}>
-              <h1>NUMBER OF COMMENTS</h1>
-              <p></p>
-            </div>
-          </section>
-        ) : (
+          <div className={styles["detail"]}>
+            <h1>NUMBER OF COMMENTS</h1>
+            <p></p>
+          </div>
+        </section>
+        {/* ) : (
           <div></div>
-        )}
+        )} */}
 
         <section className={styles["films-section"]}>
           <div className={styles["film-section"]}>

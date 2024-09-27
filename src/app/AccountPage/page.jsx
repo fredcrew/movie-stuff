@@ -16,13 +16,16 @@ function AccountPage() {
       try {
         const response = await fetch("/api/getUserData");
         if (!response.ok) {
-          throw new Error("Failed to fetch user data");
+          setUser(null);
+          return;
         }
-        const data = await response.json();
-        setLoading(false);
-        setUser(data);
+
+        if (response.status === 201) {
+          const data = await response.json();
+          setUser(data);
+        }
       } catch (error) {
-        setLoading(false);
+        setUser(null);
       } finally {
         setLoading(false);
       }
