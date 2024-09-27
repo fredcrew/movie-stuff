@@ -10,23 +10,22 @@ export const ApiProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const fetchUserData = async () => {
-    try {
-      const response = await fetch("/api/getUserData");
-      if (!response.ok) {
-        throw new Error("Failed to fetch user data");
-      }
-      const data = await response.json();
-      setUser(data);
-    } catch (error) {
-      console.error("Failed to fetch user data:", error);
-      setError(error.message);
-    } finally {
-      setLoading(false);
-    }
-  };
-
   useEffect(() => {
+    const fetchUserData = async () => {
+      try {
+        const response = await fetch("/api/getUserData");
+        if (!response.ok) {
+          setLoading(false);
+        }
+        const data = await response.json();
+        setUser(data);
+      } catch (error) {
+        setLoading(false);
+        setError(error.message);
+      } finally {
+        setLoading(false);
+      }
+    };
     fetchUserData();
   }, []);
 

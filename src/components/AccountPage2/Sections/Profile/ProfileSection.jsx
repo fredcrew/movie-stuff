@@ -150,7 +150,7 @@ function ProfileSection() {
 
   return (
     <>
-      {user ? <Profile currentFriend={user.userName} /> : <></>}
+      {user && <Profile currentFriend={user.userName} />}
 
       <h1 className={styles["watchlist-title"]}>WatchLists</h1>
       <section className={styles.watchlist}>
