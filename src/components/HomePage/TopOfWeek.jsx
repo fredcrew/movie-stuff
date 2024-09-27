@@ -146,52 +146,54 @@ function TopOfWeek() {
         const response = await fetch("/api/getUserData");
         if (!response.ok) {
           setUser(null);
-          return; // Exit early if response is not ok
+          return;
         }
 
-        const data = await response.json();
-        setUser(data);
+        if (response.status === 201) {
+          const data = await response.json();
+          setUser(data);
+        }
       } catch (error) {
         setUser(null);
         console.error("Error fetching user data:", error);
       } finally {
-        setLoadingUser(false); // Ensure loading state is updated
+        setLoadingUser(false);
       }
     };
 
     fetchUserData();
   }, []);
 
-  // Fetch personal film based on user data
-  useEffect(() => {
-    const getPersonalFilm = async () => {
-      if (user && user.personalFilm) {
-        // Ensure user and personalFilm are valid
-        try {
-          const response = await fetch(
-            `https://api.themoviedb.org/3/movie/${user.personalFilm}?api_key=${apiKey}`
-          );
-          if (response.ok) {
-            const data = await response.json();
-            setPersonalFilm(data);
-          } else {
-            console.warn("Failed to fetch personal film:", response.status);
-          }
-        } catch (error) {
+  const getPersonalFilm = async () => {
+    if (user && user.personalFilm) {
+      try {
+        const response = await fetch(
+          `https://api.themoviedb.org/3/movie/${user.personalFilm}?api_key=${apiKey}`
+        );
+        if (response.ok) {
+          const data = await response.json();
+          setPersonalFilm(data);
+        } else {
           setPersonalFilm(null);
-          console.error("Failed to fetch personal film:", error);
-        } finally {
-          setLoadingPersonalFilm(false); // Ensure loading state is updated
+          return;
         }
-      } else {
-        setLoadingPersonalFilm(false); // No personal film to load
+      } catch (error) {
+        setPersonalFilm(null);
+        console.error("Failed to fetch personal film:", error);
+      } finally {
+        setLoadingPersonalFilm(false);
       }
-    };
+    } else {
+      setLoadingPersonalFilm(false);
+    }
+  };
 
-    getPersonalFilm();
-  }, [user]);
+  useEffect(() => {
+    if (!loadingUser) {
+      getPersonalFilm();
+    }
+  }, [loadingUser]);
 
-  // Fetch top film of the week
   useEffect(() => {
     const getTopFilm = async () => {
       try {
@@ -212,10 +214,8 @@ function TopOfWeek() {
 
   return (
     <section id="top-week-section">
-      {/* Loading User Data */}
       {loadingUser && <p></p>}
 
-      {/* Top Film of the Week */}
       {topFilm && (
         <Link
           className="ms-top-film-whole"
@@ -237,9 +237,8 @@ function TopOfWeek() {
         </Link>
       )}
 
-      {/* Personal Film of the Week */}
       {loadingPersonalFilm ? (
-        <p>Loading your personal film...</p>
+        <p></p>
       ) : personalFilm ? (
         <Link
           className="ms-top-film-whole"

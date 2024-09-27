@@ -18,7 +18,7 @@ export async function GET(req) {
     const decodedToken = jwt.verify(JWT, secret);
     const id = decodedToken.id;
 
-    const user = await userModel.findOne({ _id: id });
+    const user = await userModel.findById(id);
 
     if (!user) {
       return NextResponse.json({ message: "no user found" }, { status: 404 });
@@ -60,7 +60,7 @@ export async function GET(req) {
         lastName: decryptedLastName,
         ProfilePicture: ProfilePicture,
         age: decryptedAge,
-        personalFilm: user.personalTopFilm,
+        personalFilm: user.personalTopFilm !== 0 ? user.personalTopFilm : null,
       },
       { status: 201 }
     );
