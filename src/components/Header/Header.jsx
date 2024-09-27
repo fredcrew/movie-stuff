@@ -287,7 +287,7 @@ function Header() {
           )}
         </div>
         <Link href="/AccountPage" className={styles.logOn}>
-          {isLoggedIn ? (
+          {user ? (
             <div className={styles["profile-picture"]}>
               <ProfilePicture user={user} fontSize={20} />
             </div>
