@@ -1,4 +1,6 @@
-import React from "react";
+"use client";
+
+import React, { useEffect, useState } from "react";
 import "./page.css";
 import Header from "../../components/Header/Header";
 import AccountPageMain from "@/components/AccountPage2/AccountPageMain";
@@ -6,11 +8,53 @@ import Footer from "../../components/Footer/Footer";
 import { ApiProvider } from "../../Functions/APIContext";
 
 function AccountPage() {
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchUserData = async () => {
+      try {
+        const response = await fetch("/api/getUserData");
+        if (!response.ok) {
+          throw new Error("Failed to fetch user data");
+        }
+        const data = await response.json();
+        setUser(data);
+      } catch (error) {
+        console.error("Failed to fetch user data:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchUserData();
+  }, []);
+
+  if (loading) {
+    return (
+      <div
+        style={{
+          width: "100vw",
+          height: "100vw",
+          position: "absolute",
+          top: 0,
+          left: 0,
+          backgroundColor: "#1C1C1C",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        Loading...
+      </div>
+    );
+  }
+
   return (
     <div id="accountpage">
       <Header />
       <ApiProvider>
-        <AccountPageMain />
+        <AccountPageMain user={user} />
       </ApiProvider>
       <Footer />
     </div>

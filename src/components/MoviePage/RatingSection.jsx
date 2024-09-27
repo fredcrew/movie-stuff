@@ -245,7 +245,6 @@ function RatingSection({
   const exitRating = () => {
     setActivated(false);
     enableScroll();
-    console.log(allSeasonReviews);
   };
 
   const title = mediaType === "movie" ? "Movie" : "Series";
@@ -270,51 +269,58 @@ function RatingSection({
         <div className={styles["backdrop"]} onClick={exitRating}>
           {submitted !== "Submitted Review" ? (
             <section className={styles["rating-section"]}>
-              <div className={styles["season-rating-bar"]}>
-                <div
-                  style={{
-                    display: "flex",
-                    width: "fit-content",
-                    cursor: "pointer",
-                  }}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setSeasonRateShow(!seasonRateShow);
-                  }}
-                >
-                  <h1>Rate By Season</h1>
-                  <span>
-                    <IoIosArrowForward
-                      className={styles.arrow}
-                      style={{
-                        transform: seasonRateShow ? "rotate(90deg)" : "",
-                        transition: "all 0.3s ease",
-                        scale: 1.4,
-                        color: "white",
-                      }}
-                    />
-                  </span>
-                </div>
-
-                {seasonRateShow && (
-                  <div className={styles.seasons}>
-                    {Array.from({ length: filmData.noSeasons }, (_, index) => (
-                      <p
-                        key={index}
+              {mediaType === "tv" && (
+                <div className={styles["season-rating-bar"]}>
+                  <div
+                    style={{
+                      display: "flex",
+                      width: "fit-content",
+                      cursor: "pointer",
+                    }}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setSeasonRateShow(!seasonRateShow);
+                    }}
+                  >
+                    <h1>Rate By Season</h1>
+                    <span>
+                      <IoIosArrowForward
+                        className={styles.arrow}
                         style={{
-                          color: chosenSeason === index + 1 ? "white" : "grey",
+                          transform: seasonRateShow ? "rotate(90deg)" : "",
+                          transition: "all 0.3s ease",
+                          scale: 1.4,
+                          color: "white",
                         }}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleSeasonChange(index + 1);
-                        }}
-                      >
-                        S:{index + 1}
-                      </p>
-                    ))}
+                      />
+                    </span>
                   </div>
-                )}
-              </div>
+
+                  {seasonRateShow && (
+                    <div className={styles.seasons}>
+                      {Array.from(
+                        { length: filmData.noSeasons },
+                        (_, index) => (
+                          <p
+                            key={index}
+                            style={{
+                              color:
+                                chosenSeason === index + 1 ? "white" : "grey",
+                            }}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleSeasonChange(index + 1);
+                            }}
+                          >
+                            S:{index + 1}
+                          </p>
+                        )
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
+
               {!seasonRateShow ? (
                 <>
                   <MainRating

@@ -33,8 +33,8 @@ function MovieCard({ movieData }) {
       }}
     >
       <h1 id="movie-title">
-        {movieData.title.length > 31
-          ? movieData.title.slice(0, 31) + "..."
+        {movieData.title.length > 40
+          ? movieData.title.slice(0, 40) + "..."
           : movieData.title}
       </h1>
     </Link>

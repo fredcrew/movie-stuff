@@ -106,7 +106,7 @@
   }
 
   .similar-film {
-    border: 1px solid teal;
+    /* border: 1px solid teal; */
     object-fit: cover;
     width: 113px;
     aspect-ratio: 2 / 3;

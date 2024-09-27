@@ -6,15 +6,17 @@ import MyRatedSection from "./Sections/RatingSection/MyRatedSection";
 import MyAccountSection from "./Sections/AccountSection/AccountSection";
 import SettingsSection from "./Sections/SettingsSection/SettingsSection";
 import styles from "./AccountPageMain.module.css";
-import { useApi } from "@/Functions/APIContext";
+// import { useApi } from "@/Functions/APIContext";
 import { uploadFiles } from "@/Functions/UploadFile";
-import { checkLoginStatus } from "@/Fetches/MongoDBPosts";
+// import { checkLoginStatus } from "@/Fetches/MongoDBPosts";
 import Link from "next/link";
 import TopBar from "./TopBar";
 import useGetFriendData from "@/Fetches/getFriendData";
 
-function AccountPageMain() {
-  const [activeSection, setActiveSection] = useState("");
+function AccountPageMain({ user }) {
+  const [activeSection, setActiveSection] = useState(
+    user ? "profile" : "LogOn"
+  );
   const [signUpSection, setSignUpSection] = useState("LogOn");
   const [profilePicUrl, setProfilePicUrl] = useState();
   const [signUpMessage, setSignUpMessage] = useState("");
@@ -24,7 +26,7 @@ function AccountPageMain() {
     ProfilePicture: null,
   });
 
-  const { user } = useApi();
+  // const { user } = useApi();
 
   const [signUpFormData, setSignUpFormData] = useState({
     FirstName: "",
@@ -76,20 +78,20 @@ function AccountPageMain() {
     }
   };
 
-  useEffect(() => {
-    const fetchLoginStatus = async () => {
-      try {
-        const status = await checkLoginStatus();
+  // useEffect(() => {
+  //   const fetchLoginStatus = async () => {
+  //     try {
+  //       const status = await checkLoginStatus();
 
-        setActiveSection(status === "My Profile" ? "profile" : "LogOn");
-      } catch (error) {
-        console.error("Error fetching login status:", error);
-        setActiveSection("LogOn");
-      }
-    };
+  //       setActiveSection(status === "My Profile" ? "profile" : "LogOn");
+  //     } catch (error) {
+  //       console.error("Error fetching login status:", error);
+  //       setActiveSection("LogOn");
+  //     }
+  //   };
 
-    fetchLoginStatus();
-  }, []);
+  //   fetchLoginStatus();
+  // }, []);
 
   const handleLogInSubmit = async (event) => {
     event.preventDefault();

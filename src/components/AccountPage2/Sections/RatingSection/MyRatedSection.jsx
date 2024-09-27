@@ -75,7 +75,7 @@ function MyRatedSection({ user }) {
         setLoading(false);
       }
     },
-    [user, filterType, selectedGenre, sortBy, searchTerm]
+    [user, filterType, selectedGenre, sortBy, searchTerm, pageLimit]
   );
 
   useEffect(() => {
@@ -123,7 +123,7 @@ function MyRatedSection({ user }) {
             className={styles["filter-button"]}
             onClick={() => {
               setViewType(viewType === "Detail" ? "Simple" : "Detail");
-              setPageLimit(pageLimit === 17 ? 36 : 17);
+              setPageLimit(viewType === "Detail" ? 36 : 17);
             }}
           >
             {viewType === "Detail" ? "Detailed" : "Simple"}

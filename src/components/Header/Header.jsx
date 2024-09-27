@@ -222,7 +222,10 @@ function Header() {
                 <Link
                   key={result.id}
                   className={styles.dropdownItem}
-                  onClick={() => HandleClick(result.poster_path)}
+                  onClick={() => {
+                    HandleClick(result.poster_path);
+                    setShowDropdown(false);
+                  }}
                   href={{
                     pathname: "/MoviePage",
                     query: {
