@@ -5,19 +5,16 @@ import Profile from "./Profile";
 import styles from "./ProfileSection.module.css";
 import { FaPlus } from "react-icons/fa6";
 const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
-import { useApi } from "@/Functions/APIContext";
 import { enableScroll, disableScroll } from "@/Functions/Scroll";
 import MovieCard from "@/components/MovieCard/MovieCard";
 
-function ProfileSection() {
+function ProfileSection({ user }) {
   const [watchLists, setWatchLists] = useState(null);
   const [fetchedData, setFetchedData] = useState([]);
   const [showCreateWatchList, setShowCreateWatchList] = useState(false);
   const [watchListName, setWatchListName] = useState("");
   const [currentWatchlist, setCurrentWatchlist] = useState(0);
   const [deletePrompt, setDeletePrompt] = useState("Delete Watchlist");
-
-  const { user } = useApi();
 
   const getWatchLists = async () => {
     try {

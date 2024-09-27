@@ -51,14 +51,14 @@ function AccountPageMain({ user }) {
   );
 
   useEffect(() => {
-    if (user?.userName) {
+    if (user && user.userName) {
       getFriendData(user.userName);
     }
   }, [user, getFriendData]);
 
   const components = {
-    profile: <ProfileSection />,
-    ratings: <MyRatedSection user={user ? user.userName : user} />,
+    profile: <ProfileSection user={user} />,
+    ratings: <MyRatedSection user={user} />,
     settings: <SettingsSection user={user ? user.userName : user} />,
     account: <MyAccountSection />,
   };
