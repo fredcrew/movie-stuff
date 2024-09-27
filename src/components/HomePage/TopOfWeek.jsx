@@ -46,6 +46,7 @@ function TopOfWeek() {
             setPersonalFilm(data);
           }
         } catch (error) {
+          setPersonalFilm(null);
           console.error("Failed to fetch personal film:", error);
         }
       }
@@ -70,8 +71,6 @@ function TopOfWeek() {
 
     getTopFilm();
   }, []);
-
-  if (loading) return <div></div>;
 
   return (
     <section id="top-week-section">

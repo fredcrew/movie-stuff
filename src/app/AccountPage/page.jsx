@@ -19,9 +19,10 @@ function AccountPage() {
           throw new Error("Failed to fetch user data");
         }
         const data = await response.json();
+        setLoading(false);
         setUser(data);
       } catch (error) {
-        console.error("Failed to fetch user data:", error);
+        setLoading(false);
       } finally {
         setLoading(false);
       }
