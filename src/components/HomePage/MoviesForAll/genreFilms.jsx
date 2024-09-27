@@ -6,8 +6,9 @@ import MovieCard from "./card";
 const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
 
 function getRandomGenre(genres) {
-  const randomIndex = Math.floor(Math.random() * genres.length);
-  return genres[randomIndex];
+  const filteredGenres = genres.filter((genre) => genre.id !== 99); // Exclude genre with ID 99
+  const randomIndex = Math.floor(Math.random() * filteredGenres.length);
+  return filteredGenres[randomIndex];
 }
 
 function GenreMovies() {
@@ -48,7 +49,6 @@ function GenreMovies() {
     16: "Animated Wonders",
     35: "Laugh Out Loud Comedies",
     80: "Intriguing Crimes",
-    99: "Fascinating Documentaries",
     18: "Emotional Dramas",
     10751: "Family-Friendly Fun",
     14: "Magical Fantasies",
