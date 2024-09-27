@@ -6,9 +6,7 @@ import MyRatedSection from "./Sections/RatingSection/MyRatedSection";
 import MyAccountSection from "./Sections/AccountSection/AccountSection";
 import SettingsSection from "./Sections/SettingsSection/SettingsSection";
 import styles from "./AccountPageMain.module.css";
-// import { useApi } from "@/Functions/APIContext";
 import { uploadFiles } from "@/Functions/UploadFile";
-// import { checkLoginStatus } from "@/Fetches/MongoDBPosts";
 import Link from "next/link";
 import TopBar from "./TopBar";
 import useGetFriendData from "@/Fetches/getFriendData";
@@ -25,8 +23,6 @@ function AccountPageMain({ user }) {
   const [images, setImages] = useState({
     ProfilePicture: null,
   });
-
-  // const { user } = useApi();
 
   const [signUpFormData, setSignUpFormData] = useState({
     FirstName: "",
@@ -77,21 +73,6 @@ function AccountPageMain({ user }) {
       console.error("Failed to upload files");
     }
   };
-
-  // useEffect(() => {
-  //   const fetchLoginStatus = async () => {
-  //     try {
-  //       const status = await checkLoginStatus();
-
-  //       setActiveSection(status === "My Profile" ? "profile" : "LogOn");
-  //     } catch (error) {
-  //       console.error("Error fetching login status:", error);
-  //       setActiveSection("LogOn");
-  //     }
-  //   };
-
-  //   fetchLoginStatus();
-  // }, []);
 
   const handleLogInSubmit = async (event) => {
     event.preventDefault();

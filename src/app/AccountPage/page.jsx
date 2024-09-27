@@ -35,7 +35,7 @@ function AccountPage() {
       <div
         style={{
           width: "100vw",
-          height: "100vw",
+          height: "100vh",
           position: "absolute",
           top: 0,
           left: 0,
@@ -43,6 +43,7 @@ function AccountPage() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
+          color: "darkgrey",
         }}
       >
         Loading...
