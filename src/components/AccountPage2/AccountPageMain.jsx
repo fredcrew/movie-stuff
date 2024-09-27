@@ -58,7 +58,7 @@ function AccountPageMain({ user }) {
 
   const components = {
     profile: <ProfileSection user={user} />,
-    ratings: <MyRatedSection user={user} />,
+    ratings: <MyRatedSection user={user ? user.userName : user} />,
     settings: <SettingsSection user={user ? user.userName : user} />,
     account: <MyAccountSection />,
   };
