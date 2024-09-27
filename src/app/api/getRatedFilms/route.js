@@ -28,6 +28,14 @@ const genreNames = {
   53: "thriller",
   10752: "war",
   37: "western",
+  10759: "Action & Adventure",
+  10762: "Kids",
+  10763: "News",
+  10764: "Reality",
+  10765: "Sci-Fi & Fantasy",
+  10766: "Soap",
+  10767: "Talk",
+  10768: "War & Politics",
 };
 
 export async function GET(req) {
@@ -108,7 +116,6 @@ export async function GET(req) {
           genres: film.Genres.map((genre) => genreNames[genre]),
         };
       } catch (error) {
-        console.error("Error fetching film details:", error);
         return {
           ...film,
           title: "Film Title Unavailable",

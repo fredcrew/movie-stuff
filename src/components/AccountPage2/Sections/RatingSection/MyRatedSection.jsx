@@ -143,6 +143,10 @@ function MyRatedSection({ user }) {
             <option value="sci-fi">Sci-Fi</option>
             <option value="drama">Drama</option>
             <option value="horror">Horror</option>
+            <option value="animation">Animation</option>
+            <option value="music">Music</option>
+            <option value="adventure">Adventure</option>
+            <option value="thriller">Thriller</option>
           </select>
 
           <select

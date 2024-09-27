@@ -6,8 +6,7 @@ import Link from "next/link";
 import styles from "./Header.module.css";
 import logo from "../../Media/MSLogoNew.png";
 const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
-const img_url = "https://image.tmdb.org/t/p/w500";
-import { useApi } from "@/Functions/APIContext";
+const img_url = "https://image.tmdb.org/t/p/w92";
 import { RiAccountCircleLine } from "react-icons/ri";
 import { IoSearch } from "react-icons/io5";
 import HandleClick from "@/Functions/HandleClick";
@@ -22,8 +21,25 @@ function Header() {
   const [showSearchBar, setShowSearchBar] = useState(false);
   const [showMobileMenu, setShowMobileMenu] = useState(false);
   const [isScreenSmall, setIsScreenSmall] = useState(false);
+  const [user, setUser] = useState(null);
 
-  const { user } = useApi();
+  // const { user } = useApi();
+
+  useEffect(() => {
+    const fetchUserData = async () => {
+      try {
+        const response = await fetch("/api/getUserData");
+        if (!response.ok) {
+          setUser(null);
+        }
+        const data = await response.json();
+        setUser(data);
+      } catch (error) {
+        setUser(null);
+      }
+    };
+    fetchUserData();
+  }, []);
 
   const searchInputRef = useRef(null);
 
