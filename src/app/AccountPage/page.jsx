@@ -6,6 +6,7 @@ import Header from "../../components/Header/Header";
 import AccountPageMain from "@/components/AccountPage2/AccountPageMain";
 import Footer from "../../components/Footer/Footer";
 import { ApiProvider } from "../../Functions/APIContext";
+import ClipLoader from "react-spinners/ClipLoader";
 
 function AccountPage() {
   const [user, setUser] = useState(null);
@@ -52,7 +53,7 @@ function AccountPage() {
           color: "darkgrey",
         }}
       >
-        Loading...
+        <ClipLoader size={50} color="#3498db" />
       </div>
     );
   }
