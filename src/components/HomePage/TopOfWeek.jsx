@@ -12,7 +12,6 @@ function TopOfWeek() {
   const [personalFilm, setPersonalFilm] = useState(null);
   const [user, setUser] = useState(null);
   const [loadingUser, setLoadingUser] = useState(true);
-  const [loadingPersonalFilm, setLoadingPersonalFilm] = useState(true);
 
   useEffect(() => {
     const fetchUserData = async () => {
@@ -29,7 +28,6 @@ function TopOfWeek() {
         }
       } catch (error) {
         setUser(null);
-        console.error("Error fetching user data:", error);
       } finally {
         setLoadingUser(false);
       }
@@ -52,8 +50,6 @@ function TopOfWeek() {
       }
     } catch (error) {
       setPersonalFilm(null);
-    } finally {
-      setLoadingPersonalFilm(false);
     }
   };
 

@@ -23,21 +23,24 @@ function Header() {
   const [isScreenSmall, setIsScreenSmall] = useState(false);
   const [user, setUser] = useState(null);
 
-  // const { user } = useApi();
-
   useEffect(() => {
     const fetchUserData = async () => {
       try {
         const response = await fetch("/api/getUserData");
         if (!response.ok) {
           setUser(null);
+          return;
         }
-        const data = await response.json();
-        setUser(data);
+
+        if (response.status === 201) {
+          const data = await response.json();
+          setUser(data);
+        }
       } catch (error) {
         setUser(null);
       }
     };
+
     fetchUserData();
   }, []);
 
