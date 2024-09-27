@@ -179,7 +179,6 @@ function TopOfWeek() {
         }
       } catch (error) {
         setPersonalFilm(null);
-        console.error("Failed to fetch personal film:", error);
       } finally {
         setLoadingPersonalFilm(false);
       }
@@ -237,9 +236,7 @@ function TopOfWeek() {
         </Link>
       )}
 
-      {loadingPersonalFilm ? (
-        <p></p>
-      ) : personalFilm ? (
+      {personalFilm && (
         <Link
           className="ms-top-film-whole"
           href={{
@@ -258,8 +255,6 @@ function TopOfWeek() {
             <h1 className="ms-top-film-title">{personalFilm.title}</h1>
           </div>
         </Link>
-      ) : (
-        <p></p>
       )}
     </section>
   );
