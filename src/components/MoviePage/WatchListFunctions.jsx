@@ -3,10 +3,9 @@ import React, { useEffect, useState } from "react";
 import { FaRegHeart, FaHeart } from "react-icons/fa";
 import styles from "./WatchListFunction.module.css";
 import { PiShareFatFill } from "react-icons/pi";
-import { useApi } from "@/Functions/APIContext";
 import { enableScroll, disableScroll } from "@/Functions/Scroll";
 
-function WatchListFunctions({ mediaId, mediaType }) {
+function WatchListFunctions({ mediaId, mediaType, user }) {
   const [liked, setLiked] = useState(false);
   const [watchlists, setWatchlists] = useState([]);
   const [watchlistCount, setWatchlistCount] = useState(null);
@@ -15,7 +14,6 @@ function WatchListFunctions({ mediaId, mediaType }) {
   const [myFriends, setMyFriends] = useState([]);
   const [chosenFriend, setChosenFriend] = useState("");
   const [currentPopUpWatchlist, setCurrentPopUpWatchlist] = useState("");
-  const { user } = useApi();
 
   useEffect(() => {
     const checkWatchlist = async () => {

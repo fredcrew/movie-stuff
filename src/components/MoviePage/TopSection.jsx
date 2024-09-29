@@ -18,6 +18,7 @@ async function TopSection({
   filmData,
   videoTrailer,
   filmRatings,
+  user,
 }) {
   const filmBanner = await getFilmBackdrop(mediaId, mediaType);
   const credits = await getCreditsData(mediaId, mediaType);
@@ -116,7 +117,11 @@ async function TopSection({
             <Overview overview={filmData.overview} tagLine={filmData.tagLine} />
           </div>
 
-          <WatchListFunctions mediaId={mediaId} mediaType={mediaType} />
+          <WatchListFunctions
+            mediaId={mediaId}
+            mediaType={mediaType}
+            user={user}
+          />
         </div>
       </section>
 
@@ -192,6 +197,7 @@ async function TopSection({
         releaseDate={filmData.releaseDate}
         runtime={mediaType === "movie" ? filmData.runtimeMins : 0}
         filmData={filmData}
+        user={user}
       />
     </div>
   );

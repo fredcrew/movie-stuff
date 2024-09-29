@@ -8,7 +8,7 @@ import ToggleSwitch from "./ToggleSwitch";
 import MainRating from "./MainStarRating";
 import { filmAttributes } from "@/Functions/FilmAttributes";
 import { enableScroll, disableScroll } from "@/Functions/Scroll";
-import { useApi } from "@/Functions/APIContext";
+// import { useApi } from "@/Functions/APIContext";
 import { IoIosArrowForward } from "react-icons/io";
 
 function RatingSection({
@@ -18,6 +18,7 @@ function RatingSection({
   releaseDate = "",
   runtime = 0,
   filmData,
+  user,
 }) {
   const [activated, setActivated] = useState(false);
   const [submitted, setSubmitted] = useState("Submit Rating");
@@ -38,7 +39,7 @@ function RatingSection({
   });
   const [allSeasonReviews, setAllSeasonReviews] = useState([]);
 
-  const { user } = useApi();
+  // const { user } = useApi();
 
   const handleTogglePublic = (newState) => {
     setReview((prevReview) => ({
@@ -262,7 +263,7 @@ function RatingSection({
       >
         {!filmReleased
           ? "Yet to be released"
-          : !user
+          : user === null || user === undefined
           ? "Log In to Rate"
           : submitted === "Submitted"
           ? "Submitted"
