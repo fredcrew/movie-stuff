@@ -6,18 +6,6 @@ const secret = process.env.JWT_SECRET;
 const key = process.env.ENCRYPTION_KEY;
 
 export async function GET(req) {
-  // let tokenCookie = req.cookies.get("token");
-
-  // if (!tokenCookie) {
-  //   tokenCookie = req.headers.get("authorization");
-
-  //   if (!tokenCookie) {
-  //     return NextResponse.json({ error: "No token provided" }, { status: 401 });
-  //   }
-  // }
-
-  // const JWT = tokenCookie.value;
-
   let tokenCookie = req.cookies.get("token");
 
   if (!tokenCookie) {
