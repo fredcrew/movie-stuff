@@ -115,7 +115,7 @@ export async function GET(req) {
         .map((genre) => ({
           genre,
           count: genreCount[genre],
-          percentage: (
+          Percentage: (
             (genreCount[genre] / friendRatedModel.Reviews.length) *
             100
           ).toFixed(1),

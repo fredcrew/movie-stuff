@@ -61,7 +61,7 @@ function FavGenres({ friendData }) {
         {friendData.topGenres.length > 0 ? (
           <p>
             {genreNames[friendData.topGenres[0].genre]} -{" "}
-            {friendData.topGenres[0].percentage}%
+            {friendData.topGenres[0].Percentage}%
           </p>
         ) : (
           <p>No results</p>
@@ -82,7 +82,7 @@ function FavGenres({ friendData }) {
                 />
                 <Tooltip />
                 <Legend />
-                <Bar dataKey="percentage" fill="#82ca9d" />
+                <Bar dataKey="Percentage" fill="#82ca9d" />
               </BarChart>
             </ResponsiveContainer>
           </div>

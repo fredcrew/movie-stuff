@@ -81,6 +81,11 @@ function Profile({ currentFriend }) {
           </div>
 
           <div className={styles["detail"]}>
+            <h1>HIGHEST RATED GENRE</h1>
+            <p></p>
+          </div>
+
+          <div className={styles["detail"]}>
             <h1>NUMBER OF COMMENTS</h1>
             <p></p>
           </div>

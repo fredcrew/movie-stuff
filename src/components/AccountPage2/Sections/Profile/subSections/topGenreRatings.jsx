@@ -58,7 +58,7 @@ function FavGenresRatings({ friendData }) {
           disableScroll();
         }}
       >
-        <h1>HIGHEST RATED GENRES</h1>
+        <h1>HIGHEST RATED GENRE</h1>
         {friendData.topGenreRatings.length > 0 ? (
           <p>
             {genreNames[friendData.topGenreRatings[0].genre]} -{" "}
