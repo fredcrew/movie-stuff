@@ -302,7 +302,18 @@
   }
 
 
+  .delete-rating {
+    background-color: red;
+    border: none;
+    padding: 7px 45px;
+    margin-top: 15px;
+    border-radius: 5px;
+    color: cyan;
+  }
 
+  .delete-rating:hover {
+    background-color: darkred;
+  }
 
 
 

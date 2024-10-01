@@ -3,11 +3,12 @@ import React, { useEffect, useState } from "react";
 import styles from "./Profile.module.css";
 import HandleClick from "@/Functions/HandleClick";
 import useGetFriendData from "@/Fetches/getFriendData";
-const imageURL = "https://image.tmdb.org/t/p/w500";
+const imageURL = "https://image.tmdb.org/t/p/w300";
 import Link from "next/link";
 import FavGenres from "./subSections/favGenres";
 import FavYears from "./subSections/faveYears";
 import FavCategories from "./subSections/favCategories";
+import FavGenresRatings from "./subSections/topGenreRatings";
 
 function Profile({ currentFriend }) {
   const [recentReviews, setRecentReviews] = useState([]);
@@ -84,9 +85,6 @@ function Profile({ currentFriend }) {
             <p></p>
           </div>
         </section>
-        {/* ) : (
-          <div></div>
-        )} */}
 
         <section className={styles["films-section"]}>
           <div className={styles["film-section"]}>
@@ -149,6 +147,7 @@ function Profile({ currentFriend }) {
               <FavGenres friendData={friendData} />
               <FavYears friendData={friendData} />
               <FavCategories friendData={friendData} />
+              <FavGenresRatings friendData={friendData} />
 
               <div className={styles["detail"]}>
                 <h1>NUMBER OF COMMENTS</h1>

@@ -147,6 +147,37 @@ export async function GET(req) {
         }));
     }
 
+    let genreRatings = {};
+    let top4GenresByAvgRating = [];
+
+    if (friendRatedModel.Reviews.length > 0) {
+      friendRatedModel.Reviews.forEach((review) => {
+        if (review.Genres && Array.isArray(review.Genres)) {
+          review.Genres.forEach((genre) => {
+            if (!genreRatings[genre]) {
+              genreRatings[genre] = { totalRating: 0, count: 0 };
+            }
+            genreRatings[genre].totalRating += Number(
+              Number(review.Rating) * 20
+            );
+
+            genreRatings[genre].count += 1;
+          });
+        }
+      });
+
+      let genresWithAvgRatings = Object.keys(genreRatings).map((genre) => ({
+        genre,
+        averageRating: (
+          genreRatings[genre].totalRating / genreRatings[genre].count
+        ).toFixed(1),
+      }));
+
+      genresWithAvgRatings.sort((a, b) => b.averageRating - a.averageRating);
+
+      top4GenresByAvgRating = genresWithAvgRatings.slice(0, 4);
+    }
+
     let totalHoursWatched = 0;
 
     friendRatedModel.Reviews.forEach((review) => {
@@ -191,6 +222,7 @@ export async function GET(req) {
       topGenres: topGenresWithPercentage,
       topYears: topYearsWithPercentage,
       topCategories: topCategoriesWithPercentages,
+      topGenreRatings: top4GenresByAvgRating,
       totalHoursWatched,
       averageRuntime:
         totalHoursWatched /

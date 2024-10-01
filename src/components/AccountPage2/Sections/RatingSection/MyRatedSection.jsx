@@ -26,6 +26,7 @@ function MyRatedSection({ user }) {
   const [fullOverview, setFullOverview] = useState(false);
   const [viewType, setViewType] = useState("Detail");
   const [pageLimit, setPageLimit] = useState(17);
+  const [deleteButton, setDeleteButton] = useState("Delete Rating");
 
   const filters = ["all", "tv", "movie"];
   const [filterType, setFilterType] = useState(filters[0]);
@@ -105,6 +106,34 @@ function MyRatedSection({ user }) {
     BiSolidDislike: <BiSolidDislike style={{ color: "red" }} />,
     FcLike: <FcLike style={{ color: "green" }} />,
     MdQuestionMark: <MdQuestionMark style={{ color: "lightblue" }} />,
+  };
+
+  const deleteRating = (id) => {
+    if (deleteButton === "Delete Rating") {
+      setDeleteButton("Are you sure");
+    } else {
+      actuallyDeleteRating(id);
+    }
+  };
+
+  const actuallyDeleteRating = async (id) => {
+    try {
+      const response = await fetch(`/api/deleteRating?mediaId=${id}`, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+        },
+      });
+
+      if (response.status === 200) {
+        alert("Succesfully Deleted Rating, reload page to view");
+        setDeleteButton("Delete Rating");
+      } else {
+        alert("Error occurred, please try again later");
+      }
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   return (
@@ -383,6 +412,12 @@ function MyRatedSection({ user }) {
                       >
                         {formatDate(review.UpdatedAt)}
                       </h1>
+                      <button
+                        className={styles["delete-rating"]}
+                        onClick={() => deleteRating(review.mediaId)}
+                      >
+                        {deleteButton}
+                      </button>
                     </div>
                   </section>
                 )}

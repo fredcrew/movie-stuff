@@ -8,7 +8,6 @@ import ToggleSwitch from "./ToggleSwitch";
 import MainRating from "./MainStarRating";
 import { filmAttributes } from "@/Functions/FilmAttributes";
 import { enableScroll, disableScroll } from "@/Functions/Scroll";
-// import { useApi } from "@/Functions/APIContext";
 import { IoIosArrowForward } from "react-icons/io";
 
 function RatingSection({
@@ -38,8 +37,6 @@ function RatingSection({
     MediaType: mediaType,
   });
   const [allSeasonReviews, setAllSeasonReviews] = useState([]);
-
-  // const { user } = useApi();
 
   const handleTogglePublic = (newState) => {
     setReview((prevReview) => ({
