@@ -219,7 +219,7 @@ function MyRatedSection({ user }) {
                     pathname: "/MoviePage",
                     query: {
                       mediaId: review.mediaId,
-                      mediaType: review.Title !== null ? "movie" : "tv",
+                      mediaType: review.mediaType,
                     },
                   }}
                   onClick={() => HandleClick(review.poster)}
@@ -429,7 +429,7 @@ function MyRatedSection({ user }) {
                   pathname: "/MoviePage",
                   query: {
                     mediaId: review.mediaId,
-                    mediaType: review.Title !== null ? "movie" : "tv",
+                    mediaType: review.mediaType,
                   },
                 }}
                 onClick={() => HandleClick(review.poster)}

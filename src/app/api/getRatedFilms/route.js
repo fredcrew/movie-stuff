@@ -100,6 +100,7 @@ export async function GET(req) {
 
     const getData = async (film) => {
       try {
+        console.log(film.MediaType);
         return {
           Rating: film.Rating,
           Comments: film.Comments,
@@ -113,6 +114,7 @@ export async function GET(req) {
           mediaId: film.mediaId,
           title: film.Title,
           poster: film.PosterPath,
+          mediaType: film.MediaType,
           genres: film.Genres.map((genre) => genreNames[genre]),
         };
       } catch (error) {
