@@ -8,7 +8,7 @@ const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
 import { enableScroll, disableScroll } from "@/Functions/Scroll";
 import MovieCard from "@/components/MovieCard/MovieCard";
 
-function ProfileSection({ user }) {
+function ProfileSection({ user, loading, friendData }) {
   const [watchLists, setWatchLists] = useState(null);
   const [fetchedData, setFetchedData] = useState([]);
   const [showCreateWatchList, setShowCreateWatchList] = useState(false);
@@ -147,7 +147,7 @@ function ProfileSection({ user }) {
 
   return (
     <>
-      {user && <Profile currentFriend={user.userName} />}
+      {user && <Profile loading={loading} friendData={friendData} />}
 
       <h1 className={styles["watchlist-title"]}>WatchLists</h1>
       <section className={styles.watchlist}>

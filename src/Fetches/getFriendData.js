@@ -1,24 +1,6 @@
 import { useCallback } from "react";
-const APIKEY = "bacf2fc34ab8b71db7949942e4b1d87f";
 
-async function fetchMovieData(movieId, type) {
-  const url = `https://api.themoviedb.org/3/${type}/${movieId}?api_key=${APIKEY}`;
-  const response = await fetch(url);
-
-  if (!response.ok) {
-    return null;
-  }
-
-  const data = await response.json();
-  return data;
-}
-
-const useGetFriendData = (
-  currentFriend,
-  setRecentReviews,
-  setFiveStarFilms,
-  setFriendData
-) => {
+const useGetFriendData = (currentFriend, setFriendData, setLoading) => {
   const getFriendData = useCallback(async () => {
     try {
       const response = await fetch(
@@ -26,48 +8,14 @@ const useGetFriendData = (
       );
       const data = await response.json();
 
-      if (data.data[1]?.recentReviews?.length > 0) {
-        const recentReviews = data.data[1].recentReviews;
-
-        const reviewsWithMovieData = await Promise.all(
-          recentReviews.map(async (movie) => {
-            const movieData = await fetchMovieData(
-              movie.mediaId,
-              movie.mediaType
-            );
-            return { MovieData: movieData };
-          })
-        );
-
-        setRecentReviews(reviewsWithMovieData.slice(0, 5));
-
-        const friendStuff = { ...data.data[0] };
-        setFriendData(friendStuff);
-      } else {
-        setRecentReviews([]);
-      }
-
-      if (data.data[2]?.FStarReviews?.length > 0) {
-        const FStarReviews = data.data[2].FStarReviews;
-
-        const FStarReviewsWithDetail = await Promise.all(
-          FStarReviews.map(async (movie) => {
-            const FStarData = await fetchMovieData(
-              movie.mediaId,
-              movie.mediaType
-            );
-            return { FStarData };
-          })
-        );
-
-        setFiveStarFilms(FStarReviewsWithDetail);
-      } else {
-        setFiveStarFilms([]);
-      }
+      setFriendData(data);
+      setLoading(false);
     } catch (error) {
-      console.error(error);
+      setLoading(false);
+    } finally {
+      setLoading(false);
     }
-  }, [currentFriend, setRecentReviews, setFiveStarFilms, setFriendData]);
+  }, [setFriendData]);
 
   return getFriendData;
 };

@@ -100,7 +100,6 @@ export async function GET(req) {
 
     const getData = async (film) => {
       try {
-        console.log(film.MediaType);
         return {
           Rating: film.Rating,
           Comments: film.Comments,

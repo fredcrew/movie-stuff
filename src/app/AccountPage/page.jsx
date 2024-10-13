@@ -7,6 +7,7 @@ import AccountPageMain from "@/components/AccountPage2/AccountPageMain";
 import Footer from "../../components/Footer/Footer";
 import { ApiProvider } from "../../Functions/APIContext";
 import ClipLoader from "react-spinners/ClipLoader";
+import useGetFriendData from "@/Fetches/getFriendData";
 
 function AccountPage() {
   const [user, setUser] = useState(null);

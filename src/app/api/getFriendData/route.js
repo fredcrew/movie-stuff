@@ -17,7 +17,6 @@ export async function GET(req) {
 
   try {
     await connectDb();
-    let data = [];
 
     const encryptedFriendUserName = encryptDeterministic(friend, key);
 
@@ -191,6 +190,8 @@ export async function GET(req) {
       mediaType: review.MediaType,
       FriendsShare: review.FriendsShare,
       genres: review.Genres,
+      posterPath: review.PosterPath,
+      title: review.Title,
     }));
 
     if (UserID !== friendID) {
@@ -203,6 +204,8 @@ export async function GET(req) {
       mediaId: FStarReview.mediaId,
       mediaType: FStarReview.MediaType,
       FriendsShare: FStarReview.FriendsShare,
+      posterPath: FStarReview.PosterPath,
+      title: FStarReview.Title,
     }));
 
     if (UserID !== friendID) {
@@ -212,6 +215,8 @@ export async function GET(req) {
     const friendData = {
       firstName: friendFirstName,
       lastName: friendLastName,
+      recentReviews: updatedRecentReviews,
+      FStarReviews,
       ProfilePicture: friendUserModel.ProfilePicture,
       NoReviews: friendRatedModel.Reviews.length,
       NoFStars: FStarReviews.length,
@@ -231,12 +236,7 @@ export async function GET(req) {
         ).length,
     };
 
-    data.push(friendData);
-
-    data.push({ recentReviews: updatedRecentReviews });
-    data.push({ FStarReviews });
-
-    return NextResponse.json({ data }, { status: 200 });
+    return NextResponse.json({ friendData }, { status: 200 });
   } catch (error) {
     return NextResponse.json(
       { error: "Internal server error" },

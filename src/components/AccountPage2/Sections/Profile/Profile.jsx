@@ -10,30 +10,10 @@ import FavYears from "./subSections/faveYears";
 import FavCategories from "./subSections/favCategories";
 import FavGenresRatings from "./subSections/topGenreRatings";
 
-function Profile({ currentFriend }) {
-  const [recentReviews, setRecentReviews] = useState([]);
-  const [fiveStarFilms, setFiveStarFilms] = useState([]);
-  const [friendData, setFriendData] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  const getFriendData = useGetFriendData(
-    currentFriend,
-    setRecentReviews,
-    setFiveStarFilms,
-    setFriendData
-  );
-
-  useEffect(() => {
-    if (currentFriend !== null) {
-      setLoading(true);
-      getFriendData(currentFriend).finally(() => setLoading(false));
-    }
-  }, [currentFriend, getFriendData]);
-
+function Profile({ loading, friendData }) {
   if (loading) {
     return (
       <section className={styles["profile"]}>
-        {/* {friendData ? ( */}
         <section className={styles["profile-details"]}>
           <div className={styles["detail"]}>
             <h1>FULL NAME</h1>
@@ -115,7 +95,7 @@ function Profile({ currentFriend }) {
 
   return (
     <>
-      {recentReviews && recentReviews.length > 0 ? (
+      {friendData.recentReviews && friendData.recentReviews.length > 0 ? (
         <section className={styles["profile"]}>
           {friendData ? (
             <section className={styles["profile-details"]}>
@@ -167,22 +147,23 @@ function Profile({ currentFriend }) {
             <div className={styles["film-section"]}>
               <h1>Five Star Films</h1>
               <div className={styles["films"]}>
-                {Array.isArray(fiveStarFilms) && fiveStarFilms.length > 0 ? (
-                  fiveStarFilms.map((movie, index) => (
+                {Array.isArray(friendData.FStarReviews) &&
+                friendData.FStarReviews.length > 0 ? (
+                  friendData.FStarReviews.map((movie, index) => (
                     <Link
                       className={styles["profile-film"]}
                       key={index}
                       href={{
                         pathname: "/MoviePage",
                         query: {
-                          mediaId: movie.FStarData.id,
-                          mediaType: movie.FStarData.title ? "movie" : "tv",
+                          mediaId: movie.mediaId,
+                          mediaType: movie.title ? "movie" : "tv",
                         },
                       }}
-                      onClick={() => HandleClick(movie.FStarData.poster_path)}
+                      onClick={() => HandleClick(movie.posterPath)}
                     >
                       <img
-                        src={imageURL + movie.FStarData.poster_path}
+                        src={imageURL + movie.posterPath}
                         alt="Five Star Film"
                       />
                     </Link>
@@ -196,22 +177,23 @@ function Profile({ currentFriend }) {
             <div className={styles["film-section"]}>
               <h1>Recent Reviews</h1>
               <div className={styles["films"]}>
-                {Array.isArray(recentReviews) && recentReviews.length > 0 ? (
-                  recentReviews.map((movie, index) => (
+                {Array.isArray(friendData.recentReviews) &&
+                friendData.recentReviews.length > 0 ? (
+                  friendData.recentReviews.map((movie, index) => (
                     <Link
                       className={styles["profile-film"]}
                       key={index}
                       href={{
                         pathname: "/MoviePage",
                         query: {
-                          mediaId: movie.MovieData.id,
-                          mediaType: movie.MovieData.title ? "movie" : "tv",
+                          mediaId: movie.mediaId,
+                          mediaType: movie.title ? "movie" : "tv",
                         },
                       }}
-                      onClick={() => HandleClick(movie.MovieData.poster_path)}
+                      onClick={() => HandleClick(movie.posterPath)}
                     >
                       <img
-                        src={imageURL + movie.MovieData.poster_path}
+                        src={imageURL + movie.posterPath}
                         alt="Five Star Film"
                       />
                     </Link>
