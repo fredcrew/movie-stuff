@@ -7,8 +7,8 @@ import MyAccountSection from "./Sections/AccountSection/AccountSection";
 import SettingsSection from "./Sections/SettingsSection/SettingsSection";
 import styles from "./AccountPageMain.module.css";
 import TopBar from "./TopBar";
-import useGetFriendData from "@/Fetches/getFriendData";
 import LoginPage from "./LoginPage";
+import useGetFriendData from "@/Fetches/getFriendData";
 
 function AccountPageMain({ user }) {
   const [activeSection, setActiveSection] = useState(

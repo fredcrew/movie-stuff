@@ -5,9 +5,7 @@ import "./page.css";
 import Header from "../../components/Header/Header";
 import AccountPageMain from "@/components/AccountPage2/AccountPageMain";
 import Footer from "../../components/Footer/Footer";
-import { ApiProvider } from "../../Functions/APIContext";
 import ClipLoader from "react-spinners/ClipLoader";
-import useGetFriendData from "@/Fetches/getFriendData";
 
 function AccountPage() {
   const [user, setUser] = useState(null);
@@ -27,6 +25,8 @@ function AccountPage() {
           setUser(data);
           setLoading(false);
         }
+
+        setLoading(false);
       } catch (error) {
         setUser(null);
         setLoading(false);
@@ -62,44 +62,10 @@ function AccountPage() {
   return (
     <div id="accountpage">
       <Header />
-      <ApiProvider>
-        <AccountPageMain user={user} />
-      </ApiProvider>
+      <AccountPageMain user={user} />
       <Footer />
     </div>
   );
 }
 
 export default AccountPage;
-
-// import "./page.css";
-// import Header from "../../components/Header/Header";
-// import Footer from "../../components/Footer/Footer";
-// import AccountPageMain from "@/components/AccountPage2/AccountPageMain";
-// import { cookies } from "next/headers";
-
-// export default async function AccountPage() {
-//   // Retrieve the token from cookies
-//   const cookieStore = cookies();
-//   const token = cookieStore.get("token")?.value;
-
-//   // Fetch user data on the server side
-//   const userResponse = await fetch(
-//     `${process.env.NEXT_PUBLIC_BASE_URL}/api/getUserData`,
-//     {
-//       headers: {
-//         authorization: token,
-//       },
-//     }
-//   );
-
-//   const user = userResponse.ok ? await userResponse.json() : null;
-
-//   return (
-//     <div id="accountpage">
-//       <Header />
-//       <AccountPageMain user={user} />
-//       <Footer />
-//     </div>
-//   );
-// }

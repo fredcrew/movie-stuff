@@ -95,7 +95,7 @@ function Profile({ loading, friendData }) {
 
   return (
     <>
-      {friendData.recentReviews && friendData.recentReviews.length > 0 ? (
+      {friendData?.recentReviews && friendData.recentReviews.length > 0 ? (
         <section className={styles["profile"]}>
           {friendData ? (
             <section className={styles["profile-details"]}>
@@ -157,7 +157,7 @@ function Profile({ loading, friendData }) {
                         pathname: "/MoviePage",
                         query: {
                           mediaId: movie.mediaId,
-                          mediaType: movie.title ? "movie" : "tv",
+                          mediaType: movie.mediaType,
                         },
                       }}
                       onClick={() => HandleClick(movie.posterPath)}
@@ -187,7 +187,7 @@ function Profile({ loading, friendData }) {
                         pathname: "/MoviePage",
                         query: {
                           mediaId: movie.mediaId,
-                          mediaType: movie.title ? "movie" : "tv",
+                          mediaType: movie.mediaType,
                         },
                       }}
                       onClick={() => HandleClick(movie.posterPath)}
