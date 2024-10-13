@@ -101,7 +101,7 @@ function AccountPageMain({ user }) {
               }}
             >
               Account
-              {requestedNumber === 0 && (
+              {requestedNumber > 0 && (
                 <div className={styles["notification-circle"]}>
                   <h1 className={styles["notification-count"]}>
                     {requestedNumber}
