@@ -9,14 +9,10 @@ export async function GET(req) {
   let tokenCookie = req.cookies.get("token");
 
   if (!tokenCookie) {
-    tokenCookie = req.headers.get("authorization");
-
-    if (!tokenCookie) {
-      return NextResponse.json({ error: "No token provided" }, { status: 401 });
-    }
+    return NextResponse.json({ error: "No token provided" }, { status: 401 });
   }
 
-  const JWT = tokenCookie.value || tokenCookie;
+  const JWT = tokenCookie.value;
 
   try {
     const decodedToken = jwt.verify(JWT, secret);
@@ -64,7 +60,7 @@ export async function GET(req) {
         lastName: decryptedLastName,
         ProfilePicture: ProfilePicture,
         age: decryptedAge,
-        personalFilm: user.personalTopFilm !== 0 ? user.personalTopFilm : null,
+        personalFilm: user.personalTopFilm === 0 ? null : user.personalTopFilm,
       },
       { status: 201 }
     );

@@ -15,18 +15,15 @@ function AccountPage() {
     const fetchUserData = async () => {
       try {
         const response = await fetch("/api/getUserData");
-        if (!response.ok) {
-          setLoading(false);
-          setUser(null);
-        }
 
         if (response.status === 201) {
           const data = await response.json();
           setUser(data);
           setLoading(false);
+        } else {
+          setLoading(false);
+          setUser(null);
         }
-
-        setLoading(false);
       } catch (error) {
         setUser(null);
         setLoading(false);
