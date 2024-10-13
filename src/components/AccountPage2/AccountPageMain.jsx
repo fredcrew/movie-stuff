@@ -18,6 +18,7 @@ function AccountPageMain({ user }) {
 
   const [friendData, setFriendData] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [requestedNumber, setRequestedNumber] = useState();
 
   const getFriendData = useGetFriendData(
     user?.userName,
@@ -47,6 +48,23 @@ function AccountPageMain({ user }) {
   const validSections = new Set(["ratings", "profile", "settings", "account"]);
 
   const isValidSection = validSections.has(activeSection);
+
+  useEffect(() => {
+    const getfriendRequestList = async () => {
+      try {
+        const response = await fetch("/api/getFriendRequestList");
+
+        const data = await response.json();
+
+        if (response.status === 200) {
+          setRequestedNumber(data.friends.length);
+        }
+      } catch (error) {
+        console.log(error);
+      }
+    };
+    getfriendRequestList();
+  }, []);
 
   return (
     <>
@@ -83,7 +101,15 @@ function AccountPageMain({ user }) {
               }}
             >
               Account
+              {requestedNumber === 0 && (
+                <div className={styles["notification-circle"]}>
+                  <h1 className={styles["notification-count"]}>
+                    {requestedNumber}
+                  </h1>
+                </div>
+              )}
             </button>
+
             <button
               onClick={() => setActiveSection("settings")}
               style={{

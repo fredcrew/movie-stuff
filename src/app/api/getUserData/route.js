@@ -2,6 +2,7 @@ import jwt from "jsonwebtoken";
 import userModel from "../../../models/userModel";
 import { NextResponse } from "next/server";
 import cryptoJS from "crypto-js";
+import friendsModel from "@/models/FriendsModel";
 const secret = process.env.JWT_SECRET;
 const key = process.env.ENCRYPTION_KEY;
 

@@ -1,7 +1,12 @@
 import React from "react";
 import "./ProfilePicture.css";
 
-function ProfilePicture({ user, fontSize = 40, HEIGHT = 35 }) {
+function ProfilePicture({
+  user,
+  fontSize = 40,
+  HEIGHT = 35,
+  notifications = 0,
+}) {
   if (!user) {
     return <div></div>;
   }
@@ -25,6 +30,11 @@ function ProfilePicture({ user, fontSize = 40, HEIGHT = 35 }) {
             {user.firstName ? user.firstName.slice(0, 1) : ""}
             {user.lastName ? user.lastName.slice(0, 1) : ""}
           </span>
+        )}
+        {notifications > 0 && (
+          <div className="notification-circle">
+            <h1 className="notification-count">{notifications}</h1>
+          </div>
         )}
       </div>
     </>

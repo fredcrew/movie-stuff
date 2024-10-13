@@ -187,14 +187,14 @@
       flex-direction: column;
       color: cyan;
       font-size: 14px;
-      width: max-content;
       margin: 0;
       align-items: flex-start;
   }
 
   .large-screen-ratings h3 {
     margin: 0;
-    width: 90px;
+    width: 100px;
+
   }
 
   .small-screen-ratings {

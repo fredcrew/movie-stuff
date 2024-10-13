@@ -22,19 +22,18 @@ function Header() {
   const [showMobileMenu, setShowMobileMenu] = useState(false);
   const [isScreenSmall, setIsScreenSmall] = useState(false);
   const [user, setUser] = useState(null);
+  const [requestedNumber, setRequestedNumber] = useState();
 
   useEffect(() => {
     const fetchUserData = async () => {
       try {
         const response = await fetch("/api/getUserData");
-        if (!response.ok) {
-          setUser(null);
-          return;
-        }
 
         if (response.status === 201) {
           const data = await response.json();
           setUser(data);
+        } else {
+          setUser(null);
         }
       } catch (error) {
         setUser(null);
@@ -42,6 +41,23 @@ function Header() {
     };
 
     fetchUserData();
+  }, []);
+
+  useEffect(() => {
+    const getfriendRequestList = async () => {
+      try {
+        const response = await fetch("/api/getFriendRequestList");
+
+        const data = await response.json();
+
+        if (response.status === 200) {
+          setRequestedNumber(data.friends.length);
+        }
+      } catch (error) {
+        console.log(error);
+      }
+    };
+    getfriendRequestList();
   }, []);
 
   const searchInputRef = useRef(null);
@@ -292,7 +308,11 @@ function Header() {
         <Link href="/AccountPage" className={styles.logOn}>
           {user ? (
             <div className={styles["profile-picture"]}>
-              <ProfilePicture user={user} fontSize={20} />
+              <ProfilePicture
+                user={user}
+                fontSize={20}
+                notifications={requestedNumber}
+              />
             </div>
           ) : (
             <button className={styles["sign-up-button"]}>
