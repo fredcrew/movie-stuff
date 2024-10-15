@@ -14,6 +14,7 @@ function WatchListFunctions({ mediaId, mediaType, user }) {
   const [myFriends, setMyFriends] = useState([]);
   const [chosenFriend, setChosenFriend] = useState("");
   const [currentPopUpWatchlist, setCurrentPopUpWatchlist] = useState("");
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
 
   useEffect(() => {
     const checkWatchlist = async () => {
@@ -37,6 +38,26 @@ function WatchListFunctions({ mediaId, mediaType, user }) {
     };
     checkWatchlist();
   }, [mediaId]);
+
+  useEffect(() => {
+    const loggedInCheck = async () => {
+      try {
+        const response = await fetch("/api/showAccount", {
+          method: "POST",
+        });
+
+        if (response.status === 201) {
+          console.log("loggedIn");
+          setIsLoggedIn(true);
+        } else {
+          setIsLoggedIn(false);
+        }
+      } catch (error) {
+        setIsLoggedIn(false);
+      }
+    };
+    loggedInCheck();
+  }, []);
 
   const addWatchListFilm = async () => {
     try {
@@ -171,7 +192,7 @@ function WatchListFunctions({ mediaId, mediaType, user }) {
 
   return (
     <>
-      {user && watchlistCount === 0 ? (
+      {isLoggedIn && watchlistCount === 0 ? (
         <div className={styles["heart-section"]}>
           <div onClick={heartToggle}>
             {liked ? (
@@ -182,7 +203,7 @@ function WatchListFunctions({ mediaId, mediaType, user }) {
           </div>
         </div>
       ) : (
-        user && (
+        isLoggedIn && (
           <div className={styles["heart-section"]}>
             <div onClick={heartToggle}>
               {liked ? (

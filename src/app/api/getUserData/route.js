@@ -2,15 +2,14 @@ import jwt from "jsonwebtoken";
 import userModel from "../../../models/userModel";
 import { NextResponse } from "next/server";
 import cryptoJS from "crypto-js";
-import friendsModel from "@/models/FriendsModel";
 const secret = process.env.JWT_SECRET;
 const key = process.env.ENCRYPTION_KEY;
 
 export async function GET(req) {
-  let tokenCookie = req.cookies.get("token");
+  const tokenCookie = req.cookies.get("token");
 
   if (!tokenCookie) {
-    return NextResponse.json({ error: "No token provided" }, { status: 401 });
+    return NextResponse.json({ error: "No token provided" }, { status: 402 });
   }
 
   const JWT = tokenCookie.value;

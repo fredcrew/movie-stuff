@@ -25,6 +25,7 @@ function RatingSection({
   const [filmReleased, setFilmReleased] = useState(true);
   const [seasonRateShow, setSeasonRateShow] = useState(false);
   const [chosenSeason, setChosenSeason] = useState(1);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [review, setReview] = useState({
     mediaId: mediaId,
     Rating: 0,
@@ -129,6 +130,26 @@ function RatingSection({
   };
 
   useEffect(() => {
+    const loggedInCheck = async () => {
+      try {
+        const response = await fetch("/api/showAccount", {
+          method: "POST",
+        });
+
+        if (response.status === 201) {
+          console.log("loggedIn");
+          setIsLoggedIn(true);
+        } else {
+          setIsLoggedIn(false);
+        }
+      } catch (error) {
+        setIsLoggedIn(false);
+      }
+    };
+    loggedInCheck();
+  }, []);
+
+  useEffect(() => {
     const getReview = async () => {
       try {
         const response = await fetch(
@@ -182,7 +203,7 @@ function RatingSection({
           setFilmReleased(data.isReleased);
         }
       } catch (error) {
-        console.log(`Errors: ${error}`);
+        console.log(error);
       }
     };
 
@@ -256,11 +277,11 @@ function RatingSection({
       <button
         className={styles["rate-button"]}
         onClick={activateRating}
-        disabled={!user || !filmReleased || submitted === "Submitted"}
+        disabled={!isLoggedIn || !filmReleased || submitted === "Submitted"}
       >
         {!filmReleased
           ? "Yet to be released"
-          : user === null || user === undefined
+          : !isLoggedIn
           ? "Log In to Rate"
           : submitted === "Submitted"
           ? "Submitted"
