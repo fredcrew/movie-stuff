@@ -10,54 +10,25 @@ const img_url = "https://image.tmdb.org/t/p/w300";
 function TopOfWeek() {
   const [topFilm, setTopFilm] = useState(null);
   const [personalFilm, setPersonalFilm] = useState(null);
-  const [user, setUser] = useState(null);
-  const [loadingUser, setLoadingUser] = useState(true);
 
   useEffect(() => {
-    const fetchUserData = async () => {
+    const getPersonalFilm = async () => {
       try {
-        const response = await fetch("/api/getUserData");
-        if (!response.ok) {
-          setUser(null);
-          return;
-        }
+        const response = await fetch("/api/getPersonalFilm");
 
-        if (response.status === 201) {
-          const data = await response.json();
-          setUser(data);
+        const { data } = await response.json();
+
+        if (response.status === 200) {
+          setPersonalFilm(data);
+        } else {
+          setPersonalFilm(null);
         }
       } catch (error) {
-        setUser(null);
-      } finally {
-        setLoadingUser(false);
+        setPersonalFilm(null);
       }
     };
-
-    fetchUserData();
+    getPersonalFilm();
   }, []);
-
-  const getPersonalFilm = async (person) => {
-    try {
-      const response = await fetch(
-        `https://api.themoviedb.org/3/movie/${person.personalFilm}?api_key=${apiKey}`
-      );
-      if (response.ok) {
-        const data = await response.json();
-        setPersonalFilm(data);
-      } else {
-        setPersonalFilm(null);
-        return;
-      }
-    } catch (error) {
-      setPersonalFilm(null);
-    }
-  };
-
-  useEffect(() => {
-    if (!loadingUser && user && user.personalFilm) {
-      getPersonalFilm(user);
-    }
-  }, [loadingUser, user]);
 
   useEffect(() => {
     const getTopFilm = async () => {
@@ -79,8 +50,6 @@ function TopOfWeek() {
 
   return (
     <section id="top-week-section">
-      {loadingUser && <p></p>}
-
       {topFilm && (
         <Link
           className="ms-top-film-whole"

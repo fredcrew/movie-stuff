@@ -37,6 +37,7 @@ export async function POST(req) {
         FirstName: User.FirstName,
         LastName: User.LastName,
         UserName: User.UserName,
+        PersonalFilm: Number(User.PersonalTopFilm),
       };
 
       return NextResponse.json(
