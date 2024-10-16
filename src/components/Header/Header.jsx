@@ -27,11 +27,14 @@ function Header() {
   useEffect(() => {
     const fetchUserData = async () => {
       try {
-        const response = await fetch("/api/getUserData");
+        const response = await fetch("/api/showAccount", {
+          method: "POST",
+        });
 
         if (response.status === 201) {
           const data = await response.json();
-          setUser(data);
+          console.log(data.UserData);
+          setUser(data.UserData);
         } else {
           setUser(null);
         }

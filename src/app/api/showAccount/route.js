@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import jwt from "jsonwebtoken";
 import userModel from "../../../models/userModel";
 import connectDb from "../../../lib/dbConnect";
+import cryptoJS from "crypto-js";
+const key = process.env.ENCRYPTION_KEY;
 
 export async function POST(req) {
   try {
@@ -32,12 +34,24 @@ export async function POST(req) {
       UserNameCheck: encryptedUserNameCheck,
     });
 
+    const decryptedFirstName = cryptoJS.AES.decrypt(
+      User.FirstName,
+      key
+    ).toString(cryptoJS.enc.Utf8);
+
+    const decryptedLastName = cryptoJS.AES.decrypt(User.LastName, key).toString(
+      cryptoJS.enc.Utf8
+    );
+
     if (User) {
       const UserData = {
         FirstName: User.FirstName,
         LastName: User.LastName,
         UserName: User.UserName,
         PersonalFilm: Number(User.PersonalTopFilm),
+        firstName: decryptedFirstName,
+        lastName: decryptedLastName,
+        ProfilePicture: User.ProfilePicture,
       };
 
       return NextResponse.json(
