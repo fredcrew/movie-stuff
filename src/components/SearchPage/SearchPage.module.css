@@ -204,7 +204,7 @@
     }
 
     .genrePoster {
-        width: 20vw;
+        width: calc(93vw/4 - 15px);
     }
 
 
