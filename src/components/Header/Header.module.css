@@ -114,12 +114,13 @@
     width: auto;
   }
 
+
   .resultTitle {
     font-size: 13px;
     color: floralwhite;
     margin: 5px;
     font-family: Verdana, Geneva, Tahoma, sans-serif;
-    align-self: flex-end;
+    align-self: flex-start;
   }
 
   .resultRelease {
@@ -225,8 +226,8 @@
   }
 
   .header-link {
-    font-size: 29px;
-    padding: 7px;
+    font-size: 32px;
+    padding: 10px;
     width: 145px;
     text-align: center;
     align-items: center;
@@ -234,6 +235,8 @@
     justify-content: center;
     color: cyan;
     width: 100vw;
+    font-weight: 600;
+    font-family: sans-serif;
   }
 
   .header-link:nth-child(1) {

@@ -60,6 +60,27 @@
     width: auto;
 }
 
+.genre-movie-list {
+    display: flex;
+    flex-direction: row;
+    width: var(--desktop-width);
+    max-width: var(--content-width);
+    margin: auto;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.genrePoster {
+    width: 11vw;
+    border: 1px solid darkslategrey;
+    transition: all 0.3s ease-in-out;
+}
+
+.genrePoster:hover {
+    box-shadow: 0px 20px 40px rgba(0, 0, 0, 1);
+    scale: 1.01;
+}
+
 .movie-info {
     margin-left: 10px;
     width: 500px;
@@ -100,8 +121,6 @@
     font-size: 18px;
     font-family: var(--font-two);
 }
-
-
 
 
 
@@ -182,6 +201,10 @@
         margin-left: 10px;
         max-height: 120px;
         overflow: hidden;
+    }
+
+    .genrePoster {
+        width: 20vw;
     }
 
 

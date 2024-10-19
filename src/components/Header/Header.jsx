@@ -12,6 +12,28 @@ import { IoSearch } from "react-icons/io5";
 import HandleClick from "@/Functions/HandleClick";
 import ProfilePicture from "../UserImages/ProfilePicture";
 
+const genres = {
+  28: "Action",
+  12: "Adventure",
+  16: "Animation",
+  35: "Comedy",
+  80: "Crime",
+  99: "Documentary",
+  18: "Drama",
+  10751: "Family",
+  14: "Fantasy",
+  36: "History",
+  27: "Horror",
+  10402: "Music",
+  9648: "Mystery",
+  10749: "Romance",
+  878: "Science Fiction",
+  10770: "TV Movie",
+  53: "Thriller",
+  10752: "War",
+  37: "Western",
+};
+
 function Header() {
   const [searchTerm, setSearchTerm] = useState("");
   const [searchResults, setSearchResults] = useState([]);
@@ -33,7 +55,6 @@ function Header() {
 
         if (response.status === 201) {
           const data = await response.json();
-          console.log(data.UserData);
           setUser(data.UserData);
         } else {
           setUser(null);
@@ -99,7 +120,21 @@ function Header() {
         }
 
         const data = await response.json();
-        setSearchResults(filterPosters(data.results));
+        const filteredResults = filterPosters(data.results);
+
+        const genreResults =
+          searchTerm.length > 1
+            ? Object.entries(genres)
+                .filter(([_, name]) =>
+                  name.toLowerCase().includes(searchTerm.toLowerCase())
+                )
+                .map(([id]) => ({
+                  id: parseInt(id),
+                  isGenre: true,
+                }))
+            : [];
+
+        setSearchResults([...filteredResults, ...genreResults]);
         setShowDropdown(true);
       } catch (error) {
         console.error("Error fetching search results:", error);
@@ -227,10 +262,10 @@ function Header() {
           </Link>
           {showMobileMenu && (
             <Link href="/AccountPage" className={styles["header-link"]}>
-              Account
-              <span className={styles["mobile-account-logo"]}>
+              {user ? "Account" : "LogIn/SignUp"}
+              {/* <span className={styles["mobile-account-logo"]}>
                 <RiAccountCircleLine />
-              </span>
+              </span> */}
             </Link>
           )}
         </div>
@@ -254,6 +289,7 @@ function Header() {
             onChange={(event) => setSearchTerm(event.target.value)}
             onKeyDown={handleSearchKeyPress}
           />
+
           {showDropdown && (
             <div className={styles.searchDropdown} ref={dropdownRef}>
               {searchResults.map((result) => (
@@ -261,33 +297,58 @@ function Header() {
                   key={result.id}
                   className={styles.dropdownItem}
                   onClick={() => {
-                    HandleClick(result.poster_path);
-                    setShowDropdown(false);
-                  }}
-                  href={{
-                    pathname: "/MoviePage",
-                    query: {
-                      mediaId: result.id,
-                      mediaType: result.title ? "movie" : "tv",
-                    },
-                  }}
-                >
-                  <img
-                    src={
-                      img_url +
-                      (result.poster_path
-                        ? result.poster_path
-                        : result.profile_path)
+                    if (!result.isGenre) {
+                      HandleClick(result.poster_path);
+                      setShowDropdown(false);
                     }
-                    alt=""
-                    className={styles.resultPoster}
-                  />
-                  <div className={styles.resultDetails}>
+                  }}
+                  href={
+                    result.isGenre
+                      ? {
+                          pathname: "/SearchPage",
+                          query: {
+                            isGenre: genres[result.id],
+                          },
+                        }
+                      : {
+                          pathname: "/MoviePage",
+                          query: {
+                            mediaId: result.id,
+                            mediaType: result.title ? "movie" : "tv",
+                          },
+                        }
+                  }
+                >
+                  {!result.isGenre && (
+                    <img
+                      src={
+                        img_url +
+                        (result.poster_path
+                          ? result.poster_path
+                          : result.profile_path)
+                      }
+                      alt=""
+                      className={styles.resultPoster}
+                    />
+                  )}
+
+                  <div
+                    className={styles.resultDetails}
+                    style={{
+                      margin: result.isGenre ? "auto" : "",
+                    }}
+                  >
                     <h1 className={styles.resultTitle}>
-                      {result.title ? result.title : result.name}
+                      {result.isGenre
+                        ? genres[result.id]
+                        : result.title
+                        ? result.title
+                        : result.name}
                     </h1>
                     <h2 className={styles.resultRelease}>
-                      {result.release_date
+                      {result.isGenre
+                        ? ""
+                        : result.release_date
                         ? result.release_date.substring(0, 4)
                         : result.first_air_date
                         ? result.first_air_date.substring(0, 4)

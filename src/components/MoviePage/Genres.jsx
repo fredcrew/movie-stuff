@@ -34,19 +34,41 @@ function Genres({ genres, mediaType }) {
     37: "Western",
   };
 
-  const getFilm = async (id) => {
-    const response = await fetch(
-      `https://api.themoviedb.org/3/discover/${mediaType}?with_genres=${id}&api_key=${apiKey}`
-    );
+  const getFilm = async (id, page = 1) => {
+    try {
+      const response = await fetch(
+        `https://api.themoviedb.org/3/discover/${mediaType}?with_genres=${id}&api_key=${apiKey}&page=${page}`
+      );
 
-    const data = await response.json();
-    setFilms(data.results);
+      if (!response.ok) {
+        throw new Error("Network response was not ok");
+      }
+
+      const data = await response.json();
+      return data.results;
+    } catch (error) {
+      console.error("Failed to fetch films:", error);
+      return [];
+    }
   };
-
-  const activateGenre = (id) => {
+  const activateGenre = async (id) => {
     setGenre(id);
     disableScroll();
-    getFilm(id);
+    const [resultsPage1, resultsPage2, resultsPage3, resultsPage4] =
+      await Promise.all([
+        getFilm(id, 1),
+        getFilm(id, 2),
+        getFilm(id, 3),
+        getFilm(id, 4),
+      ]);
+    const combinedResults = [
+      ...resultsPage1,
+      ...resultsPage2,
+      ...resultsPage3,
+      ...resultsPage4,
+    ];
+
+    setFilms(combinedResults);
   };
 
   const deactivateGenre = () => {
