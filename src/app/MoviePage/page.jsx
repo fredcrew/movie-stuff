@@ -33,8 +33,6 @@ export default async function MoviePage({ searchParams }) {
 
   const user = userResponse.ok ? await userResponse.json() : null;
 
-  console.log(user);
-
   return (
     <div className={styles.moviePage}>
       <header>

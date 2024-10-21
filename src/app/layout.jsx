@@ -27,6 +27,11 @@ export default function RootLayout({ children }) {
             gtag('config', 'AW-308326717');
           `}
         </Script>
+        <Script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9301755289102998"
+          crossorigin="anonymous"
+        ></Script>
       </head>
       <ApiProvider>
         <body className={inter.className}>
