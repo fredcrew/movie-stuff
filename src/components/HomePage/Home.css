@@ -5,6 +5,7 @@
 .home-page {
   max-width: var(--desktop-width);
   margin: auto;
+  overflow-x: hidden;
 }
 
 
