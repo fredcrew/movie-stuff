@@ -59,6 +59,7 @@
 @media (max-width: 900px) {
   .topOfTheWeekContainer {
     margin-top: -70px;
+    gap: 12%;
   }
 
   .filmCard {
