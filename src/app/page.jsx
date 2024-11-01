@@ -7,7 +7,7 @@ export default function Home() {
   return (
     <div className={styles.homePage}>
       <header>
-        <Header />
+        <Header background={true} />
       </header>
       <main>
         <HomeTop />

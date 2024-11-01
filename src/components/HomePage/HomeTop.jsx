@@ -12,6 +12,7 @@ import "./Home.css";
 import MoviesForAllMain from "./MoviesForAll/moviesForAll";
 import BackgroundImage from "./BackgroundImage";
 import GenreMovies from "./MoviesForAll/genreFilms";
+import Features from "./features";
 
 async function HomeTop() {
   const trendingMovies = await getTrendingMovies();
@@ -24,6 +25,7 @@ async function HomeTop() {
     <div className="home-page">
       <BackgroundImage />
       <TopOfWeek />
+      <Features />
 
       <header className="trending-header">Trending Movies This Week</header>
       <div className="trending-section">

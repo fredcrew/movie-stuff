@@ -3,9 +3,8 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import HandleClick from "@/Functions/HandleClick";
-
-const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
 const img_url = "https://image.tmdb.org/t/p/w300";
+import styles from "./TopOfWeek.module.css";
 
 function TopOfWeek() {
   const [topFilm, setTopFilm] = useState(null);
@@ -49,49 +48,49 @@ function TopOfWeek() {
   }, []);
 
   return (
-    <section id="top-week-section">
+    <div className={styles.topOfTheWeekContainer}>
       {topFilm && (
         <Link
-          className="ms-top-film-whole"
+          className={styles.filmCard}
+          id={topFilm.id}
           href={{
             pathname: "/MoviePage",
             query: { mediaId: topFilm.id, mediaType: "movie" },
           }}
-          onMouseEnter={() => HandleClick(topFilm.poster_path)}
         >
           <img
             src={img_url + topFilm.poster_path}
-            className="ms-top-poster"
-            alt="MovieStuff Film of the Week"
+            alt={`${topFilm.title} poster`}
+            className={styles.filmPoster}
           />
-          <div className="ms-top-film-details">
-            <h1 id="ms-top-title">Movie Stuff Film Of the Week</h1>
-            <h1 className="ms-top-film-title">{topFilm.title}</h1>
+          <div className={styles.overlay}>
+            <h3 className={styles.overlayText}>Movie Stuff Film of the Week</h3>
           </div>
         </Link>
       )}
 
       {personalFilm && (
         <Link
-          className="ms-top-film-whole"
+          className={styles.filmCard}
+          id={personalFilm.id}
           href={{
             pathname: "/MoviePage",
             query: { mediaId: personalFilm.id, mediaType: "movie" },
           }}
-          onMouseEnter={() => HandleClick(personalFilm.poster_path)}
         >
           <img
             src={img_url + personalFilm.poster_path}
-            className="ms-top-poster"
-            alt="Your Personal Film of the Week"
+            alt={`${personalFilm.title} poster`}
+            className={styles.filmPoster}
           />
-          <div className="ms-top-film-details">
-            <h1 id="ms-top-title">Your Personal Film of the Week</h1>
-            <h1 className="ms-top-film-title">{personalFilm.title}</h1>
+          <div className={styles.overlay}>
+            <h3 className={styles.overlayText}>
+              Your Personal Film of the Week
+            </h3>
           </div>
         </Link>
       )}
-    </section>
+    </div>
   );
 }
 

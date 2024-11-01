@@ -2,27 +2,37 @@
 
 import React, { useEffect, useState } from "react";
 import "./Home.css";
-import Link from "next/link";
-import { FaChevronCircleDown } from "react-icons/fa";
-import HandleClick from "@/Functions/HandleClick";
 import { fetchBackgroundImage } from "@/Fetches/TMDBFetches";
+const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
+const img_url = "https://image.tmdb.org/t/p/original";
 
 function BackgroundImage() {
   const [imagePath, setImagePath] = useState("");
   const [datas, setData] = useState({});
 
-  const handleScroll = () => {
-    window.scrollBy({ top: 700, left: 0, behavior: "smooth" });
-  };
-
   useEffect(() => {
     const getData = async () => {
-      const { movieImagePath, data } = await fetchBackgroundImage();
+      const { data } = await fetchBackgroundImage();
 
       setData(data);
-      setImagePath(movieImagePath);
     };
     getData();
+  }, []);
+
+  useEffect(() => {
+    const getImage = async () => {
+      const response = await fetch(
+        `https://api.themoviedb.org/3/movie/693134/images?api_key=${apiKey}`
+      );
+
+      const data = await response.json();
+
+      const image = data.backdrops[2];
+
+      setImagePath(img_url + image.file_path);
+    };
+
+    getImage();
   }, []);
 
   return (
@@ -33,24 +43,9 @@ function BackgroundImage() {
         id="background-image"
       />
       <div className="movie-stuff-intro-main">
-        <h1>WELCOME TO MOVIE STUFF</h1>
-        <h3>
-          <span>Rate</span> <span>Discover</span> <span>Share</span>
-        </h3>
-        <FaChevronCircleDown className="arrow" onClick={handleScroll} />
+        <h1>WELCOME TO</h1>
+        <h3>MOVIE STUFF </h3>
       </div>
-
-      <Link
-        className="image-details-whole"
-        href={{
-          pathname: "/MoviePage",
-          query: { mediaId: datas.id, mediaType: "movie" },
-        }}
-        onClick={() => HandleClick(details.poster_path)}
-      >
-        <h1 id="trending-image-header">Trending:</h1>
-        <h2 id="image-title">{datas ? datas.title : "Loading..."}</h2>
-      </Link>
     </>
   );
 }

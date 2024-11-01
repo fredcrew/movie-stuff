@@ -34,7 +34,7 @@ const genres = {
   37: "Western",
 };
 
-function Header() {
+function Header({ background = false }) {
   const [searchTerm, setSearchTerm] = useState("");
   const [searchResults, setSearchResults] = useState([]);
   const [showDropdown, setShowDropdown] = useState(false);
@@ -220,179 +220,184 @@ function Header() {
 
   return (
     <>
-      <header className={styles.header}>
-        <Link href="/">
-          <Image
-            src={logo}
-            alt="Movie Stuff"
-            className={styles["header-logo"]}
-            width={60}
-            height={40}
-          />
-        </Link>
-        <div
-          className={
-            showMobileMenu
-              ? `${styles["mobile-link-active"]}`
-              : `${styles["header-links"]}`
-          }
-          style={{
-            transform: showMobileMenu
-              ? isLoggedIn
-                ? "translate(0, 123px)"
-                : "translate(0, 103px)"
-              : isScreenSmall
-              ? "translate(0, -180px)"
-              : "",
-          }}
-        >
-          {isLoggedIn && (
-            <Link href="/FriendsPage" className={styles["header-link"]}>
-              Friends
-            </Link>
-          )}
-          <Link href="/DiscoverPage" className={styles["header-link"]}>
-            Discover
+      <header
+        className={styles.header}
+        style={{
+          backgroundColor: background ? "rgba(80, 80, 80, 0.3)" : null,
+        }}
+      >
+        <div className={styles["inner-header"]}>
+          <Link href="/">
+            <Image
+              src={logo}
+              alt="Movie Stuff"
+              className={styles["header-logo"]}
+              width={60}
+              height={40}
+            />
           </Link>
-          <Link href="/TriviaPage" className={styles["header-link"]}>
-            Trivia
-          </Link>
-          <Link href="/FilmPicker" className={styles["header-link"]}>
-            Film Picker
-          </Link>
-          {showMobileMenu && (
-            <Link href="/AccountPage" className={styles["header-link"]}>
-              {user ? "Account" : "LogIn/SignUp"}
-              {/* <span className={styles["mobile-account-logo"]}>
-                <RiAccountCircleLine />
-              </span> */}
-            </Link>
-          )}
-        </div>
-
-        <div className={styles.searchBarContainer}>
-          <IoSearch
-            className={styles["search-icon"]}
-            onClick={handleSearchIconClick}
+          <div
+            className={
+              showMobileMenu
+                ? `${styles["mobile-link-active"]}`
+                : `${styles["header-links"]}`
+            }
             style={{
-              display: showSearchBar || showMobileMenu ? "none" : "block",
+              transform: showMobileMenu
+                ? isLoggedIn
+                  ? "translate(0, 123px)"
+                  : "translate(0, 103px)"
+                : isScreenSmall
+                ? "translate(0, -180px)"
+                : "",
             }}
-          />
-          <input
-            type="text"
-            ref={searchInputRef}
-            className={`${styles["search-bar"]} ${
-              showSearchBar ? styles["search-bar-expanded"] : ""
-            }`}
-            placeholder="Search..."
-            value={searchTerm}
-            onChange={(event) => setSearchTerm(event.target.value)}
-            onKeyDown={handleSearchKeyPress}
-          />
-
-          {showDropdown && (
-            <div className={styles.searchDropdown} ref={dropdownRef}>
-              {searchResults.map((result) => (
-                <Link
-                  key={result.id}
-                  className={styles.dropdownItem}
-                  onClick={() => {
-                    if (!result.isGenre) {
-                      HandleClick(result.poster_path);
-                      setShowDropdown(false);
-                    }
-                  }}
-                  href={
-                    result.isGenre
-                      ? {
-                          pathname: "/SearchPage",
-                          query: {
-                            isGenre: genres[result.id],
-                          },
-                        }
-                      : {
-                          pathname: "/MoviePage",
-                          query: {
-                            mediaId: result.id,
-                            mediaType: result.title ? "movie" : "tv",
-                          },
-                        }
-                  }
-                >
-                  {!result.isGenre && (
-                    <img
-                      src={
-                        img_url +
-                        (result.poster_path
-                          ? result.poster_path
-                          : result.profile_path)
-                      }
-                      alt=""
-                      className={styles.resultPoster}
-                    />
-                  )}
-
-                  <div
-                    className={styles.resultDetails}
-                    style={{
-                      margin: result.isGenre ? "auto" : "",
-                    }}
-                  >
-                    <h1 className={styles.resultTitle}>
-                      {result.isGenre
-                        ? genres[result.id]
-                        : result.title
-                        ? result.title
-                        : result.name}
-                    </h1>
-                    <h2 className={styles.resultRelease}>
-                      {result.isGenre
-                        ? ""
-                        : result.release_date
-                        ? result.release_date.substring(0, 4)
-                        : result.first_air_date
-                        ? result.first_air_date.substring(0, 4)
-                        : ""}
-                    </h2>
-                  </div>
-                </Link>
-              ))}
-              <Link
-                className={styles.searchAllButton}
-                href={{
-                  pathname: "/SearchPage",
-                  query: { searchTerm },
-                }}
-              >
-                Search All
+          >
+            {isLoggedIn && (
+              <Link href="/FriendsPage" className={styles["header-link"]}>
+                Friends
               </Link>
-            </div>
-          )}
-        </div>
-        <Link href="/AccountPage" className={styles.logOn}>
-          {user ? (
-            <div className={styles["profile-picture"]}>
-              <ProfilePicture
-                user={user}
-                fontSize={20}
-                notifications={requestedNumber}
-              />
-            </div>
-          ) : (
-            <button className={styles["sign-up-button"]}>
-              <RiAccountCircleLine />
-            </button>
-          )}
-        </Link>
-        <div
-          className={
-            styles.hamburger + (showMobileMenu ? ` ${styles.cross}` : "")
-          }
-          onClick={toggleMenu}
-        >
-          <div></div>
-          <div></div>
-          <div></div>
+            )}
+            <Link href="/DiscoverPage" className={styles["header-link"]}>
+              Discover
+            </Link>
+            <Link href="/TriviaPage" className={styles["header-link"]}>
+              Trivia
+            </Link>
+            <Link href="/FilmPicker" className={styles["header-link"]}>
+              Film Picker
+            </Link>
+            {showMobileMenu && (
+              <Link href="/AccountPage" className={styles["header-link"]}>
+                {user ? "Account" : "LogIn/SignUp"}
+              </Link>
+            )}
+          </div>
+
+          <div className={styles.searchBarContainer}>
+            <IoSearch
+              className={styles["search-icon"]}
+              onClick={handleSearchIconClick}
+              style={{
+                display: showSearchBar || showMobileMenu ? "none" : "block",
+              }}
+            />
+            <input
+              type="text"
+              ref={searchInputRef}
+              className={`${styles["search-bar"]} ${
+                showSearchBar ? styles["search-bar-expanded"] : ""
+              }`}
+              placeholder="Search..."
+              value={searchTerm}
+              onChange={(event) => setSearchTerm(event.target.value)}
+              onKeyDown={handleSearchKeyPress}
+            />
+
+            {showDropdown && (
+              <div className={styles.searchDropdown} ref={dropdownRef}>
+                {searchResults.map((result) => (
+                  <Link
+                    key={result.id}
+                    className={styles.dropdownItem}
+                    onClick={() => {
+                      if (!result.isGenre) {
+                        HandleClick(result.poster_path);
+                        setShowDropdown(false);
+                      }
+                    }}
+                    href={
+                      result.isGenre
+                        ? {
+                            pathname: "/SearchPage",
+                            query: {
+                              isGenre: genres[result.id],
+                            },
+                          }
+                        : {
+                            pathname: "/MoviePage",
+                            query: {
+                              mediaId: result.id,
+                              mediaType: result.title ? "movie" : "tv",
+                            },
+                          }
+                    }
+                  >
+                    {!result.isGenre && (
+                      <img
+                        src={
+                          img_url +
+                          (result.poster_path
+                            ? result.poster_path
+                            : result.profile_path)
+                        }
+                        alt=""
+                        className={styles.resultPoster}
+                      />
+                    )}
+
+                    <div
+                      className={styles.resultDetails}
+                      style={{
+                        margin: result.isGenre ? "auto" : "",
+                      }}
+                    >
+                      <h1 className={styles.resultTitle}>
+                        {result.isGenre
+                          ? genres[result.id]
+                          : result.title
+                          ? result.title
+                          : result.name}
+                      </h1>
+                      <h2 className={styles.resultRelease}>
+                        {result.isGenre
+                          ? ""
+                          : result.release_date
+                          ? result.release_date.substring(0, 4)
+                          : result.first_air_date
+                          ? result.first_air_date.substring(0, 4)
+                          : ""}
+                      </h2>
+                    </div>
+                  </Link>
+                ))}
+                <Link
+                  className={styles.searchAllButton}
+                  href={{
+                    pathname: "/SearchPage",
+                    query: { searchTerm },
+                  }}
+                >
+                  Search All
+                </Link>
+              </div>
+            )}
+          </div>
+          <Link href="/AccountPage" className={styles.logOn}>
+            {user ? (
+              <div className={styles["profile-picture"]}>
+                <ProfilePicture
+                  user={user}
+                  fontSize={16}
+                  HEIGHT={28}
+                  notifications={requestedNumber}
+                />
+              </div>
+            ) : (
+              <button className={styles["sign-up-button"]}>
+                <RiAccountCircleLine />
+              </button>
+            )}
+          </Link>
+          <div
+            className={
+              styles.hamburger + (showMobileMenu ? ` ${styles.cross}` : "")
+            }
+            onClick={toggleMenu}
+          >
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
         </div>
       </header>
 
