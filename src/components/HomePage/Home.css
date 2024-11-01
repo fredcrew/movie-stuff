@@ -3,14 +3,20 @@
 
 
 .home-page {
-  max-width: var(--desktop-width);
+  max-width: none;
   margin: auto;
   overflow-x: hidden;
 }
 
+.bottom-home {
+  max-width: calc(var(--desktop-width) + 0px);
+  margin: auto;
 
-#background-image {
-  width: 103vw;
+}
+
+
+.background-image {
+  width: 143vw;
   height: 600px;
   max-width: none;
   opacity: 1;

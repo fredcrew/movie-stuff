@@ -3,7 +3,7 @@ import {
   BiSolidStar,
   BiListCheck,
   BiBarChartAlt2,
-  BiSearch,
+  BiUser,
 } from "react-icons/bi";
 import styles from "./features.module.css";
 import Link from "next/link";
@@ -17,21 +17,21 @@ function Features() {
       icon: <BiSolidStar />,
     },
     {
-      title: "Manage Watchlists",
-      description: "Keep track of films to watch with multiple watchlists.",
-      icon: <BiListCheck />,
-    },
-    {
       title: "View Your Stats",
       description:
         "View all your stats like favourite genres, decade and average ratings",
       icon: <BiBarChartAlt2 />,
     },
     {
-      title: "Discover Films and Shows",
+      title: "Manage Watchlists",
+      description: "Keep track of films to watch with multiple watchlists.",
+      icon: <BiListCheck />,
+    },
+    {
+      title: "Share with friends",
       description:
-        "Discover all favourites with the discover and film picker tabs",
-      icon: <BiSearch />,
+        "Share all your films and stats with friends, and message them too",
+      icon: <BiUser />,
     },
   ];
 

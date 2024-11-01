@@ -13,12 +13,12 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 20px;
+    padding: 15px;
     background-color: #1c1c1c;
     color: #fff;
     border-radius: 8px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
-    width: 200px;
+    width: 180px;
     text-align: center;
     transition: transform 0.4s ease-in-out;
   }
@@ -28,18 +28,18 @@
   }
   
   .featureIcon {
-    font-size: 2rem;
+    font-size: 1.8rem;
     margin-bottom: 15px;
     color: #ffcc00; 
   }
   
   .h3 {
-    font-size: 1.25rem;
+    font-size: 1.1rem;
     margin: 0;
   }
   
   .p {
-    font-size: 1rem;
+    font-size: 0.9rem;
     margin: 10px 0 0;
   }
   
