@@ -222,9 +222,9 @@ function Header({ background = false }) {
     <>
       <header
         className={styles.header}
-        style={{
-          backgroundColor: background ? "rgba(80, 80, 80, 0.3)" : null,
-        }}
+        // style={{
+        //   backgroundColor: background ? "rgba(80, 80, 80, 0.3)" : null,
+        // }}
       >
         <div className={styles["inner-header"]}>
           <Link href="/">
