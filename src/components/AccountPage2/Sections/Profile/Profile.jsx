@@ -149,7 +149,7 @@ function Profile({ loading, friendData }) {
               <div className={styles["films"]}>
                 {Array.isArray(friendData.FStarReviews) &&
                 friendData.FStarReviews.length > 0 ? (
-                  friendData.FStarReviews.map((movie, index) => (
+                  friendData.FStarReviews.reverse().map((movie, index) => (
                     <Link
                       className={styles["profile-film"]}
                       key={index}
