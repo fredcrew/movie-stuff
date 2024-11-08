@@ -8,9 +8,18 @@ import cryptoJS from "crypto-js";
 const key = process.env.ENCRYPTION_KEY;
 
 export async function GET(req) {
-  const JWT = req.cookies.get("token").value;
-  const decodedToken = jwt.verify(JWT, secret);
-  const id = decodedToken.id;
+  let id;
+  try {
+    const JWT = req.cookies.get("token")?.value;
+    if (!JWT) {
+      throw new Error("Token not found");
+    }
+
+    const decodedToken = jwt.verify(JWT, secret);
+    id = decodedToken.id;
+  } catch (error) {
+    console.error("JWT error:", error.message);
+  }
 
   try {
     await connectDb();

@@ -36,7 +36,7 @@ export default async function MoviePage({ searchParams }) {
   return (
     <div className={styles.moviePage}>
       <header>
-        <Header />
+        <Header background={false} />
       </header>
 
       {filmDataResponse.posterPath && (
