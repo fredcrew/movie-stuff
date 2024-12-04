@@ -64,6 +64,15 @@
     align-items: center;
   }
 
+  .text-main h1 {
+    font-size: 20px;
+  }
+
+  .text-main h2 {
+    font-size: 20px;
+  }
+
+
   .filmCard {
     position: relative;
     overflow: hidden;
