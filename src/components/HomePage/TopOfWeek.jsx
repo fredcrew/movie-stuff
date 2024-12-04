@@ -51,42 +51,52 @@ function TopOfWeek() {
     <div className={styles.topOfTheWeekContainer}>
       {topFilm && (
         <Link
-          className={styles.filmCard}
-          id={topFilm.id}
+          className={styles["filmCard"]}
           href={{
             pathname: "/MoviePage",
             query: { mediaId: topFilm.id, mediaType: "movie" },
           }}
         >
-          <img
-            src={img_url + topFilm.poster_path}
-            alt={`${topFilm.title} poster`}
-            className={styles.filmPoster}
-          />
-          <div className={styles.overlay}>
-            <h3 className={styles.overlayText}>Movie Stuff Film of the Week</h3>
+          <img src={img_url + topFilm.poster_path} alt="" />
+          <div className={styles["text-main"]}>
+            <h1>Movie Stuff Film of the Week</h1>
+            <h2>{topFilm.title}</h2>
           </div>
         </Link>
       )}
 
       {personalFilm && (
+        // <Link
+        //   className={styles.filmCard}
+        //   id={personalFilm.id}
+        //   href={{
+        //     pathname: "/MoviePage",
+        //     query: { mediaId: personalFilm.id, mediaType: "movie" },
+        //   }}
+        // >
+        //   <img
+        //     src={img_url + personalFilm.poster_path}
+        //     alt={`${personalFilm.title} poster`}
+        //     className={styles.filmPoster}
+        //   />
+        //   <div className={styles.overlay}>
+        //     <h3 className={styles.overlayText}>
+        //       Your Personal Film of the Week
+        //     </h3>
+        //   </div>
+        // </Link>
+
         <Link
-          className={styles.filmCard}
-          id={personalFilm.id}
+          className={styles["filmCard"]}
           href={{
             pathname: "/MoviePage",
             query: { mediaId: personalFilm.id, mediaType: "movie" },
           }}
         >
-          <img
-            src={img_url + personalFilm.poster_path}
-            alt={`${personalFilm.title} poster`}
-            className={styles.filmPoster}
-          />
-          <div className={styles.overlay}>
-            <h3 className={styles.overlayText}>
-              Your Personal Film of the Week
-            </h3>
+          <img src={img_url + personalFilm.poster_path} alt="" />
+          <div className={styles["text-main"]}>
+            <h1>Movie Stuff Film of the Week</h1>
+            <h2>{personalFilm.title}</h2>
           </div>
         </Link>
       )}

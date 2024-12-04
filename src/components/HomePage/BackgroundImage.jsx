@@ -31,10 +31,6 @@ function BackgroundImage() {
         alt="Movie Stuff Film of the week"
         className="background-image"
       />
-      <div className="movie-stuff-intro-main">
-        <h1>WELCOME TO</h1>
-        <h3>MOVIE STUFF </h3>
-      </div>
     </>
   );
 }

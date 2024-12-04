@@ -24,8 +24,10 @@ async function HomeTop() {
   return (
     <div className="home-page">
       <BackgroundImage />
-      <TopOfWeek />
+
       <Features />
+
+      <TopOfWeek />
 
       <div className="bottom-home">
         <header className="trending-header">Trending Movies This Week</header>

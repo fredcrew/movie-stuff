@@ -6,7 +6,7 @@ import Footer from "../components/Footer/Footer";
 export default function Home() {
   return (
     <div className={styles.homePage}>
-      <header>
+      <header className={styles["header"]}>
         <Header background={true} />
       </header>
       <main>

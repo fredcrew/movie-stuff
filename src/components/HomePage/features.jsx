@@ -29,8 +29,7 @@ function Features() {
     },
     {
       title: "Share with friends",
-      description:
-        "Share all your films and stats with friends, and message them too",
+      description: "Share all your films, stats, and message your friends",
       icon: <BiUser />,
     },
   ];
