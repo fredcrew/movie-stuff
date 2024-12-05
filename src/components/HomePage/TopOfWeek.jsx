@@ -66,26 +66,6 @@ function TopOfWeek() {
       )}
 
       {personalFilm && (
-        // <Link
-        //   className={styles.filmCard}
-        //   id={personalFilm.id}
-        //   href={{
-        //     pathname: "/MoviePage",
-        //     query: { mediaId: personalFilm.id, mediaType: "movie" },
-        //   }}
-        // >
-        //   <img
-        //     src={img_url + personalFilm.poster_path}
-        //     alt={`${personalFilm.title} poster`}
-        //     className={styles.filmPoster}
-        //   />
-        //   <div className={styles.overlay}>
-        //     <h3 className={styles.overlayText}>
-        //       Your Personal Film of the Week
-        //     </h3>
-        //   </div>
-        // </Link>
-
         <Link
           className={styles["filmCard"]}
           href={{
@@ -95,7 +75,7 @@ function TopOfWeek() {
         >
           <img src={img_url + personalFilm.poster_path} alt="" />
           <div className={styles["text-main"]}>
-            <h1>Movie Stuff Film of the Week</h1>
+            <h1>Personalized Movie of the Week</h1>
             <h2>{personalFilm.title}</h2>
           </div>
         </Link>

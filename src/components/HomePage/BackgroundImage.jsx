@@ -31,6 +31,8 @@ function BackgroundImage() {
         alt="Movie Stuff Film of the week"
         className="background-image"
       />
+
+      <h1 className="movie-title">Dune: Part 2</h1>
     </>
   );
 }

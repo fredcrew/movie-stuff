@@ -8,7 +8,7 @@
 .filmCard {
   width: 430px;
   height: 95px;
-  background-color: darkslategray;
+  background-color: rgb(40, 40, 40);
   border-radius: 10px;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
   padding: 5px;

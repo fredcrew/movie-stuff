@@ -19,7 +19,7 @@ function Features() {
     {
       title: "View Your Stats",
       description:
-        "View all your stats like favourite genres, decade and average ratings",
+        "View all your stats like favourite genres, decade and average ratings.",
       icon: <BiBarChartAlt2 />,
     },
     {
@@ -29,7 +29,7 @@ function Features() {
     },
     {
       title: "Share with friends",
-      description: "Share all your films, stats, and message your friends",
+      description: "Share all your films, stats, and message your friends.",
       icon: <BiUser />,
     },
   ];

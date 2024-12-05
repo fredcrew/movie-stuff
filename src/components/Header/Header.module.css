@@ -8,7 +8,7 @@
   align-items: center;
   position: relative;
   z-index: 1000;
-  top: 0px;
+  top: 2px;
   padding: 5px 20px;
   border-radius: 10px;
   background-size: cover;
@@ -234,8 +234,9 @@
     left: 0; 
     width: 100vw; 
     height: 100vh; 
-    backdrop-filter: blur(15px);   
-    -webkit-backdrop-filter: blur(15px);     
+    background-color: rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(25px);   
+    -webkit-backdrop-filter: blur(25px);     
     z-index: 100; 
     }  
 
