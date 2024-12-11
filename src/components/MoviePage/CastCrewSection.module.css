@@ -25,9 +25,6 @@
     background-color: rgba(50, 50, 50, 0.8);
   }
 
-  .results {
- 
-  }
 
  
 
@@ -241,6 +238,7 @@
       border: 2px solid var(--button-color-one);
     }
 
+  
     .result div {
       margin-left: 10px;
     }

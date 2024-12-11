@@ -10,7 +10,8 @@ function SnowfallEffect() {
       snowflake.textContent = "❄";
       document.body.appendChild(snowflake);
 
-      const size = Math.random() * 20 + 10 + "px";
+      const size =
+        (Math.random() * 10 + 10) * (window.innerWidth / 1000) + "px";
       const position = Math.random() * window.innerWidth + "px";
       const duration = Math.random() * 20 + 25 + "s";
       const startTop = Math.random() * (window.innerHeight * 3.0) - 100 + "px";
@@ -25,7 +26,9 @@ function SnowfallEffect() {
       }, parseFloat(duration) * 1000);
     };
 
-    const interval = setInterval(createSnowflake, 75);
+    let intervalTime = window.innerWidth <= 900 ? 150 : 100;
+    const interval = setInterval(createSnowflake, intervalTime);
+
     return () => {
       clearInterval(interval);
       document.querySelectorAll(".snowflake").forEach((snowflake) => {

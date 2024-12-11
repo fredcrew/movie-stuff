@@ -15,7 +15,7 @@ function BackgroundImage() {
         className="background-image"
       />
 
-      <h1 className="movie-title">Dune: Part 2</h1>
+      <h1 className="movie-title">Red One</h1>
     </>
   );
 }

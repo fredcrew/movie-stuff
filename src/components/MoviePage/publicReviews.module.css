@@ -255,6 +255,11 @@
       height: 400px;
     }
 
+    .heading {
+      width: 40%;
+    }
+
+
     .like-section {
       width: 93vw;
       margin: auto;

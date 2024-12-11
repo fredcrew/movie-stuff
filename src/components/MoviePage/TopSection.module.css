@@ -165,7 +165,8 @@
     left: 0;
     width: 100%;
     height: 53px; 
-    background: linear-gradient(to bottom, transparent, var(--dominant-color, rgb(18, 36, 36)));
+    /* background: linear-gradient(to bottom, transparent, var(--dominant-color, rgb(18, 36, 36))); */
+    background: var(--dominant-color, 'black');
     pointer-events: none;
     transition: opacity 0.3s ease;
   }

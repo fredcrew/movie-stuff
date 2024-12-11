@@ -14,7 +14,7 @@
   }
 
   .heading {
-    width: 25%;
+    width: 40%;
     height: 33px;
     border-radius: 5px;
     font-size: 14px;
@@ -186,6 +186,11 @@
       width: 40%;
       height: 170px;
     }
+
+    .heading {
+      width: 25%;
+    }
+
 
     .recent-news img {
       height: 170px;
