@@ -13,6 +13,17 @@
     margin-bottom: 13px;
   }
 
+  .heading {
+    width: 25%;
+    height: 33px;
+    border-radius: 5px;
+    font-size: 14px;
+    border: none;
+    color: whitesmoke;
+    background-color: rgba(50, 50, 50, 0.8);
+    margin-bottom: 10px;
+  }
+
 
 .recent-reviews-parent {
     display: flex;

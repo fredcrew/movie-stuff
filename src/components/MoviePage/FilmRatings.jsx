@@ -84,6 +84,8 @@ function FilmRatings({ filmRatings }) {
 
   return (
     <>
+      <button className={styles["heading"]}>Movie Stuff Ratings</button>
+
       <nav
         className={styles["film-ratings-section"]}
         onClick={() => {
@@ -97,7 +99,6 @@ function FilmRatings({ filmRatings }) {
       >
         {filmRatings && filmRatings.Story ? (
           <>
-            <h1 className={styles["ratings-h1"]}>Movie Stuff Ratings</h1>
             <section className={styles.ratings}>
               <div className={styles.category}>
                 <div className={styles["star-rating"]}>

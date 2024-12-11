@@ -7,7 +7,7 @@
 .banner {
     width: 100%;
     max-width: var(--desktop-width);
-    margin: 10px 0;
+    margin: 20px 0;
     height: auto;
     position: sticky;
     max-height: none;
@@ -307,7 +307,7 @@
 
     .top-details {
       background-color: rgba(221, 221, 221, 0.1);
-      box-shadow: 7px 5px 5px black;
+      box-shadow: 7px 5px 5px rgba(20, 20, 20, 0.4);
       padding: 15px;
       border-radius: 5px;
       height: 240px;
@@ -338,6 +338,9 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
+      background-color: rgba(121, 121, 121, 0.1);
+      padding: 10px;
+      border-radius: 10px;
     }
 
     .details-grid {
@@ -391,11 +394,7 @@
 
     .details-section {
       width: fit-content;
-    }
-
-    .details-section h1 {
-      font-size: 20px;
-      margin-bottom: 0;
+      box-shadow: 2px 2px 5px rgba(20, 20, 20, 0.6);
     }
 
     .detail-title {
@@ -413,8 +412,9 @@
       height: 500px;
       width: var(--content-width);
       max-width: var(--desktop-width);
-      border-radius: 5px;
+      border-radius: 25px;
       display: block;
+      box-shadow: 2px 2px 5px rgba(20, 20, 20, 0.6);
       margin: 30px 0;
     }
 

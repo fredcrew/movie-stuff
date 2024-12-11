@@ -1,28 +1,11 @@
-"use client";
-
-import React, { useEffect, useState } from "react";
+import React from "react";
 import "./Home.css";
-const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
 const img_url = "https://image.tmdb.org/t/p/original";
 
 function BackgroundImage() {
-  const [imagePath, setImagePath] = useState("");
+  const filePath = "/rOmUuQEZfPXglwFs5ELLLUDKodL.jpg";
 
-  useEffect(() => {
-    const getImage = async () => {
-      const response = await fetch(
-        `https://api.themoviedb.org/3/movie/693134/images?api_key=${apiKey}`
-      );
-
-      const data = await response.json();
-
-      const image = data.backdrops[2];
-
-      setImagePath(img_url + image.file_path);
-    };
-
-    getImage();
-  }, []);
+  const imagePath = img_url + filePath;
 
   return (
     <>

@@ -5,26 +5,32 @@ import styles from "./CastCrewSection.module.css";
 import { getCreditsData } from "@/Fetches/TMDBFetches";
 import { getFilmData } from "@/Fetches/TMDBFetches";
 const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
-import { enableScroll, disableScroll } from "@/Functions/Scroll";
-import Link from "next/link";
-import HandleClick from "@/Functions/HandleClick";
+import { disableScroll } from "@/Functions/Scroll";
+import PersonDetails from "./PersonDetails";
 const img_url = "https://image.tmdb.org/t/p/w500";
 
 function CastCrew({ mediaId, mediaType }) {
-  const [selected, setSelected] = useState("cast");
   const [crewList, setCrewList] = useState([]);
   const [castList, setCastList] = useState([]);
   const [filmData, setFilmData] = useState({});
   const [personDetails, setPersonDetails] = useState({});
-  const [isActivated, setIsActvated] = useState(false);
+  const [isActivated, setIsActivated] = useState(false);
   const [personDetailsKnownFor, setPersonDetailsKnownFor] = useState([]);
   const [personImages, setPersonImages] = useState([]);
   const [isExpanded, setIsExpanded] = useState(false);
+  const [isSmallScreen, setIsSmallScreen] = useState(false);
+  const [activeTab, setActiveTab] = useState("cast");
 
-  const toggleOverview = (event) => {
-    event.stopPropagation();
-    setIsExpanded(true);
-  };
+  useEffect(() => {
+    const handleResize = () => {
+      setIsSmallScreen(window.innerWidth < 900);
+    };
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
 
   useEffect(() => {
     const getCredits = async () => {
@@ -42,12 +48,6 @@ function CastCrew({ mediaId, mediaType }) {
     };
     getData();
   }, [mediaId, mediaType]);
-
-  const exitPerson = (e) => {
-    e.preventDefault();
-    setIsActvated(false);
-    enableScroll();
-  };
 
   async function getSearchResults(name) {
     try {
@@ -115,282 +115,227 @@ function CastCrew({ mediaId, mediaType }) {
   };
 
   const personClicked = (id) => {
-    setIsActvated(true);
+    setIsActivated(true);
     disableScroll();
     getPerson(id);
   };
 
   return (
     <>
-      <section className={styles["cast-crew-section"]}>
-        <nav className={styles["cast-crew-nav"]}>
-          <button
-            style={{
-              backgroundColor: selected === "cast" ? "#007BFF" : "transparent",
-            }}
-            onClick={() => setSelected("cast")}
-          >
-            Cast
-          </button>
-          <button
-            style={{
-              backgroundColor: selected === "crew" ? "#007BFF" : "transparent",
-            }}
-            onClick={() => setSelected("crew")}
-          >
-            Crew
-          </button>
+      {isSmallScreen ? (
+        <section className={styles["cast-crew-section"]}>
+          <nav className={styles["cast-crew-nav"]}>
+            <button
+              style={{
+                backgroundColor:
+                  activeTab === "cast" ? "#007BFF" : "transparent",
+              }}
+              onClick={() => setActiveTab("cast")}
+            >
+              Cast
+            </button>
+            <button
+              style={{
+                backgroundColor:
+                  activeTab === "crew" ? "#007BFF" : "transparent",
+              }}
+              onClick={() => setActiveTab("crew")}
+            >
+              Crew
+            </button>
+          </nav>
 
-          <button
-            style={{
-              backgroundColor: selected === "more" ? "#007BFF" : "transparent",
-            }}
-            onClick={() => setSelected("more")}
-          >
-            More
-          </button>
-        </nav>
-
-        <section className={styles["results"]}>
-          {selected === "cast" &&
-            (castList && castList.length > 0 ? (
-              castList.map((member) => (
-                <div
-                  key={member.id}
-                  className={styles["result"]}
-                  onClick={() => personClicked(member.id)}
-                >
-                  <img
-                    src={member.profilePath}
-                    height={35}
-                    width={30}
-                    alt="picture"
-                  />
-                  <div>
-                    <h1>{member.name}</h1>
-                    <h2>{member.character}</h2>
-                  </div>
-                </div>
-              ))
-            ) : (
-              <h1 style={{ color: "white" }}>No Cast Found</h1>
-            ))}
-
-          {selected === "crew" &&
-            (crewList && crewList.length > 0 ? (
-              crewList.map((member) => (
-                <div
-                  key={member.id}
-                  className={styles["result"]}
-                  onClick={() => personClicked(member.id)}
-                >
-                  <img
-                    src={member.profilePath}
-                    height={35}
-                    width={30}
-                    alt="picture"
-                  />
-                  <div>
-                    <h1>{member.name}</h1>
-                  </div>
-                </div>
-              ))
-            ) : (
-              <h1 style={{ color: "white" }}>No Crew Found</h1>
-            ))}
-
-          {selected === "more" && (
-            <div>
-              <div className={styles["detail-bit"]}>
-                <p className={styles["detail-title"]}>PRODUCTION COMPANIES</p>
-                {filmData.productionCompanies &&
-                filmData.productionCompanies.length > 0 ? (
-                  filmData.productionCompanies.map((company) => (
-                    <p className={styles["detail-content"]} key={company.name}>
-                      {company.name}
-                    </p>
-                  ))
-                ) : (
-                  <div>No Results</div>
-                )}
-              </div>
-
-              {mediaType === "movie" && (
-                <div className={styles["detail-bit"]}>
-                  <p className={styles["detail-title"]}>BUDGET</p>
-                  {filmData.budget ? (
-                    <p className={styles["detail-content"]}>
-                      ${filmData.budget.toLocaleString()}
-                    </p>
-                  ) : (
-                    <div>N/A</div>
-                  )}
-                </div>
-              )}
-
-              <div className={styles["detail-bit"]}>
-                <p className={styles["detail-title"]}>ORIGINAL LANGUAGE</p>
-                {filmData.orginalLanguage ? (
-                  <p className={styles["detail-content"]}>
-                    {filmData.orginalLanguage === "en"
-                      ? "English"
-                      : filmData.orginalLanguage}
-                  </p>
-                ) : (
-                  <div>N/A</div>
-                )}
-              </div>
-
-              {mediaType === "tv" && (
-                <div className={styles["detail-bit"]}>
-                  <p className={styles["detail-title"]}>NUMBER OF SEASONS</p>
-                  {filmData.noSeasons ? (
-                    <p className={styles["detail-content"]}>
-                      {filmData.noSeasons}
-                    </p>
-                  ) : (
-                    <div>N/A</div>
-                  )}
-                </div>
-              )}
-
-              {mediaType === "tv" && (
-                <div className={styles["detail-bit"]}>
-                  <p className={styles["detail-title"]}>NUMBER OF EPISODES</p>
-                  {filmData.noEpisodes ? (
-                    <p className={styles["detail-content"]}>
-                      {filmData.noEpisodes}
-                    </p>
-                  ) : (
-                    <div>N/A</div>
-                  )}
-                </div>
-              )}
-            </div>
-          )}
-        </section>
-      </section>
-
-      {isActivated && (
-        <div className={styles["person-backdrop"]} onClick={exitPerson}>
-          {personDetails && personDetails.profilePath ? (
-            <div className={styles["person"]}>
-              <div className={styles["person-top"]}>
-                <img
-                  src={personDetails.profilePath}
-                  className={styles["person-image"]}
-                />
-                <div className={styles["person-info"]}>
-                  <h1>{personDetails.name}</h1>
-                  <h2>
-                    {personDetails.knownForDep === "Acting"
-                      ? "Actor"
-                      : personDetails.knownForDep}
-                  </h2>
-                  <h2>Birthday: {personDetails.BirthDay}</h2>
-                </div>
-              </div>
-              <div className={styles["person-overview"]}>
-                <h1>About</h1>
-                <div
-                  className={`${styles["biography-main"]} ${
-                    isExpanded ? styles.expanded : ""
-                  }`}
-                >
-                  <p onClick={toggleOverview}>{personDetails.biography}</p>
+          <section className={styles["results"]}>
+            {activeTab === "cast" &&
+              (castList && castList.length > 0 ? (
+                castList.map((member) => (
                   <div
-                    className={styles["fade-overlay"]}
-                    style={{ display: isExpanded ? "none" : "none" }}
-                  ></div>
-                </div>
-              </div>
+                    key={member.id}
+                    className={styles["result"]}
+                    onClick={() => personClicked(member.id)}
+                  >
+                    <img
+                      src={member.profilePath}
+                      height={35}
+                      width={30}
+                      alt="picture"
+                    />
+                    <div>
+                      <h1>{member.name}</h1>
+                      <h2>{member.character}</h2>
+                    </div>
+                  </div>
+                ))
+              ) : (
+                <h1 style={{ color: "white" }}>No Cast Found</h1>
+              ))}
 
-              <div className={styles["person-films-section"]}>
-                <h1>Known For</h1>
-                <div className={styles["person-films"]}>
-                  {personDetailsKnownFor && personDetailsKnownFor.length > 0 ? (
-                    personDetailsKnownFor.map((movie) => (
-                      <Link
-                        key={movie.id}
-                        href={{
-                          pathname: "/MoviePage",
-                          query: {
-                            mediaId: movie.id,
-                            mediaType: "movie",
-                          },
-                        }}
-                      >
-                        <img
-                          src={img_url + movie.poster_path}
-                          alt="known for film"
-                          className={styles["person-films-image"]}
-                          onClick={(e) => {
-                            HandleClick(movie.poster_path);
-                            e.stopPropagation();
-                          }}
-                        />
-                      </Link>
-                    ))
-                  ) : (
-                    <div style={{ color: "white" }}>No Results</div>
-                  )}
-                </div>
-              </div>
+            {activeTab === "crew" &&
+              (crewList && crewList.length > 0 ? (
+                crewList.map((member) => (
+                  <div
+                    key={member.id}
+                    className={styles["result"]}
+                    onClick={() => personClicked(member.id)}
+                  >
+                    <img
+                      src={member.profilePath}
+                      height={35}
+                      width={30}
+                      alt="picture"
+                    />
+                    <div>
+                      <h1>{member.name}</h1>
+                    </div>
+                  </div>
+                ))
+              ) : (
+                <h1 style={{ color: "white" }}>No Crew Found</h1>
+              ))}
+          </section>
+        </section>
+      ) : (
+        <section className={styles["cast-crew-section"]}>
+          <nav className={styles["cast-crew-nav"]}>
+            <button className={styles["heading"]}>Cast</button>
+            <button className={styles["heading"]}>Crew</button>
+          </nav>
 
-              <div className={styles["person-films-section"]}>
-                <h1>Movie Credits</h1>
-                <div className={styles["person-films"]}>
-                  {personDetails.movies && personDetails.movies.length > 0 ? (
-                    personDetails.movies.map((movie) => (
-                      <Link
-                        key={movie.poster_path}
-                        href={{
-                          pathname: "/MoviePage",
-                          query: {
-                            mediaId: movie.id,
-                            mediaType: "movie",
-                          },
-                        }}
-                      >
-                        <img
-                          src={img_url + movie.poster_path}
-                          alt="known for film"
-                          className={styles["person-films-image"]}
-                          onClick={(e) => {
-                            HandleClick(movie.poster_path);
-                            e.stopPropagation();
-                          }}
-                        />
-                      </Link>
-                    ))
-                  ) : (
-                    <div style={{ color: "white" }}>No Results</div>
-                  )}
-                </div>
-              </div>
-
-              <div className={styles["person-films-section"]}>
-                <h1>Images</h1>
-                <div className={styles["person-films"]}>
-                  {personImages && personImages.length > 0 ? (
-                    personImages.map((image) => (
-                      <img
-                        src={img_url + image.file_path}
-                        alt="known for film"
-                        key={image.file_path}
-                        className={styles["person-films-image"]}
-                      />
-                    ))
-                  ) : (
-                    <div style={{ color: "white" }}>No Results</div>
-                  )}
-                </div>
-              </div>
+          <section className={styles["results"]}>
+            <div className={styles["column"]}>
+              {castList && castList.length > 0 ? (
+                castList.map((member) => (
+                  <div
+                    key={member.id}
+                    className={styles["result"]}
+                    onClick={() => personClicked(member.id)}
+                  >
+                    <img
+                      src={member.profilePath}
+                      height={45}
+                      width={39}
+                      alt="picture"
+                    />
+                    <div style={{ marginLeft: "10px" }}>
+                      <h1>{member.name}</h1>
+                      <h2>{member.character}</h2>
+                    </div>
+                  </div>
+                ))
+              ) : (
+                <h1 style={{ color: "white" }}>No Cast Found</h1>
+              )}
             </div>
+
+            <div className={styles["column"]}>
+              {crewList && crewList.length > 0 ? (
+                crewList.map((member) => (
+                  <div
+                    key={member.id}
+                    style={{ justifyContent: "flex-end" }}
+                    className={styles["result"]}
+                    onClick={() => personClicked(member.id)}
+                  >
+                    <div style={{ marginRight: "10px" }}>
+                      <h1>{member.name}</h1>
+                    </div>
+                    <img
+                      src={member.profilePath}
+                      height={45}
+                      width={39}
+                      alt="picture"
+                    />
+                  </div>
+                ))
+              ) : (
+                <h1 style={{ color: "white" }}>No Crew Found</h1>
+              )}
+            </div>
+          </section>
+        </section>
+      )}
+
+      <button
+        className={styles["heading"]}
+        style={{ marginTop: "40px", width: "25%" }}
+      >
+        More
+      </button>
+
+      <div>
+        <div className={styles["detail-bit"]}>
+          <p className={styles["detail-title"]}>PRODUCTION COMPANIES</p>
+          {filmData.productionCompanies &&
+          filmData.productionCompanies.length > 0 ? (
+            filmData.productionCompanies.map((company) => (
+              <p className={styles["detail-content"]} key={company.name}>
+                {company.name}
+              </p>
+            ))
           ) : (
-            <div></div>
+            <div>No Results</div>
           )}
         </div>
+
+        {mediaType === "movie" && (
+          <div className={styles["detail-bit"]}>
+            <p className={styles["detail-title"]}>BUDGET</p>
+            {filmData.budget ? (
+              <p className={styles["detail-content"]}>
+                ${filmData.budget.toLocaleString()}
+              </p>
+            ) : (
+              <div style={{ color: "darkgrey" }}>N/A</div>
+            )}
+          </div>
+        )}
+
+        <div className={styles["detail-bit"]}>
+          <p className={styles["detail-title"]}>ORIGINAL LANGUAGE</p>
+          {filmData.orginalLanguage ? (
+            <p className={styles["detail-content"]}>
+              {filmData.orginalLanguage === "en"
+                ? "English"
+                : filmData.orginalLanguage}
+            </p>
+          ) : (
+            <div>N/A</div>
+          )}
+        </div>
+
+        {mediaType === "tv" && (
+          <div className={styles["detail-bit"]}>
+            <p className={styles["detail-title"]}>NUMBER OF SEASONS</p>
+            {filmData.noSeasons ? (
+              <p className={styles["detail-content"]}>{filmData.noSeasons}</p>
+            ) : (
+              <div>N/A</div>
+            )}
+          </div>
+        )}
+
+        {mediaType === "tv" && (
+          <div className={styles["detail-bit"]}>
+            <p className={styles["detail-title"]}>NUMBER OF EPISODES</p>
+            {filmData.noEpisodes ? (
+              <p className={styles["detail-content"]}>{filmData.noEpisodes}</p>
+            ) : (
+              <div>N/A</div>
+            )}
+          </div>
+        )}
+      </div>
+
+      {isActivated && (
+        <PersonDetails
+          personDetails={personDetails}
+          personDetailsKnownFor={personDetailsKnownFor}
+          personImages={personImages}
+          isExpanded={isExpanded}
+          setIsExpanded={setIsExpanded}
+          isActivated={isActivated}
+          setIsActivated={setIsActivated}
+        />
       )}
     </>
   );

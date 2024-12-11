@@ -48,7 +48,7 @@ async function MiddleSection({
 
         <section className={styles["images-section"]}>
           <div className={styles["headers"]}>
-            <h1>Images </h1>
+            <button className={styles["heading"]}>Images</button>
             <ShowMoreImages mediaId={mediaId} mediaType={mediaType} />
           </div>
           <div className={styles["images-parent"]}>
@@ -71,7 +71,7 @@ async function MiddleSection({
 
         <section className={styles["videos-section"]}>
           <div className={styles["headers"]}>
-            <h1>Videos </h1>
+            <button className={styles["heading"]}>Videos</button>
             <ShowMoreVideos mediaId={mediaId} mediaType={mediaType} />
           </div>
           <div className={styles["videos-parent"]}>

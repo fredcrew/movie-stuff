@@ -8,10 +8,6 @@ function MainRating({ sectionScore, defaultRating }) {
   const [hover, setHover] = useState(0);
   const [subRating, setSubRating] = useState(defaultRating ?? 0);
 
-  // useEffect(() => {
-  //   setHover(subRating);
-  // }, [subRating]);
-
   useEffect(() => {
     setSubRating(defaultRating);
     setHover(defaultRating);

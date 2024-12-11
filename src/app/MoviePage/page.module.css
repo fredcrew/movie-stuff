@@ -1,3 +1,5 @@
 .moviePage {
-    background-color: var(--dominant-color, rgb(20, 40, 40));
+    /* background-color: var(--dominant-color, rgb(20, 40, 40)); */
+    background: var(--gradient-background, rgb(20, 40, 40));
+
 }

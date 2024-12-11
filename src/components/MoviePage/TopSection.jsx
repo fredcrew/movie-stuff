@@ -131,7 +131,6 @@ async function TopSection({
 
       <div className={styles["large-screen-yt-video-section"]}>
         <section className={styles["details-section"]}>
-          <h1>Details</h1>
           <div className={styles["details"]}>
             <div className={styles["detail-bit"]}>
               <p className={styles["detail-title"]}>DIRECTOR</p>

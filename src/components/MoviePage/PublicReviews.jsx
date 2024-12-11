@@ -8,7 +8,6 @@ import { MdQuestionMark } from "react-icons/md";
 import ProfilePicture from "../UserImages/ProfilePicture";
 import Stars from "@/Functions/Stars";
 import { enableScroll, disableScroll } from "@/Functions/Scroll";
-import { useApi } from "@/Functions/APIContext";
 
 function PublicReviews({ mediaId, title }) {
   const [reviews, setReviews] = useState([]);
@@ -106,7 +105,7 @@ function PublicReviews({ mediaId, title }) {
   return (
     <>
       <section className={styles["recent-reviews-section"]}>
-        <h1>Reviews</h1>
+        <button className={styles["heading"]}>Reviews</button>
         <div className={styles["recent-reviews-parent"]}>
           {reviews.length > 0 ? (
             reviews.map((review, i) => (

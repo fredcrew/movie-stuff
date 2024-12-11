@@ -12,7 +12,7 @@ async function HandleClick(poster_path) {
     const colorThief = new ColorThief();
     const dominantColor = colorThief.getColor(img);
     const darkenedColor = dominantColor.map((component) =>
-      Math.round(component / 3.5)
+      Math.round(component / 4)
     );
     const darkenedColorString = `rgb(${darkenedColor.join(",")})`;
     document.documentElement.style.setProperty(

@@ -29,7 +29,7 @@ function SimilarFilms({ mediaId, mediaType }) {
   return (
     <>
       <section className={styles["similar-section"]}>
-        <h1>Recommended</h1>
+        <button className={styles["heading"]}>Recommended</button>
         <div className={styles["similar-films-parent"]}>
           {similar &&
             similar.slice(0, 16).map((film) => (

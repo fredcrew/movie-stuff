@@ -13,6 +13,17 @@
     border-radius: 5px;
   }
 
+  .heading {
+    width: 25%;
+    height: 33px;
+    border-radius: 5px;
+    font-size: 14px;
+    margin-bottom: 10px;
+    border: none;
+    color: whitesmoke;
+    background-color: rgba(50, 50, 50, 0.8);
+  }
+
   .recent-news-section, .cast-crew-section, .similar-section, .images-section, .videos-section {
     width: 100%;
     margin: auto;

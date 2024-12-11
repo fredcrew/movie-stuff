@@ -8,7 +8,7 @@ async function News({ title }) {
   return (
     <>
       <section className={styles["recent-news-section"]}>
-        <h1>Related News</h1>
+        <button className={styles["heading"]}>Related News</button>
         <div className={styles["recent-news-parent"]}>
           {news &&
             news.map((single, index) => (

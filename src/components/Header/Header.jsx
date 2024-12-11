@@ -223,7 +223,12 @@ function Header({ background = false }) {
       <header
         className={styles.header}
         style={{
-          backgroundImage: background ? 'url("/headerPicture.png")' : null,
+          backgroundImage: background
+            ? 'url("/headerPictureWinter.png")'
+            : null,
+          boxShadow: background
+            ? "0 4px 15px rgba(0, 0, 0, 0.2), 0 0 10px rgba(75, 103, 220, 0.8)"
+            : "0 2px 5px rgba(0, 0, 0, 0.2), 0 0 5px rgba(60, 123, 205, 0.3)",
         }}
       >
         <div className={styles["inner-header"]}>

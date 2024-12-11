@@ -13,6 +13,7 @@ import MoviesForAllMain from "./MoviesForAll/moviesForAll";
 import BackgroundImage from "./BackgroundImage";
 import GenreMovies from "./MoviesForAll/genreFilms";
 import Features from "./features";
+import SnowfallEffect from "./snowfall";
 
 async function HomeTop() {
   const trendingMovies = await getTrendingMovies();
