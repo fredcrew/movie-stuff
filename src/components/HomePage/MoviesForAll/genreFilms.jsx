@@ -6,7 +6,7 @@ import MovieCard from "./card";
 const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
 
 function getRandomGenre(genres) {
-  const filteredGenres = genres.filter((genre) => genre.id !== 99); // Exclude genre with ID 99
+  const filteredGenres = genres.filter((genre) => genre.id !== 99);
   const randomIndex = Math.floor(Math.random() * filteredGenres.length);
   return filteredGenres[randomIndex];
 }
