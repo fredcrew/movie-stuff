@@ -145,7 +145,7 @@ function Profile({ loading, friendData }) {
 
           <section className={styles["films-section"]}>
             <div className={styles["film-section"]}>
-              <h1>Five Star Films</h1>
+              <h1>The Five Stars</h1>
               <div className={styles["films"]}>
                 {Array.isArray(friendData.FStarReviews) &&
                 friendData.FStarReviews.length > 0 ? (
