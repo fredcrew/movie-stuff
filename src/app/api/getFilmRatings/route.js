@@ -29,21 +29,41 @@ export async function GET(req) {
       NumberReviews: filmRatings.rating.amount,
     };
 
+    // const descriptions = {
+    //   feelGood: filmRatings.FeelGood || 0,
+    //   thoughtProvoking: filmRatings.ThoughtProvoking || 0,
+    //   powerful: filmRatings.Powerful || 0,
+    //   moving: filmRatings.Moving || 0,
+    //   ridiculous: filmRatings.Ridiculous || 0,
+    //   quirky: filmRatings.Quirky || 0,
+    //   bizarre: filmRatings.Bizarre || 0,
+    //   suspenseful: filmRatings.Suspenseful || 0,
+    //   dark: filmRatings.Dark || 0,
+    //   intimate: filmRatings.Intimate || 0,
+    //   exciting: filmRatings.Exciting || 0,
+    //   flat: filmRatings.Flat || 0,
+    //   cinemtic: filmRatings.Cinematic || 0,
+    //   stylish: filmRatings.Stylish || 0,
+    //   epic: filmRatings.Epic || 0,
+    // };
+
     const descriptions = {
       feelGood: filmRatings.FeelGood || 0,
+      heartWarming: filmRatings.HeartWarming || 0,
       thoughtProvoking: filmRatings.ThoughtProvoking || 0,
       powerful: filmRatings.Powerful || 0,
       moving: filmRatings.Moving || 0,
-      ridiculous: filmRatings.Ridiculous || 0,
       quirky: filmRatings.Quirky || 0,
       bizarre: filmRatings.Bizarre || 0,
       suspenseful: filmRatings.Suspenseful || 0,
-      dark: filmRatings.Dark || 0,
       intimate: filmRatings.Intimate || 0,
       exciting: filmRatings.Exciting || 0,
-      cinemtic: filmRatings.Cinematic || 0,
-      stylish: filmRatings.Stylish || 0,
-      epic: filmRatings.Epic || 0,
+      inspiring: filmRatings.Inspiring || 0,
+      captivating: filmRatings.Captivating || 0,
+      bland: filmRatings.Bland || 0,
+      shallow: filmRatings.Shallow || 0,
+      boring: filmRatings.Boring || 0,
+      unoriginal: filmRatings.Unoriginal || 0,
     };
 
     const sortedDescriptions = Object.entries(descriptions)
