@@ -60,6 +60,7 @@ export async function GET(req) {
       exciting: filmRatings.Exciting || 0,
       inspiring: filmRatings.Inspiring || 0,
       captivating: filmRatings.Captivating || 0,
+      dark: filmRatings.Dark || 0,
       bland: filmRatings.Bland || 0,
       shallow: filmRatings.Shallow || 0,
       boring: filmRatings.Boring || 0,

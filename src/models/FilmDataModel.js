@@ -49,6 +49,7 @@ const filmSchema = new mongoose.Schema(
     Exciting: { type: Number, default: 0 },
     Inspiring: { type: Number, default: 0 },
     Captivating: { type: Number, default: 0 },
+    Dark: { type: Number, default: 0 },
     Bland: { type: Number, default: 0 },
     Shallow: { type: Number, default: 0 },
     Boring: { type: Number, default: 0 },

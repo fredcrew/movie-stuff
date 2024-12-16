@@ -11,6 +11,7 @@ export const filmAttributes = {
   Exciting: "Exciting",
   Inspiring: "Inspiring",
   Captivating: "Captivating",
+  Dark: "Dark",
   Bland: "Bland",
   Shallow: "Shallow",
   Boring: "Boring",
