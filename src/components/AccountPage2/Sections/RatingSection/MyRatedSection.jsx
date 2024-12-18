@@ -27,6 +27,7 @@ function MyRatedSection({ user }) {
   const [viewType, setViewType] = useState("Detail");
   const [pageLimit, setPageLimit] = useState(17);
   const [deleteButton, setDeleteButton] = useState("Delete Rating");
+  const [blurMovie, setBlurMovie] = useState(-1);
 
   const filters = ["all", "tv", "movie"];
   const [filterType, setFilterType] = useState(filters[0]);
@@ -214,167 +215,185 @@ function MyRatedSection({ user }) {
           reviewedFilms.map((review, index) =>
             viewType === "Detail" ? (
               <>
-                <Link
-                  href={{
-                    pathname: "/MoviePage",
-                    query: {
-                      mediaId: review.mediaId,
-                      mediaType: review.mediaType,
-                    },
+                <div
+                  style={{
+                    position: "relative",
+                    // filter:
+                    //   index !== -1 && index === blurMovie ? "blur(10px)" : 0,
                   }}
-                  onClick={() => HandleClick(review.poster)}
-                  className={styles["movie"]}
-                  key={index}
                 >
-                  {isCurrentUsers && (
-                    <button
-                      className={styles["advanced-title"]}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        e.preventDefault();
-                        setShowingAdvanced(!showingAdvanced);
-                        setSelectedReview(review.mediaId);
-                      }}
-                    >
-                      Advanced
-                      <span>
-                        <IoIosArrowForward
-                          style={{
-                            transform: showingAdvanced ? "rotate(90deg)" : "",
-                            transition: "all 0.3s ease",
-                          }}
-                        />
-                      </span>
-                    </button>
-                  )}
-
-                  <div className={styles["movie-poster-details"]}>
-                    <img
-                      src={imageURL + review.poster}
-                      className={styles.poster}
-                      alt="Movie Poster"
-                    />
-                    <div className={styles["movie-details"]}>
-                      <h1>{review.title}</h1>
-                      <div className={styles["all-scores"]}>
-                        <h2
-                          className={`${styles.score} ${styles["small-screen-score"]}`}
-                          style={{
-                            color:
-                              review.Rating <= 2
-                                ? "red"
-                                : review.Rating >= 4
-                                ? "green"
-                                : "yellow",
-                          }}
-                        >
-                          {review.Rating}
-                          <span>/5</span>
-                        </h2>
-
-                        <div
-                          className={`${styles.ratings} ${styles["small-screen-ratings"]}`}
-                        >
-                          <h3>
-                            A:{" "}
-                            <span>
-                              {review && review.Acting ? review.Acting : "N/A"}
-                            </span>
-                          </h3>
-                          <h3>
-                            S:{" "}
-                            <span>
-                              {review && review.Story ? review.Story : "N/A"}
-                            </span>
-                          </h3>
-                        </div>
-                      </div>
-                      <p
-                        className={
-                          fullOverview
-                            ? styles.fullOverview
-                            : styles.truncatedOverview
-                        }
+                  <Link
+                    href={{
+                      pathname: "/MoviePage",
+                      query: {
+                        mediaId: review.mediaId,
+                        mediaType: review.mediaType,
+                      },
+                    }}
+                    onClick={() => HandleClick(review.poster)}
+                    className={styles["movie"]}
+                    key={index}
+                  >
+                    {isCurrentUsers && (
+                      <button
+                        className={styles["advanced-title"]}
                         onClick={(e) => {
-                          if (review.Review.length > 200) {
-                            setFullOverview(!fullOverview);
-                            setSelectedReview(review.mediaId);
-                          } else {
-                            setFullOverview(false);
-                          }
-
                           e.stopPropagation();
                           e.preventDefault();
-                        }}
-                        style={{
-                          maxHeight:
-                            fullOverview && selectedReview === review.mediaId
-                              ? "none"
-                              : "110px",
+                          setShowingAdvanced(!showingAdvanced);
+                          setSelectedReview(review.mediaId);
                         }}
                       >
-                        {review.Review}
-                      </p>
-                      <ul
-                        className={`${styles.descriptions} ${styles["small-screen-descriptions"]}`}
-                      >
-                        <li>
-                          {review.Descriptions && review.Descriptions[0]
-                            ? review.Descriptions[0]
-                            : "N/A"}
-                        </li>
-                        <li>
-                          {review.Descriptions && review.Descriptions[1]
-                            ? review.Descriptions[1]
-                            : "N/A"}
-                        </li>
-                      </ul>
+                        Advanced
+                        <span>
+                          <IoIosArrowForward
+                            style={{
+                              transform: showingAdvanced ? "rotate(90deg)" : "",
+                              transition: "all 0.3s ease",
+                            }}
+                          />
+                        </span>
+                      </button>
+                    )}
+
+                    <div className={styles["movie-poster-details"]}>
+                      <img
+                        src={imageURL + review.poster}
+                        className={styles.poster}
+                        alt="Movie Poster"
+                      />
+                      <div className={styles["movie-details"]}>
+                        <h1>{review.title}</h1>
+                        <div className={styles["all-scores"]}>
+                          <h2
+                            className={`${styles.score} ${styles["small-screen-score"]}`}
+                            style={{
+                              color:
+                                review.Rating <= 2
+                                  ? "red"
+                                  : review.Rating >= 4
+                                  ? "green"
+                                  : "yellow",
+                            }}
+                          >
+                            {review.Rating}
+                            <span>/5</span>
+                          </h2>
+
+                          <div
+                            className={`${styles.ratings} ${styles["small-screen-ratings"]}`}
+                          >
+                            <h3>
+                              A:{" "}
+                              <span>
+                                {review && review.Acting
+                                  ? review.Acting
+                                  : "N/A"}
+                              </span>
+                            </h3>
+                            <h3>
+                              S:{" "}
+                              <span>
+                                {review && review.Story ? review.Story : "N/A"}
+                              </span>
+                            </h3>
+                          </div>
+                        </div>
+                        <p
+                          className={
+                            fullOverview
+                              ? styles.fullOverview
+                              : styles.truncatedOverview
+                          }
+                          onClick={(e) => {
+                            if (review.Review.length > 200) {
+                              setFullOverview(!fullOverview);
+                              setSelectedReview(review.mediaId);
+                            } else {
+                              setFullOverview(false);
+                            }
+
+                            e.stopPropagation();
+                            e.preventDefault();
+                          }}
+                          style={{
+                            maxHeight:
+                              fullOverview && selectedReview === review.mediaId
+                                ? "none"
+                                : "135px",
+                          }}
+                        >
+                          {review.Review}
+                        </p>
+                        <ul
+                          className={`${styles.descriptions} ${styles["small-screen-descriptions"]}`}
+                        >
+                          <li>
+                            {review.Descriptions && review.Descriptions[0]
+                              ? review.Descriptions[0]
+                              : "N/A"}
+                          </li>
+                          <li>
+                            {review.Descriptions && review.Descriptions[1]
+                              ? review.Descriptions[1]
+                              : "N/A"}
+                          </li>
+                        </ul>
+                      </div>
                     </div>
-                  </div>
-                  <div>
-                    <h2
-                      className={`${styles.score} ${styles["large-screen-score"]}`}
-                      style={{
-                        color:
-                          review.Rating <= 2
-                            ? "red"
-                            : review.Rating >= 4
-                            ? "green"
-                            : "yellow",
-                      }}
+                    <div>
+                      <h2
+                        className={`${styles.score} ${styles["large-screen-score"]}`}
+                        style={{
+                          color:
+                            review.Rating <= 2
+                              ? "red"
+                              : review.Rating >= 4
+                              ? "green"
+                              : "yellow",
+                        }}
+                      >
+                        {review.Rating}
+                        <span>/5</span>
+                      </h2>
+                    </div>
+                    <div
+                      className={`${styles.ratings} ${styles["large-screen-ratings"]}`}
                     >
-                      {review.Rating}
-                      <span>/5</span>
-                    </h2>
-                  </div>
+                      <h3>
+                        Acting: <span>{review.Acting}</span>
+                      </h3>
+                      <h3>
+                        Story: <span>{review.Story}</span>
+                      </h3>
+                    </div>
+                    <ul
+                      className={`${styles.descriptions} ${styles["large-screen-descriptions"]}`}
+                    >
+                      <li>
+                        {review.Descriptions && review.Descriptions[0]
+                          ? review.Descriptions[0]
+                          : "N/A"}
+                      </li>
+                      <li>
+                        {review.Descriptions && review.Descriptions[1]
+                          ? review.Descriptions[1]
+                          : "N/A"}
+                      </li>
+                    </ul>
+                    <div className={styles.date}>
+                      {formatDate(review.UpdatedAt)}
+                    </div>
+                  </Link>
                   <div
-                    className={`${styles.ratings} ${styles["large-screen-ratings"]}`}
-                  >
-                    <h3>
-                      Acting: <span>{review.Acting}</span>
-                    </h3>
-                    <h3>
-                      Story: <span>{review.Story}</span>
-                    </h3>
-                  </div>
-                  <ul
-                    className={`${styles.descriptions} ${styles["large-screen-descriptions"]}`}
-                  >
-                    <li>
-                      {review.Descriptions && review.Descriptions[0]
-                        ? review.Descriptions[0]
-                        : "N/A"}
-                    </li>
-                    <li>
-                      {review.Descriptions && review.Descriptions[1]
-                        ? review.Descriptions[1]
-                        : "N/A"}
-                    </li>
-                  </ul>
-                  <div className={styles.date}>
-                    {formatDate(review.UpdatedAt)}
-                  </div>
-                </Link>
+                    style={{
+                      color: "white",
+                      position: "absolute",
+                      top: "50%",
+                      left: "50%",
+                    }}
+                  ></div>
+                </div>
 
                 {showingAdvanced && selectedReview === review.mediaId && (
                   <section className={styles["advanced-section"]}>

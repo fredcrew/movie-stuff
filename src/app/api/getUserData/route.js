@@ -8,11 +8,15 @@ const key = process.env.ENCRYPTION_KEY;
 export async function GET(req) {
   const tokenCookie = req.cookies.get("token");
 
+  console.log("token:", tokenCookie);
+
   if (!tokenCookie) {
     return NextResponse.json({ error: "No token provided" }, { status: 402 });
   }
 
   const JWT = tokenCookie.value;
+
+  // const JWT = "1.1.1444267579.1734472432";
 
   try {
     const decodedToken = jwt.verify(JWT, secret);

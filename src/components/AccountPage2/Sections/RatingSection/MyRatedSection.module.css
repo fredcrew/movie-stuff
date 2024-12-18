@@ -110,7 +110,7 @@
   }
 
   .poster {
-    height: 130px;
+    height: 160px;
     border-radius: 2px;
     object-fit: contain;
     width: auto;
@@ -118,15 +118,15 @@
 }
   
   .movie-details {
-      max-height: 130px;
+      max-height: 160px;
       margin: 0 0 0 10px;
       color: white;
       text-align: left;
-      width: 18vw;
+      width: 16vw;
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
-      height: 130px;
+      height: 160px;
   }
   
   .movie-details h1 {
@@ -143,6 +143,7 @@
     font-weight: 500;
     overflow-y: scroll;
     font-family: sans-serif;
+    margin-bottom: 2px;
   }
   
 
@@ -157,7 +158,8 @@
       color: cyan;
       margin-left: 0px;
       width: fit-content;
-      margin-right: 20px;
+      margin-right: 10px;
+      margin-left: 5px;
   }
 
   .score span {
@@ -169,7 +171,9 @@
   }
 
   .large-screen-descriptions {
-    display: block
+    display: block;
+    padding: 0;
+    margin-left: 20px;
   }
 
   .small-screen-score {
@@ -178,6 +182,7 @@
 
   .large-screen-score {
     display: block;
+    width: 100px;
   }
 
 
@@ -194,7 +199,6 @@
   .large-screen-ratings h3 {
     margin: 0;
     width: 100px;
-
   }
 
   .small-screen-ratings {
@@ -204,7 +208,7 @@
   .ratings span {
     font-weight: 200;
     margin: 10px auto;
-    margin-left: 20px;
+    margin-left: 10px;
   }
 
   .ratings h3 {
@@ -214,7 +218,8 @@
   .descriptions {
     color: aquamarine;
     font-family: sans-serif;
-    width: fit-content;
+    width: 150px;
+
   }
 
   .descriptions h3 {
@@ -222,12 +227,13 @@
     font-size: 15px;
     color: aquamarine;
     list-style: circle;
+    margin-left: 0;
   }
 
   
   .date {
       font-size: 15px;
-      margin-left: 50px;
+      margin-left: 10px;
       color: cyan;
       font-family: sans-serif;
       width: 150px;

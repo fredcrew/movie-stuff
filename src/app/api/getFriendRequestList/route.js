@@ -11,14 +11,15 @@ export async function GET(req) {
   let id;
   try {
     const JWT = req.cookies.get("token")?.value;
+
     if (!JWT) {
-      throw new Error("Token not found");
+      return NextResponse.json({ error: "No token found" }, { status: 404 });
     }
 
     const decodedToken = jwt.verify(JWT, secret);
     id = decodedToken.id;
   } catch (error) {
-    console.error("JWT error:", error.message);
+    return NextResponse.json({ error: "token error" }, { status: 401 });
   }
 
   try {

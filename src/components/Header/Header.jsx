@@ -224,7 +224,7 @@ function Header({ background = false }) {
         className={styles.header}
         style={{
           backgroundImage: background
-            ? 'url("/headerPictureWinter.png")'
+            ? "url('/MoanaBackgroundBlurred.jpg')"
             : null,
           boxShadow: background
             ? "0 4px 15px rgba(0, 0, 0, 0.2), 0 0 10px rgba(75, 103, 220, 0.8)"
