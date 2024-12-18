@@ -141,7 +141,7 @@
   }
 
   .tag-overview h1 {
-    font-size: 15px;
+    font-size: 16px;
     color: darkgrey;
     font-family: var(--font-one);
     margin-bottom: 0;
@@ -151,7 +151,7 @@
     color: darkgrey;
     font-size: 14px;
     font-family: var(--font-two);
-    margin-top: 5px;
+    margin-top: 3px;
   }
   
   .expanded {

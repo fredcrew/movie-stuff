@@ -101,6 +101,8 @@ function RatingSection({
       return;
     }
     try {
+      console.log(review);
+
       const response = await fetch("/api/sendReview", {
         method: "POST",
         headers: {
@@ -196,6 +198,7 @@ function RatingSection({
             Descriptions: ["", ""],
             MediaType: mediaType,
           });
+
           setAllSeasonReviews([]);
         }
         if (response.status === 404) {
@@ -252,7 +255,9 @@ function RatingSection({
   };
 
   const handleAttributeChange = (index, event) => {
-    const value = event.target.value;
+    const key = event.target.value;
+    const value = filmAttributes[key];
+
     setReview((prevReview) => {
       const newDescriptions = [...prevReview.Descriptions];
       newDescriptions[index] = value;
@@ -393,7 +398,13 @@ function RatingSection({
                     <div>
                       <select
                         name="Select"
-                        value={review.Descriptions[0]}
+                        // value={review.Descriptions[0]}
+                        value={
+                          Object.keys(filmAttributes).find(
+                            (key) =>
+                              filmAttributes[key] === review.Descriptions[0]
+                          ) || ""
+                        }
                         onChange={(e) => handleAttributeChange(0, e)}
                         onClick={(e) => {
                           e.stopPropagation();
@@ -410,7 +421,13 @@ function RatingSection({
 
                       <select
                         name="Select"
-                        value={review.Descriptions[1]}
+                        // value={review.Descriptions[1]}
+                        value={
+                          Object.keys(filmAttributes).find(
+                            (key) =>
+                              filmAttributes[key] === review.Descriptions[1]
+                          ) || ""
+                        }
                         onChange={(e) => handleAttributeChange(1, e)}
                         onClick={(e) => e.stopPropagation()}
                       >

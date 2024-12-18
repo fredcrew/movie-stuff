@@ -3,10 +3,10 @@ import React, { useState } from "react";
 import styles from "./TopSection.module.css";
 
 function Overview({ overview, tagLine }) {
-  const [isExpanded, setIsExpanded] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(true);
 
   const toggleOverview = () => {
-    setIsExpanded(!isExpanded);
+    // setIsExpanded(!isExpanded);
   };
 
   return (
