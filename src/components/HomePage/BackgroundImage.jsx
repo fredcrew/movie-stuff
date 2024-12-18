@@ -3,19 +3,15 @@ import "./Home.css";
 const img_url = "https://image.tmdb.org/t/p/original";
 
 function BackgroundImage() {
-  const filePath = "/rOmUuQEZfPXglwFs5ELLLUDKodL.jpg";
-
-  const imagePath = img_url + filePath;
-
   return (
     <>
       <img
-        src={imagePath}
+        src="/MoanaBackground.jpg"
         alt="Movie Stuff Film of the week"
         className="background-image"
       />
 
-      <h1 className="movie-title">Red One</h1>
+      <h1 className="movie-title">Moana 2</h1>
     </>
   );
 }
