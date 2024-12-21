@@ -9,6 +9,7 @@
     padding: 7px;
     position: relative;
     height: 255px;
+    border-radius: 7px;
 }
 
 .movie-display:hover {

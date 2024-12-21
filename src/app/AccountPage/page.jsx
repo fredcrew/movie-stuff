@@ -35,7 +35,7 @@ function AccountPage() {
     fetchUserData();
   }, []);
 
-  if (loading || user === null) {
+  if (loading) {
     return (
       <div
         style={{

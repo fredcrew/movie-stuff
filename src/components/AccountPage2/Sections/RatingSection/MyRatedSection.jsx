@@ -27,7 +27,7 @@ function MyRatedSection({ user }) {
   const [viewType, setViewType] = useState("Detail");
   const [pageLimit, setPageLimit] = useState(17);
   const [deleteButton, setDeleteButton] = useState("Delete Rating");
-  const [blurMovie, setBlurMovie] = useState(-1);
+  const [blurMovie, setBlurMovie] = useState(null);
 
   const filters = ["all", "tv", "movie"];
   const [filterType, setFilterType] = useState(filters[0]);
@@ -54,7 +54,7 @@ function MyRatedSection({ user }) {
         : day % 10 === 3 && day !== 13
         ? "rd"
         : "th";
-    const formattedDate = `${day}${daySuffix} ${month} ${year}`;
+    const formattedDate = `${day}${daySuffix} ${month.slice(0, 3)} ${year}`;
 
     return formattedDate;
   };
@@ -218,8 +218,6 @@ function MyRatedSection({ user }) {
                 <div
                   style={{
                     position: "relative",
-                    // filter:
-                    //   index !== -1 && index === blurMovie ? "blur(10px)" : 0,
                   }}
                 >
                   <Link
@@ -230,13 +228,29 @@ function MyRatedSection({ user }) {
                         mediaType: review.mediaType,
                       },
                     }}
-                    onClick={() => HandleClick(review.poster)}
-                    className={styles["movie"]}
+                    onClick={() => {
+                      blurMovie
+                        ? setBlurMovie(null)
+                        : HandleClick(review.poster);
+                    }}
+                    onMouseMove={() => {
+                      blurMovie === review.mediaId
+                        ? setBlurMovie(review.mediaId)
+                        : "";
+                    }}
+                    onMouseLeave={() => {
+                      setBlurMovie(null);
+                      setDeleteButton("Delete Rating");
+                    }}
+                    className={`${styles.movie} ${
+                      blurMovie === review.mediaId ? styles.blur : ""
+                    }`}
                     key={index}
                   >
                     {isCurrentUsers && (
                       <button
                         className={styles["advanced-title"]}
+                        onMouseEnter={() => setBlurMovie(review.mediaId)}
                         onClick={(e) => {
                           e.stopPropagation();
                           e.preventDefault();
@@ -244,15 +258,7 @@ function MyRatedSection({ user }) {
                           setSelectedReview(review.mediaId);
                         }}
                       >
-                        Advanced
-                        <span>
-                          <IoIosArrowForward
-                            style={{
-                              transform: showingAdvanced ? "rotate(90deg)" : "",
-                              transition: "all 0.3s ease",
-                            }}
-                          />
-                        </span>
+                        More
                       </button>
                     )}
 
@@ -320,7 +326,7 @@ function MyRatedSection({ user }) {
                             maxHeight:
                               fullOverview && selectedReview === review.mediaId
                                 ? "none"
-                                : "135px",
+                                : "155px",
                           }}
                         >
                           {review.Review}
@@ -357,89 +363,161 @@ function MyRatedSection({ user }) {
                         <span>/5</span>
                       </h2>
                     </div>
-                    <div
-                      className={`${styles.ratings} ${styles["large-screen-ratings"]}`}
-                    >
-                      <h3>
-                        Acting: <span>{review.Acting}</span>
-                      </h3>
-                      <h3>
-                        Story: <span>{review.Story}</span>
-                      </h3>
+                    <div className={styles["large-screen-rating-descriptions"]}>
+                      <table className={styles["table1"]}>
+                        <tr style={{ color: "white" }}>
+                          <td>Acting:</td>
+                          <td>{review.Acting}</td>
+                        </tr>
+                        <tr style={{ color: "white" }}>
+                          <td>Story:</td>
+                          <td>{review.Story}</td>
+                        </tr>
+                        <tr style={{ height: "15px" }}></tr>
+                      </table>
+
+                      <table className={styles["table2"]}>
+                        <tr>
+                          <td>
+                            {review.Descriptions && review.Descriptions[0]
+                              ? "• " + review.Descriptions[0]
+                              : "N/A"}
+                          </td>
+                        </tr>
+                        <tr>
+                          <td style={{}}>
+                            {review.Descriptions && review.Descriptions[1]
+                              ? "• " + review.Descriptions[1]
+                              : "N/A"}
+                          </td>
+                        </tr>
+                      </table>
                     </div>
-                    <ul
-                      className={`${styles.descriptions} ${styles["large-screen-descriptions"]}`}
-                    >
-                      <li>
-                        {review.Descriptions && review.Descriptions[0]
-                          ? review.Descriptions[0]
-                          : "N/A"}
-                      </li>
-                      <li>
-                        {review.Descriptions && review.Descriptions[1]
-                          ? review.Descriptions[1]
-                          : "N/A"}
-                      </li>
-                    </ul>
                     <div className={styles.date}>
                       {formatDate(review.UpdatedAt)}
                     </div>
                   </Link>
-                  <div
-                    style={{
-                      color: "white",
-                      position: "absolute",
-                      top: "50%",
-                      left: "50%",
-                    }}
-                  ></div>
+
+                  {blurMovie === review.mediaId && (
+                    <div
+                      className={styles["blur-content"]}
+                      style={{
+                        color: "white",
+                        position: "absolute",
+                      }}
+                    >
+                      <table
+                        style={{
+                          width: "100%",
+                          display: "flex",
+                          flexDirection: "column",
+                          height: "70%",
+                          minHeight: "none",
+                          justifyContent: "space-between",
+                        }}
+                      >
+                        <tbody className={styles["table-body"]}>
+                          <tr className={styles["reactions"]}>
+                            <td>
+                              <BiSolidLike
+                                className={styles["reaction"]}
+                                style={{
+                                  color: "yellow",
+                                }}
+                              />
+                              {
+                                review.Comments.filter(
+                                  (comment) => comment.content === "BiSolidLike"
+                                ).length
+                              }
+                            </td>
+                            <td>
+                              <BiSolidDislike
+                                className={styles["reaction"]}
+                                style={{
+                                  color: "red",
+                                }}
+                              />
+                              {
+                                review.Comments.filter(
+                                  (comment) =>
+                                    comment.content === "BiSolidDislike"
+                                ).length
+                              }
+                            </td>
+                            <td>
+                              <FcLike
+                                className={styles["reaction"]}
+                                style={{
+                                  color: "green",
+                                }}
+                              />
+                              {
+                                review.Comments.filter(
+                                  (comment) => comment.content === "FcLike"
+                                ).length
+                              }
+                            </td>
+                            <td>
+                              <MdQuestionMark
+                                className={styles["reaction"]}
+                                style={{
+                                  color: "lightblue",
+                                }}
+                              />
+                              {
+                                review.Comments.filter(
+                                  (comment) =>
+                                    comment.content === "MdQuestionMark"
+                                ).length
+                              }
+                            </td>
+                          </tr>
+                          <tr className={styles["bottom-row"]}>
+                            <td
+                              style={{
+                                marginTop: "2px",
+                                fontWeight: 700,
+                                fontSize: "18px",
+                                color:
+                                  review.FriendsShare === true
+                                    ? "green"
+                                    : "red",
+                              }}
+                            >
+                              Friend Share:{" "}
+                              {review.FriendsShare === true ? "On" : "Off"}
+                            </td>
+                            <td
+                              style={{
+                                marginTop: "2px",
+                                fontWeight: 700,
+                                fontSize: "18px",
+                                color:
+                                  review.PublicShare === true ? "green" : "red",
+                              }}
+                            >
+                              Public Share:{" "}
+                              {review.PublicShare === true ? "On" : "Off"}
+                            </td>
+                            <td className={styles["delete-cell"]}>
+                              <button
+                                className={styles["delete-rating"]}
+                                style={{
+                                  zIndex: 1000000,
+                                }}
+                                onMouseOver={() => setBlurMovie(review.mediaId)}
+                                onClick={() => deleteRating(review.mediaId)}
+                              >
+                                {deleteButton}
+                              </button>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
                 </div>
-
-                {showingAdvanced && selectedReview === review.mediaId && (
-                  <section className={styles["advanced-section"]}>
-                    <div className={styles["comments-section"]}>
-                      <h1>Comments</h1>
-                      {review.Comments.length === 0 ? (
-                        <p style={{ color: "white", fontSize: "13px" }}>
-                          No Comments
-                        </p>
-                      ) : (
-                        <ul>
-                          {review.Comments.map((comment, index) => (
-                            <li key={index}>
-                              {iconMap[comment.content] || comment.content}
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                    </div>
-
-                    <div className={styles["share-section"]}>
-                      <div>
-                        <h1>Friends Share:</h1>
-                        <ToggleSwitch toggled={review.FriendsShare} />
-                      </div>
-
-                      <div>
-                        <h1>Public Share:</h1>
-                        <ToggleSwitch toggled={review.PublicShare} />
-                      </div>
-
-                      <h1
-                        className={styles.smallScreenDate}
-                        style={{ fontSize: "13px", width: "200px" }}
-                      >
-                        {formatDate(review.UpdatedAt)}
-                      </h1>
-                      <button
-                        className={styles["delete-rating"]}
-                        onClick={() => deleteRating(review.mediaId)}
-                      >
-                        {deleteButton}
-                      </button>
-                    </div>
-                  </section>
-                )}
               </>
             ) : (
               <Link
