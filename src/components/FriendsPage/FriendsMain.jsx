@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useEffect, useCallback } from "react";
+import Link from "next/link";
 import "./FriendsMain.css";
-const APIKEY = "bacf2fc34ab8b71db7949942e4b1d87f";
 import Messaging from "./Sections/Messaging";
 import Profile from "../AccountPage2/Sections/Profile/Profile";
 import MyRatedSection from "../AccountPage2/Sections/RatingSection/MyRatedSection";
@@ -22,6 +22,7 @@ function FriendsMain() {
   const [isMessagingShowing, setIsMessagingShowing] = useState(false);
   const [userData, setUserData] = useState();
   const [windowWidth, setWindowWidth] = useState(0);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     setWindowWidth(window.innerWidth);
@@ -159,10 +160,18 @@ function FriendsMain() {
     const getUserData = async () => {
       try {
         const response = await fetch("/api/getUserData");
-        const data = await response.json();
-        setUserData(data);
+
+        if (response.status === 201) {
+          const data = await response.json();
+          setUserData(data);
+          setLoading(false);
+        } else {
+          setUserData(null);
+          setLoading(false);
+        }
       } catch (error) {
-        console.log(error);
+        setUserData(null);
+        setLoading(false);
       }
     };
     getUserData();
@@ -184,6 +193,16 @@ function FriendsMain() {
       getFriendData(activeFriend);
     }
   }, [activeFriend, getFriendData]);
+
+  if (!loading && !userData) {
+    return (
+      <div className="centered-title">
+        <Link href="/AccountPage" style={{ textDecoration: "none" }}>
+          <h1 className="log-in-title">Log In or Sign Up to add friends</h1>
+        </Link>
+      </div>
+    );
+  }
 
   return (
     <>

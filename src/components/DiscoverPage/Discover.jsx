@@ -1,35 +1,19 @@
 "use client";
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useRef, useState, useEffect, useCallback } from "react";
 import styles from "./Discover.module.css";
 const apikey = "bacf2fc34ab8b71db7949942e4b1d87f";
-import { FaArrowsUpDown } from "react-icons/fa6";
 import Link from "next/link";
 import HandleClick from "@/Functions/HandleClick";
 const imageURL = "https://image.tmdb.org/t/p/w500";
 
-function useViewportWidth() {
-  const [width, setWidth] = useState(
-    typeof window !== "undefined" ? window.innerWidth : 0
-  );
-
-  useEffect(() => {
-    const handleResize = () => setWidth(window.innerWidth);
-
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
-  return width;
-}
 function Discover() {
-  const [genreDropdownShowing, setGenreDropdownShowing] = useState(false);
   const [people, setPeople] = useState("");
   const [results, setResults] = useState([]);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState([]);
   const [searchValue, setSearchValue] = useState("");
-  const viewportWidth = useViewportWidth();
-  const isSmallScreen = viewportWidth < 1150;
+  const dropdownRef = useRef(null);
+  const [isDropdownVisible, setDropdownVisible] = useState(false);
+
+  const [minRating, setMinRating] = useState(50);
 
   const [discoverMovie, setDiscoverMovie] = useState({
     personID: "",
@@ -38,20 +22,7 @@ function Discover() {
     gteRuntime: "",
     lteRelease: "",
     gteRelease: "",
-    gteRating: "",
-    lteRating: "",
   });
-
-  const genres = [
-    "Action",
-    "Sci-Fi",
-    "Drama",
-    "Comedy",
-    "Romance",
-    "Western",
-    "Horror",
-    "Musical",
-  ];
 
   const genreIDs = {
     Action: 28,
@@ -62,6 +33,14 @@ function Discover() {
     Western: 37,
     Horror: 27,
     Musical: 10402,
+    Adventure: 12,
+    War: 10752,
+    Fantasy: 14,
+    Thriller: 53,
+    Crime: 80,
+    Family: 10751,
+    Mystery: 9648,
+    Western: 37,
   };
 
   const movieLength = [
@@ -98,24 +77,19 @@ function Discover() {
     "2000-Present": { gte: "2000-01-01" },
   };
 
-  const voteAverages = [
-    "Select Ratings...",
-    "<50%",
-    "50%-65%",
-    "65%-80%",
-    "80%-90%",
-    "90%-100%",
-    "75%-100%",
-  ];
-
-  const voteValues = {
-    "<50%": { lte: "5", gte: "0" },
-    "50%-65%": { lte: "6.5", gte: "5" },
-    "65%-80%": { lte: "8", gte: "6.5" },
-    "80%-90%": { lte: "9", gte: "8" },
-    "90%-100%": { lte: "10", gte: "9" },
-    "75%-100%": { lte: "10", gte: "7.5" },
+  const handleOutsideClick = (event) => {
+    if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+      setDropdownVisible(false);
+    }
   };
+
+  useEffect(() => {
+    document.addEventListener("mousedown", handleOutsideClick);
+
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideClick);
+    };
+  }, []);
 
   const handleLengthClick = (length) => {
     if (lengthValues[length]) {
@@ -151,23 +125,6 @@ function Discover() {
     }
   };
 
-  const handleScoreClick = (score) => {
-    if (voteValues[score]) {
-      const rating = voteValues[score];
-      setDiscoverMovie((prev) => ({
-        ...prev,
-        gteRating: rating.gte || "",
-        lteRating: rating.lte || "",
-      }));
-    } else {
-      setDiscoverMovie((prev) => ({
-        ...prev,
-        gteRating: "",
-        lteRating: "",
-      }));
-    }
-  };
-
   const getPeople = async (searchTerm) => {
     try {
       const response = await fetch(
@@ -184,13 +141,13 @@ function Discover() {
 
   const handleGenreSelect = (genre) => {
     setDiscoverMovie((prevState) => {
-      const isSelected = prevState.selectedGenres.includes(genreIDs[genre]);
+      const isSelected = prevState.selectedGenres.includes(genre);
 
       const newSelectedGenres = isSelected
         ? prevState.selectedGenres.filter(
-            (selectedGenre) => selectedGenre !== genreIDs[genre]
+            (selectedGenre) => selectedGenre !== genre
           )
-        : [...prevState.selectedGenres, genreIDs[genre]];
+        : [...prevState.selectedGenres, genre];
 
       return {
         ...prevState,
@@ -214,8 +171,6 @@ function Discover() {
       gteRuntime,
       lteRelease,
       gteRelease,
-      gteRating,
-      lteRating,
     } = discoverMovie;
 
     let queries = [];
@@ -240,13 +195,7 @@ function Discover() {
       queries.push(`with_runtime.lte=${lteRuntime}`);
     }
 
-    if (gteRating !== "") {
-      queries.push(`vote_average.gte=${gteRating}`);
-    }
-
-    if (lteRating !== "") {
-      queries.push(`vote_average.lte=${lteRating}`);
-    }
+    queries.push(`vote_average.gte=${minRating / 10}`);
 
     if (selectedGenres.length > 0) {
       queries.push(`with_genres=${selectedGenres.join(",")}`);
@@ -255,30 +204,39 @@ function Discover() {
     const queryString = queries.length > 0 ? `&${queries.join("&")}` : "";
 
     try {
-      const response = await fetch(
-        `https://api.themoviedb.org/3/discover/movie?api_key=${apikey}${queryString}`
+      const fetchPage = async (page) => {
+        const response = await fetch(
+          `https://api.themoviedb.org/3/discover/movie?api_key=${apikey}&page=${page}${queryString}`
+        );
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.status_message || "Failed to fetch data");
+        }
+
+        return data.results;
+      };
+
+      const [page1Results, page2Results] = await Promise.all([
+        fetchPage(1),
+        fetchPage(2),
+      ]);
+
+      const combinedResults = [...page1Results, ...page2Results];
+
+      const uniqueResults = Array.from(
+        new Map(combinedResults.map((movie) => [movie.id, movie])).values()
       );
 
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.status_message || "Failed to fetch data");
-      }
-
-      const totalPageNo = Math.ceil(data.results.length / 5);
-
-      setTotalPages(totalPageNo);
-
-      setResults(data.results);
+      setResults(uniqueResults);
     } catch (error) {
       console.log(error);
     }
-  }, [discoverMovie]);
+  }, [discoverMovie, minRating]);
 
   useEffect(() => {
-    setCurrentPage(1);
     getFilms();
-  }, [discoverMovie, getFilms]);
+  }, [discoverMovie, getFilms, minRating]);
 
   useEffect(() => {
     if (searchValue === "") {
@@ -289,120 +247,125 @@ function Discover() {
     }
   }, [searchValue]);
 
-  const number = isSmallScreen ? 1 : 3;
-
-  const startIndex = (currentPage - 1) * number;
-  const endIndex = startIndex + number;
-
   return (
     <>
       <section className={styles["top-section"]}>
-        <div className={styles["dropdown-section"]}>
-          <button
-            className={styles["selectButton"]}
-            onClick={() => setGenreDropdownShowing(!genreDropdownShowing)}
-            style={{
-              borderRadius: genreDropdownShowing ? "5px 5px 0 0" : "5px",
-            }}
-          >
-            Select Genres...
-            <span>
-              <FaArrowsUpDown />
-            </span>
-          </button>
-          <div
-            className={styles["dropdown"]}
-            style={{ display: genreDropdownShowing ? "flex" : "none" }}
-          >
-            {genres.map((genre) => (
-              <label key={genre}>
-                <input
-                  type="checkbox"
-                  name={genre}
-                  value="Action"
-                  className={styles["checkbox"]}
-                  onChange={() => {
-                    handleGenreSelect(genre);
-                  }}
-                />
-                <span key={genre}>{genre}</span>
-              </label>
-            ))}
-          </div>
+        <img
+          src="/lionKing.jpg"
+          alt="Top Image"
+          className={styles["top-image"]}
+        />
+
+        <img
+          src="/DalleImage.png"
+          alt="backgroun-image"
+          className={styles["background-image"]}
+        />
+
+        <div className={styles["genres-section"]}>
+          {Object.keys(genreIDs).map((genreName) => {
+            const genreID = genreIDs[genreName];
+            const isSelected = discoverMovie.selectedGenres.includes(genreID);
+
+            return (
+              <button
+                key={genreName}
+                className={`${styles["genre-button"]} ${
+                  isSelected ? styles["selected"] : ""
+                }`}
+                onClick={() => handleGenreSelect(genreID)}
+              >
+                {genreName}
+              </button>
+            );
+          })}
         </div>
 
-        <select
-          className={styles["length-dropdown"]}
-          onChange={(e) => handleLengthClick(e.target.value)}
-        >
-          {movieLength.map((length) => (
-            <option key={length} value={length}>
-              {length}
-            </option>
-          ))}
-        </select>
+        <section className={styles["middle-row"]}>
+          <select
+            className={styles["dropdown"]}
+            onChange={(e) => handleReleaseClick(e.target.value)}
+          >
+            {releaseDate.map((date) => (
+              <option key={date} value={date}>
+                {date}
+              </option>
+            ))}
+          </select>
 
-        <select
-          className={styles["length-dropdown"]}
-          onChange={(e) => handleReleaseClick(e.target.value)}
-        >
-          {releaseDate.map((date) => (
-            <option key={date} value={date}>
-              {date}
-            </option>
-          ))}
-        </select>
+          <select
+            className={styles["dropdown"]}
+            onChange={(e) => handleLengthClick(e.target.value)}
+          >
+            {movieLength.map((length) => (
+              <option key={length} value={length}>
+                {length}
+              </option>
+            ))}
+          </select>
 
-        <select
-          className={styles["length-dropdown"]}
-          onChange={(e) => handleScoreClick(e.target.value)}
-        >
-          {voteAverages.map((score) => (
-            <option key={score} value={score}>
-              {score}
-            </option>
-          ))}
-        </select>
+          <div ref={dropdownRef}>
+            <input
+              type="text"
+              placeholder="Search by person..."
+              value={searchValue}
+              onChange={(e) => {
+                getPeople(e.target.value);
+                setSearchValue(e.target.value);
+                setDropdownVisible(true);
+              }}
+              className={styles["search-bar"]}
+            />
 
-        <div>
-          <input
-            type="text"
-            placeholder="Search by person..."
-            value={searchValue}
-            onChange={(e) => {
-              getPeople(e.target.value);
-              setSearchValue(e.target.value);
-            }}
-            className={styles["search"]}
-          />
-
-          <div className={styles["search-dropdown"]}>
-            {Array.isArray(people) && people.length > 0 ? (
-              people.map((person) => (
-                <div
-                  className={styles["person-result"]}
-                  key={person.id}
-                  onClick={() => {
-                    handlePersonClick(person.id);
-                    setPeople("");
-                    setSearchValue(person.name);
-                  }}
-                >
-                  <img src={imageURL + person.profile_path} alt="moviestuff" />
-                  <h1>{person.name}</h1>
-                </div>
-              ))
-            ) : (
-              <div></div>
+            {isDropdownVisible && (
+              <div className={styles["search-dropdown"]}>
+                {Array.isArray(people) && people.length > 0 ? (
+                  people.map((person) => (
+                    <div
+                      className={styles["person-result"]}
+                      key={person.id}
+                      onClick={() => {
+                        handlePersonClick(person.id);
+                        setPeople("");
+                        setSearchValue(person.name);
+                        setDropdownVisible(false);
+                      }}
+                    >
+                      <img
+                        src={imageURL + person.profile_path}
+                        alt="moviestuff"
+                      />
+                      <h1>{person.name}</h1>
+                    </div>
+                  ))
+                ) : (
+                  <div></div>
+                )}
+              </div>
             )}
           </div>
+        </section>
+        <div className={styles["slider-container"]}>
+          <input
+            className={styles["rating-slider"]}
+            type="range"
+            min="0"
+            max="100"
+            step="5"
+            value={minRating}
+            onChange={(e) => setMinRating(Number(e.target.value))}
+          />
+          <p className={styles["slider-value"]}>
+            Minimum Rating:{" "}
+            <span style={{ fontSize: "25px" }}>{minRating}%</span>
+          </p>
         </div>
       </section>
 
       <section className={styles["results-section"]}>
         <div className={styles["results"]}>
           {Array.isArray(results) && results.length > 0 ? (
-            results.slice(startIndex, endIndex).map((movie) => (
+            results.map((movie) => (
               <Link
                 className={styles["result"]}
                 key={movie.id}
@@ -416,7 +379,6 @@ function Discover() {
                 onClick={() => HandleClick(movie.poster_path)}
               >
                 <img src={imageURL + movie.poster_path} alt="moviestuff" />
-                <h1>{movie.title}</h1>
               </Link>
             ))
           ) : (
@@ -424,13 +386,6 @@ function Discover() {
           )}
         </div>
       </section>
-
-      <div className={styles["bottom-buttons"]}>
-        <button onClick={() => setCurrentPage(currentPage - 1)}>
-          Previous
-        </button>
-        <button onClick={() => setCurrentPage(currentPage + 1)}>Next</button>
-      </div>
     </>
   );
 }

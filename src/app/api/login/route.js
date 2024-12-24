@@ -39,7 +39,7 @@ export async function POST(req) {
       const token = generateToken(user);
       const cookieSerialized = serialize("token", token, {
         httpOnly: true,
-        secure: true,
+        secure: false,
         sameSite: "Strict",
         path: "/",
         maxAge: 60 * 60 * 24 * 21,

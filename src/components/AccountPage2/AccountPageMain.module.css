@@ -10,17 +10,23 @@
 
 .prof-name {
     display: flex;
+    height: 60px;
+    align-items: center;
+    margin-top: -5px;
+    margin-bottom: 5px;
 }
 
 .profile-picture {
-    width: 65px;
-    height: 65px;
+    width: 50px;
+    height: 50px;
 }
 
 .prof-name h1 {
     font-family: var(--font-two);
     color: white;
     margin-left: 10px;
+    position: relative;
+    top: 3px;
 }
 
 .nav-bar-stats {
@@ -36,7 +42,7 @@
 .nav-bar-stat h1 {
     text-align: center;
     font-size: 23px;
-    margin-bottom: 5px;
+    margin-bottom: 0px;
     margin-top: 5px;
     font-family: var(--font-one);
 }
@@ -70,6 +76,7 @@
   margin: 4px 0;
   transition: all 0.3s ease-in-out;
   position: relative;
+  width: 25%;
 } 
 
 .notification-circle {
@@ -110,8 +117,8 @@
   }
 
   .prof-name img {
-    width: 70px;
-    height: 70px;
+    width: 50px;
+    height: 50px;
   }
 
  .nav-bar-stats {
