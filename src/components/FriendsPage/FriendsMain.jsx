@@ -354,7 +354,10 @@ function FriendsMain() {
                 <div className={styles["dropdown"]}>
                   {searchBarValue.length > 0 && results.length > 0 ? (
                     results.map((user) => (
-                      <div className={styles["dropdown-user"]}>
+                      <div
+                        className={styles["dropdown-user"]}
+                        key={user.UserName}
+                      >
                         <div style={{ display: "flex", alignItems: "center" }}>
                           <ProfilePicture
                             user={user}
