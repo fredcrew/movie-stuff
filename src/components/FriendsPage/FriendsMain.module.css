@@ -239,6 +239,24 @@
   }
    */
 
+   .centered-title {
+    display: flex;
+    justify-content: center; 
+    margin: 100px auto 0 auto;
+  }
+
+  .log-in-title {
+    color: darkslategray;
+    font-family: sans-serif;
+    font-size: 20px;
+    transition: all 0.2s ease-in-out;
+  }
+
+  .log-in-title:hover {
+    transform: scale(1.1);
+    text-decoration: underline;
+  }
+
 
 
   .main {
@@ -529,6 +547,11 @@
 
   
 @media (max-width: 900px) {
+
+  .log-in-title {
+    font-size: 15px;
+  }
+  
   .nav {
     width: 40%;
     margin: 0;
