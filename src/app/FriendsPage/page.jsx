@@ -9,7 +9,6 @@ function FriendsPage() {
     <div id="friendsPage">
       <Header />
       <FriendsMain />
-      <Footer />
     </div>
   );
 }

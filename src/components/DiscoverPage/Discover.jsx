@@ -258,7 +258,7 @@ function Discover() {
 
         <img
           src="/DalleImage.png"
-          alt="backgroun-image"
+          alt="background-image"
           className={styles["background-image"]}
         />
 

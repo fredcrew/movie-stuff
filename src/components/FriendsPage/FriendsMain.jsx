@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
-import "./FriendsMain.css";
+import styles from "./FriendsMain.module.css";
 import Messaging from "./Sections/Messaging";
 import Profile from "../AccountPage2/Sections/Profile/Profile";
 import MyRatedSection from "../AccountPage2/Sections/RatingSection/MyRatedSection";
@@ -9,6 +9,17 @@ import AllReviews from "./Sections/AllReviews";
 import ProfilePicture from "../UserImages/ProfilePicture";
 import TopBar from "../AccountPage2/TopBar";
 import useGetFriendData from "@/Fetches/getFriendData";
+
+import { GoHomeFill } from "react-icons/go";
+import { GoHome } from "react-icons/go";
+
+import { CiSearch } from "react-icons/ci";
+
+import { FiSend } from "react-icons/fi";
+import { BsFillSendFill } from "react-icons/bs";
+
+import { CiSquarePlus } from "react-icons/ci";
+import { TiTick } from "react-icons/ti";
 
 function FriendsMain() {
   const sections = ["AllReviews", "Profile", "Reviewed", "Message"];
@@ -23,6 +34,12 @@ function FriendsMain() {
   const [userData, setUserData] = useState();
   const [windowWidth, setWindowWidth] = useState(0);
   const [loading, setLoading] = useState(true);
+
+  const [isSearchExpanded, setIsSearchExpanded] = useState(false);
+  const [section, setSection] = useState("all");
+  const [results, setResults] = useState([]);
+  const [searchBarValue, setSearchBarValue] = useState("");
+  const [successfulAdd, setSuccessfulAdd] = useState([]);
 
   useEffect(() => {
     setWindowWidth(window.innerWidth);
@@ -59,22 +76,19 @@ function FriendsMain() {
     );
   };
 
-  const handleClick = async () => {
+  const handleAddFriend = async (username, user) => {
     try {
-      const response = await fetch(
-        `/api/addFriendName?friendName=${dropdownData}`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-        }
-      );
+      const response = await fetch(`/api/addFriendName?friendName=${user}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
 
       if (response.status === 201) {
-        setDropdownData("Added");
+        setSuccessfulAdd((prevState) => [...prevState, username]);
       } else if (response.status === 402) {
-        setDropdownData("Already Friends");
+        alert("Error Occured");
       }
     } catch (error) {
       console.error("Error stringifying dropdownData:", error);
@@ -92,17 +106,27 @@ function FriendsMain() {
     if (event.target.value === "") {
       setShowDropdown(false);
     }
+
+    getFriendName(event.target.value);
   };
 
   const getFriendName = async (searchValue) => {
-    const response = await fetch(
-      `/api/getFriendName?searchValue=${searchValue}`
-    );
+    setSearchBarValue(searchValue);
 
-    if (response.status === 201) {
-      setDropdownData(searchValue);
-    } else {
-      setDropdownData("No user found");
+    try {
+      const response = await fetch(
+        `/api/getFriendName?searchValue=${searchValue}`
+      );
+
+      const data = await response.json();
+
+      if (response.status === 200) {
+        setResults(data.users);
+      } else {
+        setResults([]);
+      }
+    } catch (error) {
+      setResults([]);
     }
   };
 
@@ -181,24 +205,53 @@ function FriendsMain() {
   const [recentReviews, setRecentReviews] = useState([]);
   const [fiveStarFilms, setFiveStarFilms] = useState([]);
 
+  // const getFriendData = useGetFriendData(
+  //   activeFriend,
+  //   setFriendData,
+  //   setLoading
+  // );
+
+  // useEffect(() => {
+  //   if (activeFriend) {
+  //     useGetFriendData(activeFriend, setFriendData, setLoading);
+  //   }
+  // }, [activeFriend]);
+
   const getFriendData = useGetFriendData(
     activeFriend,
     setFriendData,
-    setRecentReviews,
-    setFiveStarFilms
+    setLoading
   );
 
   useEffect(() => {
+    const fetchFriendData = async () => {
+      setLoading(true);
+      try {
+        const response = await fetch(
+          `/api/getFriendData?friend=${activeFriend}`
+        );
+        const data = await response.json();
+
+        setFriendData(data);
+      } catch (error) {
+        console.error("Error fetching friend data:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
     if (activeFriend) {
-      getFriendData(activeFriend);
+      fetchFriendData();
     }
-  }, [activeFriend, getFriendData]);
+  }, [activeFriend]);
 
   if (!loading && !userData) {
     return (
-      <div className="centered-title">
+      <div className={styles["centered-title"]}>
         <Link href="/AccountPage" style={{ textDecoration: "none" }}>
-          <h1 className="log-in-title">Log In or Sign Up to add friends</h1>
+          <h1 className={styles["log-in-title"]}>
+            Log In or Sign Up to add friends
+          </h1>
         </Link>
       </div>
     );
@@ -206,7 +259,160 @@ function FriendsMain() {
 
   return (
     <>
-      <div>
+      <main className={styles["main"]}>
+        <nav className={styles["nav"]}>
+          <div
+            className={styles["home-button-top-bar"]}
+            onClick={() => setSection("all")}
+          >
+            <GoHomeFill />
+          </div>
+
+          {myFriends.length > 0 &&
+            myFriends.map((friend) => (
+              <div
+                className={styles["profile-picture"]}
+                key={friend.firstName}
+                onClick={() => {
+                  {
+                    section === "profile"
+                      ? setSection("ratings")
+                      : setSection("profile");
+                  }
+                  setActiveFriend(friend.friendUserName);
+                }}
+              >
+                <ProfilePicture user={friend} fontSize={19} />
+              </div>
+            ))}
+        </nav>
+
+        <main className={styles["main"]}>
+          <aside
+            className={`${styles.aside} ${
+              isSearchExpanded ? styles.asideExpanded : ""
+            }`}
+            style={{
+              display:
+                windowWidth > 900 &&
+                (section === "profile" || section === "ratings")
+                  ? "none"
+                  : "block",
+            }}
+          >
+            <ul className={styles["ul"]}>
+              <li className={styles["li"]} onClick={() => setSection("all")}>
+                {" "}
+                {section === "all" ? <GoHomeFill /> : <GoHome />}
+                <span>All Recents</span>
+              </li>
+              <li
+                className={styles["li"]}
+                onClick={() => setIsSearchExpanded(!isSearchExpanded)}
+              >
+                {"   "}
+
+                <CiSearch />
+                <span>Search</span>
+              </li>
+              <li
+                className={styles["li"]}
+                onClick={() => {
+                  setSection("message");
+                  setIsSearchExpanded(false);
+                }}
+              >
+                {section === "message" ? <BsFillSendFill /> : <FiSend />}
+                <span>Message</span>
+              </li>
+              <Link href="/AccountPage" className={styles["link"]}>
+                <li className={styles["li"]}>
+                  <div className={styles["profile-picture-2"]}>
+                    <ProfilePicture user={userData} fontSize={13} HEIGHT={22} />
+                  </div>
+                  <span style={{ position: "relative", top: "2px" }}>
+                    My Profile
+                  </span>
+                </li>
+              </Link>
+            </ul>
+            {isSearchExpanded && (
+              <div
+                className={`${styles.searchSection} ${
+                  isSearchExpanded ? styles.searchSectionExpanded : ""
+                }`}
+              >
+                <input
+                  type="text"
+                  placeholder="Search"
+                  className={styles.searchBar}
+                  onKeyUp={handleSubmit}
+                  onChange={handleChange}
+                  value={searchBarValue}
+                />
+
+                <div className={styles["dropdown"]}>
+                  {searchBarValue.length > 0 && results.length > 0 ? (
+                    results.map((user) => (
+                      <div className={styles["dropdown-user"]}>
+                        <div style={{ display: "flex", alignItems: "center" }}>
+                          <ProfilePicture
+                            user={user}
+                            fontSize={20}
+                            HEIGHT={40}
+                          />
+                          <div className={styles["user-names"]}>
+                            <h1>{user.UserName}</h1>
+                            <h2>{user.firstName + user.lastName}</h2>
+                          </div>
+                        </div>
+                        {successfulAdd &&
+                        successfulAdd.includes(user.UserName) ? (
+                          <TiTick className={styles["plus-icon"]} />
+                        ) : (
+                          <CiSquarePlus
+                            className={styles["plus-icon"]}
+                            onClick={() => handleAddFriend(user.UserName, user)}
+                          />
+                        )}
+                      </div>
+                    ))
+                  ) : (
+                    <>
+                      <h1 className={styles["search-username-title"]}>
+                        Search by Username.
+                      </h1>
+                      <h1 className={styles["search-username-title"]}>
+                        Head to your account to accept requests
+                      </h1>
+                    </>
+                  )}
+                </div>
+              </div>
+            )}
+          </aside>
+
+          {section === "all" && <AllReviews friends={myFriends} />}
+
+          {section === "message" && (
+            <Messaging userData={userData} myFriends={myFriends} />
+          )}
+
+          {section === "profile" && (
+            <section className={styles["profile-section"]}>
+              <Profile loading={loading} friendData={friendData.friendData} />
+            </section>
+          )}
+
+          {section === "ratings" && (
+            <section className={styles["ratings-section"]}>
+              <MyRatedSection user={activeFriend} />
+            </section>
+          )}
+        </main>
+      </main>
+
+      {/* <div>
         <header className="top-section">
           {userData ? (
             <div className="your-profile-picture">
@@ -341,7 +547,7 @@ function FriendsMain() {
         >
           Add friends to see what they have watched
         </h1>
-      )}
+      )} */}
     </>
   );
 }

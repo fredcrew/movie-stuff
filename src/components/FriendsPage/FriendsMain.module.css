@@ -1,0 +1,637 @@
+/* .bottom-sections {
+    width: var(--desktop-width);
+    max-width: var(--content-width);
+    height: 73vh;
+    margin: 0 auto;
+    border-radius: 10px;
+    display: flex;
+  }
+  
+  .main-section {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+    z-index: 2;
+    height: 100%;
+    transition: width 1s ease-in-out;
+    position: relative;
+    border-radius: 10px;
+    height:  fit-content;
+  }
+
+  .centered-title {
+    display: flex;
+    justify-content: center; 
+    margin: 100px auto 0 auto;
+  }
+
+  .log-in-title {
+    color: darkslategray;
+    font-family: sans-serif;
+    font-size: 20px;
+    transition: all 0.2s ease-in-out;
+  }
+
+  .log-in-title:hover {
+    transform: scale(1.1);
+    text-decoration: underline;
+  }
+  
+  
+  
+  .top-section {
+    width: var(--desktop-width);
+    max-width: var(--content-width);
+    height: 60px;
+    margin: 0px auto;
+    border-radius: 5px 0 0 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+  }
+  
+  .your-profile-picture {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    position: relative;
+    left: 10px;
+  }
+
+  
+  .lhs-buttons button {
+    margin-right: 10px;
+    background-color: var(--button-color-two);
+    border: none;
+    font-size: 12px;
+    font-weight: 600;
+    color: white;
+    padding: 7px 70px;
+    border-radius: 5px;
+  }
+
+  .friend-names {
+    display: flex;
+    overflow-x: scroll;
+    margin: 0 auto;
+    width: var(--content-width);
+    max-width: var(--desktop-width);
+    justify-content: center;
+    gap: 15px;
+    
+  }
+  
+  .friend-name {
+    height: 30px;
+    width: 150px;
+    font-size: 13px;
+    color: white;
+    border-radius: 5px;
+    border: none;
+
+  }
+  
+  .friend-names::-webkit-scrollbar {
+    display: none; 
+  }
+  
+  .top-section input {
+    height: 8px;
+    position: relative;
+    width: 100%; 
+    padding: 10px 15px;  
+    border: 1px solid #ccc;  
+    border-radius: 5px;  
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);  
+    font-size: 12px; 
+    color: white;  
+    background-color: #2c3e50; 
+  }
+
+  .recent-friend-reviews {
+    font-size: 18px;
+    color: white;
+    font-family: var(--font-one);
+  }
+  
+  .add-friends-section {
+    position: relative;
+  }
+  
+  .dropdown {
+    position: absolute;
+    z-index: 11;
+    background-color: darkslategrey;
+    width: 140%;
+    border-radius: 5px;
+    font-size: 15px;
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    justify-content: space-between;
+    height: fit-content;
+    height: 30px;
+  }
+  
+  .dropdown div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: fit-content;
+    margin: 0;
+    padding: 0;
+  }
+  
+  .dropdown div h1 {
+    font-size: 15px;
+    font-weight: 400;
+    color: white;
+    margin: 7px 10px 0 5px;
+  }
+  
+  
+  .dropdown button {
+    margin: 7px auto auto 5px;
+    height: 15px;
+    line-height: 0px;
+    background-color: lightblue;
+    color: blue;
+    border: none;
+    border-radius: 5px;
+    padding: 7px 10px;
+  }
+  
+  .messaging-toggle {
+    position: absolute;
+    display: flex;
+    right: -19px;
+    bottom: 21px;
+    transform: rotate(270deg);
+    padding: 1px;
+    font-size: 14px;
+    z-index: 0;
+    font-family: var(--font-two);
+    color: white;
+    border-top: 1px solid teal;
+  }
+  
+  
+  
+  
+  
+  
+  
+  @media (max-width: 900px) {
+    .main-section {
+     box-shadow: none;
+     width: 95vw;
+    }
+
+    .log-in-title {
+      font-size: 15px;
+    }
+
+    .recent-friend-reviews {
+      font-size: 15px;
+      text-align: left;
+      width: fit-content;
+    }
+
+    .top-section {
+      width: 100vw;
+      margin-top: 0;
+    }
+
+    .bottom-sections {
+      height: fit-content;
+      width: 95vw;
+    }
+  
+    .your-profile-picture {
+      display: none;
+    }
+  
+    .friend-names {
+      margin: 0 auto;
+    }
+  
+    .lhs-buttons button {
+      margin-left: 20px;
+      padding: 7px 40px;
+      border-radius: 5px;
+    }
+
+    .friend-name {
+      height: fit-content;
+      padding: 7px 10px;
+      border: none;
+      border-radius: 5px;
+    }
+
+    .dropdown {
+      width: 100%;
+      right: 8px;
+    }
+
+    .top-section input {
+      width: 40vw;
+      right: 8px;
+    }
+  }
+   */
+
+
+
+  .main {
+    margin: 0 auto;
+    margin-top: 20px;
+    height: 82vh;
+  }
+
+  .nav {
+    padding: 5px 8px;
+    border-radius: 20px;
+    background-color: rgba(47, 79, 79, 0.3);
+    display: flex;
+    gap: 10px;
+    overflow-x: scroll;
+    width: 25%;
+    margin: 0 auto;
+    z-index: 2;
+    position: relative;
+  }
+
+  .home-button-top-bar {
+    color: darkslategray;
+    transform: scale(2.2);
+    position: relative;
+    top: 24px;
+    margin-left: 10px;
+    margin-right: 10px;
+    transition: all 0.3s ease-in-out;
+  }
+
+  .home-button-top-bar:hover {
+    color: darkgrey;
+  }
+
+  .profile-picture {
+    transition: all 0.3s ease-in-out;
+  }
+
+  .profile-picture:hover {
+    transform: scale(1.07);
+  }
+
+  .profile-picture:hover {
+    scale: 1.02;
+  }
+
+  .aside {
+    left: 16%;
+    width: 250px;
+    position: absolute;
+    margin: 0;
+    transition: all 0.3s ease-in-out;
+  }
+
+  .asideExpanded{    
+    width: 600px;
+    z-index: 100000;
+    background-color: var(--main-background);
+    height: 100vh;
+  }
+
+  .ul {
+    list-style: none;
+   }
+
+  .li {
+    color: darkgrey;
+    text-align: center;
+    text-align: left;
+    font-size: 18px;
+    margin-bottom: 35px;
+    display: flex;
+    gap: 10px;
+    width: 180px;
+    padding: 10px 0;
+    padding-left: 10px;
+    border-radius: 10px;
+  }
+
+  .link {
+    text-decoration: none;
+
+  }
+
+
+  .li:hover {
+    background-color: rgba(47, 79, 79, 0.3);
+  }
+
+  .profile-picture-2 {
+    position: relative;
+    bottom: 1px;
+  }
+
+  .recent-films-section {
+    margin: 0 auto;
+    margin-top: 20px;
+    height: 98%;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .recent-film {
+    width: 380px;
+    position: relative;
+    scroll-snap-align: start;
+  }
+
+  .recent-film-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 5px;
+  }
+
+  .recent-film-top h1 {
+    font-size: 12px;
+    color: darkgray;
+    font-weight: 500;
+  }
+
+  .recent-film-poster {
+    width: 380px;
+    border-radius: 5px;
+    border: solid 1px darkslategray;
+  }
+
+  .recent-film-bottom {
+    position: absolute;
+    bottom: 3px;
+    background-color: rgba(47, 79, 79, 0.9);
+    padding: 4px 3px 0 3px;
+    border-radius: 0 0 5px 5px;
+    width: 375px;
+  }
+
+  .recent-film-score-bar {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    height: 30px;
+  }
+
+  .recent-film-score-bar div {
+    margin: 0;
+    position: relative;
+    bottom: 4px;
+  }
+
+  .recent-film-score-bar h1 {
+    font-size: 15px;
+    margin: 0;
+    color: darkgrey;
+  }
+
+
+  .recent-film-bottom p {
+    color: #ccc;
+    font-size: 13px;
+    margin-top: 0;
+  }
+
+
+  .profile-section {
+    transform: scale(0.9);
+    position: relative;
+    z-index: 0;
+    bottom: 8%;
+    left: 20px;
+  }
+
+
+
+
+
+
+  .searchSection {
+    width: 0;
+    height: 300px;
+    position: absolute;
+    right: 0;
+    top: 0px;
+    border-top: 1px solid darkslategray;
+    border-right: 1px solid darkslategray;
+    border-bottom: 0px;
+    border-left: 0px;  
+    border-radius: 0px 5px 5px 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: width 0.3s ease, opacity 0.3s ease, visibility 0.3s ease;
+    
+  }
+
+  .searchSectionExpanded {
+    width: 65%;
+    opacity: 1;
+    visibility: visible;
+  }
+  
+
+  .searchBar {
+    background-color: rgb(54, 54, 54);
+    height: 32px;
+    width: 290px;
+    border-radius: 5px;
+    position: relative;
+    left: 60px;
+    border: none;
+    padding-left: 5px;
+    border: 1px solid darkslategray;
+    color: darkgray;
+    font-size: 18px;
+    margin-top: 10px;
+    margin-bottom: 15px;
+  }
+
+  .searchBar::placeholder {
+    font-size: 18px;
+    padding-left: 5px;
+  }
+
+  .dropdown {
+    width: 290px;
+    height: 100px;
+    position: relative;
+    left: 60px;
+    margin-top: 10px;    
+  }
+
+  .dropdown-user {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    padding: 6px 6px;
+    border-radius: 8px;
+  }
+
+  .dropdown-user:hover {
+    background-color: rgba(47, 79, 79, 0.3);
+  }
+
+  .user-names {
+    margin-left: 4px;
+  }
+
+  .user-names h1 {
+    font-size: 13px;
+    color: aqua;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .user-names h2 {
+    margin: 0;
+    color: darkgray;
+    font-size: 14px;
+    font-weight: 200;
+  }
+
+  .plus-icon {
+    transform: scale(2);
+    color: grey;
+    margin-right: 5px;
+    transition: all 0.3s ease-in-out;
+  }
+
+  .plus-icon:hover {
+    transform: scale(2.1);
+  }
+
+
+  .search-username-title {
+    text-align: left;
+    font-size: 14px;
+    color: lightgrey;
+    font-weight: 400;
+  }
+
+
+
+
+  
+@media (max-width: 900px) {
+  .nav {
+    width: 40%;
+    margin: 0;
+    margin-top: -11px;
+    margin-left: 8px;
+    margin-left: 53%;
+    min-height: 35px;
+  }
+
+  .home-button-top-bar {
+    display: none;
+  }
+
+  .aside {
+    left: -3%;
+    top: 6.5%;
+    width: 00px;
+  }
+
+  .ul {
+    display: flex;
+    width: 45vw;
+    justify-content: space-around;
+
+  }
+
+  .li {
+    transform: scale(1.5);
+  }
+
+  .li:hover {
+    background-color: transparent;
+  }
+
+  .li span {
+    display: none;
+  }
+
+  .link {
+    display: none;
+  }
+
+  .recent-films-section {
+    width: 95vw;
+    margin-top: 0%;
+    height: 88%;
+  }
+
+  .recent-film {
+    width: 85vw;
+    scroll-snap-align: start;
+
+  }
+
+  .recent-film-poster {
+    width: 100%;
+  }
+
+  .recent-film-bottom {
+    width: 84vw;
+  }
+
+  .searchSection {
+    position: absolute;
+    left: -30%;
+    top: 10%; 
+    width: 100vw;
+    background-color: var(--main-background);
+    border: none;
+    height: 100vh;
+  }
+
+  .searchBar {
+    position: absolute;
+    width: 290px;
+    height: 30px;
+    left: 40px;
+  }
+
+  .dropdown {
+    margin-top: 80px;
+    left: 40px;
+  }
+
+
+  .dropdown-user {
+    width: 80%;
+  }
+
+  .profile-section {
+    overflow-y: scroll;
+    height: 84dvh;
+    bottom: 4%;
+    left: 0;
+    transform: scale(1);
+  }
+  
+  .ratings-section {
+    overflow-y: scroll;
+    height: 84dvh;
+    bottom: 4%;
+    left: 0;
+    transform: scale(1);
+  }
+
+}

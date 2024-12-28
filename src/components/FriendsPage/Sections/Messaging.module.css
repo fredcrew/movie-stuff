@@ -1,4 +1,4 @@
-.aside {
+/* .aside {
     width: 100%;
     background-color: var(--section-color);
     border-radius: 5px;
@@ -128,4 +128,217 @@
 }
 
 
+ */
 
+
+
+
+ .main {
+    margin: 0 auto;
+    margin-top: 20px;
+    height: 100%;
+    width: 49%;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 26px;
+    position: relative;
+    left: 105px;
+    display: grid;
+    grid-template-columns: 2fr 3fr; 
+    gap: 0;
+    overflow-x: hidden;
+ }
+
+ .names-section {
+    height: 100%;
+    border-left: 1px solid darkslategray;
+ }
+
+ .messages-section {
+    height: 100%;
+    border: 1px solid darkslategray;
+    overflow-x: hidden;
+ }
+
+ .messages-title {
+    color: white;
+    font-size: 18px;
+    margin-left: 10px;
+    margin-top: 100px;
+ }
+
+
+
+
+ .friend {
+    display: flex;
+    height: 60px;
+    align-items: center;
+ }
+
+ .friend:hover {
+    background-color: rgba(47, 79, 79, 0.3);
+ }
+
+ .profile-picture {
+    margin-left: 10px;
+ }
+
+ .friend h1 {
+    color: darkgray;
+    font-size: 19px;
+    margin-left: 10px;
+ }
+
+
+
+
+ .texts {
+    overflow-y: scroll;
+    height: 86%;
+}
+
+.texts::-webkit-scrollbar {
+    display: none;
+}
+
+.p {
+    color: whitesmoke;
+    font-family: sans-serif;
+    display: inline-block;
+    margin: 0;
+}
+
+.message-right {
+    text-align: right;
+    float: right;
+    clear: both;
+    max-width: 50%;
+    background-color: darkorchid;
+    border-radius: 10px;
+    margin-top: 10px;
+    padding: 4px 8px;
+    margin-right: 10px;
+  }
+  
+.message-left {
+    text-align: left;
+    float: left;
+    clear: both;
+    max-width: 50%;
+    background-color: darksalmon;
+    border-radius: 10px;
+    margin-top: 10px;
+    padding: 0px 5px;
+    margin-left: 10px;
+}
+
+.filmDetails img {
+    width: 100px;
+    height: auto;
+    margin: auto;
+    border-radius: 5px;
+    margin-top: 0;
+}
+
+
+.filmDetails h3 {
+    color: white;
+    font-size: 14px;
+    margin: 0;
+}
+
+
+.bottom-bar {
+    position: absolute;
+    bottom: 10px;
+    width: 100%;
+}
+ 
+ .message-input {
+    height: 30px;
+    border-radius: 15px;
+    width: 50%;
+    margin: 0 auto 10px auto;
+    background-color: transparent;
+    padding: 0 0 0 10px;
+    font-size: 14px;
+    color: aqua;
+    border: 1px solid teal;
+    margin-left: 2%;
+ }
+
+ .message-input::placeholder {
+    font-size: 14px;
+ }
+
+ .emoji-button {
+    background-color: transparent;
+    border: none;
+    color: darkgrey;
+    position: relative;
+    top: 8px;
+ }
+
+ .emojiPicker {
+    position: absolute;
+    bottom: 200px;
+    left: 0px;
+    z-index: 10;
+  }
+
+
+
+  @media (max-width: 900px) {
+    .names-section.hidden {
+        display: none;
+      }
+      
+      .messages-section.hidden {
+        display: none;
+      }
+
+      .main {
+        display: block;
+        height: 86%;
+        width: 100vw;
+        display: flex;
+        left: 0px;
+        overflow-x: hidden;
+      }
+
+      .message-input {
+        width: 80%
+      }
+
+      .messages-title {
+        font-size: 22px;
+      }
+
+      .names-section {
+        position: relative;
+        right: 15%;
+        border: none;
+        bottom: 10%;
+      }
+
+      .messages-section {
+        width: 97vw;
+      }
+
+      .texts {
+        height: 83%;
+      }
+
+      .back-button {
+        position: relative;
+        top: 4px;
+        background-color: transparent;
+        border: none;
+        right: 2px;
+      }
+  }
+ 

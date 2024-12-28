@@ -6,13 +6,14 @@ import jwt from "jsonwebtoken";
 const secret = process.env.JWT_SECRET;
 import cryptoJS from "crypto-js";
 const key = process.env.ENCRYPTION_KEY;
+
 export async function GET(req) {
   const JWT = req.cookies.get("token").value;
   const decodedToken = jwt.verify(JWT, secret);
   const UserID = decodedToken.id;
+
   try {
     await connectDb();
-
     const myFriendsModel = await friendsModel.findOne({ UserID });
 
     if (!myFriendsModel) {
@@ -28,33 +29,57 @@ export async function GET(req) {
       try {
         const user = await userModel.findOne({ _id: friend.FriendID });
 
-        if (user) {
-          const encryptedUserName = user.UserName;
-          const decryptedUserName = cryptoJS.AES.decrypt(
-            encryptedUserName,
-            key
-          ).toString(cryptoJS.enc.Utf8);
-
-          friendUserNames.push({
-            friendUserName: decryptedUserName,
-            AcceptedRequest: friend.AcceptedRequest,
-          });
-        } else {
-          return NextResponse.json(
-            { message: "no user found" },
-            { status: 404 }
-          );
+        if (!user) {
+          console.warn(`User not found for FriendID: ${friend.FriendID}`);
+          continue;
         }
+
+        const decryptedUserName = cryptoJS.AES.decrypt(
+          user.UserName,
+          key
+        ).toString(cryptoJS.enc.Utf8);
+
+        const decryptedFirstName = cryptoJS.AES.decrypt(
+          user.FirstName,
+          key
+        ).toString(cryptoJS.enc.Utf8);
+
+        const decryptedLastName = cryptoJS.AES.decrypt(
+          user.LastName,
+          key
+        ).toString(cryptoJS.enc.Utf8);
+
+        const friendModel = await friendsModel.findOne({
+          UserID: friend.FriendID,
+        });
+
+        const isMutualFriend =
+          friendModel &&
+          friendModel.FriendsList.some(
+            (theirFriend) =>
+              theirFriend.FriendID === UserID && theirFriend.AcceptedRequest
+          );
+
+        friendUserNames.push({
+          friendUserName: decryptedUserName,
+          ProfilePicture: user.ProfilePicture,
+          firstName: decryptedFirstName,
+          lastName: decryptedLastName,
+          AcceptedRequest: friend.AcceptedRequest,
+          isMutualFriend,
+        });
       } catch (error) {
-        return NextResponse.json(
-          { message: "internal server error" },
-          { status: 500 }
+        console.error(
+          `Error processing friend with FriendID: ${friend.FriendID}`,
+          error
         );
+        continue;
       }
     }
 
     return NextResponse.json({ MyFriends: friendUserNames }, { status: 200 });
   } catch (error) {
+    console.error("Error fetching friends list:", error);
     return NextResponse.json(
       { error: "Internal server error" },
       { status: 500 }

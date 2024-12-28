@@ -5,7 +5,11 @@ import React, { useEffect, useState, useCallback } from "react";
 const APIKEY = "bacf2fc34ab8b71db7949942e4b1d87f";
 import TinderCard from "react-tinder-card";
 import ReviewCard from "./ReviewCard";
-import styles from "./AllReviews.module.css";
+import ProfilePicture from "@/components/UserImages/ProfilePicture";
+import Stars from "@/Functions/Stars";
+const imageURL = "https://image.tmdb.org/t/p/w500";
+
+import styles from "../FriendsMain.module.css";
 
 function AllReviews({ friends }) {
   const [friendReviews, setFriendReviews] = useState([]);
@@ -89,19 +93,34 @@ function AllReviews({ friends }) {
 
   return (
     <>
-      {friendReviews.length > 0 && (
-        <TinderCard
-          key={currentIndex}
-          onSwipe={goToNextReview}
-          preventSwipe={["up", "down", "right"]}
-        >
-          <ReviewCard friendReview={currentReview} />
-
-          <button className={styles["nextButton"]} onClick={goToNextReview}>
-            Next
-          </button>
-        </TinderCard>
-      )}
+      <div className={styles["recent-films-section"]}>
+        {friendReviews.length > 0 &&
+          friendReviews.map((review) => (
+            <div className={styles["recent-film"]} key={review.movieData.title}>
+              <div className={styles["recent-film-top"]}>
+                <div className={styles["profile-picture"]}>
+                  <ProfilePicture user={review} fontSize={14} HEIGHT={25} />
+                </div>
+                <h1>•</h1>
+                <h1>20 Hrs</h1>
+              </div>
+              <img
+                src={imageURL + review.movieData.poster_path}
+                alt="Oppenheimer Poster"
+                className={styles["recent-film-poster"]}
+              />
+              <div className={styles["recent-film-bottom"]}>
+                <div className={styles["recent-film-score-bar"]}>
+                  <h1>{review.movieData.title}</h1>
+                  <div>
+                    <Stars score={review.review.Rating} size={0.7} />
+                  </div>
+                </div>
+                <p>{review.review.Review}</p>
+              </div>
+            </div>
+          ))}
+      </div>
     </>
   );
 }
