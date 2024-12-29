@@ -41,13 +41,14 @@
   width: fit-content;
 }
 
+
 .header-link {
   text-decoration: none;
-  font-family: sans-serif;
+  font-family: Verdana;
   color: white;
   font-size: 15px;
   transition: all 0.3s ease-in-out;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .header-link:hover {

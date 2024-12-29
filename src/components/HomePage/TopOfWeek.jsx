@@ -75,7 +75,7 @@ function TopOfWeek() {
         >
           <img src={img_url + personalFilm.poster_path} alt="" />
           <div className={styles["text-main"]}>
-            <h1>Personalized Movie of the Week</h1>
+            <h1>Personal Movie of the Week</h1>
             <h2>{personalFilm.title}</h2>
           </div>
         </Link>
