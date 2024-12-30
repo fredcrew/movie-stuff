@@ -9,7 +9,6 @@
 
 
 
-
 .header {
    position: absolute;
    left: calc(50% - 470px);
@@ -21,4 +20,3 @@
      position: static; 
    }
  }
- 

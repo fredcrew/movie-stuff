@@ -11,7 +11,7 @@ function BackgroundImage() {
         className="background-image"
       />
 
-      <h1 className="movie-title">Moana 2</h1>
+      {/* <h1 className="movie-title">Moana 2</h1> */}
     </>
   );
 }

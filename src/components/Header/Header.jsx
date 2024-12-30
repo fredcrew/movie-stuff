@@ -258,7 +258,7 @@ function Header({ background = false }) {
             }}
           >
             <Link href="/FriendsPage" className={styles["header-link"]}>
-              Friends
+              Social
             </Link>
             <Link href="/DiscoverPage" className={styles["header-link"]}>
               Discover

@@ -126,7 +126,7 @@
   .recent-film {
     width: 380px;
     position: relative;
-    scroll-snap-align: start;
+    scroll-snap-align: end;
   }
 
   .recent-film-top {
@@ -197,110 +197,7 @@
 
 
 
-  .searchSection {
-    width: 0;
-    height: 300px;
-    position: absolute;
-    right: 0;
-    top: 0px;
-    border-top: 1px solid darkslategray;
-    border-right: 1px solid darkslategray;
-    border-bottom: 0px;
-    border-left: 0px;  
-    border-radius: 0px 5px 5px 0;
-    opacity: 0;
-    visibility: hidden;
-    transition: width 0.3s ease, opacity 0.3s ease, visibility 0.3s ease;
-    
-  }
-
-  .searchSectionExpanded {
-    width: 65%;
-    opacity: 1;
-    visibility: visible;
-  }
   
-
-  .searchBar {
-    background-color: rgb(54, 54, 54);
-    height: 32px;
-    width: 290px;
-    border-radius: 5px;
-    position: relative;
-    left: 60px;
-    border: none;
-    padding-left: 5px;
-    border: 1px solid darkslategray;
-    color: darkgray;
-    font-size: 18px;
-    margin-top: 10px;
-    margin-bottom: 15px;
-  }
-
-  .searchBar::placeholder {
-    font-size: 18px;
-    padding-left: 5px;
-  }
-
-  .dropdown {
-    width: 290px;
-    height: 100px;
-    position: relative;
-    left: 60px;
-    margin-top: 10px;    
-  }
-
-  .dropdown-user {
-    display: flex;
-    width: 100%;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 15px;
-    padding: 6px 6px;
-    border-radius: 8px;
-  }
-
-  .dropdown-user:hover {
-    background-color: rgba(47, 79, 79, 0.3);
-  }
-
-  .user-names {
-    margin-left: 4px;
-  }
-
-  .user-names h1 {
-    font-size: 13px;
-    color: aqua;
-    font-weight: 600;
-    margin: 0;
-  }
-
-  .user-names h2 {
-    margin: 0;
-    color: darkgray;
-    font-size: 14px;
-    font-weight: 200;
-  }
-
-  .plus-icon {
-    transform: scale(2);
-    color: grey;
-    margin-right: 5px;
-    transition: all 0.3s ease-in-out;
-  }
-
-  .plus-icon:hover {
-    transform: scale(2.1);
-  }
-
-
-  .search-username-title {
-    text-align: left;
-    font-size: 14px;
-    color: lightgrey;
-    font-weight: 400;
-  }
-
 
 
 

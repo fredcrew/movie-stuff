@@ -3,8 +3,6 @@
 import React, { useEffect, useState, useCallback } from "react";
 
 const APIKEY = "bacf2fc34ab8b71db7949942e4b1d87f";
-import TinderCard from "react-tinder-card";
-import ReviewCard from "./ReviewCard";
 import ProfilePicture from "@/components/UserImages/ProfilePicture";
 import Stars from "@/Functions/Stars";
 const imageURL = "https://image.tmdb.org/t/p/w500";
@@ -13,7 +11,6 @@ import styles from "../FriendsMain.module.css";
 
 function AllReviews({ friends }) {
   const [friendReviews, setFriendReviews] = useState([]);
-  const [currentIndex, setCurrentIndex] = useState(0);
 
   async function fetchMovieData(movieId, type) {
     const url = `https://api.themoviedb.org/3/${type}/${movieId}?api_key=${APIKEY}`;
@@ -84,12 +81,6 @@ function AllReviews({ friends }) {
       fetchAllReviews();
     }
   }, [friends, getFriendsReviews]);
-
-  const goToNextReview = () => {
-    setCurrentIndex((prevIndex) => (prevIndex + 1) % friendReviews.length);
-  };
-
-  const currentReview = friendReviews[currentIndex] || {};
 
   return (
     <>
