@@ -7,6 +7,7 @@ import Profile from "../AccountPage/Sections/Profile/Profile";
 import MyRatedSection from "../AccountPage/Sections/RatingSection/MyRatedSection";
 import AllReviews from "./Sections/AllReviews";
 import ProfilePicture from "../UserImages/ProfilePicture";
+import { FaArrowCircleLeft } from "react-icons/fa";
 
 import { GoHomeFill } from "react-icons/go";
 import { GoHome } from "react-icons/go";
@@ -26,6 +27,14 @@ function FriendsMain() {
   const [loading, setLoading] = useState(true);
   const [friendData, setFriendData] = useState(null);
   const [section, setSection] = useState("all");
+
+  const changeSection = () => {
+    setSection("ratings");
+  };
+
+  const handleBackProfile = () => {
+    setSection("profile");
+  };
 
   useEffect(() => {
     setWindowWidth(window.innerWidth);
@@ -232,12 +241,26 @@ function FriendsMain() {
                 friendData={friendData.friendData}
                 isCurrentUser={false}
                 smallScreen={windowWidth < 900}
+                changeSection={changeSection}
               />
             </section>
           )}
 
           {section === "ratings" && (
             <section className={styles["ratings-section"]}>
+              <button
+                className={styles["back-profile"]}
+                onClick={() => setSection("profile")}
+              >
+                <FaArrowCircleLeft
+                  style={{
+                    position: "relative",
+                    top: "2px",
+                    transform: "scale(1.2)",
+                  }}
+                />{" "}
+                Back to Profile
+              </button>
               <MyRatedSection user={activeFriend} />
             </section>
           )}

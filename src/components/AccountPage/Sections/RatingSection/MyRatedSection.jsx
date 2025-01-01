@@ -10,7 +10,7 @@ import { MdQuestionMark } from "react-icons/md";
 import { FaArrowCircleRight } from "react-icons/fa";
 import { FaArrowCircleLeft } from "react-icons/fa";
 
-function MyRatedSection({ user, handleBackProfile }) {
+function MyRatedSection({ user }) {
   const [reviewedFilms, setReviewedFilms] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedGenre, setSelectedGenre] = useState("all");

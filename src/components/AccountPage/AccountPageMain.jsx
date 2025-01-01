@@ -90,10 +90,7 @@ function AccountPageMain({ user }) {
           />{" "}
           Back to Profile
         </button>
-        <MyRatedSection
-          user={user ? user.userName : user}
-          handleBackProfile={handleBackProfile}
-        />
+        <MyRatedSection user={user ? user.userName : user} />
       </>
     ),
     settings: (

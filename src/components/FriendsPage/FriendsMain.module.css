@@ -16,6 +16,18 @@
     text-decoration: underline;
   }
 
+  .back-profile {
+    margin-top: 30px;
+    background-color: dimgrey;
+    padding: 7px 13px;
+    border: none;
+    border-radius: 5px;
+    color: var(--button-color-two);
+    font-size: 13px;
+    margin-bottom: -10px;
+    margin-left: 19.5%;
+  }
+
 
 
   .main {
@@ -293,6 +305,7 @@
   }
 
 
+
   .dropdown-user {
     width: 80%;
   }
@@ -311,5 +324,11 @@
     left: 0;
     transform: scale(1);
   }
+
+ .back-profile {
+  margin-left: 20px;
+  margin-bottom: 5px;
+  margin-top: 0px;
+}
 
 }
