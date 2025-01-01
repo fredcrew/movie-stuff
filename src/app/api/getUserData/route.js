@@ -12,7 +12,7 @@ export async function GET(req) {
   //   return NextResponse.json({ error: "No token provided" }, { status: 402 });
   // }
 
-  const JWT = tokenCookie.value;
+  const JWT = tokenCookie?.value;
 
   try {
     const decodedToken = jwt.verify(JWT, secret);
