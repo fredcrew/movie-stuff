@@ -17,6 +17,13 @@ import { FaStar } from "react-icons/fa";
 import { CiEdit } from "react-icons/ci";
 import TopBar from "./TopBar";
 
+function convertMinutesToHoursMinutes(minutes) {
+  const hours = Math.floor(minutes / 60);
+  const remainingMinutes = (minutes % 60).toFixed(0);
+
+  return `${hours}hrs ${remainingMinutes}mins`;
+}
+
 function Profile({
   loading,
   friendData,
@@ -25,17 +32,6 @@ function Profile({
   handleSettingsClick,
   isCurrentUser = true,
 }) {
-  if (loading) {
-    return;
-  }
-
-  function convertMinutesToHoursMinutes(minutes) {
-    const hours = Math.floor(minutes / 60);
-    const remainingMinutes = (minutes % 60).toFixed(0);
-
-    return `${hours}hrs ${remainingMinutes}mins`;
-  }
-
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [movies, setMovies] = useState([]);
   const [isEditing, setIsEditing] = useState(false);
@@ -104,6 +100,10 @@ function Profile({
       alert("Error Occured, please try again later");
     }
   };
+
+  if (loading) {
+    return <></>;
+  }
 
   return (
     <>
