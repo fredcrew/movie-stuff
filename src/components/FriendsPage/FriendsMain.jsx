@@ -114,7 +114,7 @@ function FriendsMain() {
     }
   }, [activeFriend]);
 
-  if (!loading && !userData) {
+  if (loading && !userData) {
     return (
       <div className={styles["centered-title"]}>
         <Link href="/AccountPage" style={{ textDecoration: "none" }}>
