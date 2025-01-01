@@ -43,13 +43,8 @@ function Profile({
   const [posters, setPosters] = useState([null, null, null]);
 
   useEffect(() => {
-    if (friendData && Array.isArray(friendData.topThreeFilms)) {
-      setPosters([
-        ...friendData.topThreeFilms.slice(0, 3),
-        ...Array(3 - friendData.topThreeFilms.length).fill(null),
-      ]);
-    } else {
-      setPosters([null, null, null]);
+    if (friendData) {
+      setPosters(friendData.topThreeFilms);
     }
   }, [friendData]);
 
