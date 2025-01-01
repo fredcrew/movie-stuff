@@ -1,5 +1,5 @@
 "use client";
-import React, { use, useState } from "react";
+import React, { useState } from "react";
 import styles from "./Profile.module.css";
 import HandleClick from "@/Functions/HandleClick";
 const imageURL = "https://image.tmdb.org/t/p/w300";
@@ -370,8 +370,9 @@ function Profile({
           />
 
           <div className={styles["results"]}>
-            {movies.map((movie) => (
+            {movies.map((movie, index) => (
               <img
+                key={index}
                 src={`https://image.tmdb.org/t/p/w300${movie.poster_path}`}
                 alt={movie.title}
                 className="movie-poster"
