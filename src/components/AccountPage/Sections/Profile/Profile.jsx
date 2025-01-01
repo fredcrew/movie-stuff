@@ -40,14 +40,18 @@ function Profile({
   const [movies, setMovies] = useState([]);
   const [isEditing, setIsEditing] = useState(false);
   const [currentImage, setCurrentImage] = useState(null);
-  const [posters, setPosters] = useState(() => {
-    return friendData && Array.isArray(friendData.topThreeFilms)
-      ? [
-          ...friendData.topThreeFilms.slice(0, 3),
-          ...Array(3 - friendData.topThreeFilms.length).fill(null),
-        ]
-      : [null, null, null];
-  });
+  const [posters, setPosters] = useState([null, null, null]);
+
+  useEffect(() => {
+    if (friendData && Array.isArray(friendData.topThreeFilms)) {
+      setPosters([
+        ...friendData.topThreeFilms.slice(0, 3),
+        ...Array(3 - friendData.topThreeFilms.length).fill(null),
+      ]);
+    } else {
+      setPosters([null, null, null]);
+    }
+  }, [friendData]);
 
   const handleEditClick = () => {
     setIsModalOpen(true);
