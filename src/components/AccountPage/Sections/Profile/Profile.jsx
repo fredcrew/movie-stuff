@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import styles from "./Profile.module.css";
 import HandleClick from "@/Functions/HandleClick";
 const imageURL = "https://image.tmdb.org/t/p/w300";
