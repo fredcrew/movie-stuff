@@ -40,7 +40,6 @@ export async function POST(req) {
       return NextResponse.json({ error: "No user found" }, { status: 404 });
     }
   } catch (error) {
-    console.log(error);
     return NextResponse.json(
       { error: "Internal server error" },
       { status: 500 }

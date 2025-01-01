@@ -3,8 +3,8 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import styles from "./FriendsMain.module.css";
 import Messaging from "./Sections/Messaging";
-import Profile from "../AccountPage2/Sections/Profile/Profile";
-import MyRatedSection from "../AccountPage2/Sections/RatingSection/MyRatedSection";
+import Profile from "../AccountPage/Sections/Profile/Profile";
+import MyRatedSection from "../AccountPage/Sections/RatingSection/MyRatedSection";
 import AllReviews from "./Sections/AllReviews";
 import ProfilePicture from "../UserImages/ProfilePicture";
 
@@ -227,7 +227,12 @@ function FriendsMain() {
 
           {section === "profile" && (
             <section className={styles["profile-section"]}>
-              <Profile loading={loading} friendData={friendData.friendData} />
+              <Profile
+                loading={loading}
+                friendData={friendData.friendData}
+                isCurrentUser={false}
+                smallScreen={windowWidth < 900}
+              />
             </section>
           )}
 

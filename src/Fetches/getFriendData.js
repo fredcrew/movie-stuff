@@ -8,8 +8,6 @@ const useGetFriendData = (currentFriend, setFriendData, setLoading) => {
       );
       const data = await response.json();
 
-      console.log("wagwam", data);
-
       setFriendData(data);
       setLoading(false);
     } catch (error) {

@@ -2,6 +2,7 @@ import connectDb from "../../../lib/dbConnect";
 import encryptDeterministic from "../../../Functions/EncryptDeterministic";
 import userModel from "../../../models/userModel";
 import UserRated from "../../../models/RatedFilmsModel";
+import friendsModel from "@/models/FriendsModel";
 import { NextResponse } from "next/server";
 import cryptoJS from "crypto-js";
 const key = process.env.ENCRYPTION_KEY;
@@ -48,6 +49,17 @@ export async function GET(req) {
 
     const friendID = friendUserModel._id.toString();
     const joined = friendUserModel.createdAt;
+    const topThreeFilms = friendUserModel.TopThreeFilms;
+
+    let friendsNumber = 0;
+    let followersNumber = 0;
+
+    const friendModel = await friendsModel.findOne({ UserID: friendID });
+
+    if (friendModel) {
+      friendsNumber = friendModel.FriendsList.length;
+      followersNumber = friendModel.Followers.length;
+    }
 
     const friendRatedModel = await UserRated.findOne({ UserId: friendID });
 
@@ -60,10 +72,32 @@ export async function GET(req) {
     );
 
     let totalRating = 0;
+    let ratingCounts = {
+      1: 0,
+      2: 0,
+      3: 0,
+      4: 0,
+      5: 0,
+    };
 
     friendRatedModel.Reviews.forEach((review) => {
-      totalRating += Number(review.Rating);
+      let rating = Number(review.Rating);
+      totalRating += rating;
+
+      if (rating % 1 !== 0) {
+        rating = Math.ceil(rating);
+      }
+
+      if (!ratingCounts[rating]) {
+        ratingCounts[rating] = 0;
+      }
+      ratingCounts[rating] += 1;
     });
+
+    const formattedRatingCounts = Object.keys(ratingCounts).map((rating) => ({
+      rating: parseInt(rating),
+      count: ratingCounts[rating],
+    }));
 
     const averageRating =
       friendRatedModel.Reviews.length > 0
@@ -198,7 +232,7 @@ export async function GET(req) {
       recentReviews = recentReviews.filter((review) => review.FriendsShare);
     }
 
-    const updatedRecentReviews = recentReviews.reverse().slice(0, 5);
+    const updatedRecentReviews = recentReviews.reverse().slice(0, 6);
 
     let FStarReviews = NoFStars.map((FStarReview) => ({
       mediaId: FStarReview.mediaId,
@@ -223,12 +257,16 @@ export async function GET(req) {
       AverageRating: averageRating.toFixed(2),
       Comments: friendUserModel.Comments,
       joined,
+      topThreeFilms,
       friendUserName,
+      friendsNumber,
+      followersNumber,
       topGenres: topGenresWithPercentage,
       topYears: topYearsWithPercentage,
       topCategories: topCategoriesWithPercentages,
       topGenreRatings: top4GenresByAvgRating,
       totalHoursWatched,
+      ratingCounts: formattedRatingCounts,
       averageRuntime:
         totalHoursWatched /
         friendRatedModel.Reviews.filter(

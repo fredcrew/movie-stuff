@@ -1,0 +1,203 @@
+"filename", "language", "JavaScript", "JSON", "CSS", "JavaScript JSX", "TypeScript", "XML", "Markdown", "JSON with Comments", "comment", "blank", "total"
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/.eslintrc.json", "JSON", 0, 3, 0, 0, 0, 0, 0, 0, 0, 1, 4
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/README.md", "Markdown", 0, 0, 0, 0, 0, 0, 25, 0, 0, 14, 39
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/jsconfig.json", "JSON with Comments", 0, 0, 0, 0, 0, 0, 0, 7, 0, 1, 8
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/next.config.mjs", "JavaScript", 56, 0, 0, 0, 0, 0, 0, 0, 17, 4, 77
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/package-lock.json", "JSON", 0, 8691, 0, 0, 0, 0, 0, 0, 0, 1, 8692
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/package.json", "JSON", 0, 42, 0, 0, 0, 0, 0, 0, 0, 1, 43
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/public/next.svg", "XML", 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/public/vercel.svg", "XML", 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/Fetches/MongoDBGets.jsx", "JavaScript JSX", 0, 0, 0, 22, 0, 0, 0, 0, 0, 5, 27
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/Fetches/MongoDBPosts.jsx", "JavaScript JSX", 0, 0, 0, 21, 0, 0, 0, 0, 0, 3, 24
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/Fetches/NewsFetch.jsx", "JavaScript JSX", 0, 0, 0, 18, 0, 0, 0, 0, 0, 4, 22
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/Fetches/TMDBFetches.jsx", "JavaScript JSX", 0, 0, 0, 227, 0, 0, 0, 0, 0, 48, 275
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/Fetches/fetchFilm.js", "JavaScript", 18, 0, 0, 0, 0, 0, 0, 0, 0, 5, 23
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/Fetches/getFriendData.js", "JavaScript", 20, 0, 0, 0, 0, 0, 0, 0, 0, 6, 26
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/Functions/APIContext.js", "JavaScript", 32, 0, 0, 0, 0, 0, 0, 0, 0, 7, 39
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/Functions/EncryptDeterministic.js", "JavaScript", 11, 0, 0, 0, 0, 0, 0, 0, 0, 5, 16
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/Functions/FilmAttributes.js", "JavaScript", 19, 0, 0, 0, 0, 0, 0, 0, 0, 1, 20
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/Functions/FireBase.js", "JavaScript", 15, 0, 0, 0, 0, 0, 0, 0, 2, 5, 22
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/Functions/HandleClick.jsx", "JavaScript JSX", 0, 0, 0, 25, 0, 0, 0, 0, 0, 3, 28
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/Functions/HandleLoadBackgroundColor.js", "JavaScript", 51, 0, 0, 0, 0, 0, 0, 0, 75, 35, 161
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/Functions/PieChart.jsx", "JavaScript JSX", 0, 0, 0, 143, 0, 0, 0, 0, 0, 15, 158
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/Functions/Scroll.js", "JavaScript", 13, 0, 0, 0, 0, 0, 0, 0, 0, 2, 15
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/Functions/Stars.jsx", "JavaScript JSX", 0, 0, 0, 64, 0, 0, 0, 0, 0, 9, 73
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/Functions/Stars.module.css", "CSS", 0, 0, 7, 0, 0, 0, 0, 0, 0, 1, 8
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/Functions/UploadFile.js", "JavaScript", 55, 0, 0, 0, 0, 0, 0, 0, 0, 9, 64
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/Functions/firebase-admin.js", "JavaScript", 9, 0, 0, 0, 0, 0, 0, 0, 0, 4, 13
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/Functions/firebase-service-account.json", "JSON", 0, 13, 0, 0, 0, 0, 0, 0, 0, 1, 14
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/Functions/generateToken.js", "JavaScript", 13, 0, 0, 0, 0, 0, 0, 0, 0, 5, 18
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/Functions/getFriendID.js", "JavaScript", 16, 0, 0, 0, 0, 0, 0, 0, 0, 4, 20
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/Functions/isLoggedIn.js", "JavaScript", 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/Functions/sendNotification.js", "JavaScript", 21, 0, 0, 0, 0, 0, 0, 0, 0, 2, 23
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/AccountPage/ForgotPassword/page.css", "CSS", 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 3
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/AccountPage/ForgotPassword/page.jsx", "JavaScript JSX", 0, 0, 0, 15, 0, 0, 0, 0, 0, 3, 18
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/AccountPage/page.css", "CSS", 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 3
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/AccountPage/page.jsx", "JavaScript JSX", 0, 0, 0, 60, 0, 0, 0, 0, 0, 9, 69
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/DiscoverPage/page.jsx", "JavaScript JSX", 0, 0, 0, 15, 0, 0, 0, 0, 0, 3, 18
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/DiscoverPage/page.module.css", "CSS", 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 3
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/FilmPicker/page.css", "CSS", 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 3
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/FilmPicker/page.jsx", "JavaScript JSX", 0, 0, 0, 15, 0, 0, 0, 0, 0, 3, 18
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/FriendsPage/page.css", "CSS", 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 8
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/FriendsPage/page.jsx", "JavaScript JSX", 0, 0, 0, 14, 0, 0, 0, 0, 0, 3, 17
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/MorePage/page.css", "CSS", 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 3
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/MorePage/page.jsx", "JavaScript JSX", 0, 0, 0, 19, 0, 0, 0, 0, 0, 3, 22
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/MoviePage/page.jsx", "JavaScript JSX", 0, 0, 0, 58, 0, 0, 0, 0, 0, 10, 68
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/MoviePage/page.module.css", "CSS", 0, 0, 3, 0, 0, 0, 0, 0, 1, 2, 6
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/PrivacyPolicy/page.css", "CSS", 0, 0, 9, 0, 0, 0, 0, 0, 0, 1, 10
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/PrivacyPolicy/page.jsx", "JavaScript JSX", 0, 0, 0, 104, 0, 0, 0, 0, 0, 13, 117
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/SearchPage/page.css", "CSS", 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 3
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/SearchPage/page.jsx", "JavaScript JSX", 0, 0, 0, 15, 0, 0, 0, 0, 0, 3, 18
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/TriviaPage/page.css", "CSS", 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 3
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/TriviaPage/page.jsx", "JavaScript JSX", 0, 0, 0, 15, 0, 0, 0, 0, 0, 3, 18
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/api/acceptRequest/route.js", "JavaScript", 57, 0, 0, 0, 0, 0, 0, 0, 1, 8, 66
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/api/addFriendName/route.js", "JavaScript", 67, 0, 0, 0, 0, 0, 0, 0, 0, 10, 77
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/api/addWatchListFilm/route.js", "JavaScript", 59, 0, 0, 0, 0, 0, 0, 0, 0, 9, 68
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/api/addWithMultipleWatchlist/route.js", "JavaScript", 41, 0, 0, 0, 0, 0, 0, 0, 0, 5, 46
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/api/blockFriend/route.js", "JavaScript", 62, 0, 0, 0, 0, 0, 0, 0, 0, 14, 76
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/api/changePassword/route.js", "JavaScript", 42, 0, 0, 0, 0, 0, 0, 0, 0, 8, 50
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/api/changePasswordTwo/route.js", "JavaScript", 26, 0, 0, 0, 0, 0, 0, 0, 1, 9, 36
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/api/changeUserDetails/route.js", "JavaScript", 30, 0, 0, 0, 0, 0, 0, 0, 0, 5, 35
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/api/checkIfMutualFriends/route.js", "JavaScript", 57, 0, 0, 0, 0, 0, 0, 0, 0, 8, 65
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/api/checkWatchlist/route.js", "JavaScript", 52, 0, 0, 0, 0, 0, 0, 0, 0, 11, 63
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/api/createWatchList/route.js", "JavaScript", 42, 0, 0, 0, 0, 0, 0, 0, 0, 4, 46
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/api/deleteAccount/route.js", "JavaScript", 49, 0, 0, 0, 0, 0, 0, 0, 0, 19, 68
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/api/deleteRating/route.js", "JavaScript", 52, 0, 0, 0, 0, 0, 0, 0, 0, 16, 68
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/api/deleteWatchlist/route.js", "JavaScript", 34, 0, 0, 0, 0, 0, 0, 0, 0, 5, 39
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/api/deletefromWatchList/route.js", "JavaScript", 52, 0, 0, 0, 0, 0, 0, 0, 0, 8, 60
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/api/getFilmRatings/route.js", "JavaScript", 59, 0, 0, 0, 0, 0, 0, 0, 17, 11, 87
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/api/getFriendData/route.js", "JavaScript", 205, 0, 0, 0, 0, 0, 0, 0, 0, 42, 247
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/api/getFriendName/route.js", "JavaScript", 71, 0, 0, 0, 0, 0, 0, 0, 29, 17, 117
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/api/getFriendRequestList/route.js", "JavaScript", 83, 0, 0, 0, 0, 0, 0, 0, 1, 13, 97
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/api/getFriendReviews/route.js", "JavaScript", 63, 0, 0, 0, 0, 0, 0, 0, 0, 16, 79
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/api/getFriends/route.js", "JavaScript", 58, 0, 0, 0, 0, 0, 0, 0, 0, 7, 65
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/api/getMessages/route.js", "JavaScript", 53, 0, 0, 0, 0, 0, 0, 0, 40, 14, 107
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/api/getMovieStuffFilm/route.js", "JavaScript", 25, 0, 0, 0, 0, 0, 0, 0, 0, 6, 31
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/api/getMyFriends/route.js", "JavaScript", 75, 0, 0, 0, 0, 0, 0, 0, 0, 14, 89
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/api/getPersonalFilm/route.js", "JavaScript", 45, 0, 0, 0, 0, 0, 0, 0, 0, 13, 58
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/api/getPublicReviews/route.js", "JavaScript", 162, 0, 0, 0, 0, 0, 0, 0, 0, 20, 182
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/api/getRatedFilms/route.js", "JavaScript", 167, 0, 0, 0, 0, 0, 0, 0, 0, 26, 193
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/api/getReview/route.js", "JavaScript", 64, 0, 0, 0, 0, 0, 0, 0, 0, 16, 80
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/api/getUserData/route.js", "JavaScript", 57, 0, 0, 0, 0, 0, 0, 0, 0, 14, 71
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/api/getWatchLists/route.js", "JavaScript", 27, 0, 0, 0, 0, 0, 0, 0, 0, 3, 30
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/api/logOut/route.js", "JavaScript", 16, 0, 0, 0, 0, 0, 0, 0, 0, 3, 19
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/api/login/route.js", "JavaScript", 63, 0, 0, 0, 0, 0, 0, 0, 0, 10, 73
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/api/manageUserImages/route.js", "JavaScript", 41, 0, 0, 0, 0, 0, 0, 0, 0, 7, 48
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/api/register/route.js", "JavaScript", 63, 0, 0, 0, 0, 0, 0, 0, 0, 11, 74
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/api/removeFriend/route.js", "JavaScript", 56, 0, 0, 0, 0, 0, 0, 0, 0, 14, 70
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/api/sendCode/route.js", "JavaScript", 58, 0, 0, 0, 0, 0, 0, 0, 0, 19, 77
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/api/sendComment/route.js", "JavaScript", 78, 0, 0, 0, 0, 0, 0, 0, 0, 24, 102
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/api/sendMessage/route.js", "JavaScript", 76, 0, 0, 0, 0, 0, 0, 0, 0, 16, 92
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/api/sendReview/route.js", "JavaScript", 159, 0, 0, 0, 0, 0, 0, 0, 0, 22, 181
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/api/sendSeasonReview/route.js", "JavaScript", 109, 0, 0, 0, 0, 0, 0, 0, 0, 20, 129
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/api/showAccount/route.js", "JavaScript", 59, 0, 0, 0, 0, 0, 0, 0, 0, 12, 71
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/api/updateMovieStuffFilm/route.js", "JavaScript", 39, 0, 0, 0, 0, 0, 0, 0, 0, 9, 48
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/api/updatePersonalWeeklyFilm/route.js", "JavaScript", 134, 0, 0, 0, 0, 0, 0, 0, 0, 26, 160
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/globals.css", "CSS", 0, 0, 27, 0, 0, 0, 0, 0, 0, 4, 31
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/layout.jsx", "JavaScript JSX", 0, 0, 0, 55, 0, 0, 0, 0, 0, 7, 62
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/page.jsx", "JavaScript JSX", 0, 0, 0, 19, 0, 0, 0, 0, 0, 2, 21
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/app/page.module.css", "CSS", 0, 0, 18, 0, 0, 0, 0, 0, 0, 4, 22
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/AccountPage2/AccountPageMain.jsx", "JavaScript JSX", 0, 0, 0, 91, 0, 0, 0, 0, 50, 20, 161
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/AccountPage2/AccountPageMain.module.css", "CSS", 0, 0, 310, 0, 0, 0, 0, 0, 0, 72, 382
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/AccountPage2/LoginPage.jsx", "JavaScript JSX", 0, 0, 0, 361, 0, 0, 0, 0, 0, 30, 391
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/AccountPage2/Sections/AccountSection/AccountSection.jsx", "JavaScript JSX", 0, 0, 0, 187, 0, 0, 0, 0, 0, 22, 209
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/AccountPage2/Sections/AccountSection/AccountSection.module.css", "CSS", 0, 0, 131, 0, 0, 0, 0, 0, 0, 20, 151
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/AccountPage2/Sections/Profile/Profile.jsx", "JavaScript JSX", 0, 0, 0, 314, 0, 0, 0, 0, 0, 30, 344
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/AccountPage2/Sections/Profile/Profile.module.css", "CSS", 0, 0, 180, 0, 0, 0, 0, 0, 10, 44, 234
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/AccountPage2/Sections/Profile/ProfileSection.jsx", "JavaScript JSX", 0, 0, 0, 221, 0, 0, 0, 0, 0, 25, 246
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/AccountPage2/Sections/Profile/ProfileSection.module.css", "CSS", 0, 0, 149, 0, 0, 0, 0, 0, 0, 19, 168
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/AccountPage2/Sections/Profile/subSections/favCategories.jsx", "JavaScript JSX", 0, 0, 0, 71, 0, 0, 0, 0, 0, 7, 78
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/AccountPage2/Sections/Profile/subSections/favGenres.css", "CSS", 0, 0, 27, 0, 0, 0, 0, 0, 0, 2, 29
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/AccountPage2/Sections/Profile/subSections/favGenres.jsx", "JavaScript JSX", 0, 0, 0, 92, 0, 0, 0, 0, 0, 8, 100
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/AccountPage2/Sections/Profile/subSections/faveYears.jsx", "JavaScript JSX", 0, 0, 0, 71, 0, 0, 0, 0, 0, 7, 78
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/AccountPage2/Sections/Profile/subSections/topGenreRatings.jsx", "JavaScript JSX", 0, 0, 0, 93, 0, 0, 0, 0, 0, 8, 101
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/AccountPage2/Sections/RatingSection/MyRatedSection.jsx", "JavaScript JSX", 0, 0, 0, 538, 0, 0, 0, 0, 0, 31, 569
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/AccountPage2/Sections/RatingSection/MyRatedSection.module.css", "CSS", 0, 0, 511, 0, 0, 0, 0, 0, 0, 104, 615
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/AccountPage2/Sections/SettingsSection/SettingsSection.jsx", "JavaScript JSX", 0, 0, 0, 311, 0, 0, 0, 0, 0, 29, 340
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/AccountPage2/Sections/SettingsSection/SettingsSection.module.css", "CSS", 0, 0, 197, 0, 0, 0, 0, 0, 0, 35, 232
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/AccountPage2/TopBar.jsx", "JavaScript JSX", 0, 0, 0, 47, 0, 0, 0, 0, 0, 5, 52
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/DiscoverPage/Discover.jsx", "JavaScript JSX", 0, 0, 0, 344, 0, 0, 0, 0, 0, 50, 394
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/DiscoverPage/Discover.module.css", "CSS", 0, 0, 264, 0, 0, 0, 0, 0, 0, 47, 311
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/FilmPickerPage/FilmPicker.jsx", "JavaScript JSX", 0, 0, 0, 366, 0, 0, 0, 0, 0, 33, 399
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/FilmPickerPage/FilmPicker.module.css", "CSS", 0, 0, 203, 0, 0, 0, 0, 0, 0, 47, 250
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/Footer/Footer.css", "CSS", 0, 0, 45, 0, 0, 0, 0, 0, 1, 8, 54
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/Footer/Footer.jsx", "JavaScript JSX", 0, 0, 0, 53, 0, 0, 0, 0, 0, 4, 57
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/ForgotPasswordPage/ForgotPage.jsx", "JavaScript JSX", 0, 0, 0, 141, 0, 0, 0, 0, 0, 21, 162
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/ForgotPasswordPage/ForgotPage.module.css", "CSS", 0, 0, 82, 0, 0, 0, 0, 0, 0, 13, 95
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/FriendsPage/FriendsMain.jsx", "JavaScript JSX", 0, 0, 0, 214, 0, 0, 0, 0, 0, 32, 246
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/FriendsPage/FriendsMain.module.css", "CSS", 0, 0, 249, 0, 0, 0, 0, 0, 0, 67, 316
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/FriendsPage/Sections/AllReviews.jsx", "JavaScript JSX", 0, 0, 0, 105, 0, 0, 0, 0, 0, 15, 120
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/FriendsPage/Sections/AllReviews.module.css", "CSS", 0, 0, 105, 0, 0, 0, 0, 0, 0, 19, 124
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/FriendsPage/Sections/Messaging.jsx", "JavaScript JSX", 0, 0, 0, 269, 0, 0, 0, 0, 208, 55, 532
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/FriendsPage/Sections/Messaging.module.css", "CSS", 0, 0, 170, 0, 0, 0, 0, 0, 131, 43, 344
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/FriendsPage/Sections/ReviewCard.jsx", "JavaScript JSX", 0, 0, 0, 39, 0, 0, 0, 0, 0, 3, 42
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/FriendsPage/Sections/Search.jsx", "JavaScript JSX", 0, 0, 0, 97, 0, 0, 0, 0, 0, 13, 110
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/FriendsPage/Sections/search.module.css", "CSS", 0, 0, 87, 0, 0, 0, 0, 0, 0, 21, 108
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/Header/Header.jsx", "JavaScript JSX", 0, 0, 0, 378, 0, 0, 0, 0, 0, 38, 416
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/Header/Header.module.css", "CSS", 0, 0, 305, 0, 0, 0, 0, 0, 0, 59, 364
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/HomePage/BackgroundImage.jsx", "JavaScript JSX", 0, 0, 0, 15, 0, 0, 0, 0, 1, 4, 20
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/HomePage/Home.css", "CSS", 0, 0, 186, 0, 0, 0, 0, 0, 0, 45, 231
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/HomePage/HomeTop.jsx", "JavaScript JSX", 0, 0, 0, 108, 0, 0, 0, 0, 1, 14, 123
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/HomePage/MoviesForAll/ChristmasFilms.jsx", "JavaScript JSX", 0, 0, 0, 114, 0, 0, 0, 0, 0, 6, 120
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/HomePage/MoviesForAll/card.jsx", "JavaScript JSX", 0, 0, 0, 39, 0, 0, 0, 0, 0, 6, 45
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/HomePage/MoviesForAll/genreFilms.jsx", "JavaScript JSX", 0, 0, 0, 72, 0, 0, 0, 0, 0, 15, 87
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/HomePage/MoviesForAll/moviesForAll.css", "CSS", 0, 0, 74, 0, 0, 0, 0, 0, 0, 15, 89
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/HomePage/MoviesForAll/moviesForAll.jsx", "JavaScript JSX", 0, 0, 0, 51, 0, 0, 0, 0, 0, 11, 62
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/HomePage/MoviesForAll/moviesLists.jsx", "JavaScript JSX", 0, 0, 0, 118, 0, 0, 0, 0, 0, 2, 120
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/HomePage/TopOfWeek.jsx", "JavaScript JSX", 0, 0, 0, 77, 0, 0, 0, 0, 0, 11, 88
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/HomePage/TopOfWeek.module.css", "CSS", 0, 0, 72, 0, 0, 0, 0, 0, 0, 15, 87
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/HomePage/features.jsx", "JavaScript JSX", 0, 0, 0, 47, 0, 0, 0, 0, 0, 4, 51
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/HomePage/features.module.css", "CSS", 0, 0, 47, 0, 0, 0, 0, 0, 0, 10, 57
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/HomePage/serveside.jsx", "JavaScript JSX", 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/HomePage/snowfall.css", "CSS", 0, 0, 19, 0, 0, 0, 0, 0, 0, 2, 21
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/HomePage/snowfall.jsx", "JavaScript JSX", 0, 0, 0, 35, 0, 0, 0, 0, 0, 9, 44
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/MorePage/MorePage.jsx", "JavaScript JSX", 0, 0, 0, 215, 0, 0, 0, 0, 0, 25, 240
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/MorePage/MorePage.module.css", "CSS", 0, 0, 73, 0, 0, 0, 0, 0, 0, 21, 94
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/MovieCard/MovieCard.css", "CSS", 0, 0, 80, 0, 0, 0, 0, 0, 0, 14, 94
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/MovieCard/MovieCard.jsx", "JavaScript JSX", 0, 0, 0, 45, 0, 0, 0, 0, 0, 6, 51
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/MoviePage/CastCrewSection.jsx", "JavaScript JSX", 0, 0, 0, 315, 0, 0, 0, 0, 0, 30, 345
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/MoviePage/CastCrewSection.module.css", "CSS", 0, 0, 272, 0, 0, 0, 0, 0, 0, 67, 339
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/MoviePage/Fetches.js", "JavaScript", 29, 0, 0, 0, 0, 0, 0, 0, 0, 6, 35
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/MoviePage/FilmRatings.jsx", "JavaScript JSX", 0, 0, 0, 162, 0, 0, 0, 0, 0, 18, 180
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/MoviePage/FilmRatings.module.css", "CSS", 0, 0, 136, 0, 0, 0, 0, 0, 0, 27, 163
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/MoviePage/Genres.jsx", "JavaScript JSX", 0, 0, 0, 117, 0, 0, 0, 0, 0, 12, 129
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/MoviePage/MainStarRating.jsx", "JavaScript JSX", 0, 0, 0, 78, 0, 0, 0, 0, 0, 13, 91
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/MoviePage/MiddleSection.jsx", "JavaScript JSX", 0, 0, 0, 92, 0, 0, 0, 0, 0, 9, 101
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/MoviePage/MiddleSection.module.css", "CSS", 0, 0, 192, 0, 0, 0, 0, 0, 1, 61, 254
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/MoviePage/MovieStuffRating.jsx", "JavaScript JSX", 0, 0, 0, 11, 0, 0, 0, 0, 0, 3, 14
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/MoviePage/NumberReviews.jsx", "JavaScript JSX", 0, 0, 0, 15, 0, 0, 0, 0, 0, 3, 18
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/MoviePage/Overview.jsx", "JavaScript JSX", 0, 0, 0, 25, 0, 0, 0, 0, 1, 5, 31
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/MoviePage/PersonDetails.jsx", "JavaScript JSX", 0, 0, 0, 143, 0, 0, 0, 0, 0, 8, 151
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/MoviePage/PublicReviews.jsx", "JavaScript JSX", 0, 0, 0, 159, 0, 0, 0, 0, 208, 46, 413
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/MoviePage/RatingSection.jsx", "JavaScript JSX", 0, 0, 0, 491, 0, 0, 0, 0, 2, 48, 541
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/MoviePage/RatingSection.module.css", "CSS", 0, 0, 209, 0, 0, 0, 0, 0, 0, 43, 252
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/MoviePage/ShowMoreButtons.jsx", "JavaScript JSX", 0, 0, 0, 30, 0, 0, 0, 0, 0, 4, 34
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/MoviePage/SimilarFilms.jsx", "JavaScript JSX", 0, 0, 0, 55, 0, 0, 0, 0, 0, 7, 62
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/MoviePage/StarRating.jsx", "JavaScript JSX", 0, 0, 0, 76, 0, 0, 0, 0, 0, 12, 88
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/MoviePage/ToggleSwitch.jsx", "JavaScript JSX", 0, 0, 0, 20, 0, 0, 0, 0, 0, 3, 23
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/MoviePage/ToggleSwitch.module.css", "CSS", 0, 0, 28, 0, 0, 0, 0, 0, 0, 3, 31
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/MoviePage/TopSection.jsx", "JavaScript JSX", 0, 0, 0, 188, 0, 0, 0, 0, 0, 18, 206
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/MoviePage/TopSection.module.css", "CSS", 0, 0, 356, 0, 0, 0, 0, 0, 2, 81, 439
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/MoviePage/WatchListFunction.module.css", "CSS", 0, 0, 107, 0, 0, 0, 0, 0, 0, 23, 130
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/MoviePage/WatchListFunctions.jsx", "JavaScript JSX", 0, 0, 0, 283, 0, 0, 0, 0, 0, 27, 310
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/MoviePage/news.jsx", "JavaScript JSX", 0, 0, 0, 33, 0, 0, 0, 0, 0, 4, 37
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/MoviePage/publicReviews.module.css", "CSS", 0, 0, 167, 0, 0, 0, 0, 0, 0, 40, 207
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/MoviePage/seasonsInfo.jsx", "JavaScript JSX", 0, 0, 0, 132, 0, 0, 0, 0, 0, 18, 150
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/MoviePage/seasonsInfo.module.css", "CSS", 0, 0, 90, 0, 0, 0, 0, 0, 0, 15, 105
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/SearchPage/SearchPage.jsx", "JavaScript JSX", 0, 0, 0, 257, 0, 0, 0, 0, 0, 18, 275
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/SearchPage/SearchPage.module.css", "CSS", 0, 0, 220, 0, 0, 0, 0, 0, 0, 46, 266
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/TriviaPage/Trivia.css", "CSS", 0, 0, 165, 0, 0, 0, 0, 0, 0, 37, 202
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/TriviaPage/Trivia.jsx", "JavaScript JSX", 0, 0, 0, 210, 0, 0, 0, 0, 3, 28, 241
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/UserImages/ProfilePicture.css", "CSS", 0, 0, 41, 0, 0, 0, 0, 0, 0, 5, 46
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/components/UserImages/ProfilePicture.jsx", "JavaScript JSX", 0, 0, 0, 41, 0, 0, 0, 0, 0, 4, 45
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/lib/dbConnect.js", "JavaScript", 13, 0, 0, 0, 0, 0, 0, 0, 1, 3, 17
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/models/FilmDataModel.js", "JavaScript", 55, 0, 0, 0, 0, 0, 0, 0, 0, 9, 64
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/models/FriendsModel.js", "JavaScript", 25, 0, 0, 0, 0, 0, 0, 0, 0, 4, 29
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/models/MessagesModel.js", "JavaScript", 33, 0, 0, 0, 0, 0, 0, 0, 0, 4, 37
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/models/RatedFilmsModel.js", "JavaScript", 40, 0, 0, 0, 0, 0, 0, 0, 0, 4, 44
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/models/WatchListModel.js", "JavaScript", 22, 0, 0, 0, 0, 0, 0, 0, 0, 4, 26
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/models/movieStuffFilm.js", "JavaScript", 12, 0, 0, 0, 0, 0, 0, 0, 0, 4, 16
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/models/userModel.js", "JavaScript", 54, 0, 0, 0, 0, 0, 0, 0, 0, 4, 58
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/src/types/colorthief.d.ts", "TypeScript", 0, 0, 0, 0, 7, 0, 0, 0, 0, 2, 9
+"/Users/frederick/Documents/Documents - Frederick’s MacBook Air/moviestuff/moviestuff/vercel.json", "JSON", 0, 12, 0, 0, 0, 0, 0, 0, 0, 0, 12
+"Total", "-", 3519, 8761, 5642, 9196, 7, 2, 25, 7, 804, 3011, 30974

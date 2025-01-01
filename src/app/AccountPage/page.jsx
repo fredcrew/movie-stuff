@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import "./page.css";
 import Header from "../../components/Header/Header";
-import AccountPageMain from "@/components/AccountPage2/AccountPageMain";
+import AccountPageMain from "@/components/AccountPage/AccountPageMain";
 import Footer from "../../components/Footer/Footer";
 import ClipLoader from "react-spinners/ClipLoader";
 

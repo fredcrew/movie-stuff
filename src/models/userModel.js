@@ -39,6 +39,10 @@ const UserSchema = new mongoose.Schema(
       type: Number,
       default: 0,
     },
+    TopThreeFilms: {
+      type: [String],
+      default: [null, null, null],
+    },
     personalTopFilm: {
       type: Number,
       default: 0,

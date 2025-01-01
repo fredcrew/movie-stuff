@@ -1,0 +1,29 @@
+.backdrop {
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100vw; 
+    height: 100vh; 
+    z-index: 1000; 
+    padding: 20px;
+    background-color: rgba(20, 20, 20, 0.8);
+    }  
+
+  .barchart-view {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 55%;
+    width: 107%;
+    max-width: 600px;
+    margin: 0 auto;
+    margin-top: 90px;
+    z-index: 10000;
+  }
+
+  @media (max-width: 900px) {
+    .barchart-view {
+      position: relative;
+      right: 13%;
+    }
+  }

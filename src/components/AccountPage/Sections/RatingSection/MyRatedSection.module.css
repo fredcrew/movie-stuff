@@ -1,0 +1,624 @@
+.whole {
+    flex: 1;
+    height: fit-content;
+    overflow-y: scroll;
+    width: var(--content-width);
+    width: var(--desktop-width);
+    margin: auto;
+    margin-top: 30px;
+  }
+
+  .whole::-webkit-scrollbar {
+      display: none;
+  }
+  
+  .top-section {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+  }
+  
+  .filter-button {
+      color: white;
+      font-size: 15px;
+      border: none;
+      width: 100px;
+      border-radius: 5px;
+      background-color: var(--button-color-one);
+      height: 25px;
+    }
+
+    .filter-button:hover {
+        background-color: var(--button-color-one-hover);
+    }
+  
+  .headers {
+      position: relative;
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      font-size: 20px;
+  }
+  
+  .options {
+      margin: 0 10px;
+      width: 130px;
+  }
+  
+  .searchbar {
+      height: 4px;
+      width: 190px; 
+      padding: 9px 3px;  
+      border: 1px solid #ccc;  
+      border-radius: 5px;  
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);  
+      font-size: 12px; 
+      color: white;  
+      background-color: #2c3e50;
+  }
+  
+  .searchbar::placeholder {
+      padding-left: 5px;
+  }
+  
+  .media-main {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+  }
+
+  .simple-view-parent {
+    gap: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    margin: 20px auto 0 auto;
+    justify-content: center;
+  }
+  
+  .topright {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+  }
+  
+  .options {
+    background-color: var(--button-color-one);
+    color: #fff;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    height: 22px;
+    border: none;
+  }
+  
+  .movie {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      border-bottom: 1px solid darkslategray;
+      border-top: 1px solid darkslategray;
+      justify-content: space-between;
+      padding: 0;
+      position: relative;
+      z-index: 100;
+      height: 190px;
+  }
+
+  .blur {
+    filter: blur(10px);
+    transition: filter 0.3s ease;
+  }
+
+  .movie-poster-details {
+    display: flex;
+    align-items: center;
+    margin-right: 0;
+    z-index: 0;
+  }
+
+  .poster {
+    height: 170px;
+    border-radius: 2px;
+    object-fit: contain;
+    width: auto;
+    border: 1px solid teal;
+    z-index: 0;
+}
+  
+  .movie-details {
+      max-height: 170px;
+      margin: 0 0 0 10px;
+      color: white;
+      text-align: left;
+      width: 24vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      height: 170px;
+      z-index: 0;
+  }
+
+  
+  .movie-details h1 {
+      text-align: left;
+      font-size: 17px;
+      margin-bottom: 5px;
+      margin-top: 0;
+      font-family: sans-serif;
+  }
+
+  .movie-details p {
+    font-size: 15px;
+    margin-top: 0px;
+    font-weight: 500;
+    overflow-y: scroll;
+    font-family: sans-serif;
+    margin-bottom: 2px;
+  }
+  
+
+  .movie-details p::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .score {
+      text-align: center;
+      line-height: 100px;
+      font-size: 45px;
+      color: cyan;
+      margin-left: 0px;
+      width: fit-content;
+      margin-right: 10px;
+      margin-left: 5px;
+  }
+
+  .score span {
+    font-size: 20px;
+  }
+
+  .small-screen-descriptions {
+    display: none;
+  }
+
+  .large-screen-rating-descriptions {
+    display: flex;
+    flex-direction: column;
+    justify-content: left;
+    align-items: left;
+  }
+
+  .large-screen-descriptions {
+    display: block;
+    padding: 0;
+    margin-left: 00px;
+    margin-top: 40px;
+  }
+
+  .small-screen-score {
+    display: none;
+  }
+
+  .large-screen-score {
+    display: block;
+    width: 100px;
+  }
+
+  .table1 {
+    color: aquamarine;
+    width: 105px;
+  }
+
+  .table2 {
+    color: aquamarine;
+    width: 185px;
+  }
+
+  .large-screen-ratings {
+      display: flex;
+      color: cyan;
+      font-size: 14px;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+  }
+
+  .large-screen-ratings h3 {
+    margin: 0;
+    width: 90px;
+  }
+
+  .small-screen-ratings {
+    display: none;
+  }
+
+  .ratings span {
+    font-weight: 400;
+    margin: 10px auto;
+    margin-left: 00px;
+  }
+
+  .ratings h3 {
+    margin: 0px auto;
+    font-weight: 400;
+    color: aquamarine;
+  }
+
+  .descriptions {
+    color: aquamarine;
+    font-family: sans-serif;
+    width: 150px;
+  }
+
+  .descriptions h3 {
+    text-align: left;
+    font-size: 15px;
+    color: aquamarine;
+    list-style: circle;
+    margin-left: 0;
+  }
+
+  
+  .date {
+      font-size: 15px;
+      margin-left: 00px;
+      color: cyan;
+      font-family: sans-serif;
+      text-align: right;
+      width: 50px;
+  }
+
+  .advanced-title {
+    position: absolute;
+    bottom: 5px;
+    right: 2px;
+    padding: 5px 10px;
+    background-color: transparent;
+    color: darkgrey;
+    border: 0;
+    font-size: 16px;
+    z-index: 10000;
+  }
+
+  .blur-content {
+    top: 30%;
+    width: 80%;
+    left: 12%;
+  }
+
+  .reactions {
+    display: flex;
+    z-index: 1000;
+    justify-content: space-between;
+  }
+
+  .reaction {
+    width: 70px;
+    scale: 1.7;
+    margin-right: 15px;
+
+  }
+
+  .bottom-row {
+    margin-top: 40px;
+    display: flex;
+    z-index: 1000;
+    justify-content: space-evenly;
+  }
+
+  .delete-rating {
+    background-color: red;
+    border: none;
+    padding: 7px 0px;
+    border-radius: 5px;
+    color: cyan;
+    font-weight: 500;
+    z-index: 99999999;
+    font-size: 11px;
+    pointer-events: auto;
+    width: 120px;
+    margin-left: -40px;
+    position: absolute;
+  }
+
+  .delete-rating:hover {
+    background-color: darkred;
+  }
+
+  .reactions td {
+    font-size: 35px;
+    font-weight: 800;
+  }
+
+ 
+
+  .pagination button {
+    background-color: var(--button-color-one);
+    padding: 5px 30px;
+    border: none;
+    border-radius: 5px;
+    margin-top: 8px;
+    color: white;
+    font-size: 17px;
+    margin-right: 5px;
+  }
+
+  .back {
+    position: relative;
+    right: 7px;
+    top: 3px;
+  }
+
+  .forward {
+    position: relative;
+    left: 7px;
+    top: 2px;
+  }
+
+  .buttons-main {
+    display: flex;
+    justify-content: space-evenly;
+    gap: 10px;
+}
+
+.simpleViewPoster {
+  width: calc((900px / 5) - 20px);
+  height: auto;
+  border-radius: 3px;
+  border: 1px solid teal;
+}
+
+.smallScreenDate {
+  display: none;
+}
+
+
+
+  @media (max-width: 900px) {
+    .whole {
+        width: calc(95vw);
+        margin: auto;
+        padding: 15px 0px;
+        height: fit-content;
+        max-height: none;
+        overflow-x: hidden;
+        position: relative;
+        overflow-y: hidden;
+    }
+
+    .back-profile {
+      margin-left: 10px;
+    }
+
+    .table1, .table2 {
+      display: none;
+    }
+
+    .top-section {
+        display: grid;
+        flex-direction: column;
+        width: 100%; 
+        justify-content: center;
+    }
+
+    .topright {
+        gap: 10px;
+        margin: 0 auto;
+        flex-direction: row;
+        margin-top: 10px;
+        justify-content: space-between;
+        width: 90vw;
+    }
+    
+    .options {
+      width: calc(33.33% - 20px);
+      align-items: center;
+      margin: 0;
+      height: 27px;
+      flex: 1;
+    }
+
+    .buttons-main {
+        display: flex;
+        justify-content: space-evenly;
+        gap: 10px;
+        flex-grow: 1;
+        width: 100%;
+        margin: auto;
+    }
+
+    .filter-button {
+        color: white;
+        flex: 1;
+      }
+
+    .searchbar {
+        width: calc(33.33% - 20px);
+        font-size: 16px;
+        padding: 10px 5px;
+    }
+
+    .simple-view-parent {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .simpleViewPoster {
+      width: 100%;
+    }
+    
+
+    .movie {
+        height: fit-content;
+        padding: 10px 0;
+    }
+
+    .small-screen-score {
+        display: block;
+    }
+
+    .large-screen-score {
+        display: none;
+    }
+
+    .movie-poster-details {
+        height: fit-content;
+        width: 100%;
+    }
+
+    .movie-details {
+        width: 73vw;
+        max-height: none;
+        height: fit-content;
+    }
+
+    .movie-poster-details h1 {
+        font-size: 18px;
+        margin-top: 0px;
+    }
+
+    .truncated {
+        max-height: 100px;
+        font-size: 14px;
+        height: fit-content;
+        margin-bottom: 0px;
+        margin-top: 3px;
+        overflow-y: hidden;
+    }
+
+    .fullOverview {
+      max-height: none;
+      font-size: 14px;
+      height: fit-content;
+      margin-bottom: 0px;
+      margin-top: 3px;
+
+    }
+
+    .all-scores {
+        display: flex;
+    }
+
+    .blur-content {
+      top: 15%;
+      width: 70%;
+      left: 25%;
+      height: 100%;
+    }
+
+    .reactions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 0;
+
+    }
+
+    .reactions td {
+      font-size: 25px;
+    }
+
+    .reaction {
+      scale: 1.4;
+      margin-right: 8px;
+    }
+
+    .table-body {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .bottom-row {
+      flex-direction: column;
+      align-items: flex-start; 
+      text-align: left;
+      width: 150%;
+      left: 0%;
+      margin: 0;
+      margin-top: 0px;
+      position: relative;
+    }
+  
+    .bottom-row td:last-child {
+      margin-top: 10px; 
+      text-align: left; 
+    }
+  
+    .delete-rating {
+      margin-left: 0; 
+      position: relative;
+      left: 130%;
+      bottom: 170%;
+    }
+
+    .small-screen-date {
+      position: relative;
+    } 
+
+  
+    .small-screen-score {
+        font-size: 25px;
+        text-align: left;
+        height: fit-content;
+        padding: 0;
+        margin: 0;
+        line-height: 15px;
+        display: flex;
+    }
+
+    .score span {
+        font-size: 12px;
+        height: fit-content;
+        position: relative;
+        top: 3px;
+    }
+
+    .large-screen-ratings {
+        display: none;
+    }
+
+    .small-screen-ratings {
+        display: flex;
+        font-size: 15px;
+        justify-content: space-around;
+        width: 50vw;
+        color: aquamarine;
+    }
+
+    .small-screen-ratings h3 {
+        padding: 0;
+        margin: 0;
+        font-size: 17px;
+    }
+
+    .small-screen-ratings span {
+        margin: 0;
+    }
+
+    .small-screen-descriptions {
+        display: block;
+        text-align: left;
+        margin-top: 0px;
+      }
+
+    .descriptions li {
+        font-size: 14px;
+    }
+    
+    .large-screen-descriptions {
+      display: none;
+    }
+
+    .smallScreenDate {
+      display: block;
+    }
+
+    .date {
+        display: none;
+    }
+
+    .poster {
+        height: 130px;
+    }
+  }
+  
