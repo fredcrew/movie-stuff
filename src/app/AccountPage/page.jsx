@@ -107,33 +107,33 @@ function AccountPage() {
     fetchUserData();
   }, []);
 
-  if (loading) {
-    return (
-      <div
-        style={{
-          width: "100vw",
-          height: "100vh",
-          position: "absolute",
-          top: 0,
-          left: 0,
-          backgroundColor: "#1C1C1C",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          color: "darkgrey",
-        }}
-      >
-        <ClipLoader size={50} color="#3498db" />
-      </div>
-    );
-  }
-  //
   return (
-    <div id="accountpage">
-      <Header />
-      <AccountPageMain user={user} />
-      <Footer />
-    </div>
+    <>
+      {loading ? (
+        <div
+          style={{
+            width: "100vw",
+            height: "100vh",
+            position: "absolute",
+            top: 0,
+            left: 0,
+            backgroundColor: "#1C1C1C",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            color: "darkgrey",
+          }}
+        >
+          <ClipLoader size={50} color="#3498db" />
+        </div>
+      ) : (
+        <div id="accountpage">
+          <Header />
+          <AccountPageMain user={user} />
+          <Footer />
+        </div>
+      )}
+    </>
   );
 }
 
