@@ -90,7 +90,6 @@ function AccountPage() {
           setUser(data);
         } else if (response.status === 401) {
           setUser(null);
-          alert("You need to log in again.");
         } else {
           setUser(null);
           alert("An error occurred. Please try again.");

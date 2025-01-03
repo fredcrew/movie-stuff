@@ -52,6 +52,44 @@
   margin: 0;
 }
 
+.filmCardPromotion {
+  background: linear-gradient(135deg, rgb(11, 34, 41), rgb(70, 70, 100));
+  background-size: 400% 400%; 
+  animation: gradientGlow 3.5s ease infinite;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  transition: all 0.3s ease;
+}
+
+@keyframes gradientGlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.gradientBackground h1 {
+  color: white;
+  font-family: Verdana;
+  font-weight: 500;
+  font-size: 20px;
+  margin: 0 0 5px 0;
+}
+
+.gradientBackground h2 {
+  color: lightgray;
+  font-family: Verdana;
+  font-weight: 400;
+  font-size: 18px;
+  margin: 0;
+}
+
 
 
 
@@ -84,3 +122,10 @@
     border: 1px solid darkslategray;
   }
 }
+
+
+
+
+
+
+

@@ -1,16 +1,26 @@
 import React from "react";
 import "./Home.css";
+import Link from "next/link";
+import { checkIfUser } from "@/Fetches/isThereAUser";
 
-function BackgroundImage() {
+async function BackgroundImage() {
+  const isThereUser = await checkIfUser();
+
   return (
     <>
       <img
-        src="/nosferatu.jpg"
+        src="/anora.jpg"
         alt="Movie Stuff Film of the week"
         className="background-image"
       />
 
-      <h1 className="movie-title">Nosferatu</h1>
+      <h1 className="movie-title">Anora</h1>
+
+      {!isThereUser && (
+        <Link className="join-button" href="/AccountPage">
+          Join Movie Stuff for free!
+        </Link>
+      )}
     </>
   );
 }

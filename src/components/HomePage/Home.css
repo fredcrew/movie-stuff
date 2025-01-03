@@ -13,6 +13,26 @@
   margin: auto;
 }
 
+.join-button {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 35%;
+  padding: 11px 17px;
+  border-radius: 5px;
+  background-color: darkorange;
+  border: none;
+  color: white;
+  font-family: 'Roboto';
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.join-button:hover {
+  background-color: orangered;
+}
+
 
 .background-image {
   width: 100vw;
@@ -214,6 +234,20 @@ margin-bottom: 0;
     position: relative;
     width: 95%;
   }
+
+  .join-button {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 30%;
+    width: fit-content;
+    padding: 9px 14px;
+    border: none;
+    color: white;
+    font-family: 'Roboto';
+    font-size: 18px;
+  }
+  
   
 
   .background-image {

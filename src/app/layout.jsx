@@ -20,7 +20,7 @@ export default function RootLayout({ children }) {
           name="apple-mobile-web-app-status-bar-style"
           content="black-translucent"
         />
-        <meta name="theme-color" content="#1C1C1C" />
+        <meta name="theme-color" content="rgb(17, 43, 50)" />
 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link

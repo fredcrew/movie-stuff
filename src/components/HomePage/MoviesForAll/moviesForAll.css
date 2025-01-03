@@ -31,7 +31,7 @@
 }
 
 #movie-title, #movie-score {
-    color: white;
+    color: rgba(255, 255, 255, 0.8);
     position: relative;
     z-index: 1; 
     font-weight: 500;
