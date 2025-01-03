@@ -108,19 +108,17 @@ function HandleClickClient({ posterPath }) {
         });
 
         const colorThief = new ColorThief();
-        const dominantColor = colorThief.getColor(img); // Get the main dominant color
+        const dominantColor = colorThief.getColor(img);
 
-        // Calculate nearby colors by slightly adjusting the RGB values
         const generateNearbyColor = (color, factor) => {
           return color.map((component) =>
             Math.max(0, Math.min(255, component + factor))
           );
         };
 
-        const color1 = generateNearbyColor(dominantColor, 55); // Lighten the dominant color slightly
-        const color2 = generateNearbyColor(dominantColor, -55); // Darken the dominant color slightly
+        const color1 = generateNearbyColor(dominantColor, 55);
+        const color2 = generateNearbyColor(dominantColor, -55);
 
-        // Darken the colors to make them more suitable for a gradient
         const darkenColor = (color) => {
           const darkeningFactor = 0.25;
           return color.map((component) =>

@@ -222,14 +222,16 @@ function Header({ background = false }) {
     <>
       <header
         className={styles.header}
-        style={{
-          backgroundImage: background
-            ? "url('/MoanaBackgroundBlurred.jpg')"
-            : null,
-          boxShadow: background
-            ? "0 4px 15px rgba(0, 0, 0, 0.2), 0 0 10px rgba(75, 103, 220, 0.8)"
-            : "",
-        }}
+        style={
+          {
+            // backgroundImage: !background
+            //   ? "url('/MoanaBackgroundBlurred.jpg')"
+            //   : null,
+            // boxShadow: background
+            //   ? "0 4px 15px rgba(0, 0, 0, 0.2), 0 0 10px rgba(75, 103, 220, 0.8)"
+            //   : "",
+          }
+        }
       >
         <div className={styles["inner-header"]}>
           <Link href="/">

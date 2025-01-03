@@ -13,6 +13,7 @@
   border-radius: 10px;
   background-size: cover;
   background-position: center;
+  background-color: transparent;
 }
 
 .inner-header {
@@ -188,14 +189,15 @@
   .header {
     width: calc(100vw - 20px);
     margin: 0;
-    height: 33px;
+    height: 30px;
     border-radius: 0 0 2px 2px;
     top: 0;
     padding: 5px 10px;
     border: none;
     box-shadow: none;
     z-index: 1000;
-
+    background-color: #1C1C1C;
+  
   }
 
   .header-logo {
@@ -235,8 +237,7 @@
     width: 100vw; 
     height: 100vh; 
     background-color: rgba(0, 0, 0, 0.1);
-    backdrop-filter: blur(25px);   
-    -webkit-backdrop-filter: blur(25px);     
+    background-color: rgba(20, 20, 20, 0.8);
     z-index: 100; 
     }  
 
@@ -246,17 +247,17 @@
   }
 
   .header-link {
-    font-size: 32px;
+    font-size: 28px;
     padding: 10px 0 10px 0;
     width: 145px;
-    text-align: center;
+    text-align: left;
     align-items: center;
     display: flex;
-    justify-content: center;
     color: cyan;
     width: 100vw;
-    font-weight: 600;
-    font-family: sans-serif;
+    font-weight: 400;
+    font-family: 'Roboto';
+    margin-left: 30px;
   }
 
   .header-link:nth-child(1) {
@@ -276,18 +277,19 @@
     transition: width 0.5s ease-in-out, opacity 0.3s ease-in-out;
     position: absolute; 
     right: -43vw;
-    bottom: -15px;
+    bottom: -11px;
     transform-origin: right; 
   }
   
   .search-bar-expanded {
     width: 45vw;
     opacity: 1;
-    background-color: darkgrey;
+    background-color: transparent;
     color: white;
     font-size: 16px;
     font-weight: 500;
     height: 20px;
+    border: 1px solid teal;
   }
 
   .searchDropdown {
@@ -295,8 +297,6 @@
     left: -23px;
     top: 10px;
   }
-
-  
 
   .search-bar-expanded::placeholder {
     color: white;

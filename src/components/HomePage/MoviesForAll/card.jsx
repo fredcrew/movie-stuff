@@ -32,6 +32,8 @@ function MovieCard({ movieData }) {
         backgroundImage: `url(https://image.tmdb.org/t/p/w300/${movieData.poster_path})`,
       }}
     >
+      <div className="background-overlay"></div>
+
       <h1 id="movie-title">
         {movieData.title.length > 40
           ? movieData.title.slice(0, 40) + "..."

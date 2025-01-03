@@ -7,9 +7,9 @@
 
 .filmCard {
   width: 430px;
-  height: 95px;
+  height: 80px;
   background-color: rgb(50, 50, 50);
-  border-radius: 10px;
+  border-radius: 7px;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
   padding: 5px;
   display: flex;
@@ -22,7 +22,7 @@
 }
 
 .filmCard img {
-  height: 95px;
+  height: 80px;
   width: auto;
   border-radius: 5px;
 }
@@ -40,7 +40,7 @@
   color: darkgray;
   font-family: Verdana;
   font-weight: 400;
-  font-size: 22px;
+  font-size: 20px;
   margin: 0;
 }
 
@@ -48,7 +48,7 @@
   color: grey;
   font-family: Verdana;
   font-weight: 400;
-  font-size: 21px;
+  font-size: 19px;
   margin: 0;
 }
 
@@ -78,7 +78,6 @@
   .filmCard {
     position: relative;
     overflow: hidden;
-    border-radius: 12px;
     width: 90vw;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
     transition: transform 0.3s ease;
