@@ -5,12 +5,14 @@ import { NextResponse } from "next/server";
 export async function GET(req) {
   try {
     const tokenCookie = req.cookies.get("token");
+
     if (!tokenCookie) {
       return NextResponse.json(
         { error: "Unauthorized: No token provided" },
         { status: 401 }
       );
     }
+
     const JWT = tokenCookie.value;
     const decodedToken = jwt.verify(JWT, secret);
     const UserID = decodedToken.id;
