@@ -73,7 +73,6 @@ export async function GET(req) {
     });
 
     if (conversation) {
-      // Decrypt messages
       const decryptedMessages = conversation.Messages.map((message) => {
         const decryptedContent = CryptoJS.AES.decrypt(
           message.Message,
@@ -82,7 +81,7 @@ export async function GET(req) {
         return {
           Sender: message.Sender,
           Message: decryptedContent,
-          Timestamp: message.Timestamp, // Include any additional fields
+          Timestamp: message.Timestamp,
         };
       });
 

@@ -1,0 +1,134 @@
+.poll-parent {
+    width: 60%;
+    margin: 0 auto;
+    margin-top: 50px;
+}
+
+.poll-parent h2 {
+    text-align: center;
+    color: darkgrey;
+    font-size: 14px;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.poll-question {
+    text-align: center;
+    color: white;
+    font-family: 'Roboto';
+    margin-top: 0;
+}
+
+.poll-answers {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 5px;
+}
+
+.poll-answer {
+    width: 100%;
+    height: 35px;
+    position: relative;
+    background-color: blue;;
+    border: none;
+    border-radius: 3px;
+    background-color: transparent;
+    transition: all 0.2s ease-in-out;
+}
+
+.poll-answer button {
+    width: 100%;
+    height: 35px;
+    font-size: 17px;
+    font-family: 'Roboto';
+    color: darkslategray;
+    font-weight: 500;
+    background-color: transparent;
+    border: none;
+}
+
+.poll-answer:hover {
+    transform: scale(0.95);
+}
+
+.poll-answer:nth-child(1) {
+    background-color: orange;
+}
+
+.poll-answer:nth-child(2) {
+    background-color: lightblue;
+}
+
+.poll-answer:nth-child(3) {
+    background-color: darkkhaki;
+}
+
+.poll-answer:nth-child(4) {
+    background-color: darkseagreen;
+}
+
+.poll-answer:nth-child(5) {
+    background-color: lavenderblush;
+}
+
+.poll-answer:nth-child(6) {
+    background-color: green;
+}
+
+.result-bar {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 35px;
+    border-radius: 3px;
+    background-color: rgba(40, 40, 40, 0.5);
+    color: white;
+    font-weight: 600;
+    text-align: center;
+    line-height: 35px;
+    font-size: 16px;
+}
+
+
+
+
+
+
+@media (max-width: 900px) {
+
+    .poll-parent {
+        width: 95%;
+        margin-top: 50px;
+    }
+
+    .poll-answer {
+        width: 100%;
+        height: 43px;
+        position: relative;
+        background-color: darkgreen;
+        border: none;
+        border-radius: 3px;
+        background-color: transparent;
+        transition: all 0.2s ease-in-out;
+    }
+    
+    .poll-answer button {
+        height: 43px;
+        border-radius: 3px;
+        font-size: 17px;
+    }
+
+    .result-bar {
+        height: 43px;
+        line-height: 43px;
+        font-size: 18px;
+    }
+
+
+    .poll-answers {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 7px;
+    }
+
+}
