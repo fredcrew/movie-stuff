@@ -328,19 +328,41 @@ function Profile({
           </section>
         </>
       ) : (
-        <h1
-          style={{
-            color: "lightgrey",
-            width: "90%",
-            textAlign: "center",
-            height: "fit-content",
-            fontFamily: "sans-serif",
-            fontSize: "17px",
-            margin: "20px 0 0 5%",
-          }}
+        <div
+          style={{ display: "flex", flexDirection: "column", marginTop: 40 }}
         >
-          Profile will appear when a first review has been completed
-        </h1>
+          <h1
+            style={{
+              color: "lightgrey",
+              width: "90%",
+              textAlign: "center",
+              height: "fit-content",
+              fontFamily: "sans-serif",
+              fontSize: "17px",
+              margin: "20px 0 0 5%",
+            }}
+          >
+            Profile will appear when a first review has been completed
+          </h1>
+          <button
+            onClick={settingsClick}
+            className={styles["no-profile-settings-button"]}
+            style={{
+              color: "white",
+              borderRadius: 5,
+              border: "none",
+              height: 20,
+              width: "140px",
+              textAlign: "center",
+              height: "fit-content",
+              fontFamily: "sans-serif",
+              fontSize: "17px",
+              margin: "10px auto",
+            }}
+          >
+            Settings
+          </button>
+        </div>
       )}
 
       <div

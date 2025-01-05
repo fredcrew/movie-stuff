@@ -279,6 +279,15 @@ to {
 }
 
 
+.no-profile-settings-button {
+    background-color: darkslategray;
+    transition: all 0.2s ease-in-out;
+}
+
+.no-profile-settings-button:hover {
+    transform: scale(1.1);
+}
+
 
 
 @media (max-width: 900px) {

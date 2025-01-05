@@ -1,7 +1,8 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { uploadFiles } from "@/Functions/UploadFile";
 import Link from "next/link";
-import styles from "./AccountPageMain.module.css";
+import styles from "./LoginPage.module.css";
+import ProfilePicture from "../UserImages/ProfilePicture";
 
 function LoginPage({ activeSection, signUpSection, setSignUpSection }) {
   const [profilePicUrl, setProfilePicUrl] = useState();
@@ -13,11 +14,9 @@ function LoginPage({ activeSection, signUpSection, setSignUpSection }) {
   });
 
   const [signUpFormData, setSignUpFormData] = useState({
-    FirstName: "",
-    LastName: "",
+    FullName: "",
     Email: "",
     UserName: "",
-    Age: 0,
     Password: "",
     RepeatPassword: "",
   });
@@ -100,7 +99,7 @@ function LoginPage({ activeSection, signUpSection, setSignUpSection }) {
       [type]: file,
     }));
 
-    setProfilePicUrl(file.name);
+    setProfilePicUrl(URL.createObjectURL(file));
   };
 
   async function handleSignUpSubmit(event) {
@@ -119,12 +118,10 @@ function LoginPage({ activeSection, signUpSection, setSignUpSection }) {
       !signUpFormData.Password ||
       !signUpFormData.RepeatPassword ||
       !signUpFormData.UserName ||
-      !signUpFormData.FirstName ||
-      !signUpFormData.LastName ||
-      !signUpFormData.Email ||
-      !signUpFormData.Age
+      !signUpFormData.FullName ||
+      !signUpFormData.Email
     ) {
-      setSignUpMessage("Passwords Fill Out All forms");
+      setSignUpMessage("Fill Out All forms");
 
       setTimeout(() => {
         setSignUpMessage("");
@@ -237,28 +234,15 @@ function LoginPage({ activeSection, signUpSection, setSignUpSection }) {
             >
               <div className={styles["input-group"]}>
                 <label htmlFor="first-name" className={styles["input-label"]}>
-                  First Name
+                  Full Name
                 </label>
                 <input
                   type="text"
-                  id="first-name"
-                  name="FirstName"
+                  id="full-name"
+                  name="FullName"
                   onChange={handleChange}
                   className={styles["input-field"]}
-                  placeholder="Enter your first name"
-                />
-              </div>
-              <div className={styles["input-group"]}>
-                <label htmlFor="surname" className={styles["input-label"]}>
-                  Surname
-                </label>
-                <input
-                  type="text"
-                  id="surname"
-                  name="LastName"
-                  onChange={handleChange}
-                  className={styles["input-field"]}
-                  placeholder="Enter your surname"
+                  placeholder="Enter your Full name"
                 />
               </div>
               <div className={styles["input-group"]}>
@@ -285,21 +269,6 @@ function LoginPage({ activeSection, signUpSection, setSignUpSection }) {
                   onChange={handleChange}
                   className={styles["input-field"]}
                   placeholder="Choose a username"
-                />
-              </div>
-              <div className={styles["input-group"]}>
-                <label htmlFor="username" className={styles["input-label"]}>
-                  Age
-                </label>
-                <input
-                  type="number"
-                  min={0}
-                  max={100}
-                  id="age"
-                  name="Age"
-                  onChange={handleChange}
-                  className={styles["input-field"]}
-                  placeholder="Enter your age"
                 />
               </div>
               <div className={styles["input-group"]}>
@@ -335,7 +304,9 @@ function LoginPage({ activeSection, signUpSection, setSignUpSection }) {
                 Create Account
               </button>{" "}
             </form>
-            <h3 className={styles["bottom-text"]}>{signUpMessage}</h3>
+            {signUpMessage && (
+              <h3 className={styles["bottom-text"]}>{signUpMessage}</h3>
+            )}
             <p className={styles["sign-in-prompt"]}>
               Already have an account?{" "}
               <span
@@ -347,40 +318,64 @@ function LoginPage({ activeSection, signUpSection, setSignUpSection }) {
             </p>
           </nav>
 
-          <form
-            className={styles["profile-section"]}
-            style={{ display: showingCreateProfile ? "grid" : "none" }}
-            onSubmit={(e) => handleSubmit(e)}
-          >
-            <h2 className={styles["section-header"]}>Create Your Profile</h2>
+          {showingCreateProfile && (
+            <form
+              className={styles["profile-section"]}
+              onSubmit={(e) => handleSubmit(e)}
+            >
+              <h2
+                className={styles["section-header"]}
+                style={{ marginBottom: "0px" }}
+              >
+                Upload Profile Picture
+              </h2>
 
-            <div className={styles["profile-pic-upload"]}>
+              <div className={styles["profile-pic-upload"]}>
+                <div className={styles["profile-pic-placeholder"]}>
+                  {profilePicUrl ? (
+                    <img
+                      src={profilePicUrl}
+                      alt="Profile Picture"
+                      className={styles["profile-pic-image"]}
+                    />
+                  ) : (
+                    <div className={styles["profile-pic-image"]}>
+                      <ProfilePicture
+                        user={{
+                          ProfilePicture: "",
+                          firstName: signUpFormData.FullName.split(" ")[0],
+                          lastName: signUpFormData.FullName.split(" ")
+                            .slice(1)
+                            .join(" "),
+                        }}
+                        HEIGHT={120}
+                        fontSize={70}
+                      />
+                    </div>
+                  )}
+                </div>
+                <input
+                  type="file"
+                  id="profile-pic-upload"
+                  className={styles["upload-input"]}
+                  onChange={(e) => handleImageUpload("ProfilePicture", e)}
+                />
+              </div>
               <label
                 htmlFor="profile-pic-upload"
                 className={styles["upload-label"]}
               >
-                Upload Profile Picture
+                Upload New Profile Picture
               </label>
-              <div className={styles["profile-pic-placeholder"]}>
-                <img
-                  src={profilePicUrl}
-                  alt="Profile Picture"
-                  className={styles["profile-pic-image"]}
-                />
-              </div>
-              <input
-                type="file"
-                id="profile-pic-upload"
-                className={styles["upload-input"]}
-                onChange={(e) => handleImageUpload("ProfilePicture", e)}
-              />
-            </div>
-            <h3 className={styles["bottom-text"]}>{signUpMessage}</h3>
+              {signUpMessage && (
+                <h3 className={styles["bottom-text"]}>{signUpMessage}</h3>
+              )}
 
-            <button type="submit" className={styles["submit-button"]}>
-              Create Profile
-            </button>
-          </form>
+              <button type="submit" className={styles["submit-button"]}>
+                Create Profile
+              </button>
+            </form>
+          )}
         </div>
       )}
     </>

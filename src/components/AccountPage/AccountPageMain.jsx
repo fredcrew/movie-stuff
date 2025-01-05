@@ -138,61 +138,7 @@ function AccountPageMain({ user }) {
 
   return (
     <>
-      {isValidSection && (
-        <>
-          {/* <nav className={styles["sections-nav"]}>
-            <button
-              onClick={() => setActiveSection("profile")}
-              style={{
-                backgroundColor:
-                  activeSection === "profile" ? "grey" : "transparent",
-                color: activeSection === "profile" ? "white" : "darkgrey",
-              }}
-            >
-              Profile
-            </button>
-            <button
-              onClick={() => setActiveSection("ratings")}
-              style={{
-                backgroundColor:
-                  activeSection === "ratings" ? "grey" : "transparent",
-                color: activeSection === "ratings" ? "white" : "darkgrey",
-              }}
-            >
-              Ratings
-            </button>
-            <button
-              onClick={() => setActiveSection("account")}
-              style={{
-                backgroundColor:
-                  activeSection === "account" ? "grey" : "transparent",
-                color: activeSection === "account" ? "white" : "darkgrey",
-              }}
-            >
-              Account
-              {requestedNumber > 0 && (
-                <div className={styles["notification-circle"]}>
-                  <h1 className={styles["notification-count"]}>
-                    {requestedNumber}
-                  </h1>
-                </div>
-              )}
-            </button>
-
-            <button
-              onClick={() => setActiveSection("settings")}
-              style={{
-                backgroundColor:
-                  activeSection === "settings" ? "grey" : "transparent",
-                color: activeSection === "settings" ? "white" : "darkgrey",
-              }}
-            >
-              Settings
-            </button>
-          </nav> */}
-          {components[activeSection]}
-        </>
-      )}
+      {isValidSection && <>{components[activeSection]}</>}
 
       <LoginPage
         activeSection={activeSection}

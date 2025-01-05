@@ -17,6 +17,7 @@
     color: white;
     font-family: 'Roboto';
     margin-top: 0;
+    font-size: 23px;
 }
 
 .poll-answers {
@@ -52,11 +53,11 @@
 }
 
 .poll-answer:nth-child(1) {
-    background-color: orange;
+    background-color: lightblue;
 }
 
 .poll-answer:nth-child(2) {
-    background-color: lightblue;
+    background-color: var(--button-color-one-hover);
 }
 
 .poll-answer:nth-child(3) {
@@ -64,11 +65,11 @@
 }
 
 .poll-answer:nth-child(4) {
-    background-color: darkseagreen;
+    background-color: cadetblue;
 }
 
 .poll-answer:nth-child(5) {
-    background-color: lavenderblush;
+    background-color: teal;
 }
 
 .poll-answer:nth-child(6) {

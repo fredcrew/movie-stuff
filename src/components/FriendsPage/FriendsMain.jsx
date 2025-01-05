@@ -85,8 +85,9 @@ function FriendsMain() {
       try {
         const response = await fetch("/api/getUserData");
 
-        if (response.status === 201) {
+        if (response.status === 200) {
           const data = await response.json();
+
           setUserData(data);
           setLoading(false);
         } else {

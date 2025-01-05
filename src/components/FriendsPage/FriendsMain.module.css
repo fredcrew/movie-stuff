@@ -47,6 +47,7 @@
     margin: 0 auto;
     z-index: 2;
     position: relative;
+    min-height: 38px;
   }
 
   .home-button-top-bar {
