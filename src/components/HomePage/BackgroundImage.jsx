@@ -9,12 +9,12 @@ async function BackgroundImage() {
   return (
     <>
       <img
-        src="/anora.jpg"
+        src="/carryon.jpg"
         alt="Movie Stuff Film of the week"
         className="background-image"
       />
 
-      <h1 className="movie-title">Anora</h1>
+      <h1 className="movie-title">Carry-On</h1>
 
       {!isThereUser && (
         <Link className="join-button" href="/AccountPage">
