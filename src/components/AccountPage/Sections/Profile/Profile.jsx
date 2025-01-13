@@ -256,6 +256,23 @@ function Profile({
 
             {friendData ? (
               <>
+                {isCurrentUser && (
+                  <Link
+                    href="/AccountPage/stats"
+                    className={styles["view-all-button"]}
+                    style={{
+                      textAlign: "right",
+                      marginTop: 30,
+                      width: "fit-content",
+                      marginLeft: "auto",
+                      textDecoration: "none",
+                      fontSize: 15,
+                    }}
+                  >
+                    View More
+                  </Link>
+                )}
+
                 <section className={styles["profile-details"]}>
                   <div>
                     <div className={styles["detail"]}>

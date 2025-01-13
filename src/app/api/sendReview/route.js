@@ -6,6 +6,34 @@ const secret = process.env.JWT_SECRET;
 import filmModel from "../../../models/FilmDataModel";
 import mongoose from "mongoose";
 import { filmAttributes } from "@/Functions/FilmAttributes";
+const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
+
+async function fetchDetails(movieId, type) {
+  try {
+    const response = await fetch(
+      `https://api.themoviedb.org/3/${type}/${movieId}/credits?api_key=${apiKey}`
+    );
+    const data = await response.json();
+    if (!data?.crew) {
+      console.error(`Invalid data for movie ID ${movieId}`, data);
+      return { director: { name: null, profile_path: null } };
+    }
+
+    const directorMem =
+      data.crew.find((member) => member.job === "Director") ||
+      data.crew.find((member) => member.department === "Directing");
+
+    return {
+      director: {
+        name: directorMem?.name || null,
+        profile_path: directorMem?.profile_path || null,
+      },
+    };
+  } catch (error) {
+    console.error(`Error fetching details for movie ID ${movieId}:`, error);
+    return { director: { name: null, profile_path: null } };
+  }
+}
 
 export async function POST(req) {
   const session = await mongoose.startSession();
@@ -40,6 +68,11 @@ export async function POST(req) {
       .session(session);
 
     if (!userReviewDocument) {
+      const castDirector = await fetchDetails(mediaId, MediaType);
+
+      const director = castDirector.director;
+      const cast = castDirector.castMems;
+
       userReviewDocument = new userRated({
         UserId: UserID,
         Reviews: [
@@ -54,6 +87,8 @@ export async function POST(req) {
             PublicShare,
             FriendsShare,
             Genres: genres,
+            cast,
+            director,
             ReleaseDate: releaseDate,
             Runtime: Number(runtime),
             Title: title,
@@ -77,6 +112,8 @@ export async function POST(req) {
         PublicShare,
         FriendsShare,
         Genres: genres,
+        cast,
+        director,
         ReleaseDate: releaseDate,
         Runtime: Number(runtime),
         Title: title,

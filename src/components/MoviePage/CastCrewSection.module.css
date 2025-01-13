@@ -101,8 +101,10 @@
       left: 0; 
       width: 100vw; 
       height: 100vh; 
-      backdrop-filter: blur(15px);    
-      -webkit-backdrop-filter: blur(15px);    
+      /* backdrop-filter: blur(15px);    
+      -webkit-backdrop-filter: blur(15px);     */
+      background-color: rgba(20, 20, 20, 0.8);
+
       z-index: 1000; 
       padding: 20px;
       padding-top: 10px;
@@ -138,15 +140,16 @@
     font-weight: 600;
   }
 
+
   .person-top h2 {
     color: darkgrey;
     font-family: var(--font-two);
-    font-size: 17px;
+    font-size: 15px;
     margin: 4px;
     font-weight: 400;
   }
 
-  .person-overview h1, .person-films-section h1 {
+  .person-overview h1, .person-films-section h1, .genres-section h1 {
     font-size: 19px;
     color: darkgrey;
     font-family: var(--font-one);
@@ -154,6 +157,7 @@
     margin-top: 8px;
     margin-bottom: 8px;
   }
+
 
   .person-films-image {
     width: 100px;
@@ -245,6 +249,11 @@
 
   }
 
+  .genres-section {
+    width: var(--content-width);
+    max-width: var(--desktop-width);
+  }
+
 
 
   @media (min-width: 900px) {
@@ -325,11 +334,11 @@
     }
 
     .person-top h1 {
-      font-size: 30px;
+      font-size: 24px;
     }
 
     .person-top h2 {
-      font-size: 23px;
+      font-size: 18px;
     }
   }
   

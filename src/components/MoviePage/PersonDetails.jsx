@@ -4,6 +4,14 @@ import HandleClick from "@/Functions/HandleClick";
 import styles from "./CastCrewSection.module.css";
 const img_url = "https://image.tmdb.org/t/p/w500";
 import { enableScroll } from "@/Functions/Scroll";
+import {
+  BarChart,
+  Bar,
+  Tooltip,
+  ResponsiveContainer,
+  LabelList,
+  XAxis,
+} from "recharts";
 
 function PersonDetails({
   personDetails,
@@ -40,7 +48,12 @@ function PersonDetails({
                   ? "Actor"
                   : personDetails.knownForDep}
               </h2>
-              <h2>Birthday: {personDetails.BirthDay}</h2>
+              <h2>Birth Year: {personDetails.BirthDay.slice(0, 4)}</h2>
+              <h2>Number of Credits: {personDetails.numberCredits}</h2>
+              <h2>
+                Average Rating: {(personDetails.averageRating * 10).toFixed(0)}%
+              </h2>
+              <h2>Latest: {personDetails.latest}</h2>
             </div>
           </div>
           <div className={styles["person-overview"]}>
@@ -138,6 +151,30 @@ function PersonDetails({
                 <div style={{ color: "white" }}>No Results</div>
               )}
             </div>
+          </div>
+
+          <div
+            className={styles["genres-section"]}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h1 style={{ marginTop: "30px" }}>Credits By Genre</h1>
+            <ResponsiveContainer
+              width="100%"
+              height={350}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <BarChart
+                data={personDetails.genres}
+                margin={{ top: 20, right: 0, left: 0, bottom: 0 }}
+                barCategoryGap="1%"
+              >
+                <Tooltip />
+                <XAxis dataKey="0" />
+                <Bar dataKey="1" fill="#8884d8" radius={[10, 10, 0, 0]}>
+                  <LabelList dataKey="1" position="top" />
+                </Bar>
+              </BarChart>
+            </ResponsiveContainer>
           </div>
         </div>
       ) : (

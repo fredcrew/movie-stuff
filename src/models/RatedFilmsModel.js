@@ -26,6 +26,17 @@ const UserRatedSchema = new mongoose.Schema(
         ReleaseDate: String,
         Runtime: { type: Number, default: 0 },
         Comments: { type: Array, default: [] },
+        cast: {
+          type: [{ name: String, profile_path: String }],
+          default: [],
+        },
+        director: {
+          type: {
+            name: String,
+            profile_path: String,
+          },
+          default: {},
+        },
         MediaType: String,
         updatedAt: {
           type: Date,
