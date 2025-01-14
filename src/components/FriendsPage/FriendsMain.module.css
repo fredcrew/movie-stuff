@@ -263,24 +263,40 @@
     display: none;
   }
 
+
+
   .recent-films-section {
-    width: 95vw;
+    width: 100vw;
     margin-top: 0%;
-    height: 88%;
+    height: 91%;
+    overflow-x: hidden;
+    position: relative;
+    bottom: 15px;
+    scroll-snap-type: none;
+  }
+
+  .movie-profile-picture {
+    position: absolute;
+    top: 10px;
+    left: 5px;
   }
 
   .recent-film {
-    width: 85vw;
-    scroll-snap-align: start;
-
+    width: 100vw;
+    max-height: 80%;
   }
 
   .recent-film-poster {
-    width: 100%;
+    width: calc(100% - 2px);
+    height: 70%;
+    object-fit: cover;
   }
 
   .recent-film-bottom {
-    width: 84vw;
+    width: 100vw;
+    position: relative;
+    padding-bottom: 1px;
+
   }
 
   .searchSection {

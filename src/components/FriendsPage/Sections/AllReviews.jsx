@@ -50,6 +50,7 @@ function AllReviews({ friends }) {
             };
           })
         );
+
         return reviewsWithDetails;
       } else {
         console.log("No reviews found for", friendUserName);
@@ -89,11 +90,11 @@ function AllReviews({ friends }) {
           friendReviews.map((review) => (
             <div className={styles["recent-film"]} key={review.movieData.title}>
               <div className={styles["recent-film-top"]}>
-                <div className={styles["profile-picture"]}>
+                <div
+                  className={`${styles["profile-picture"]} ${styles["movie-profile-picture"]}`}
+                >
                   <ProfilePicture user={review} fontSize={14} HEIGHT={25} />
                 </div>
-                <h1>•</h1>
-                <h1>20 Hrs</h1>
               </div>
               <img
                 src={imageURL + review.movieData.poster_path}

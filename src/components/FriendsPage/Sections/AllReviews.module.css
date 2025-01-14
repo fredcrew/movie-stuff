@@ -84,13 +84,17 @@
 
 @media (max-width: 900px) {
 
+    .recent-films-section {
+        background-color: yellow;
+    }
+
     .film-parent {
         align-items: center;
         justify-content: center;
     }
 
     .movie-poster {
-        width: 75vw;
+        width: 100vw;
         height: auto;
     }
 
