@@ -14,6 +14,7 @@ async function fetchDetails(movieId, type) {
       `https://api.themoviedb.org/3/${type}/${movieId}/credits?api_key=${apiKey}`
     );
     const data = await response.json();
+
     if (!data?.crew) {
       console.error(`Invalid data for movie ID ${movieId}`, data);
       return { director: { name: null, profile_path: null } };
@@ -100,6 +101,11 @@ export async function POST(req) {
       var existingReviewIndex = userReviewDocument.Reviews.findIndex(
         (review) => review.mediaId === Number(mediaId)
       );
+
+      const castDirector = await fetchDetails(mediaId, MediaType);
+
+      const director = castDirector.director;
+      const cast = castDirector.castMems;
 
       const newReview = {
         mediaId,
