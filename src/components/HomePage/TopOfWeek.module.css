@@ -91,6 +91,31 @@
 }
 
 
+.reviews-button {
+  background: linear-gradient(135deg, rgba(70, 60, 70, 0.6), rgba(100, 90, 100, 0.6));
+  text-decoration: none;
+  border: 1px solid teal;
+  width: var(--desktop-width);
+  width: 30%;
+  padding: 10px 0px;
+  margin: auto;
+  margin-top: 20px;
+  border-radius: 7px;
+  transition: all 0.3s ease-in-out;
+}
+
+.reviews-button a {
+  text-decoration: none;
+  color: white;
+  font-size: 15px;
+  text-align: center;
+}
+
+.reviews-button:hover {
+  transform: scale(1.05);
+}
+
+
 
 
 
@@ -120,6 +145,13 @@
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
     transition: transform 0.3s ease;
     border: 1px solid darkslategray;
+  }
+
+  .reviews-button {
+    width: 100%;
+    width: 90%;
+    position: relative;
+    right: 4px;
   }
 }
 

@@ -1,7 +1,7 @@
 import styles from "./page.module.css";
 import Header from "../components/Header/Header";
-import HomeTop from "../components/HomePage/HomeTop";
 import Footer from "../components/Footer/Footer";
+import HomeMain from "@/components/HomePage/Home";
 
 export default function Home() {
   return (
@@ -10,7 +10,7 @@ export default function Home() {
         <header className={styles["header"]}>
           <Header background={true} />
         </header>
-        <HomeTop />
+        <HomeMain />
         <footer>
           <Footer />
         </footer>

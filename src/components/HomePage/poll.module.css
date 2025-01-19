@@ -1,5 +1,5 @@
 .poll-parent {
-    width: 60%;
+    width: var(--desktop-width);
     margin: 0 auto;
     margin-top: 50px;
 }

@@ -107,6 +107,29 @@
   transition: transform 0.4s;
 }
 
+.reviews-button {
+  background-color: dimgray;
+  text-decoration: none;
+  width: var(--desktop-width);
+  width: 25%;
+  padding: 7px 0px;
+  margin: auto;
+  margin-top: 20px;
+  border-radius: 7px;
+  transition: all 0.3s ease-in-out;
+}
+
+.reviews-button a {
+  text-decoration: none;
+  color: white;
+  font-size: 15px;
+  text-align: center;
+}
+
+.reviews-button:hover {
+  transform: scale(1.05);
+}
+
 
 .trending-header {
   font-family: 'Roboto';
@@ -227,6 +250,10 @@ margin-bottom: 0;
 
   .image-details-whole {
     display: none;
+  }
+
+  .reviews-button {
+    width: 90%;
   }
 
   .trending-header {

@@ -14,8 +14,9 @@ import BackgroundImage from "./BackgroundImage";
 import GenreMovies from "./MoviesForAll/genreFilms";
 import Features from "./features";
 import WeeklyPoll from "./Poll";
+import Link from "next/link";
 
-async function HomeTop() {
+async function HomeMain() {
   const trendingMovies = await getTrendingMovies();
   const trendingShows = await getTrendingShows();
   const nowPlaying = await getNowPlaying();
@@ -97,7 +98,6 @@ async function HomeTop() {
 
         <GenreMovies />
 
-        {/* <header className="trending-header">Recent News</header> */}
         <div className="news-list">
           {news.map((article, index) => (
             <a
@@ -119,4 +119,4 @@ async function HomeTop() {
   );
 }
 
-export default HomeTop;
+export default HomeMain;
