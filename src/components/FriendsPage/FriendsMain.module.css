@@ -124,7 +124,7 @@
     bottom: 1px;
   }
 
-  .recent-films-section {
+  /* .recent-films-section {
     margin: 0 auto;
     margin-top: 20px;
     height: 98%;
@@ -194,7 +194,7 @@
     color: #ccc;
     font-size: 13px;
     margin-top: 0;
-  }
+  } */
 
 
   .profile-section {
@@ -265,7 +265,7 @@
 
 
 
-  .recent-films-section {
+  /* .recent-films-section {
     width: 100vw;
     margin-top: 0%;
     height: 91%;
@@ -297,7 +297,7 @@
     position: relative;
     padding-bottom: 1px;
 
-  }
+  } */
 
   .searchSection {
     position: absolute;

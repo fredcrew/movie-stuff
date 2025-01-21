@@ -104,15 +104,7 @@ function Reviews() {
               <div className={styles["bottom-section"]}>
                 <div className={styles["prof-stars"]}>
                   <div className={styles["prof"]}>
-                    <ProfilePicture
-                      fontSize={15}
-                      HEIGHT={26}
-                      user={{
-                        firstName: "f",
-                        lastName: "c",
-                        ProfilePicture: "",
-                      }}
-                    />
+                    <ProfilePicture fontSize={15} HEIGHT={26} user={review} />
                   </div>
                   <div className={styles["stars"]}>
                     <Stars size={1} score={review.Rating || 0} />

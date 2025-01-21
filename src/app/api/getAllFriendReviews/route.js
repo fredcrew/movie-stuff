@@ -3,6 +3,9 @@ import jwt from "jsonwebtoken";
 import connectDb from "@/lib/dbConnect";
 import friendsModel from "@/models/FriendsModel";
 import userRated from "@/models/RatedFilmsModel";
+import UserModel from "@/models/userModel";
+import cryptoJS from "crypto-js";
+const key = process.env.ENCRYPTION_KEY;
 
 const secret = process.env.JWT_SECRET;
 
@@ -30,6 +33,16 @@ export async function GET(req) {
         UserId: friend.FriendID,
       });
 
+      const user = await UserModel.findById(friend.FriendID);
+
+      const firstName = cryptoJS.AES.decrypt(user.FirstName, key).toString(
+        cryptoJS.enc.Utf8
+      );
+
+      const lastName = cryptoJS.AES.decrypt(user.LastName, key).toString(
+        cryptoJS.enc.Utf8
+      );
+
       if (friendRatedModel) {
         const today = new Date();
         const oneMonthAgo = new Date();
@@ -45,6 +58,9 @@ export async function GET(req) {
               Title: review.Title,
               PosterPath: review.PosterPath,
               UserId: friend.FriendID,
+              firstName,
+              lastName,
+              ProfilePicture: user?.ProfilePicture,
             });
           }
         });
