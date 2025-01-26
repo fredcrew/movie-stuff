@@ -73,10 +73,15 @@ export async function GET(req) {
 
     let totalRating = 0;
     let ratingCounts = {
+      0.5: 0,
       1: 0,
+      1.5: 0,
       2: 0,
+      2.5: 0,
       3: 0,
+      3.5: 0,
       4: 0,
+      4.5: 0,
       5: 0,
     };
 
@@ -84,9 +89,9 @@ export async function GET(req) {
       let rating = Number(review.Rating);
       totalRating += rating;
 
-      if (rating % 1 !== 0) {
-        rating = Math.ceil(rating);
-      }
+      // if (rating % 1 !== 0) {
+      //   rating = Math.ceil(rating);
+      // }
 
       if (!ratingCounts[rating]) {
         ratingCounts[rating] = 0;
@@ -94,10 +99,31 @@ export async function GET(req) {
       ratingCounts[rating] += 1;
     });
 
-    const formattedRatingCounts = Object.keys(ratingCounts).map((rating) => ({
-      rating: parseInt(rating),
-      count: ratingCounts[rating],
-    }));
+    const formattedRatingCounts = Object.keys(ratingCounts)
+      .map((rating) => ({
+        rating: Number(rating),
+        count: ratingCounts[Number(rating)],
+      }))
+      .sort((a, b) => a.rating - b.rating);
+
+    // friendRatedModel.Reviews.forEach((review) => {
+    //   let rating = Number(review.Rating);
+    //   totalRating += rating;
+
+    //   if (rating % 1 !== 0) {
+    //     rating = Math.ceil(rating);
+    //   }
+
+    //   if (!ratingCounts[rating]) {
+    //     ratingCounts[rating] = 0;
+    //   }
+    //   ratingCounts[rating] += 1;
+    // });
+
+    // const formattedRatingCounts = Object.keys(ratingCounts).map((rating) => ({
+    //   rating: parseInt(rating),
+    //   count: ratingCounts[rating],
+    // }));
 
     const averageRating =
       friendRatedModel.Reviews.length > 0

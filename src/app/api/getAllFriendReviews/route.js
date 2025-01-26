@@ -67,8 +67,6 @@ export async function GET(req) {
       }
     }
 
-    console.log(reviews);
-
     reviews.sort((a, b) => new Date(a.updatedAt) - new Date(b.updatedAt));
     reviews.reverse();
 
