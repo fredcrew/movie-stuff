@@ -28,9 +28,9 @@
   .edit-button {
     background: darkslategray;
     color: white;
-    padding: 6px 12px;
+    padding: 6px 17px;
     border: none;
-    border-radius: 5px;
+    border-radius: 3px;
   }
 
 .profile-details {
@@ -72,18 +72,6 @@
     margin: 0;
 }
 
-.fav-movies {
-    width: 70%;
-    display: flex;
-    justify-content: space-between;
-    margin: 0 auto;
-}
-
-.fav-movies img {
-    width: 22%;
-    border: 1px solid darkgreen;
-    border-radius: 3px;
-}
 
 .detail h1 {
     font-family: 'Roboto';
@@ -135,6 +123,8 @@
     display: flex;
     position: relative;
     right: 17px;
+    justify-content: space-between;
+    margin: 0 auto;
 }
 
 .fav-movie-parent {
@@ -144,7 +134,7 @@
 
 .fav-movies img {
     width: 100%;
-    border: 1px solid darkgreen;
+    border: 1px solid darkslategray;
     border-radius: 3px;
     opacity: 0.5;
 }
@@ -226,6 +216,7 @@ width: 98%;
 border: 1px solid green;
 border-radius: 5px;
 }
+
 
 @keyframes slide-up {
 from {

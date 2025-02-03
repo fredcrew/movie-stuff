@@ -15,8 +15,8 @@ function TopBar({ personData, smallScreen }) {
           <div className={styles["profile-picture"]}>
             <ProfilePicture
               user={personData}
-              fontSize={smallScreen ? 33 : 37}
-              HEIGHT={smallScreen ? 60 : 70}
+              fontSize={smallScreen ? 33 : 33}
+              HEIGHT={smallScreen ? 60 : 65}
             />
           </div>
           <div className={styles["next-prof-pic"]}>

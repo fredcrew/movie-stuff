@@ -36,20 +36,24 @@
 .next-prof-pic span {
   font-weight: 900;
   margin-right: 5px;
+  font-size: 15px;
+
 }
 
 .next-prof-pic p {
   color: white;
+  font-size: 14px;
+
 }
 
 .prof-name h1 {
-    font-family: var(--font-two);
+    font-family: 'Roboto';
     color: white;
     margin: 0;
     position: relative;
     top: 3px;
     margin: 0;
-    font-weight: 400;
+    font-weight: 500;
 }
 
 .nav-bar-stats {
@@ -74,7 +78,7 @@
 
 .nav-bar-stat div {
     font-size: 17px;
-    font-family: 'Roboto';
+    font-family: 'Times New Roman', Times, serif;
     color: darkgrey;
     text-align: center;
 }

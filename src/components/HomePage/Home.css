@@ -107,29 +107,6 @@
   transition: transform 0.4s;
 }
 
-.reviews-button {
-  background-color: dimgray;
-  text-decoration: none;
-  width: var(--desktop-width);
-  width: 25%;
-  padding: 7px 0px;
-  margin: auto;
-  margin-top: 20px;
-  border-radius: 7px;
-  transition: all 0.3s ease-in-out;
-}
-
-.reviews-button a {
-  text-decoration: none;
-  color: white;
-  font-size: 15px;
-  text-align: center;
-}
-
-.reviews-button:hover {
-  transform: scale(1.05);
-}
-
 
 .trending-header {
   font-family: 'Roboto';
@@ -163,9 +140,6 @@
   background-color: transparent;
 }
 
-
-
-
 .news-list {
   width: 100%;
   max-width: var(--desktop-width);
@@ -173,14 +147,14 @@
   display: grid;
   margin: 0 auto;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px; 
+  gap: 10px; 
   place-items: center;
   margin-top: 20px;
 } 
 
 .news-item {
-  background-color: #fff;
-  border-radius: 5px;
+  background-color: rgba(77, 76, 76, 1); 
+  border-radius: 3px;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
   position: relative; 
   height: 300px;
@@ -200,11 +174,10 @@ position: absolute;
 bottom: 0;
 left: 0;
 right: 0;
-background-color: rgba(0, 0, 0, 0.7); 
+background-color: rgba(77, 76, 76, 1); 
 color: #fff;
-padding: 10px 20px;
+padding: 8px 17px;
 text-align: center;
-height: fit-content;
 }
 
 .news-item h3 {

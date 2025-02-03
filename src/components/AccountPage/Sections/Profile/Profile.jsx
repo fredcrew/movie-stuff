@@ -132,7 +132,7 @@ function Profile({
               </div>
             )}
 
-            <h1 className={styles["title"]}>Top Three</h1>
+            <h1 className={styles["title"]}>Top Three Recents</h1>
             <div className={styles["big-screen-bar-top-three"]}>
               <div className={styles["fav-movies"]}>
                 {posters.map((poster, index) => (
@@ -166,7 +166,7 @@ function Profile({
                 <FaStar className={styles["star"]} />
                 <BarChart
                   width={250}
-                  height={80}
+                  height={60}
                   data={friendData?.ratingCounts}
                   margin={{ top: 0, right: 0, bottom: 0, left: 0 }}
                   barCategoryGap="1%"
@@ -174,7 +174,7 @@ function Profile({
                   <Bar
                     dataKey="count"
                     fill="#4CAF50"
-                    radius={[10, 10, 0, 0]}
+                    radius={[5, 5, 0, 0]}
                     isAnimationActive={false}
                   >
                     {friendData?.ratingCounts.map((_, index) => (
