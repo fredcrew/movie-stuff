@@ -6,6 +6,13 @@ const UserRatedSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
+    Collections: [
+      {
+        name: { type: String, required: true },
+        poster: String,
+        collectionId: { type: Number, required: true },
+      },
+    ],
     Reviews: [
       {
         mediaId: {

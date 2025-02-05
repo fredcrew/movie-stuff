@@ -89,10 +89,6 @@ export async function GET(req) {
       let rating = Number(review.Rating);
       totalRating += rating;
 
-      // if (rating % 1 !== 0) {
-      //   rating = Math.ceil(rating);
-      // }
-
       if (!ratingCounts[rating]) {
         ratingCounts[rating] = 0;
       }
@@ -105,25 +101,6 @@ export async function GET(req) {
         count: ratingCounts[Number(rating)],
       }))
       .sort((a, b) => a.rating - b.rating);
-
-    // friendRatedModel.Reviews.forEach((review) => {
-    //   let rating = Number(review.Rating);
-    //   totalRating += rating;
-
-    //   if (rating % 1 !== 0) {
-    //     rating = Math.ceil(rating);
-    //   }
-
-    //   if (!ratingCounts[rating]) {
-    //     ratingCounts[rating] = 0;
-    //   }
-    //   ratingCounts[rating] += 1;
-    // });
-
-    // const formattedRatingCounts = Object.keys(ratingCounts).map((rating) => ({
-    //   rating: parseInt(rating),
-    //   count: ratingCounts[rating],
-    // }));
 
     const averageRating =
       friendRatedModel.Reviews.length > 0
@@ -272,6 +249,10 @@ export async function GET(req) {
       FStarReviews = FStarReviews.filter((review) => review.FriendsShare);
     }
 
+    const collections = friendRatedModel.Collections?.length
+      ? friendRatedModel.Collections
+      : [];
+
     const friendData = {
       firstName: friendFirstName,
       lastName: friendLastName,
@@ -292,6 +273,7 @@ export async function GET(req) {
       topCategories: topCategoriesWithPercentages,
       topGenreRatings: top4GenresByAvgRating,
       totalHoursWatched,
+      collections,
       ratingCounts: formattedRatingCounts,
       averageRuntime:
         totalHoursWatched /

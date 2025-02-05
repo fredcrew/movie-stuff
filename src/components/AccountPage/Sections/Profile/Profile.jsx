@@ -16,6 +16,7 @@ import { IoSettingsOutline } from "react-icons/io5";
 import { FaStar } from "react-icons/fa";
 import { CiEdit } from "react-icons/ci";
 import TopBar from "./TopBar";
+import Collections from "./subSections/collections";
 
 function convertMinutesToHoursMinutes(minutes) {
   const hours = Math.floor(minutes / 60);
@@ -341,6 +342,8 @@ function Profile({
                   )}
                 </div>
               </div>
+
+              <Collections collections={friendData.collections} />
             </section>
           </section>
         </>
