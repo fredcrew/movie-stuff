@@ -8,8 +8,8 @@ function Collections({ collections }) {
       <h1 className={styles["title"]}>Collections</h1>
       <div className={styles["films"]}>
         {collections && collections.length > 0 ? (
-          collections.map((collection) => (
-            <div className={styles["profile-film"]}>
+          collections.map((collection, index) => (
+            <div className={styles["profile-film"]} key={index}>
               <img
                 src={imageURL + collection.poster}
                 alt="collection film poster"
