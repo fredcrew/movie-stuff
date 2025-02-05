@@ -323,7 +323,7 @@ to {
     }
     
     .films {
-        gap: 0;
+        gap: 7px;
         margin: 0;
         display: grid;
         grid-template-columns: repeat(3, 1fr);
@@ -331,7 +331,7 @@ to {
     
     
     .profile-film {
-        width: 97%;
+        width: 100%;
         margin: 0; 
         padding: 0; 
         border: none;
