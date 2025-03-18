@@ -112,7 +112,7 @@ function AccountPageMain({ user }) {
         <SettingsSection user={user ? user.userName : user} />{" "}
       </>
     ),
-    account: <MyAccountSection />,
+    // account: <MyAccountSection />,
   };
 
   const validSections = new Set(["ratings", "profile", "settings", "account"]);

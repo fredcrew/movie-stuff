@@ -12,12 +12,15 @@ function Search() {
 
   const handleAddFriend = async (username, user) => {
     try {
-      const response = await fetch(`/api/addFriendName?friendName=${user}`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-      });
+      const response = await fetch(
+        `/api/addFriendName?friendName=${username}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      );
 
       if (response.status === 201) {
         setSuccessfulAdd((prevState) => [...prevState, username]);
@@ -78,7 +81,7 @@ function Search() {
                 <ProfilePicture user={user} fontSize={20} HEIGHT={40} />
                 <div className={styles["user-names"]}>
                   <h1>{user.UserName}</h1>
-                  <h2>{user.firstName + user.lastName}</h2>
+                  <h2>{user.firstName + " " + user.lastName}</h2>
                 </div>
               </div>
               {successfulAdd && successfulAdd.includes(user.UserName) ? (

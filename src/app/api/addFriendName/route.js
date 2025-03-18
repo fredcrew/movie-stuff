@@ -5,6 +5,7 @@ import userModel from "../../../models/userModel";
 import friendsModel from "../../../models/FriendsModel";
 const secret = process.env.JWT_SECRET;
 const key = process.env.ENCRYPTION_KEY;
+
 export async function POST(req) {
   try {
     const JWT = req.cookies.get("token").value;
@@ -17,6 +18,7 @@ export async function POST(req) {
 
     const existingFriendModel = await friendsModel.findOne({ UserID });
     const encryptedFriendName = encryptDeterministic(friendName, key);
+
     const friendData = await userModel.findOne({
       UserNameCheck: encryptedFriendName,
     });
