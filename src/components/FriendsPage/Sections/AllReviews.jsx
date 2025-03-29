@@ -128,7 +128,8 @@ function AllReviews({ friends }) {
   return (
     <>
       <div className={styles["recent-films-section"]}>
-        {friendReviews.length > 0 &&
+        {friendReviews &&
+          friendReviews.length > 0 &&
           friendReviews.map((review) => (
             <div className={styles["recent-film"]} key={review.Title}>
               <div className={styles["recent-film-top"]}>
