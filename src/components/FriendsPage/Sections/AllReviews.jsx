@@ -31,8 +31,6 @@ function AllReviews({ friends }) {
         const response = await fetch(`/api/getAllFriendReviews`);
         const data = await response.json();
 
-        console.log(data.reviews);
-
         setFriendReviews(data.reviews);
 
         if (data.friendReviews.length > 0) {
