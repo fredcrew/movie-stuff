@@ -32,21 +32,20 @@ export async function GET(req) {
     const email = user.Email;
     const userName = user.UserName;
     const ProfilePicture = user.ProfilePicture;
-    const age = user.Age;
 
     const decryptedFirstName = cryptoJS.AES.decrypt(firstName, key).toString(
       cryptoJS.enc.Utf8
     );
+
     const decryptedLastName = cryptoJS.AES.decrypt(lastName, key).toString(
       cryptoJS.enc.Utf8
     );
+
     const decryptedEmail = cryptoJS.AES.decrypt(email, key).toString(
       cryptoJS.enc.Utf8
     );
+
     const decryptedUserName = cryptoJS.AES.decrypt(userName, key).toString(
-      cryptoJS.enc.Utf8
-    );
-    const decryptedAge = cryptoJS.AES.decrypt(age, key).toString(
       cryptoJS.enc.Utf8
     );
 
@@ -63,7 +62,6 @@ export async function GET(req) {
         firstName: decryptedFirstName,
         lastName: decryptedLastName,
         ProfilePicture: profilePictureUrl,
-        age: decryptedAge,
         personalFilm: user.personalTopFilm === 0 ? null : user.personalTopFilm,
       },
       { status: 200 }

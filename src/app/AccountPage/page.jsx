@@ -16,6 +16,8 @@ function AccountPage() {
       try {
         const response = await fetch("/api/getUserData");
 
+        console.log(response.status);
+
         if (response.status === 200) {
           const data = await response.json();
           setUser(data);

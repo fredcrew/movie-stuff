@@ -191,10 +191,6 @@ function MyAccountSection() {
                 <h1>UserName:</h1>
                 <p>{user.userName}</p>
               </div>
-              <div>
-                <h1>Age:</h1>
-                <p>{user.age}</p>
-              </div>
             </div>
           ) : (
             <div></div>
