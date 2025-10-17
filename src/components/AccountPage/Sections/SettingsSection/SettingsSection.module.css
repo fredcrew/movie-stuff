@@ -1,7 +1,6 @@
 .settings-section {
     height: fit-content;
     border-radius: 10px;
-    padding: 20px;
     overflow-x: scroll;
     width: var(--content-width);
     max-width: var(--desktop-width);
@@ -88,25 +87,34 @@
     display: flex;
     flex-direction: row;
     width: 100%;
-    gap: 20px;
+    gap: 15px;
   }
 
   .delete-button {
     background-color: var(--accent-color);
-    margin-top: 20px;
     border-radius: 5px;
     border: none;
-    height: 30px;
-    padding: 7px 30px;
     color: white;
-    width: fit-content;
     text-decoration: none;
+  }
+
+  .justDelete {
+    background-color: red;
   }
 
   .delete-button:hover {
     background-color: chocolate;
   }
 
+  .justDelete:hover {
+    background-color: darkred;
+  }
+
+  .policy-button:hover {
+    background-color: darkgreen;
+  }
+
+ 
 
   .add-watchlist-section {
     position: fixed;
@@ -193,16 +201,24 @@
   .policy-button {
     background-color: green;
     text-decoration: none;
-    padding: 8px 0;
-    width: 155px;
     text-align: center;
     color: white;
     border-radius: 5px;
     font-family: sans-serif;
     font-size: 12px;
-    height: 12px;
-    margin-top: 22px;
+    line-height: 30px;
   }
+
+  .policy-button, .delete-button {
+    flex: 1;
+    height: 30px;
+  }
+
+   .delete-paragraph {
+    text-align: center;
+    margin-top: 5px;
+  }
+
 
 
   @media (max-width: 900px) {
@@ -222,10 +238,6 @@
 
     .bottom-buttons {
       flex-wrap: wrap;
-    }
-
-    .delete-button {
-      width: 40vw;
     }
 
   }

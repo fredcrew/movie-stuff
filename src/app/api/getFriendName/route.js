@@ -1,37 +1,3 @@
-// import connectDb from "../../../lib/dbConnect";
-// import encryptDeterministic from "../../../Functions/EncryptDeterministic";
-// import userModel from "../../../models/userModel";
-// import { NextResponse } from "next/server";
-// const key = process.env.ENCRYPTION_KEY;
-// export async function GET(req) {
-//   if (req.method !== "GET") {
-//     return NextResponse.json(
-//       { message: "Method not allowed" },
-//       { status: 405 }
-//     );
-//   }
-//   try {
-//     await connectDb();
-
-//     const url = new URL(req.url);
-//     const searchValue = url.searchParams.get("searchValue");
-
-//     const encryptedFriendUserName = encryptDeterministic(searchValue, key);
-
-//     const existingFriend = await userModel.findOne({
-//       UserNameCheck: encryptedFriendUserName,
-//     });
-
-//     if (!existingFriend) {
-//       return NextResponse.json({ error: `No User found` }, { status: 401 });
-//     } else {
-//       return NextResponse.json({ message: `User Correct` }, { status: 201 });
-//     }
-//   } catch (error) {
-//     return NextResponse.json({ error: error.message }, { status: 500 });
-//   }
-// }
-
 import connectDb from "../../../lib/dbConnect";
 import cryptoJS from "crypto-js";
 import userModel from "../../../models/userModel";
@@ -40,6 +6,7 @@ const key = process.env.ENCRYPTION_KEY;
 import friendsModel from "../../../models/FriendsModel";
 const secret = process.env.JWT_SECRET;
 import jwt from "jsonwebtoken";
+import getProfilePictureUrl from "@/Functions/profilePicture";
 
 export async function GET(req) {
   const JWT = req.cookies.get("token").value;
@@ -57,27 +24,44 @@ export async function GET(req) {
 
     const users = await userModel.find();
 
-    const matchedUsers = users
-      .filter((user) => {
-        const decryptedUserName = cryptoJS.AES.decrypt(user.UserName, key)
-          .toString(cryptoJS.enc.Utf8)
-          .toLowerCase();
+    // ⚡ make this async since we now await profile picture URLs
+    const matchedUsers = await Promise.all(
+      users
+        .filter((user) => {
+          const decryptedUserName = cryptoJS.AES.decrypt(user.UserName, key)
+            .toString(cryptoJS.enc.Utf8)
+            .toLowerCase();
 
-        return decryptedUserName.includes(searchValue);
-      })
-      .map((user) => ({
-        id: user.id,
-        UserName: cryptoJS.AES.decrypt(user.UserName, key).toString(
-          cryptoJS.enc.Utf8
-        ),
-        ProfilePicture: user.ProfilePicture,
-        firstName: cryptoJS.AES.decrypt(user.FirstName, key).toString(
-          cryptoJS.enc.Utf8
-        ),
-        lastName: cryptoJS.AES.decrypt(user.LastName, key).toString(
-          cryptoJS.enc.Utf8
-        ),
-      }));
+          return decryptedUserName.includes(searchValue);
+        })
+        .map(async (user) => {
+          const decryptedUserName = cryptoJS.AES.decrypt(
+            user.UserName,
+            key
+          ).toString(cryptoJS.enc.Utf8);
+
+          const firstName = cryptoJS.AES.decrypt(user.FirstName, key).toString(
+            cryptoJS.enc.Utf8
+          );
+          const lastName = cryptoJS.AES.decrypt(user.LastName, key).toString(
+            cryptoJS.enc.Utf8
+          );
+
+          // 🔥 Get signed URL instead of raw ProfilePicture
+          const profilePictureUrl = await getProfilePictureUrl(
+            decryptedUserName,
+            user.ProfilePicture
+          );
+
+          return {
+            id: user.id,
+            UserName: decryptedUserName,
+            ProfilePicture: profilePictureUrl,
+            firstName,
+            lastName,
+          };
+        })
+    );
 
     if (myFriendsModel) {
       for (const friend of myFriendsModel.FriendsList) {
@@ -90,6 +74,7 @@ export async function GET(req) {
         }
       }
     }
+
     const nonFriendUsers = matchedUsers.filter(
       (user) => !friendUserNames.includes(user.UserName.toLowerCase())
     );

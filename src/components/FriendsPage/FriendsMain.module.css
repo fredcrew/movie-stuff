@@ -33,7 +33,7 @@
   .main {
     margin: 0 auto;
     margin-top: 20px;
-    height: 82vh;
+    height: 70vh;
   }
 
   .nav {
@@ -48,6 +48,7 @@
     z-index: 2;
     position: relative;
     min-height: 38px;
+    top: 7px;
   }
 
   .home-button-top-bar {
@@ -82,6 +83,7 @@
     position: absolute;
     margin: 0;
     transition: all 0.3s ease-in-out;
+
   }
 
   .asideExpanded{    
@@ -123,79 +125,6 @@
     position: relative;
     bottom: 1px;
   }
-
-  /* .recent-films-section {
-    margin: 0 auto;
-    margin-top: 20px;
-    height: 98%;
-    overflow-y: scroll;
-    scroll-snap-type: y mandatory;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .recent-film {
-    width: 380px;
-    position: relative;
-    scroll-snap-align: end;
-  }
-
-  .recent-film-top {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 5px;
-  }
-
-  .recent-film-top h1 {
-    font-size: 12px;
-    color: darkgray;
-    font-weight: 500;
-  }
-
-  .recent-film-poster {
-    width: 380px;
-    border-radius: 5px;
-    border: solid 1px darkslategray;
-  }
-
-  .recent-film-bottom {
-    position: absolute;
-    bottom: 3px;
-    background-color: rgba(47, 79, 79, 0.9);
-    padding: 4px 3px 0 3px;
-    border-radius: 0 0 5px 5px;
-    width: 375px;
-  }
-
-  .recent-film-score-bar {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    height: 30px;
-  }
-
-  .recent-film-score-bar div {
-    margin: 0;
-    position: relative;
-    bottom: 4px;
-  }
-
-  .recent-film-score-bar h1 {
-    font-size: 15px;
-    margin: 0;
-    color: darkgrey;
-  }
-
-
-  .recent-film-bottom p {
-    color: #ccc;
-    font-size: 13px;
-    margin-top: 0;
-  } */
-
 
   .profile-section {
     position: relative;

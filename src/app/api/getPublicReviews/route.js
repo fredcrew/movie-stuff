@@ -79,7 +79,10 @@ export async function GET(req) {
         .select("ProfilePicture UserName FirstName LastName");
       return user
         ? {
-            profilePicture: user.ProfilePicture,
+            profilePicture: await getProfilePictureUrl(
+              user.UserName,
+              user.ProfilePicture
+            ),
             userName: user.UserName,
             firstName: cryptoJS.AES.decrypt(user.FirstName, key).toString(
               cryptoJS.enc.Utf8

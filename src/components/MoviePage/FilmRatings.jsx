@@ -7,6 +7,7 @@ import { Pie } from "react-chartjs-2";
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from "chart.js";
 import ChartDataLabels from "chartjs-plugin-datalabels";
 import { enableScroll, disableScroll } from "@/Functions/Scroll";
+import RatingSection from "./RatingSection";
 
 ChartJS.register(ArcElement, Tooltip, Legend, ChartDataLabels);
 
@@ -84,9 +85,7 @@ function FilmRatings({ filmRatings }) {
 
   return (
     <>
-      <button className={styles["heading"]}>Movie Stuff Ratings</button>
-
-      <nav
+      <section
         className={styles["film-ratings-section"]}
         onClick={() => {
           if (filmRatings.SortedDescriptions.length < 2) {
@@ -150,7 +149,7 @@ function FilmRatings({ filmRatings }) {
             No Reviews, be the first!
           </div>
         )}
-      </nav>
+      </section>
 
       {viewPieChart && (
         <div

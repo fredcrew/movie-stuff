@@ -34,9 +34,9 @@
 }
 
 .next-prof-pic span {
-  font-weight: 900;
-  margin-right: 5px;
-  font-size: 15px;
+  font-weight: 500;
+  margin-right: 2px;
+  font-size: 17px;
 
 }
 
@@ -53,6 +53,7 @@
     position: relative;
     top: 3px;
     margin: 0;
+    font-size: 28px;
     font-weight: 500;
 }
 

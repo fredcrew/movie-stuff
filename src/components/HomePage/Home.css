@@ -238,17 +238,17 @@ margin-bottom: 0;
   .join-button {
     position: absolute;
     left: 50%;
-    transform: translateX(-50%);
-    bottom: 30%;
+    transform: translateX(-50%); 
+    bottom: 43%;
     width: fit-content;
     padding: 9px 14px;
     border: none;
     color: white;
     font-family: 'Roboto';
     font-size: 18px;
+    text-align: center;
+    width: 60%;
   }
-  
-  
 
   .background-image {
     width: 100vw;

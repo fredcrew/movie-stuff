@@ -1,7 +1,7 @@
 .recent-films-section {
     margin: 0 auto;
     margin-top: 20px;
-    height: 98%;
+    height: 82vh;
     overflow-y: scroll;
     scroll-snap-type: y mandatory;
     display: flex;
@@ -61,6 +61,7 @@
     font-size: 15px;
     margin: 0;
     color: darkgrey;
+    max-width: 150px;
   }
 
 
@@ -80,8 +81,9 @@
         gap: 40px;
         display: flex;
         flex-direction: column;
-        height: 89%;
+        height: 93vh;
         margin: 0;
+        margin-top: 15px;
       }
 
       .profile-picture {
@@ -114,6 +116,10 @@
         margin: 0;
         bottom: -1px;
         border-radius: 3px;
+      }
+
+      .recent-film:last-child {
+        margin-bottom: 130px;
       }
 
 

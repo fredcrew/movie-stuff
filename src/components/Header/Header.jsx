@@ -55,6 +55,8 @@ function Header({ background = false }) {
 
         if (response.status === 201) {
           const data = await response.json();
+
+          console.log("data is", data);
           setUser(data.UserData);
         } else {
           setUser(null);

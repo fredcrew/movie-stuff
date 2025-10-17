@@ -4,6 +4,8 @@ import userModel from "../../../models/userModel";
 import connectDb from "../../../lib/dbConnect";
 import cryptoJS from "crypto-js";
 const key = process.env.ENCRYPTION_KEY;
+import getProfilePictureUrl from "@/Functions/profilePicture";
+import ProfilePicture from "@/components/UserImages/ProfilePicture";
 
 export async function POST(req) {
   try {
@@ -43,6 +45,11 @@ export async function POST(req) {
       cryptoJS.enc.Utf8
     );
 
+    let profilePictureUrl = await getProfilePictureUrl(
+      User.UserName,
+      User.ProfilePicture
+    );
+
     if (User) {
       const UserData = {
         FirstName: User.FirstName,
@@ -51,7 +58,7 @@ export async function POST(req) {
         PersonalFilm: Number(User.PersonalTopFilm),
         firstName: decryptedFirstName,
         lastName: decryptedLastName,
-        ProfilePicture: User.ProfilePicture,
+        ProfilePicture: profilePictureUrl,
       };
 
       return NextResponse.json(

@@ -26,11 +26,6 @@ function AccountPageMain({ user }) {
   const changeSection = () => {
     setActiveSection("ratings");
   };
-
-  const handleBackProfile = () => {
-    setActiveSection("profile");
-  };
-
   const handleSettingsClick = () => {
     setActiveSection("settings");
   };

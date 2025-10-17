@@ -5,10 +5,18 @@ import userModel from "../../../models/userModel";
 import jwt from "jsonwebtoken";
 const secret = process.env.JWT_SECRET;
 import cryptoJS from "crypto-js";
+import getProfilePictureUrl from "@/Functions/profilePicture";
 const key = process.env.ENCRYPTION_KEY;
 
 export async function GET(req) {
-  const JWT = req.cookies.get("token").value;
+  let JWT = req.cookies.get("token");
+
+  if (!JWT) {
+    return NextResponse.json({ message: "No token found" }, { status: 404 });
+  }
+
+  JWT = JWT.value;
+
   const decodedToken = jwt.verify(JWT, secret);
   const UserID = decodedToken.id;
 
@@ -53,6 +61,11 @@ export async function GET(req) {
           UserID: friend.FriendID,
         });
 
+        let profilePictureUrl = await getProfilePictureUrl(
+          user.UserName,
+          user.ProfilePicture
+        );
+
         const isMutualFriend =
           friendModel &&
           friendModel.FriendsList.some(
@@ -62,7 +75,7 @@ export async function GET(req) {
 
         friendUserNames.push({
           friendUserName: decryptedUserName,
-          ProfilePicture: user.ProfilePicture,
+          ProfilePicture: profilePictureUrl,
           firstName: decryptedFirstName,
           lastName: decryptedLastName,
           AcceptedRequest: friend.AcceptedRequest,

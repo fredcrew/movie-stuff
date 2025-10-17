@@ -23,7 +23,6 @@ function AccountPage() {
           setUser(null);
         } else {
           setUser(null);
-          alert("An error occurred. Please try again.");
         }
       } catch (error) {
         console.error("Error fetching user data:", error);

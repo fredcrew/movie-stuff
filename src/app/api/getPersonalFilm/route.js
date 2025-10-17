@@ -42,7 +42,7 @@ export async function GET(req) {
     if (!response.ok) {
       return NextResponse.json(
         { error: "Failed to fetch movie data from TMDB" },
-        { status: 500 }
+        { status: 400 }
       );
     }
 

@@ -24,7 +24,7 @@ function TopBar({ personData, smallScreen }) {
             <div className={styles["following"]}>
               <p>
                 <span>{personData.friendsNumber} </span>
-                {personData.friendsNumber === 1 ? "Friend" : "Friends"}
+                {personData.friendsNumber === 1 ? "Following" : "Following"}
               </p>
               <p>
                 <span>{personData.followersNumber} </span>

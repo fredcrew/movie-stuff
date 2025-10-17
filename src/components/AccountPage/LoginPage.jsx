@@ -3,15 +3,15 @@ import { uploadFiles } from "@/Functions/UploadFile";
 import Link from "next/link";
 import styles from "./LoginPage.module.css";
 import ProfilePicture from "../UserImages/ProfilePicture";
+import TermsAndConditions from "./termAndCond";
 
 function LoginPage({ activeSection, signUpSection, setSignUpSection }) {
   const [profilePicUrl, setProfilePicUrl] = useState();
   const [signUpMessage, setSignUpMessage] = useState("");
   const [showingCreateProfile, setShowingCreateProfile] = useState(false);
 
-  const [images, setImages] = useState({
-    ProfilePicture: null,
-  });
+  const [imageUri, setImageUri] = useState(null);
+  const [filename, setFileName] = useState("");
 
   const [signUpFormData, setSignUpFormData] = useState({
     FullName: "",
@@ -25,6 +25,9 @@ function LoginPage({ activeSection, signUpSection, setSignUpSection }) {
     UserName: "",
     Password: "",
   });
+
+  const [isChecked, setIsChecked] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -42,14 +45,61 @@ function LoginPage({ activeSection, signUpSection, setSignUpSection }) {
     }));
   };
 
+  const handleImageUpload = (event) => {
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    setImageUri(file);
+
+    const fileName = file.name;
+    setFileName(fileName);
+
+    setProfilePicUrl(URL.createObjectURL(file));
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const result = await uploadFiles(images, signUpFormData.UserName);
+    if (!imageUri) {
+      window.location.href = "/AccountPage";
+      return;
+    }
 
-    if (result.Message === "worked") {
-      setSignUpMessage("Success, now please log on");
-    } else {
-      console.error("Failed to upload files");
+    try {
+      const res = await fetch(`/api/newProfPic`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fileName: filename,
+          UserName: signUpFormData.UserName,
+        }),
+      });
+
+      const { uploadUrl, storagePath } = await res.json();
+
+      const fileBlob = await imageUri.arrayBuffer();
+
+      await fetch(uploadUrl, {
+        method: "PUT",
+        headers: { "Content-Type": "image/jpeg" },
+        body: fileBlob,
+      });
+
+      const response = await fetch(
+        `/api/manageUserImages?UserName=${signUpFormData.UserName}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ProfilePicture: storagePath }),
+        }
+      );
+
+      if (response.status === 200) {
+        alert("Success!");
+        window.location.href = "/AccountPage";
+      }
+    } catch (error) {
+      alert("Upload failed");
     }
   };
 
@@ -92,16 +142,6 @@ function LoginPage({ activeSection, signUpSection, setSignUpSection }) {
     }, 5000);
   };
 
-  const handleImageUpload = (type, event) => {
-    const file = event.target.files[0];
-    setImages((prevState) => ({
-      ...prevState,
-      [type]: file,
-    }));
-
-    setProfilePicUrl(URL.createObjectURL(file));
-  };
-
   async function handleSignUpSubmit(event) {
     event.preventDefault();
     if (signUpFormData.Password !== signUpFormData.RepeatPassword) {
@@ -137,6 +177,7 @@ function LoginPage({ activeSection, signUpSection, setSignUpSection }) {
       });
 
       if (response.status === 201) {
+        alert("Account Created. Please choose a profile picture.");
         setShowingCreateProfile(true);
         return;
       } else if (response.status === 400) {
@@ -300,7 +341,50 @@ function LoginPage({ activeSection, signUpSection, setSignUpSection }) {
                   placeholder="Repeat your password"
                 />
               </div>
-              <button type="submit" className={styles["submit-button"]}>
+              <div style={{ display: "flex", alignItems: "center" }}>
+                <input
+                  type="checkbox"
+                  checked={isChecked}
+                  onChange={(e) => setIsChecked(e.target.checked)}
+                  style={{ marginRight: "8px" }}
+                />
+                <span
+                  onClick={() => setIsModalOpen(true)}
+                  style={{ cursor: "pointer" }}
+                >
+                  I agree to the{" "}
+                  <span
+                    style={{ color: "#0A84FF", textDecoration: "underline" }}
+                  >
+                    Terms and Conditions
+                  </span>
+                </span>
+
+                {isModalOpen && (
+                  <div
+                    style={{
+                      position: "fixed",
+                      top: "50%",
+                      left: "50%",
+                      transform: "translate(-50%, -50%)",
+                      background: "white",
+                      padding: "20px",
+                      border: "1px solid #ccc",
+                      boxShadow: "0 2px 10px rgba(0,0,0,0.2)",
+                      zIndex: 1000,
+                    }}
+                  >
+                    <h2>Terms and Conditions</h2>
+                    <p>Here you can put your terms and conditions text...</p>
+                    <button onClick={() => setIsModalOpen(false)}>Close</button>
+                  </div>
+                )}
+              </div>
+              <button
+                type="submit"
+                className={styles["submit-button"]}
+                disabled={!isChecked}
+              >
                 Create Account
               </button>{" "}
             </form>
@@ -317,6 +401,53 @@ function LoginPage({ activeSection, signUpSection, setSignUpSection }) {
               </span>
             </p>
           </nav>
+
+          {isModalOpen && (
+            <div
+              style={{
+                position: "fixed",
+                top: 0,
+                left: 0,
+                width: "100%",
+                height: "100%",
+                backgroundColor: "rgba(0,0,0,0.5)", // overlay
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+                zIndex: 1000,
+              }}
+            >
+              <div
+                style={{
+                  background: "white",
+                  borderRadius: "8px",
+                  width: "80%",
+                  maxWidth: "600px",
+                  maxHeight: "80%",
+                  overflowY: "auto", // makes it scrollable
+                  padding: "20px",
+                  position: "relative",
+                }}
+              >
+                <TermsAndConditions />
+
+                <button
+                  onClick={() => setIsModalOpen(false)}
+                  style={{
+                    marginTop: "20px",
+                    padding: "10px 20px",
+                    border: "none",
+                    borderRadius: "5px",
+                    background: "#0A84FF",
+                    color: "white",
+                    cursor: "pointer",
+                  }}
+                >
+                  Close
+                </button>
+              </div>
+            </div>
+          )}
 
           {showingCreateProfile && (
             <form
@@ -358,7 +489,7 @@ function LoginPage({ activeSection, signUpSection, setSignUpSection }) {
                   type="file"
                   id="profile-pic-upload"
                   className={styles["upload-input"]}
-                  onChange={(e) => handleImageUpload("ProfilePicture", e)}
+                  onChange={(e) => handleImageUpload(e)}
                 />
               </div>
               <label
@@ -372,7 +503,7 @@ function LoginPage({ activeSection, signUpSection, setSignUpSection }) {
               )}
 
               <button type="submit" className={styles["submit-button"]}>
-                Create Profile
+                {imageUri ? "Create Profile" : "Set to default Profile Picture"}
               </button>
             </form>
           )}

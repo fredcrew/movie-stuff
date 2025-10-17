@@ -8,6 +8,7 @@ import cryptoJS from "crypto-js";
 const key = process.env.ENCRYPTION_KEY;
 const secret = process.env.JWT_SECRET;
 import jwt from "jsonwebtoken";
+import getProfilePictureUrl from "@/Functions/profilePicture";
 
 export async function GET(req) {
   const url = new URL(req.url);
@@ -253,12 +254,17 @@ export async function GET(req) {
       ? friendRatedModel.Collections
       : [];
 
+    let profilePictureUrl = await getProfilePictureUrl(
+      friendUserModel.UserName,
+      friendUserModel.ProfilePicture
+    );
+
     const friendData = {
       firstName: friendFirstName,
       lastName: friendLastName,
       recentReviews: updatedRecentReviews,
       FStarReviews,
-      ProfilePicture: friendUserModel.ProfilePicture,
+      ProfilePicture: profilePictureUrl,
       NoReviews: friendRatedModel.Reviews.length,
       NoFStars: FStarReviews.length,
       AverageRating: averageRating.toFixed(2),

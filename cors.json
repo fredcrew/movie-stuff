@@ -1,0 +1,8 @@
+[
+  {
+    "origin": ["http://localhost:3000", "https://www.moviestuff.co"],
+    "method": ["PUT", "GET", "POST", "HEAD"],
+    "maxAgeSeconds": 3600,
+    "responseHeader": ["Content-Type", "Authorization"]
+  }
+]

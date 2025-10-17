@@ -14,7 +14,7 @@ function ProfilePicture({
   return (
     <>
       <div className="background-div" style={{ width: HEIGHT, height: HEIGHT }}>
-        {user.ProfilePicture !== "" ? (
+        {user.ProfilePicture ? (
           <img
             src={user.ProfilePicture}
             alt="Movie Stuff"

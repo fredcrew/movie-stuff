@@ -5,7 +5,7 @@ import styles from "./WatchListFunction.module.css";
 import { PiShareFatFill } from "react-icons/pi";
 import { enableScroll, disableScroll } from "@/Functions/Scroll";
 
-function WatchListFunctions({ mediaId, mediaType, user }) {
+function WatchListFunctions({ mediaId, mediaType, title }) {
   const [liked, setLiked] = useState(false);
   const [watchlists, setWatchlists] = useState([]);
   const [watchlistCount, setWatchlistCount] = useState(null);
@@ -47,7 +47,6 @@ function WatchListFunctions({ mediaId, mediaType, user }) {
         });
 
         if (response.status === 201) {
-          console.log("loggedIn");
           setIsLoggedIn(true);
         } else {
           setIsLoggedIn(false);
@@ -177,6 +176,7 @@ function WatchListFunctions({ mediaId, mediaType, user }) {
           message,
           activeFriend: chosenFriend,
           isFilm: true,
+          title: title,
         }),
       });
 

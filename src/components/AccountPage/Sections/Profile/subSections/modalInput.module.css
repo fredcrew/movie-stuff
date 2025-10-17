@@ -1,0 +1,76 @@
+.backdrop {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 1000;
+}
+
+.modal {
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  background: #222;
+  padding: 1.5rem 2rem;
+  border-radius: 8px;
+  width: 320px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.7);
+  z-index: 1001;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.title {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-weight: 500;
+  font-size: 16px;
+  color: lightslategray;
+}
+
+.modal input {
+  width: calc(100% - 24px);  
+  padding: 8px 12px;
+  font-size: 1rem;
+  border-radius: 5px;
+  border: none;
+  margin-bottom: 1rem;
+  background: #333;
+  color: white;
+}
+
+.modal input::placeholder {
+  color: #999;
+}
+
+.buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.cancel, .confirm {
+  cursor: pointer;
+  border: none;
+  border-radius: 5px;
+  padding: 7px 13px;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.cancel {
+  background: #555;
+  color: #ccc;
+}
+
+.cancel:hover {
+  background: #666;
+}
+
+.confirm {
+  background: royalblue;
+  color: white;
+}
+
+.confirm:hover {
+  background: #4169e1;
+}

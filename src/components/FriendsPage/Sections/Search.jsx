@@ -10,7 +10,7 @@ function Search() {
   const [searchBarValue, setSearchBarValue] = useState("");
   const [successfulAdd, setSuccessfulAdd] = useState([]);
 
-  const handleAddFriend = async (username, user) => {
+  const handleAddFriend = async (username) => {
     try {
       const response = await fetch(
         `/api/addFriendName?friendName=${username}`,
@@ -89,7 +89,7 @@ function Search() {
               ) : (
                 <CiSquarePlus
                   className={styles["plus-icon"]}
-                  onClick={() => handleAddFriend(user.UserName, user)}
+                  onClick={() => handleAddFriend(user.UserName)}
                 />
               )}
             </div>

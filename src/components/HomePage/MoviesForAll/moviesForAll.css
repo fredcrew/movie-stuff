@@ -30,12 +30,11 @@
 }
 
 #movie-title {
-    color: darkgray;
+    color: lightgrey;
     position: relative;
     z-index: 1; 
     font-weight: 500;
     font-size: 10;
-    opacity: 0;
     text-align: center;
     font-family: 'Roboto';
     transition: all 0.3s ease-in-out;
@@ -69,17 +68,15 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.2); 
+    background-color: rgba(0, 0, 0, 0.5); 
+    transition: all 0.3s ease-in-out;
   }
 
-
-  .singular-movie-main:hover #movie-title {
-    opacity: 1;
-  }
   
   .singular-movie-main:hover::before {
-    background-color: rgba(0, 0, 0, 0.6);
+    background-color: rgba(0, 0, 0, 0.7);
   }
+
 
   @media (max-width: 900px) {
 

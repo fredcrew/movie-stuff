@@ -4,7 +4,12 @@ import React, { useState, useEffect } from "react";
 import { FaRegStarHalfStroke, FaRegStar } from "react-icons/fa6";
 import { FaStar } from "react-icons/fa";
 
-function MainRating({ sectionScore, defaultRating }) {
+function MainRating({
+  sectionScore,
+  defaultRating,
+  showRatingMeaning = true,
+  SIZE = 60,
+}) {
   const [hover, setHover] = useState(0);
   const [subRating, setSubRating] = useState(defaultRating ?? 0);
 
@@ -72,17 +77,22 @@ function MainRating({ sectionScore, defaultRating }) {
               style={{ position: "relative" }}
             >
               {starNumber - 0.5 === hover ? (
-                <FaRegStarHalfStroke size={60} style={{ color: "lightblue" }} />
+                <FaRegStarHalfStroke
+                  size={SIZE}
+                  style={{ color: "lightblue" }}
+                />
               ) : starNumber <= hover ? (
-                <FaStar size={60} style={{ color: "lightblue" }} />
+                <FaStar size={SIZE} style={{ color: "lightblue" }} />
               ) : (
-                <FaRegStar size={60} style={{ color: "lightblue" }} />
+                <FaRegStar size={SIZE} style={{ color: "lightblue" }} />
               )}
             </div>
           );
         })}
       </div>
-      <h1 style={{ fontSize: "20px" }}>{getRatingMeaning(hover)}</h1>
+      {showRatingMeaning && (
+        <h1 style={{ fontSize: "20px" }}>{getRatingMeaning(hover)}</h1>
+      )}
     </>
   );
 }

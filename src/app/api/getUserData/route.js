@@ -4,6 +4,8 @@ import { NextResponse } from "next/server";
 import cryptoJS from "crypto-js";
 const secret = process.env.JWT_SECRET;
 const key = process.env.ENCRYPTION_KEY;
+import connectDb from "@/lib/dbConnect";
+import getProfilePictureUrl from "@/Functions/profilePicture";
 
 export async function GET(req) {
   const tokenCookie = req.cookies.get("token");
@@ -15,6 +17,7 @@ export async function GET(req) {
   const JWT = tokenCookie.value;
 
   try {
+    await connectDb();
     const decodedToken = jwt.verify(JWT, secret);
     const id = decodedToken.id;
 
@@ -47,6 +50,11 @@ export async function GET(req) {
       cryptoJS.enc.Utf8
     );
 
+    let profilePictureUrl = await getProfilePictureUrl(
+      userName,
+      ProfilePicture
+    );
+
     return NextResponse.json(
       {
         fullName: `${decryptedFirstName} ${decryptedLastName}`,
@@ -54,14 +62,14 @@ export async function GET(req) {
         userName: decryptedUserName,
         firstName: decryptedFirstName,
         lastName: decryptedLastName,
-        ProfilePicture: ProfilePicture,
+        ProfilePicture: profilePictureUrl,
         age: decryptedAge,
         personalFilm: user.personalTopFilm === 0 ? null : user.personalTopFilm,
       },
       { status: 200 }
     );
   } catch (error) {
-    console.error("JWT Error:", error); // Log to track any issues with token verification
+    console.error("JWT Error:", error);
     return NextResponse.json(
       { error: "Invalid or expired token" },
       { status: 401 }

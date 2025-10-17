@@ -1,7 +1,17 @@
 #friendsPage {
     background-color: var(--main-background);
-    height: 100dvh;
+    height: 100vh;
     overflow-x: hidden;
     width: 100vw;
     max-width: 100vw;
+    
+}
+
+@media (max-width: 900px) {
+#friendsPage {
+    height: 108vh;
+    overflow: hidden;
+    margin: 0;
+    height: 100dvh;
+}
 }

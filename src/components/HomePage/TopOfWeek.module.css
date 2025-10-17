@@ -95,7 +95,6 @@
   background: linear-gradient(135deg, rgba(70, 60, 70, 1), rgba(100, 90, 100, 1));
   text-decoration: none;
   border: 1px solid darkslategray;
-  width: var(--desktop-width);
   width: 16%;
   padding: 5px 0px;
   margin: auto;
@@ -105,6 +104,7 @@
   position: absolute;
   top: 58%;
   right: 20%;
+  text-align: center;
 }
 
 .reviews-button a {
@@ -151,10 +151,11 @@
   }
 
   .reviews-button {
-    width: 46%;
+    width: 25%;
     position: absolute;
-    top: 55.5%;
-    right: 3%;
+    top: 54%;
+    right: 5%;
+    text-align: center;
   }
 }
 

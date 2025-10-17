@@ -1,0 +1,119 @@
+/* ─────── Top Bar ─────── */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+}
+
+.edit-button {
+  background-color: transparent;
+  color: royalblue;
+  font-size: 15px;
+  border: none;
+  transition: all 0.3s ease-in-out;
+}
+
+.edit-button:hover {
+  transform: scale(1.05);
+}
+
+/* ─────── Tag Pills ─────── */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 1rem;
+}
+
+.tag-pill {
+  padding: 5px 11px;
+  background-color: #2a2a2a;
+  color: white;
+  border-radius: 20px;
+  margin: 5px;
+  border: 2px solid #2a2a2a;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.tag-pill:hover {
+  transform: scale(1.05);
+}
+
+/* ─────── Selected Tag State ─────── */
+.selected {
+  background-color: #444;
+  border: 2px solid #00bcd4;
+}
+
+/* ─────── Edit Mode Animation ─────── */
+.edit-mode {
+  background-color: #3a3a3a;
+  color: #fff;
+  animation: pulse 0.6s ease-in-out;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 rgba(255, 255, 255, 0);
+  }
+  50% {
+    transform: scale(1.03);
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 rgba(255, 255, 255, 0);
+  }
+}
+
+/* ─────── Toolbar & Buttons ─────── */
+.edit-toolbar {
+  display: flex;
+  gap: 10px;
+}
+
+.edit-toolbar button:last-child {
+  margin-left: auto;
+}
+
+.edit-toolbar button {
+    background-color: transparent;
+    border: 1px solid rgba(173, 216, 230, 0.3);
+    border-radius: 5px;
+    color: royalblue;
+    font-size: 15px;
+}
+
+.edit-controls {
+  margin-top: 1rem;
+  display: flex;
+  gap: 10px;
+}
+
+/* ─────── Utility ─────── */
+.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+
+
+
+.posters-section {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.poster {
+  flex: 1 1 calc(12.5% - 12px); 
+  max-width: calc(12.5% - 12px);
+  height: auto;
+  aspect-ratio: 2 / 3; 
+  object-fit: cover;
+  border: 1px solid darkslategray;
+}
+

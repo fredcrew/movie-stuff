@@ -1,299 +1,16 @@
-// import { NextResponse } from "next/server";
-// import jwt from "jsonwebtoken";
-// import userRated from "../../../models/RatedFilmsModel";
-// import connectDb from "../../../lib/dbConnect";
-// const secret = process.env.JWT_SECRET;
-// import filmModel from "../../../models/FilmDataModel";
-// import mongoose from "mongoose";
-// import { filmAttributes } from "@/Functions/FilmAttributes";
-// const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
-
-// async function fetchDetails(movieId, type) {
-//   try {
-//     const response = await fetch(
-//       `https://api.themoviedb.org/3/${type}/${movieId}/credits?api_key=${apiKey}`
-//     );
-//     const data = await response.json();
-
-//     if (!data?.crew) {
-//       console.error(`Invalid data for movie ID ${movieId}`, data);
-//       return { director: { name: null, profile_path: null } };
-//     }
-
-//     const directorMem =
-//       data.crew.find((member) => member.job === "Director") ||
-//       data.crew.find((member) => member.department === "Directing");
-
-//     return {
-//       director: {
-//         name: directorMem?.name || null,
-//         profile_path: directorMem?.profile_path || null,
-//       },
-//     };
-//   } catch (error) {
-//     console.error(`Error fetching details for movie ID ${movieId}:`, error);
-//     return { director: { name: null, profile_path: null } };
-//   }
-// }
-
-// async function checkCollection(mediaId, userRatings, existingCollections = []) {
-//   try {
-//     const movieResponse = await fetch(
-//       `https://api.themoviedb.org/3/movie/${mediaId}?api_key=${apiKey}`
-//     );
-//     if (!movieResponse.ok) throw new Error("Failed to fetch movie data");
-
-//     const movieData = await movieResponse.json();
-//     if (!movieData.belongs_to_collection) return false;
-
-//     const collectionId = movieData.belongs_to_collection.id;
-
-//     if (
-//       existingCollections.some(
-//         (collection) => collection.collectionId === collectionId
-//       )
-//     ) {
-//       return false;
-//     }
-
-//     const collectionResponse = await fetch(
-//       `https://api.themoviedb.org/3/collection/${collectionId}?api_key=${apiKey}`
-//     );
-//     if (!collectionResponse.ok)
-//       throw new Error("Failed to fetch collection data");
-
-//     const collectionData = await collectionResponse.json();
-//     const currentDate = new Date().toISOString().split("T")[0]; // Get current date in YYYY-MM-DD format
-
-//     const movieIdsInCollection = new Set();
-//     for (const movie of collectionData.parts) {
-//       if (movie.release_date && movie.release_date <= currentDate) {
-//         movieIdsInCollection.add(movie.id);
-//       }
-//     }
-
-//     const userRatedIds = new Set(userRatings.map((movie) => movie.mediaId));
-//     if ([...movieIdsInCollection].every((id) => userRatedIds.has(id))) {
-//       return {
-//         poster: collectionData.poster_path || collectionData.backdrop_path,
-//         name: collectionData.name,
-//         collectionId,
-//       };
-//     }
-//     return false;
-//   } catch (error) {
-//     console.error("Error fetching collection:", error);
-//     return false;
-//   }
-// }
-
-// export async function POST(req) {
-//   const session = await mongoose.startSession();
-//   session.startTransaction();
-
-//   try {
-//     await connectDb();
-
-//     const {
-//       mediaId,
-//       Acting,
-//       Story,
-//       Rating,
-//       Review,
-//       Descriptions,
-//       MediaType,
-//       PublicShare,
-//       genres,
-//       FriendsShare,
-//       releaseDate,
-//       runtime,
-//       title,
-//       posterPath,
-//     } = await req.json();
-
-//     const JWT = req.cookies.get("token")?.value;
-//     if (!JWT) {
-//       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-//     }
-//     const decodedToken = jwt.verify(JWT, secret);
-//     const UserID = decodedToken.id;
-
-//     let userReviewDocument = await userRated
-//       .findOne({ UserId: UserID })
-//       .session(session);
-
-//     if (!userReviewDocument) {
-//       const castDirector = await fetchDetails(mediaId, MediaType);
-
-//       const director = castDirector.director;
-//       const cast = castDirector.castMems;
-
-//       userReviewDocument = new userRated({
-//         UserId: UserID,
-//         Reviews: [
-//           {
-//             mediaId,
-//             Rating: Rating !== 0 ? Rating : null,
-//             Acting: Acting !== 0 ? Acting : null,
-//             Story: Story !== 0 ? Story : null,
-//             Review,
-//             Descriptions,
-//             MediaType,
-//             PublicShare,
-//             FriendsShare,
-//             Genres: genres,
-//             cast,
-//             director,
-//             ReleaseDate: releaseDate,
-//             Runtime: Number(runtime),
-//             Title: title,
-//             PosterPath: posterPath,
-//           },
-//         ],
-//       });
-//     } else {
-//       var existingReviewIndex = userReviewDocument.Reviews.findIndex(
-//         (review) => review.mediaId === Number(mediaId)
-//       );
-
-//       const collectionResult = await checkCollection(
-//         mediaId,
-//         userReviewDocument.Reviews,
-//          userReviewDocument.Collections
-//       );
-
-//       if (collectionResult) {
-//         userReviewDocument.Collections = userReviewDocument.Collections || [];
-//         userReviewDocument.Collections.push(collectionResult);
-//       }
-
-//       const castDirector = await fetchDetails(mediaId, MediaType);
-
-//       const director = castDirector.director;
-//       const cast = castDirector.castMems;
-
-//       const newReview = {
-//         mediaId,
-//         Rating: Rating !== 0 ? Rating : "",
-//         Acting: Acting !== 0 ? Acting : "",
-//         Story: Story !== 0 ? Story : "",
-//         Review,
-//         Descriptions,
-//         MediaType,
-//         PublicShare,
-//         FriendsShare,
-//         Genres: genres,
-//         cast,
-//         director,
-//         ReleaseDate: releaseDate,
-//         Runtime: Number(runtime),
-//         Title: title,
-//         PosterPath: posterPath,
-//       };
-
-//       if (existingReviewIndex > -1) {
-//         userReviewDocument.Reviews[existingReviewIndex] = newReview;
-//       } else {
-//         userReviewDocument.Reviews.push(newReview);
-//       }
-//     }
-
-//     await userReviewDocument.save({ session });
-
-//     if (existingReviewIndex === -1) {
-//       let film = await filmModel.findOne({ mediaId: mediaId }).session(session);
-
-//       if (!film) {
-//         const newFilmData = {
-//           mediaId: Number(mediaId),
-//           rating: {
-//             score: parseFloat(Rating),
-//             amount: Rating !== 0 ? 1 : 0,
-//           },
-//           story: {
-//             score: parseFloat(Story),
-//             amount: Story !== 0 ? 1 : 0,
-//           },
-//           acting: {
-//             score: parseFloat(Acting),
-//             amount: Acting !== 0 ? 1 : 0,
-//           },
-//           filmOrShow: MediaType,
-//         };
-
-//         if (Descriptions && Array.isArray(Descriptions)) {
-//           Descriptions.forEach((description) => {
-//             if (filmAttributes[description]) {
-//               newFilmData[description] = 1;
-//             }
-//           });
-//         }
-//         const newFilm = new filmModel(newFilmData);
-//         await newFilm.save({ session });
-//       } else {
-//         film.rating.score =
-//           Rating !== 0
-//             ? (film.rating.score * film.rating.amount + Rating) /
-//               (film.rating.amount + 1)
-//             : film.rating.score;
-
-//         film.rating.amount =
-//           Rating !== 0 ? film.rating.amount + 1 : film.rating.amount;
-
-//         film.story.score =
-//           Story !== 0
-//             ? (film.story.score * film.story.amount + Story) /
-//               (film.story.amount + 1)
-//             : film.story.score;
-
-//         film.story.amount =
-//           Story !== 0 ? film.story.amount + 1 : film.story.amount;
-
-//         film.acting.score =
-//           Acting !== 0
-//             ? (film.acting.score * film.acting.amount + Acting) /
-//               (film.acting.amount + 1)
-//             : film.acting.score;
-
-//         film.acting.amount =
-//           Acting !== 0 ? film.acting.amount + 1 : film.acting.amount;
-
-//         if (Descriptions && Array.isArray(Descriptions)) {
-//           Descriptions.forEach((description) => {
-//             if (filmAttributes[description]) {
-//               film[description] = film[description] + 1;
-//             }
-//           });
-//         }
-
-//         await film.save({ session });
-//       }
-//     }
-
-//     await session.commitTransaction();
-
-//     return NextResponse.json(
-//       { message: "Review submitted successfully" },
-//       { status: 201 }
-//     );
-//   } catch (error) {
-//     await session.abortTransaction();
-//     return NextResponse.json(
-//       { error: "Internal server error" },
-//       { status: 500 }
-//     );
-//   } finally {
-//     session.endSession();
-//   }
-// }
-
 import { NextResponse } from "next/server";
 import jwt from "jsonwebtoken";
 import mongoose from "mongoose";
 import userRated from "../../../models/RatedFilmsModel";
 import filmModel from "../../../models/FilmDataModel";
+import userModel from "@/models/userModel";
 import connectDb from "../../../lib/dbConnect";
 import { filmAttributes } from "@/Functions/FilmAttributes";
+import { sendPushNotification } from "@/Functions/sendNotification";
+import friendsModel from "../../../models/FriendsModel";
+import cryptoJS from "crypto-js";
+import watchListModel from "@/models/WatchListModel";
+const key = process.env.ENCRYPTION_KEY;
 
 const secret = process.env.JWT_SECRET;
 const apiKey = "bacf2fc34ab8b71db7949942e4b1d87f";
@@ -313,8 +30,11 @@ async function fetchDetails(movieId, type) {
     const director =
       data.crew.find((member) => member.job === "Director") ||
       data.crew.find((member) => member.department === "Directing");
-
     return {
+      cast: data.cast.slice(0, 5).map((member) => ({
+        name: member.name,
+        profile_path: member.profile_path || null,
+      })),
       director: {
         name: director?.name || null,
         profile_path: director?.profile_path || null,
@@ -396,7 +116,20 @@ export async function POST(req) {
     if (!JWT)
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
-    const { id: UserID } = jwt.verify(JWT, secret);
+    const UserID = jwt.verify(JWT, secret);
+
+    //find where tags are in data.tags and not userTags, then add those tags to userTags
+    const userMod = await userModel.findById(UserID);
+    if (!userMod) return;
+
+    const userTags = userMod.tags || [];
+    const newTagsToAddToUserModel = data.tags.filter(
+      (item) => !userTags.includes(item)
+    );
+
+    userMod.tags.push(...newTagsToAddToUserModel);
+    await userMod.save();
+
     let userReviewDocument = await userRated
       .findOne({ UserId: UserID })
       .session(session);
@@ -408,12 +141,13 @@ export async function POST(req) {
       Acting: data.Acting || null,
       Story: data.Story || null,
       Review: data.Review,
+      tags: data.tags,
       Descriptions: data.Descriptions,
       MediaType: data.MediaType,
       PublicShare: data.PublicShare,
       FriendsShare: data.FriendsShare,
       Genres: data.genres,
-      cast: castDirector.castMems,
+      cast: castDirector.cast,
       director: castDirector.director,
       ReleaseDate: data.releaseDate,
       Runtime: Number(data.runtime),
@@ -494,7 +228,69 @@ export async function POST(req) {
       await film.save({ session });
     }
 
+    //notification stuff
+    const sender = await userModel.findById(UserID);
+
+    const senderUserName = cryptoJS.AES.decrypt(sender.UserName, key).toString(
+      cryptoJS.enc.Utf8
+    );
+
+    const senderFriendsDoc = await friendsModel.findOne({ UserID });
+
+    if (senderFriendsDoc && senderFriendsDoc.FriendsList.length > 0) {
+      const friendIDs = senderFriendsDoc.FriendsList.map((f) =>
+        f.FriendID.toString()
+      );
+
+      for (const friendID of friendIDs) {
+        const friendUser = await userModel.findById(friendID);
+
+        if (friendUser?.PushTokens?.length > 0) {
+          const tokens = friendUser.PushTokens.map((t) => t.Pushtoken);
+
+          const getStarRating = (rating) => {
+            if (!rating || rating === 0) return "";
+            const filled = "⭐️".repeat(Math.floor(rating));
+            const half = rating % 1 >= 0.5 ? "✴️" : "";
+            const empty = "☆".repeat(5 - Math.ceil(rating));
+            return filled + half + empty;
+          };
+
+          let review = data.Review;
+
+          const getNotificationBody = () => {
+            const stars = getStarRating(data.Rating);
+            if (review?.trim()) {
+              const snippet =
+                review.length > 80
+                  ? review.slice(0, 80).trim() + "..."
+                  : review;
+              return `${stars} — “${snippet}”`;
+            } else if (data.Rating) {
+              return `${stars} — Tap to see what they thought.`;
+            } else {
+              return `Check out what they thought about it.`;
+            }
+          };
+
+          const title1 = `🎬 ${senderUserName} reviewed *${data.title}*!`;
+          const body = getNotificationBody();
+
+          await Promise.all(
+            tokens.map((token) => sendPushNotification(token, body, title1))
+          );
+        }
+      }
+    }
+
+    await watchListModel.updateOne(
+      { UserID },
+      { $pull: { "WatchLists.$[].media": { mediaId: Number(data.mediaId) } } },
+      { session }
+    );
+
     await session.commitTransaction();
+
     return NextResponse.json(
       { message: "Review submitted successfully" },
       { status: 201 }

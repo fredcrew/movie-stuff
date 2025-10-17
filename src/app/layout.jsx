@@ -21,6 +21,10 @@ export default function RootLayout({ children }) {
           content="black-translucent"
         />
         <meta name="theme-color" content="rgb(19, 47, 59)" />
+        <meta
+          name="viewport"
+          content="width=device-width, initial-scale=1, viewport-fit=cover"
+        />
 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link

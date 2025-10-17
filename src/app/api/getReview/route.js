@@ -1,6 +1,7 @@
 import connectDb from "../../../lib/dbConnect";
 import { NextResponse } from "next/server";
 import userRated from "../../../models/RatedFilmsModel";
+import userModel from "@/models/userModel";
 import jwt from "jsonwebtoken";
 const secret = process.env.JWT_SECRET;
 import fetchFilm from "../../../Fetches/fetchFilm";
@@ -48,6 +49,15 @@ export async function GET(req) {
     await connectDb();
 
     let userReviewDocument = await userRated.findOne({ UserId: UserID });
+    let userMod = await userModel.findById(UserID);
+
+    if (!userMod)
+      return NextResponse.json(
+        { error: "Not user found", isReleased },
+        { status: 404 }
+      );
+
+    let allUserTags = userMod.tags || [];
 
     let data;
 
@@ -57,7 +67,7 @@ export async function GET(req) {
       );
 
       if (data) {
-        return NextResponse.json({ data }, { status: 201 });
+        return NextResponse.json({ data, allUserTags }, { status: 201 });
       } else {
         return NextResponse.json(
           { error: "Not reviewed film", isReleased },

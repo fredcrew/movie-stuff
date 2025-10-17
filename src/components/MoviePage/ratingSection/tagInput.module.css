@@ -1,0 +1,47 @@
+.tag-section h1 {
+    margin: 5px;
+    margin-top: 15px;
+    margin-left: 0px;
+  }
+
+  .tag-section .tags {
+    margin-top: 10px;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px 8px;
+  }
+
+  .tags button {
+    background-color: rgba(40, 40, 200, 0.3);
+    border: none;
+    border-radius: 5px;
+    padding: 5px 11px;
+    color: white;
+  }
+
+  .tags button {
+    transition: all 0.2s ease-in-out;
+  }
+
+  .tags button {
+    transform: scale(1.07);
+  }
+
+  .input {
+    width: 80%;
+  }
+
+
+
+  @media (max-width: 900px) {
+    .tag-section {
+      margin-left: 0px;
+    }
+
+    .input {
+      width: 64%;
+    }
+  }

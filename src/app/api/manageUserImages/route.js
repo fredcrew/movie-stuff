@@ -2,12 +2,16 @@ import { NextResponse } from "next/server";
 import userModel from "@/models/userModel";
 import encryptDeterministic from "@/Functions/EncryptDeterministic";
 const key = process.env.ENCRYPTION_KEY;
+import connectDb from "@/lib/dbConnect";
 
 export async function POST(req) {
   const url = new URL(req.url);
   const UserName = url.searchParams.get("UserName");
   const updateFields = await req.json();
+
   try {
+    await connectDb();
+
     if (!UserName) {
       return NextResponse.json(
         { message: "UserName is required" },
@@ -18,7 +22,7 @@ export async function POST(req) {
     if (!updateFields || Object.keys(updateFields).length === 0) {
       return NextResponse.json(
         { message: "No fields to update" },
-        { status: 400 }
+        { status: 401 }
       );
     }
 

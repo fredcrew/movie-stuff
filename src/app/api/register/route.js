@@ -6,14 +6,13 @@ import cryptoJS from "crypto-js";
 import connectDb from "../../../lib/dbConnect";
 const key = process.env.ENCRYPTION_KEY;
 import watchListModel from "@/models/WatchListModel";
+import crypto from "crypto";
 
 export async function POST(req) {
   const { FullName, Email, Password, UserName } = await req.json();
 
   const [FirstName, ...LastNameParts] = FullName.split(" ");
   const LastName = LastNameParts.join(" ");
-
-  const Age = 0;
 
   try {
     await connectDb();
@@ -26,7 +25,6 @@ export async function POST(req) {
       lowerCaseUserName,
       key
     ).toString();
-    const encryptedAge = cryptoJS.AES.encrypt(Age, key).toString();
     const encryptedFirstName = cryptoJS.AES.encrypt(FirstName, key).toString();
     const encryptedLastName = cryptoJS.AES.encrypt(LastName, key).toString();
 
@@ -49,6 +47,7 @@ export async function POST(req) {
     }
 
     const hashedPassword = await bcrypt.hash(Password, 10);
+    const encryptionKey = crypto.randomBytes(32).toString("hex");
 
     const newUser = new userModel({
       FirstName: encryptedFirstName,
@@ -57,8 +56,8 @@ export async function POST(req) {
       UserName: encryptedUserName,
       UserNameCheck: encryptedUserNameCheck,
       Password: hashedPassword,
-      Age: encryptedAge,
       ProfilePicture: "",
+      profPicKey: encryptionKey,
     });
 
     const newWatchList = new watchListModel({

@@ -7,6 +7,7 @@ import Error from "next/error";
 import { uploadFiles } from "@/Functions/UploadFile";
 const key = process.env.ENCRYPTION_KEY;
 import Link from "next/link";
+import LetterboxdUpload from "./letterboxdUpload";
 
 function SettingsSection({ user }) {
   const [newFirstName, setNewFirstName] = useState("");
@@ -17,44 +18,53 @@ function SettingsSection({ user }) {
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState(false);
   const [password, setPassword] = useState("");
-  const [images, setImages] = useState({
-    ProfilePicture: null,
-  });
+  const [image, setImage] = useState();
 
-  const handleImageUpload = (type, event) => {
-    const file = event.target.files[0];
+  const handleImageUpload = async (event) => {
+    try {
+      const file = image;
+      if (!file) return alert("No file selected");
 
-    setImages((prevState) => ({
-      ...prevState,
-      [type]: file,
-    }));
+      const fileName = file.name;
+
+      const res = await fetch(`/api/newProfPic`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ fileName }),
+      });
+
+      const { uploadUrl, storagePath } = await res.json();
+
+      await fetch(uploadUrl, {
+        method: "PUT",
+        headers: { "Content-Type": file.type },
+        body: file,
+      });
+
+      // 3️⃣ Save storage path to MongoDB
+      await fetch(`/api/manageUserImages?UserName=${user.userName}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ProfilePicture: storagePath }),
+      });
+
+      alert("Profile picture uploaded!");
+    } catch (err) {
+      console.error("Upload error:", err);
+      alert("Upload failed");
+    }
   };
 
-  const handleUpdateImages = async () => {
-    if (images.ProfilePicture === null) {
-      return;
-    }
-    const result = await uploadFiles(images, user);
-    if (result.Message === "worked") {
-      alert("Success, please reload to view");
-    } else {
-      alert("Error Occured");
-    }
-  };
-
-  const handleDefaultUpload = async (type, e) => {
+  const handleDefaultUpload = async (e) => {
     e.preventDefault();
-    let fields = {
-      ProfilePicture: null,
-    };
+    const res = await fetch(`/api/setDefaultProfPic`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
 
-    if (type in fields) {
-      fields[type] = "";
-    }
-
-    const result = await uploadFiles(fields, user);
-
-    if (result.Message === "worked") {
+    if (res.status === 200) {
       alert("Success, please reload to view");
     } else {
       alert("Error Occured");
@@ -145,7 +155,7 @@ function SettingsSection({ user }) {
 
       window.location.href = "/AccountPage";
     } catch (error) {
-      console.log("dff", error);
+      console.log(error);
     }
   };
 
@@ -162,6 +172,7 @@ function SettingsSection({ user }) {
       });
 
       if (response.status === 200) {
+        alert("Account Successfully deleted");
         window.location.href = "/";
       } else if (response.status === 400) {
         alert("Wrong Password");
@@ -268,21 +279,24 @@ function SettingsSection({ user }) {
               id="profile-picture"
               name="profile-picture"
               accept="image/*"
-              onChange={(e) => handleImageUpload("ProfilePicture", e)}
+              onChange={(e) => setImage(e.target.files[0])}
             />
             <button
               type="button"
               className={styles["change-button"]}
-              onClick={handleUpdateImages}
+              onClick={handleImageUpload}
             >
               Change Profile Picture
             </button>
             <button
               className={styles["change-button-default"]}
-              onClick={(e) => handleDefaultUpload("ProfilePicture", e)}
+              onClick={handleDefaultUpload}
             >
               Set to default
             </button>
+          </div>
+          <div>
+            <LetterboxdUpload />
           </div>
           <div className={styles["bottom-buttons"]}>
             <button
@@ -293,9 +307,8 @@ function SettingsSection({ user }) {
             </button>
             <button
               type="button"
-              className={styles["delete-button"]}
+              className={`${styles["delete-button"]} ${styles["justDelete"]}`}
               onClick={() => setConfirmPassword(true)}
-              style={{ backgroundColor: "red" }}
             >
               Delete Account
             </button>
@@ -315,7 +328,7 @@ function SettingsSection({ user }) {
               placeholder="Confirm Password"
               onChange={(e) => setPassword(e.target.value)}
             />
-            <p>
+            <p className={styles["delete-paragraph"]}>
               In doing this all your data will be deleted, and it cannot be
               recovered.
             </p>

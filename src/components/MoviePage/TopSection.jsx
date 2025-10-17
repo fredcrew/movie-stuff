@@ -4,7 +4,8 @@ import { getCreditsData } from "@/Fetches/TMDBFetches";
 import MovieStuffRatings from "./MovieStuffRating";
 import styles from "./TopSection.module.css";
 import Overview from "./Overview";
-import RatingSection from "./RatingSection";
+// import RatingSection from "./RatingSection";
+import RatingSection from "./ratingSection/index";
 import FilmRatings from "./FilmRatings";
 import WatchListFunctions from "./WatchListFunctions";
 import Genres from "./Genres";
@@ -120,7 +121,7 @@ async function TopSection({
           <WatchListFunctions
             mediaId={mediaId}
             mediaType={mediaType}
-            user={user}
+            title={filmData.title}
           />
         </div>
       </section>
@@ -187,17 +188,22 @@ async function TopSection({
         />
       </div>
 
-      <FilmRatings filmRatings={filmRatings} />
+      <nav className={styles["reviews-parent"]}>
+        <div style={{ flex: 3 }}>
+          <FilmRatings filmRatings={filmRatings} />
+        </div>
 
-      <RatingSection
-        mediaId={mediaId}
-        mediaType={mediaType}
-        genres={filmData.genres}
-        releaseDate={filmData.releaseDate}
-        runtime={mediaType === "movie" ? filmData.runtimeMins : 0}
-        filmData={filmData}
-        user={user}
-      />
+        <div style={{ flex: 1.2, maxHeight: "100%" }}>
+          <RatingSection
+            mediaId={mediaId}
+            mediaType={mediaType}
+            genres={filmData.genres}
+            releaseDate={filmData.releaseDate}
+            runtime={mediaType === "movie" ? filmData.runtimeMins : 0}
+            filmData={filmData}
+          />
+        </div>
+      </nav>
     </div>
   );
 }

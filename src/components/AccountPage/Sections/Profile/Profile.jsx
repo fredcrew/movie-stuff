@@ -17,6 +17,7 @@ import { FaStar } from "react-icons/fa";
 import { CiEdit } from "react-icons/ci";
 import TopBar from "./TopBar";
 import Collections from "./subSections/collections";
+import Tags from "./subSections/tags";
 
 function convertMinutesToHoursMinutes(minutes) {
   const hours = Math.floor(minutes / 60);
@@ -167,7 +168,7 @@ function Profile({
                 <FaStar className={styles["star"]} />
                 <BarChart
                   width={250}
-                  height={60}
+                  height={smallScreen ? 70 : 150}
                   data={friendData?.ratingCounts}
                   margin={{ top: 0, right: 0, bottom: 0, left: 0 }}
                   barCategoryGap="1%"
@@ -342,6 +343,7 @@ function Profile({
                   )}
                 </div>
               </div>
+              <Tags />
 
               <Collections collections={friendData.collections} />
             </section>

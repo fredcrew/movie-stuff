@@ -23,6 +23,7 @@ const UserRatedSchema = new mongoose.Schema(
         Acting: Number,
         Story: Number,
         Review: String,
+        tags: { type: Array, default: [] },
         FriendsShare: Boolean,
         PublicShare: Boolean,
         Descriptions: Array,

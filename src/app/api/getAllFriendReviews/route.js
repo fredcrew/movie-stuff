@@ -5,6 +5,7 @@ import friendsModel from "@/models/FriendsModel";
 import userRated from "@/models/RatedFilmsModel";
 import UserModel from "@/models/userModel";
 import cryptoJS from "crypto-js";
+import getProfilePictureUrl from "@/Functions/profilePicture";
 const key = process.env.ENCRYPTION_KEY;
 
 const secret = process.env.JWT_SECRET;
@@ -29,11 +30,20 @@ export async function GET(req) {
     const reviews = [];
 
     for (const friend of friendModel.FriendsList) {
+      if (!friend.AcceptedRequest) continue;
+
       const friendRatedModel = await userRated.findOne({
         UserId: friend.FriendID,
       });
 
       const user = await UserModel.findById(friend.FriendID);
+
+      if (!user || !friendRatedModel) continue;
+
+      let profilePictureUrl = await getProfilePictureUrl(
+        user.UserName,
+        user.ProfilePicture
+      );
 
       const firstName = cryptoJS.AES.decrypt(user.FirstName, key).toString(
         cryptoJS.enc.Utf8
@@ -60,15 +70,15 @@ export async function GET(req) {
               UserId: friend.FriendID,
               firstName,
               lastName,
-              ProfilePicture: user?.ProfilePicture,
+              ProfilePicture: profilePictureUrl,
+              updatedAt: review.updatedAt,
             });
           }
         });
       }
     }
 
-    reviews.sort((a, b) => new Date(a.updatedAt) - new Date(b.updatedAt));
-    reviews.reverse();
+    reviews.sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt));
 
     return NextResponse.json({ reviews });
   } catch (error) {

@@ -3,6 +3,8 @@ import jwt from "jsonwebtoken";
 import encryptDeterministic from "../../../Functions/EncryptDeterministic";
 import userModel from "../../../models/userModel";
 import friendsModel from "../../../models/FriendsModel";
+import cryptoJS from "crypto-js";
+
 const secret = process.env.JWT_SECRET;
 const key = process.env.ENCRYPTION_KEY;
 
@@ -17,6 +19,12 @@ export async function POST(req) {
     const friendName = url.searchParams.get("friendName");
 
     const existingFriendModel = await friendsModel.findOne({ UserID });
+    const existingUserModel = await userModel.findById(UserID);
+
+    const userDecryptedUserName = cryptoJS.AES.decrypt(
+      existingUserModel.UserName,
+      key
+    ).toString(cryptoJS.enc.Utf8);
     const encryptedFriendName = encryptDeterministic(friendName, key);
 
     const friendData = await userModel.findOne({
@@ -62,6 +70,18 @@ export async function POST(req) {
         });
 
         await existingFriendModel.save();
+
+        if (friendData?.PushTokens?.length > 0) {
+          const pushTokens = friendData.PushTokens.map((t) => t.Pushtoken);
+          const notifTitle = "👋 New Friend Request";
+          const notifBody = `${userDecryptedUserName} sent you a friend request!`;
+
+          await Promise.all(
+            pushTokens.map((token) =>
+              sendPushNotification(token, notifBody, notifTitle)
+            )
+          );
+        }
         return NextResponse.json(
           { message: "User Added Successfully" },
           { status: 201 }

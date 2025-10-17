@@ -4,6 +4,16 @@ html, body {
     border: 0;
     width: 100vw;
     overflow-x: hidden;
+    scroll-behavior: smooth;
+    background-color: #1C1C1C; 
+
+}
+
+body {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
 }
 
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;400;700&display=swap');

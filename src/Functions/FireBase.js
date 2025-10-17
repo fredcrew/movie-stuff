@@ -1,7 +1,6 @@
 "use client";
 
 import { initializeApp } from "firebase/app";
-// import { getAnalytics } from "firebase/analytics";
 import { getStorage } from "firebase/storage";
 const firebaseConfig = {
   apiKey: "AIzaSyAv5I_3SbO8NTp2Ekm8o_WhoyjpEXX9FHI",
@@ -15,7 +14,6 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 
-// const analytics = getAnalytics(app);
 const storage = getStorage(app);
 
 export { app, storage };

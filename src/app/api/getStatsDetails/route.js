@@ -5,6 +5,7 @@ import userRated from "@/models/RatedFilmsModel";
 import jwt from "jsonwebtoken";
 const secret = process.env.JWT_SECRET;
 import cryptoJS from "crypto-js";
+import getProfilePictureUrl from "@/Functions/profilePicture";
 const key = process.env.ENCRYPTION_KEY;
 
 const genreNames = {
@@ -91,25 +92,36 @@ function getTopDirectorsAndCast(ratedModel) {
 
 function getWatchedByYear(ratedModel) {
   const byYear = {};
+  const currentYear = new Date().getFullYear();
+  let countThisYear = 0;
 
-  ratedModel.forEach((review) => {
+  const reversed = [...ratedModel].reverse();
+
+  reversed.forEach((review) => {
     if (review.updatedAt) {
       const year = new Date(review.updatedAt).getFullYear();
-
-      if (year) {
-        if (!byYear[year]) {
-          byYear[year] = 0;
-        }
-        byYear[year] += 1;
-      }
+      if (!byYear[year]) byYear[year] = 0;
+      byYear[year] += 1;
     }
   });
+
+  for (let review of reversed) {
+    const year = new Date(review.updatedAt).getFullYear();
+    if (year === currentYear) {
+      countThisYear += 1;
+    } else {
+      break;
+    }
+  }
 
   const sortedByYear = Object.entries(byYear)
     .map(([year, count]) => ({ year: parseInt(year, 10), count }))
     .sort((a, b) => b.year - a.year);
 
-  return sortedByYear;
+  return {
+    sortedByYear,
+    countThisYear,
+  };
 }
 
 function getWatchedByMonth(ratedModel) {
@@ -302,6 +314,11 @@ export async function GET(req) {
       return NextResponse.json({ error: "No user found" }, { status: 404 });
     }
 
+    let profilePictureUrl = await getProfilePictureUrl(
+      user1.UserName,
+      user1.ProfilePicture
+    );
+
     const firstName = cryptoJS.AES.decrypt(user1.FirstName, key).toString(
       cryptoJS.enc.Utf8
     );
@@ -310,7 +327,7 @@ export async function GET(req) {
       cryptoJS.enc.Utf8
     );
 
-    const user = { firstName, lastName, ProfilePicture: user1.ProfilePicture };
+    const user = { firstName, lastName, ProfilePicture: profilePictureUrl };
 
     const ratedModel = await userRated.findOne({ UserId: user1._id });
 

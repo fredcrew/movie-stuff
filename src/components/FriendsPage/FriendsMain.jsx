@@ -124,7 +124,7 @@ function FriendsMain() {
     }
   }, [activeFriend]);
 
-  if (loading && !userData) {
+  if (loading || !userData) {
     return (
       <div className={styles["centered-title"]}>
         <Link href="/AccountPage" style={{ textDecoration: "none" }}>
@@ -171,7 +171,7 @@ function FriendsMain() {
             ))}
         </nav>
 
-        <main className={styles["main"]}>
+        <main>
           <aside
             className={styles["aside"]}
             style={{

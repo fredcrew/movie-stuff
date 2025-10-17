@@ -24,10 +24,6 @@ const UserSchema = new mongoose.Schema(
       required: true,
       unique: true,
     },
-    Age: {
-      type: String,
-      default: 0,
-    },
     Password: {
       type: String,
       required: true,
@@ -35,6 +31,7 @@ const UserSchema = new mongoose.Schema(
     ProfilePicture: {
       type: String,
     },
+    tags: { type: Array, default: [] },
     Comments: {
       type: Number,
       default: 0,

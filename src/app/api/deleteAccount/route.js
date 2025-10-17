@@ -1,66 +1,81 @@
 import { NextResponse } from "next/server";
 import userModel from "@/models/userModel";
 import jwt from "jsonwebtoken";
-const secret = process.env.JWT_SECRET;
-import userRated from "../../../models/RatedFilmsModel";
 import bcrypt from "bcrypt";
-import connectDb from "../../../lib/dbConnect";
+import connectDb from "@/lib/dbConnect";
 import watchListModel from "@/models/WatchListModel";
-import messagesModel from "../../../models/MessagesModel";
+import userRated from "@/models/RatedFilmsModel";
+import messagesModel from "@/models/MessagesModel";
 import friendsModel from "@/models/FriendsModel";
+import { storage } from "@/Functions/fireBaseAdmin";
+
+const secret = process.env.JWT_SECRET;
 
 export async function POST(req) {
-  const { password } = await req.json();
-  const JWT = await req.cookies.get("token");
-
-  if (!JWT) {
-    return NextResponse.json({ message: "no token found" }, { status: 404 });
-  }
-
-  const token = JWT.value;
-
   try {
-    await connectDb();
+    const { password } = await req.json();
+    const tokenCookie = req.cookies.get("token");
 
-    const decodedToken = jwt.verify(token, secret);
+    if (!tokenCookie) {
+      return NextResponse.json({ message: "No token found" }, { status: 401 });
+    }
 
+    const decodedToken = jwt.verify(tokenCookie.value, secret);
     const UserID = decodedToken.id;
 
-    const user = await userModel.findOne({ _id: UserID });
+    await connectDb();
 
+    const user = await userModel.findById(UserID);
     if (!user) {
-      return NextResponse.json({ message: "No User Found" }, { status: 404 });
+      return NextResponse.json({ message: "User not found" }, { status: 404 });
     }
 
-    const storedPassword = user.Password;
-
-    const isPasswordValid = await bcrypt.compare(password, storedPassword);
-
+    const isPasswordValid = await bcrypt.compare(password, user.Password);
     if (!isPasswordValid) {
-      return NextResponse.json({ message: "Wrong Password" }, { status: 400 });
+      return NextResponse.json({ message: "Wrong password" }, { status: 400 });
     }
 
-    await userModel.deleteOne({ _id: UserID });
+    await Promise.all([
+      userModel.deleteOne({ _id: UserID }),
+      watchListModel.deleteOne({ UserID }),
+      userRated.deleteOne({ UserId: UserID }),
+      messagesModel.deleteMany({
+        $or: [{ UserOne: UserID }, { UserTwo: UserID }],
+      }),
+      friendsModel.deleteOne({ UserID }),
+      friendsModel.updateMany(
+        { "FriendsList.FriendID": UserID },
+        { $pull: { FriendsList: { FriendID: UserID } } }
+      ),
+    ]);
 
-    await watchListModel.deleteOne({ UserID });
+    if (user.ProfilePicture) {
+      const bucket = storage.bucket();
+      const oldFile = bucket.file(
+        `userImages/${user.UserName.slice(0, 15)}/${user.ProfilePicture}`
+      );
 
-    await userRated.deleteOne({ UserId: UserID });
+      try {
+        const [exists] = await oldFile.exists();
+        if (exists) {
+          await oldFile.delete();
+        }
+      } catch (err) {
+        console.error("Error deleting profile picture:", err);
+      }
+    }
 
-    await messagesModel.deleteMany({
-      $or: [{ UserOne: UserID }, { UserTwo: UserID }],
-    });
-
-    await friendsModel.deleteOne({ UserID });
-
-    await friendsModel.updateMany(
-      { "FriendsList.FriendID": UserID },
-      { $pull: { FriendsList: { FriendID: UserID } } }
+    // clear token cookie
+    const response = NextResponse.json(
+      { message: "Deleted All" },
+      { status: 200 }
     );
-
-    return NextResponse.json({ message: "Deleted All" }, { status: 200 });
+    response.cookies.set("token", "", { path: "/", expires: new Date(0) });
+    return response;
   } catch (error) {
+    console.error("Error deleting account:", error);
     return NextResponse.json(
-      { message: "Internal Server error" },
+      { message: "Internal server error" },
       { status: 500 }
     );
   }
