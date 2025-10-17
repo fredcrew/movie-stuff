@@ -20,7 +20,7 @@ function TopBar({ data }) {
         </div>
 
         <div className={styles["data"]}>
-          <h1>{data.byYear.countThisYear}</h1>
+          <h1>{data.byYear?.countThisYear ?? ""}</h1>
           <h2>THIS YEAR</h2>
         </div>
       </div>
