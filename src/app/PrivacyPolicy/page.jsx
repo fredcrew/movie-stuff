@@ -105,7 +105,7 @@ function MorePage() {
         <h2 style={{ color: "aquamarine" }}>Contact Us</h2>
         <p>
           If you have any questions or concerns regarding your privacy, please
-          contact us at:
+          contact us through Instagram on Movie Stuff
         </p>
       </div>
       <Footer />

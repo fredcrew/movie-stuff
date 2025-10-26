@@ -1,0 +1,12 @@
+{
+  "crons": [
+    {
+      "path": "/api/updatePersonalWeeklyFilm",
+      "schedule": "0 0 * * 1"
+    },
+    {
+      "path": "/api/updateMovieStuffFilm",
+      "schedule": "5 0 * * 1"
+    }
+  ]
+}
